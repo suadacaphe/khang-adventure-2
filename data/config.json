@@ -1,0 +1,74 @@
+{
+  "_note": "Data shared by the whole real game. Save the file, then reload the page.",
+
+  "_acts_note": "Each act is one folder of data files. firstAct = where a new game starts.",
+  "firstAct": "hoi-1",
+  "acts": {
+    "hoi-1": "data/hoi-1/hoi.json"
+  },
+
+  "_world_note": "heroSpeed = walking speed. tilesOnShortSide = how many map tiles fit on the short side of the screen (bigger = see more, smaller pictures).",
+  "world": { "heroSpeed": 80, "tilesOnShortSide": 14 },
+
+  "hero": "khang",
+
+  "_battle_note": "Numbers for every battle. Copied from the MVP's config.json (numbers balanced in Round 3). hero hp/damage = at level 1.",
+  "heroStats": { "hp": 100, "damage": 20 },
+  "_levels_note": "Numbers from GAMEPLAY-SYSTEMS.md 12.3. Level 2 needs firstLevelXp. Each level after that needs extraXpPerLevel more than the one before. Every level adds hp and damage.",
+  "levels": { "firstLevelXp": 300, "extraXpPerLevel": 250, "hp": 10, "damage": 2 },
+  "_readSeconds_note": "How long the answer stays on screen before the next turn.",
+  "readSeconds": 2,
+  "_respawn_note": "A beaten small monster comes back after this many seconds, once the hero is this many tiles away. Monsters with respawns false never come back.",
+  "respawnSeconds": 90,
+  "respawnTiles": 6,
+  "_healing_note": "Getting HP back (GAMEPLAY-SYSTEMS.md 12.4). HP is kept between battles. healAfterWin = share of full HP back after each win (0.25 = 25%). regenSteps = 1 HP back every this many tiles walked. tiredBelow = under this share of full HP Khang is tired: one warning, and fewer random battles. restRadius = how close (tiles) to a rest point to rest. Texts: {hp} = HP gained.",
+  "healing": {
+    "healAfterWin": 0.25,
+    "regenSteps": 5,
+    "tiredBelow": 0.3,
+    "restRadius": 1.2,
+    "winText": "Khang lấy lại sức: +{hp} máu",
+    "tiredText": "Khang mệt rồi, tìm chỗ nghỉ nhé!",
+    "restText": "Khang nghỉ một chút. Máu đã đầy!",
+    "wakeText": "Khang về chỗ nghỉ. Máu đã đầy!"
+  },
+  "_bossSeals_note": "Khóa Chữ of a boss (used from Step 3).",
+  "bossSeals": { "count": 3, "damage": 0.5 },
+  "bossWords": 8,
+
+  "_words_note": "Words come from data/words.json. acts = which of its groups are used (for now only the 100 words prepared by the teacher; vocabulary is not tied to the story's acts).",
+  "words": { "file": "data/words.json", "acts": [1] },
+
+  "_scenery_note": "Picture numbers in assets/town.png for the forest behind a battle.",
+  "scenery": {
+    "forest": { "grass": [0, 0, 1, 0, 0, 2, 0, 1], "trees": 19, "treeEdge": 31 },
+    "golden": { "grass": [0, 0, 1, 0, 0, 2, 0, 1], "trees": 22, "treeEdge": 34 }
+  },
+
+  "elements": {
+    "water": { "name": "Nước", "frame": 46, "color": "#4db4f0" },
+    "fire":  { "name": "Lửa",  "frame": 45, "color": "#ff9a4a" },
+    "wind":  { "name": "Gió",  "frame": 48, "color": "#a5e8e4" },
+    "earth": { "name": "Đất",  "frame": 47, "color": "#d2a679" }
+  },
+
+  "_matchups_note": "Row = the hero's spell, column = the monster's element. 2 = super effective, 1 = normal, 0.5 = resisted. Water beats fire, fire beats wind, wind beats earth, earth beats water.",
+  "matchups": {
+    "water": { "water": 1,   "fire": 2,   "wind": 1,   "earth": 0.5 },
+    "fire":  { "water": 0.5, "fire": 1,   "wind": 2,   "earth": 1   },
+    "wind":  { "water": 1,   "fire": 0.5, "wind": 1,   "earth": 2   },
+    "earth": { "water": 2,   "fire": 1,   "wind": 0.5, "earth": 1   }
+  },
+
+  "_people_note": "Everyone who walks or talks. frame = picture number in the sheet (characters.png: row x 12 + column; creatures.png: row x 10 + column). image (optional) = your own PNG in assets/custom/, used instead of frame. Vèo's picture is temporary (a small fairy) until the boy draws one.",
+  "people": {
+    "khang": { "name": "Khang", "sheet": "characters", "frame": 98, "image": "khang.png" },
+    "ong-goc-cay": { "name": "Ông Gốc Cây", "sheet": "characters", "frame": 84, "image": "ong-goc-cay.png" },
+    "chan-minh": { "name": "Chân Minh", "sheet": "characters", "frame": 87, "image": "chan-minh.png" },
+    "nguoi-la": { "name": "Người lạ", "sheet": "characters", "frame": 87, "image": "chan-minh.png" },
+    "veo": { "name": "Vèo", "sheet": "creatures", "frame": 119, "image": "voeo.png" },
+    "ba-tu": { "name": "Bà Tư", "sheet": "characters", "frame": 84, "image": "ba-tu.png" },
+    "man": { "name": "Mận", "sheet": "creatures", "frame": 169, "image": "man.png" },
+    "chu-gui": { "name": "Chú Gùi", "sheet": "characters", "frame": 87, "image": "chu-gui.png" }
+  }
+}
