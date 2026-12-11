@@ -7,17 +7,35 @@ Bố (chủ sản phẩm) chỉ có ~30 phút/ngày và không muốn đọc nhi
 - Chỉ MỘT agent (Claude Code), MỘT thư mục, MỘT bản game. Không tạo thêm "vai", không tạo thư mục game song song.
 - Agent tự quyết thiết kế, cốt truyện, tên gọi, số liệu. Bố chỉ trả lời: "Khang thấy vui không?" và "Hình có đồng bộ không?".
 - Mỗi ngày làm MỘT việc trong `BACKLOG.md`, rồi DỪNG và báo cáo bằng tiếng Việt đơn giản, **tối đa 8 dòng**, kèm 1 ảnh chụp hoặc 1 lệnh để chạy thử. Không viết file báo cáo dài.
-- Tài liệu chỉ có 3 file: `CLAUDE.md` (luật), `BACKLOG.md` (việc tiếp theo), `DECISIONS.md` (mỗi quyết định 1 dòng).
+- Tài liệu chỉ có 3 file: `CLAUDE.md` (luật), `BACKLOG.md` (việc tiếp theo), `DECISIONS.md` (mỗi quyết định 1 dòng). Ngoại lệ: `story/hoi-1.json` (truyện) và `DANH-SACH-VE.md` (danh sách hình cần vẽ).
 - Không tạo "bản nháp" hay file trùng tên ("xxx 2"). Sửa file đã có.
 - Việc nào cần Bố đọc dài thì phải rút gọn thành tối đa 10 dòng trước khi đưa cho Bố.
 
+## Cách làm hình (đổi 2026-12-12)
+Hình do một AI khác (do Bố làm việc với nó) vẽ, KHÔNG phải agent này. Thứ tự: hệ thống và truyện trước, hình sau.
+1. Agent viết truyện và hệ thống trước, giữ truyện gọn (Hồi 1: 3–4 vùng, khoảng 8 nhân vật, 1 trùm).
+2. Từ truyện, agent rút ra `DANH-SACH-VE.md`: mỗi hình một dòng gồm tên file, kích thước, một dòng mô tả. Chia thành lô nhỏ (Khang, quái vùng 1, ô bản đồ vùng 1, chân dung...) để Bố gửi từng lô.
+3. **Chốt phong cách bằng 3 hình mẫu** (Khang, một quái, một ô cỏ) mà Bố duyệt MỘT lần. Mọi hình sau dùng 3 hình đó làm tham chiếu cùng một bảng màu. Sau khi chốt, không đổi phong cách.
+4. Trong lúc chờ hình, agent làm bản đồ và trận đánh bằng hình tạm (ô màu, hình vuông ghi tên). Code đọc hình qua tên file ghi trong dữ liệu, nên thay hình thật không phải sửa code. Thiếu file thì hiện hình tạm, không lỗi.
+5. Agent KHÔNG vẽ pixel art. Không dùng nhân vật/tên/hình của franchise có sẵn (Pokémon, Dragon Quest...). Ghi nguồn và công cụ tạo hình vào `CREDITS.md`.
+
+## Thông số hình (đã chốt; đưa nguyên cho AI vẽ hình)
+- Định dạng PNG, nền trong suốt, không viền mờ, không khử răng cưa. Một bảng màu chung (tối đa 32 màu), cùng nét vẽ, cùng hướng ánh sáng.
+- Ô bản đồ: 32x32, ghép liền không lộ đường nối. Sprite sheet lưới đều, không có khoảng cách giữa các ô.
+- Nhân vật và NPC đi trên bản đồ: 32x32, dáng chibi. Sprite sheet lưới đều; mỗi hàng một hướng theo thứ tự xuống, trái, phải, lên; mỗi hướng 4 khung (khung 1 là đứng yên).
+- Quái trên bản đồ: 32x32 (mini boss 48x48, trùm 64x64).
+- **Hình trong trận đánh: 64x64, dáng BÌNH THƯỜNG (không chibi), nhìn NGANG (từ bên cạnh).** Khang đứng bên trái và quay mặt sang phải; quái đứng bên phải và quay mặt sang trái. Mỗi nhân vật/quái 1 hình chính + 1 khung "bị đánh". Khang cần thêm 1 khung ra đòn. Chỉ vẽ một hướng (quay phải); quái quay trái do code lật hình.
+- Chân dung hội thoại: 96x96, mỗi biểu cảm một file.
+- Biểu tượng vật phẩm/phép: 32x32.
+- Tên file không dấu, chữ thường, nối bằng gạch: `khang-di-bo.png`, `soc-loc.png`.
+- Hiệu ứng phép (lửa, nước, gió, đất) do code tạo bằng hạt: KHÔNG cần vẽ.
+
 ## Luật bất di bất dịch
-1. **Kho hình quyết định, truyện thích nghi.** Chọn đúng MỘT kho hình (cùng nét vẽ, cùng cỡ ô) ở ngày 1 và KHÔNG đổi sau đó. Lập danh sách "có sẵn" (nhân vật, quái, rồng, vật dụng, ô bản đồ, động tác của Khang, loại vũ khí) từ kho. Truyện, quái, vũ khí chỉ được dùng thứ có trong danh sách. Thiếu hình thì agent tự sửa truyện, **không hỏi Bố** và không tự vẽ.
-2. **Không vẽ pixel art bằng tay/AI** cho nhân vật hay quái. Được đổi màu hình có sẵn. Không dùng nhân vật/tên/hình của franchise có sẵn (Pokémon, Dragon Quest...). Ghi nguồn và giấy phép mọi hình vào `CREDITS.md`.
-3. **Hai tầng chiến đấu.** Tầng luật (`js/battle.js` thuần, không có màn hình, không lưu trữ; số trong `data/config.json`) không phụ thuộc hình. Tầng nội dung (quái nào, vũ khí nào, động tác nào) đi theo kho hình. Hiệu ứng phép (lửa, nước, gió, đất) do code tạo bằng hạt, không cần hình trong kho. Một tính năng chỉ vào game khi kho có hình cho nó, hoặc code/đổi màu làm được.
-4. **Không thêm tính năng** khi Khang chưa tự đòi. Ý tưởng mới ghi vào mục "Để sau" của `BACKLOG.md`, chỉ làm khi Bố nói.
-5. **Nội dung là dữ liệu, code là bộ máy.** Lời thoại, tên, số, bản đồ, danh sách từ nằm trong `data/` (một file cho mỗi vùng). Không viết chữ truyện hay số trong file `.js`. Lưu game bằng `localStorage`, có số `version` và chuyển đổi khi đổi định dạng.
-6. **"Xong" nghĩa là:** Khang chơi 10 phút và xin chơi tiếp.
+1. **Phong cách hình chốt một lần** (xem "Cách làm hình") và không đổi sau đó. Truyện không bị kho hình ràng buộc nữa, nhưng giữ gọn để ít hình cần vẽ.
+2. **Hai tầng chiến đấu.** Tầng luật (`js/battle.js` thuần, không có màn hình, không lưu trữ; số trong `data/config.json`) không phụ thuộc hình. Tầng nội dung (quái, vũ khí, động tác) lấy từ truyện và danh sách hình.
+3. **Không thêm tính năng** khi Khang chưa tự đòi. Ý tưởng mới ghi vào mục "Để sau" của `BACKLOG.md`, chỉ làm khi Bố nói.
+4. **Nội dung là dữ liệu, code là bộ máy.** Lời thoại, tên, số, bản đồ, danh sách từ nằm trong `data/` hoặc `story/` (một file cho mỗi vùng). Không viết chữ truyện hay số trong file `.js`. Lưu game bằng `localStorage`, có số `version` và chuyển đổi khi đổi định dạng.
+5. **"Xong" nghĩa là:** Khang chơi 10 phút và xin chơi tiếp.
 
 ## Luật chiến đấu (giữ từ bản cũ)
 - Mỗi lượt: người chơi chọn 1 trong 2 thẻ phép khác nguyên tố, rồi trả lời một từ.
@@ -29,16 +47,15 @@ Bố (chủ sản phẩm) chỉ có ~30 phút/ngày và không muốn đọc nhi
 - Đáp án A/B/X/Y trên iPad. Giao diện tiếng Việt, từ học bằng tiếng Anh.
 
 ## Kỹ thuật
-- Web tĩnh, không backend, không tài khoản. Phaser 3 cho thế giới. Ưu tiên không cần bước build; nếu bắt buộc thì chỉ một lệnh.
-- Chạy một lệnh: `python3 serve.py` (in địa chỉ để mở trên iPad cùng Wi-Fi).
-- iPad nằm ngang là chính; cần điều khiển cảm ứng (cần điều khiển ảo). Bàn phím để thử trên máy: mũi tên/WASD, phím A/B/X/Y.
+- Web tĩnh: HTML + JavaScript thuần (ES modules) + Phaser 3. Không backend, không tài khoản. Không bước build; nếu bắt buộc thì chỉ một lệnh.
+- Chạy một lệnh: `python3 serve.py` (in địa chỉ để mở trên iPad cùng Wi-Fi). Phải chạy được khi chỉ là các file tĩnh.
+- iPad nằm ngang là chính; có cần điều khiển ảo. Bàn phím để thử trên máy: mũi tên/WASD, phím A/B/X/Y.
 - Pixel hiển thị sắc nét (nearest-neighbour).
-- Phải chạy được khi chỉ là các file tĩnh.
 
 ## Đã có sẵn từ dự án cũ (chép từ `../KhangPhieuLuuKy/game`)
 - `js/battle.js` – luật trận, thuần.
 - `data/words.json` – danh sách từ.
-- `data/config.json` – số liệu. **Có phần gắn với truyện/hình cũ** (`world`, `people`, `scenery`, `acts`, `hero`): ngày 1 hãy giữ phần số (heroStats, levels, matchups, bossSeals...) và bỏ hoặc viết lại phần còn lại theo kho hình mới.
+- `data/config.json` – số liệu. **Có phần gắn với truyện/hình cũ** (`world`, `people`, `scenery`, `acts`, `hero`): giữ phần số (heroStats, levels, matchups, bossSeals...) và bỏ hoặc viết lại phần còn lại theo truyện mới.
 - `serve.py` – chạy server.
 Thư mục cũ chỉ là kho lưu trữ: không sửa, không chép thêm gì khác trừ khi Khang đòi.
 
