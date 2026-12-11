@@ -65,25 +65,25 @@ Mức ảnh hưởng iPad: Thấp / Vừa / Cao.
 **Lưu ý với Art:** quy tắc alpha 0/255 áp dụng cho PNG. Độ mờ của sương/ánh sáng do code tạo ở lúc chạy, không phải do Art vẽ.
 
 ## C. Paper doll (kiến trúc nhân vật theo trang bị)
-**CONFLICT cần Bố quyết (xem cuối file):** Khang trên bản đồ là chibi 32×32, trong trận là dáng thường 64×64. Hai bộ hình khác nhau ⇒ **mỗi món trang bị phải vẽ 2 lần** (bản đồ và trận).
+**LOCKED (Bố chọn phương án A, 2026-12-12):** trang bị thay đổi ngoại hình **chỉ trong trận**. Trên bản đồ, Khang là MỘT sprite sheet cố định 32×32 (128×128), đã vẽ liền thân + áo + tóc, không có lớp, không đổi theo trang bị. Lý do: bản đồ chibi 32×32 và trận 64×64 là hai bộ hình khác nhau; làm theo phương án B thì mỗi món phải vẽ 2 lần.
 
-**Kiến trúc PROPOSED:** mỗi lớp là một sprite sheet riêng, **cùng cỡ ô, cùng lưới, cùng thứ tự khung** với thân người. Coder xếp chồng trong một Container và đặt cùng chỉ số khung cho mọi lớp mỗi nhịp (đồng bộ bằng chỉ số khung chung). Thứ tự vẽ cố định theo hướng nhìn (bảng trong `ART-CONTRACT.json` sau này); riêng đòn chém có thể có bảng ghi đè theo khung.
+**Kiến trúc PROPOSED (áp dụng cho Khang TRONG TRẬN):** mỗi lớp là một sprite sheet riêng, **cùng cỡ ô, cùng lưới, cùng thứ tự khung** với thân người. Coder xếp chồng trong một Container và đặt cùng chỉ số khung cho mọi lớp mỗi nhịp (đồng bộ bằng chỉ số khung chung). Thứ tự vẽ cố định theo hướng nhìn (bảng trong `ART-CONTRACT.json` sau này); riêng đòn chém có thể có bảng ghi đè theo khung.
 
 | Lớp (Layer ID) | Slot | Thứ tự vẽ (dưới→trên) | Bản đồ | Trận | Bản đầu |
 |---|---|---|---|---|---|
-| `body` (thân + đầu + mặt + tay chân, da) | – | 1 | ✓ | ✓ | **CÓ** |
-| `hair` | – | 3 | ✓ | ✓ | CÓ (1 kiểu) |
-| `outfit` (áo + quần + giày + giáp ngực gộp một) | `body` | 2 | ✓ | ✓ | **CÓ** (2 bộ) |
-| `helmet` | `head` | 4 | ✓ | ✓ | CÓ (1 cái) |
-| `weapon-main` | `main-hand` | 5 (phía trước) hoặc 0 (khi quay lưng, theo bảng hướng) | ✓ | ✓ | **CÓ** (2 vũ khí) |
+| `body` (thân + đầu + mặt + tay chân, da) | – | 1 | – (dùng sheet cố định) | ✓ | **CÓ** |
+| `hair` | – | 3 | – | ✓ | CÓ (1 kiểu) |
+| `outfit` (áo + quần + giày + giáp ngực gộp một) | `body` | 2 | – | ✓ | **CÓ** (2 bộ) |
+| `helmet` | `head` | 4 | – | ✓ | CÓ (1 cái) |
+| `weapon-main` | `main-hand` | 5 (phía trước) hoặc 0 (khi quay lưng, theo bảng hướng) | – | ✓ | **CÓ** (2 vũ khí) |
 | `shield` / `weapon-off` | `off-hand` | 5 | – | – | FUTURE |
 | `cloak` | `back` | 0 và 6 (2 lớp theo hướng) | – | – | FUTURE |
 | `accessory`, `gloves`, `boots`, `shoulder` (tách riêng) | – | – | – | – | FUTURE (đang gộp vào `outfit`) |
 | `fx` (hiệu ứng) | – | 9 | – | – | Code tạo, Art không vẽ |
 
 Trả lời 10 câu:
-1. Đổi ngoại hình theo trang bị ở bản đồ: **PROPOSED có** (outfit, helmet, weapon-main). *Phụ thuộc quyết định cuối file.*
-2. Trong trận: **PROPOSED có**, cùng các lớp ở bản 64×64.
+1. Đổi ngoại hình theo trang bị ở bản đồ: **KHÔNG** (LOCKED, phương án A). Một sheet cố định.
+2. Trong trận: **CÓ** (outfit, helmet, weapon-main), các lớp 64×64.
 3. Tóc/màu da/body type: v1 một body type, một kiểu tóc, một màu da. Đổi là FUTURE.
 4. Tint/palette swap: **không tint** (làm hỏng bảng màu). Biến thể màu do Art xuất sẵn; palette-swap bằng shader là FUTURE.
 5. Vũ khí: một tay có; hai tay và khiên là FUTURE.
@@ -100,6 +100,7 @@ Trả lời 10 câu:
 - Hướng di chuyển: 4 hướng (không đi chéo). Tốc độ: 96 px/giây (3 ô/giây).
 - Đi bộ: 8 fps, vòng lặp khung 0-1-2-3; khi đứng yên hiện khung 0 (Idle).
 - Bóng: do code vẽ (elip 16×6, mờ) dưới chân. Art không vẽ.
+- Lớp trang bị trên bản đồ: NOT NEEDED (phương án A).
 - Trạng thái thêm: Run, Sit, Sleep, Fishing, Mining, Gathering, Emote = FUTURE. Attack/Cast/Knockout trên bản đồ = NOT NEEDED (chiến đấu ở màn trận). Interact = dùng khung Idle.
 
 ## E. Trận đánh nhìn ngang
@@ -159,8 +160,8 @@ Hoạt hình Khang trong trận (PROPOSED, đủ cho v1):
 
 ## J. Vật phẩm và trang bị
 - Phân loại và slot: **TBD** (chờ hệ thống ngày 1). Dự kiến slot: `main-hand`, `head`, `body` (đã gộp áo, quần, giày, giáp).
-- Mỗi vật phẩm chỉ cần **icon 32×32** trừ khi là trang bị có mô-đun nhân vật. Chỉ trang bị ở các slot có lớp (xem mục C) mới cần mô-đun.
-- Trường dữ liệu: `id`, `name`, `category`, `slot`, `icon`, `overworldModule`, `battleModule` (đều có thể rỗng); các trường lore/rarity/material = TBD, không bắt buộc.
+- Mỗi vật phẩm chỉ cần **icon 32×32** trừ khi là trang bị có mô-đun nhân vật. Chỉ trang bị ở các slot có lớp (xem mục C) mới cần mô-đun, và mô-đun chỉ cần **bản trận 64×64** (không cần bản đồ).
+- Trường dữ liệu: `id`, `name`, `category`, `slot`, `icon`, `battleModule` (có thể rỗng; không có `overworldModule`); các trường lore/rarity/material = TBD, không bắt buộc.
 
 ## K. Giao diện (UI)
 - **Dựng bằng code (HTML/CSS đặt trên canvas):** chữ, nút, thanh máu, thẻ phép, hộp thoại, menu. Dễ chạm trên iPad, chữ luôn sắc nét.
@@ -173,9 +174,10 @@ Hoạt hình Khang trong trận (PROPOSED, đủ cho v1):
 ## L. Cấu trúc thư mục, đặt tên, nạp bằng Phaser (PROPOSED)
 ```
 assets/
-  characters/hero/overworld/body.png            # sheet 128x128
-  characters/hero/overworld/outfit-leather.png  # cùng lưới
+  characters/hero/overworld/hero.png            # sheet 128x128, cố định, liền thân+áo+tóc
   characters/hero/battle/body.png               # ô 64x64, nhiều hàng hoạt hình
+  characters/hero/battle/outfit-leather.png     # cùng lưới với body
+  characters/hero/battle/weapon-sword.png       # cùng lưới với body
   monsters/overworld/slime-water.png
   monsters/battle/slime-water.png               # normal + hurt
   tilesets/forest.png   maps/village.json
@@ -184,8 +186,9 @@ assets/
 ```
 ID = tên file không đuôi, tiếng Anh, chữ thường, gạch nối (`slime-water`). Không đổi ID/đường dẫn khi Art đã bắt đầu sản xuất nếu chưa ghi vào `CHANGELOG`.
 ```js
-this.load.spritesheet('hero-body', 'assets/characters/hero/overworld/body.png', { frameWidth: 32, frameHeight: 32 });
-this.load.spritesheet('hero-outfit-leather', 'assets/characters/hero/overworld/outfit-leather.png', { frameWidth: 32, frameHeight: 32 });
+this.load.spritesheet('hero-overworld', 'assets/characters/hero/overworld/hero.png', { frameWidth: 32, frameHeight: 32 });
+this.load.spritesheet('hero-battle-body', 'assets/characters/hero/battle/body.png', { frameWidth: 64, frameHeight: 64 });
+this.load.spritesheet('hero-battle-outfit-leather', 'assets/characters/hero/battle/outfit-leather.png', { frameWidth: 64, frameHeight: 64 });
 this.load.spritesheet('slime-water-battle', 'assets/monsters/battle/slime-water.png', { frameWidth: 64, frameHeight: 64 });
 this.load.image('tiles-forest', 'assets/tilesets/forest.png');
 this.load.tilemapTiledJSON('map-village', 'assets/maps/village.json');
@@ -203,13 +206,13 @@ Danh sách nằm trong `ART-LIST.md`, mỗi dòng một yêu cầu, gồm:
 Mô tả và lore **chỉ một hai dòng, lấy từ truyện đã duyệt**; không cần cơ sở dữ liệu lore riêng.
 
 ## O. Vertical Slice (PROPOSED, thu nhỏ so với đề xuất của Art)
-1 thân + 1 outfit + 1 vũ khí + 1 mũ (bản đồ và trận) · 2 NPC · 3 quái (bản đồ + trận) · 1 mini boss · 1 chân dung (4 biểu cảm) · 1 tileset rừng (có chuyển tiếp cỏ↔đường) · 8 icon · 1 nền trận · khung UI · hạt phép do code. Coder dựng màn thử: đổi trang bị, chạy hoạt hình, kiểm đường nối ô, đo fps trên iPad. Sau khi Bố duyệt mới khóa hợp đồng (v1.0).
+Khang trên bản đồ: 1 sheet cố định. Khang trong trận: 1 thân + 2 outfit + 2 vũ khí + 1 mũ · 2 NPC · 3 quái (bản đồ + trận) · 1 mini boss · 1 chân dung (4 biểu cảm) · 1 tileset rừng (có chuyển tiếp cỏ↔đường) · 8 icon · 1 nền trận · khung UI · hạt phép do code. Coder dựng màn thử: đổi trang bị, chạy hoạt hình, kiểm đường nối ô, đo fps trên iPad. Sau khi Bố duyệt mới khóa hợp đồng (v1.0).
 
 ## P. Bàn giao thiết kế game
 Cốt truyện, nhân vật, quái, vật phẩm: **TBD – chưa viết** (ngày 2 của BACKLOG). Sẽ gửi theo lô từ `ART-LIST.md`. Không có Class/Job, Faction, Skill Database ở Hồi 1.
 
-## Q. Quyết định cần Bố
-1. **Paper doll:** (A) trang bị thấy được **chỉ trong trận** (bản đồ dùng một bộ cố định) — vẽ ít hơn một nửa; hoặc (B) cả bản đồ và trận — vẽ gấp đôi.
+## Q. Quyết định (mục 1 đã chốt; 2–4 còn chờ Bố)
+1. **Paper doll: ĐÃ CHỐT phương án A** (trang bị chỉ hiện trong trận; bản đồ dùng một sheet cố định). Không còn chờ.
 2. **Kích thước quái trong trận:** mini boss 96×96, trùm 128×128 (thay vì 64×64 hết)?
 3. **Hiệu ứng HD-2D:** làm rẻ trước, FX toàn màn chỉ giữ nếu iPad đủ 60 fps. Đồng ý?
 4. **Phông chữ có dấu tiếng Việt:** Coder đưa 2 lựa chọn ở ngày 4.

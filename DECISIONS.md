@@ -3,3 +3,4 @@
 - 2026-12-12: Hình do AI khác vẽ; làm hệ thống và truyện trước, hình sau. Phong cách chốt bằng 3 hình mẫu. Hình trận đánh: 64x64, dáng bình thường, nhìn ngang (Khang quay phải, quái quay trái).
 - 2026-12-12: Tên file, thư mục, biến, khóa JSON, id đều bằng tiếng Anh; chữ hiện cho bé vẫn là tiếng Việt.
 - 2026-12-12: Bố chọn phong cách HD-2D-inspired pixel art. Bỏ luật "không thêm tính năng". Thêm ART-CONTRACT.md (hợp đồng kỹ thuật với AI vẽ). Chờ Bố quyết 4 điều ở mục Q của ART-CONTRACT.md.
+- 2026-12-12: Bố chọn phương án A cho paper doll: trang bị chỉ thay đổi hình trong trận; Khang trên bản đồ là một sheet cố định. Cập nhật ART-CONTRACT.md mục C, D, J, L, O, Q.
