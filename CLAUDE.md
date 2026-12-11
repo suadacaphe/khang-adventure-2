@@ -7,7 +7,7 @@ Bố (chủ sản phẩm) chỉ có ~30 phút/ngày và không muốn đọc nhi
 - Chỉ MỘT agent (Claude Code), MỘT thư mục, MỘT bản game. Không tạo thêm "vai", không tạo thư mục game song song.
 - Agent tự quyết thiết kế, cốt truyện, tên gọi, số liệu. Bố chỉ trả lời: "Khang thấy vui không?" và "Hình có đồng bộ không?".
 - Mỗi ngày làm MỘT việc trong `BACKLOG.md`, rồi DỪNG và báo cáo bằng tiếng Việt đơn giản, **tối đa 8 dòng**, kèm 1 ảnh chụp hoặc 1 lệnh để chạy thử. Không viết file báo cáo dài.
-- Tài liệu chỉ có 3 file: `CLAUDE.md` (luật), `BACKLOG.md` (việc tiếp theo), `DECISIONS.md` (mỗi quyết định 1 dòng). Ngoại lệ: `story/act-1.json` (truyện) và `ART-LIST.md` (danh sách hình cần vẽ).
+- Tài liệu chỉ có 3 file: `CLAUDE.md` (luật), `BACKLOG.md` (việc tiếp theo), `DECISIONS.md` (mỗi quyết định 1 dòng). Ngoại lệ: `story/act-1.json` (truyện), `ART-LIST.md` (danh sách hình cần vẽ) và `ART-CONTRACT.md` (hợp đồng kỹ thuật với AI vẽ hình).
 - Không tạo "bản nháp" hay file trùng tên ("xxx 2"). Sửa file đã có.
 - Việc nào cần Bố đọc dài thì phải rút gọn thành tối đa 10 dòng trước khi đưa cho Bố.
 
@@ -20,6 +20,7 @@ Hình do một AI khác (do Bố làm việc với nó) vẽ, KHÔNG phải agen
 5. Agent KHÔNG vẽ pixel art. Không dùng nhân vật/tên/hình của franchise có sẵn (Pokémon, Dragon Quest...). Ghi nguồn và công cụ tạo hình vào `CREDITS.md`.
 
 ## Thông số hình (đã chốt; đưa nguyên cho AI vẽ hình)
+**Phong cách: HD-2D-inspired pixel art (Bố chọn 2026-12-12).** Chi tiết đầy đủ (camera, ánh sáng, paper doll, bản đồ, UI, đặt tên) nằm trong `ART-CONTRACT.md`; khi hai nơi khác nhau thì `ART-CONTRACT.md` đúng.
 - Định dạng PNG, nền trong suốt, không viền mờ, không khử răng cưa. Một bảng màu chung (tối đa 32 màu), cùng nét vẽ, cùng hướng ánh sáng.
 - Ô bản đồ: 32x32, ghép liền không lộ đường nối. Sprite sheet lưới đều, không có khoảng cách giữa các ô.
 - Nhân vật và NPC đi trên bản đồ: 32x32, dáng chibi. Sprite sheet lưới đều; mỗi hàng một hướng theo thứ tự xuống, trái, phải, lên; mỗi hướng 4 khung (khung 1 là đứng yên).
@@ -40,7 +41,7 @@ Hình do một AI khác (do Bố làm việc với nó) vẽ, KHÔNG phải agen
 ## Luật bất di bất dịch
 1. **Phong cách hình chốt một lần** (xem "Cách làm hình") và không đổi sau đó. Truyện không bị kho hình ràng buộc nữa, nhưng giữ gọn để ít hình cần vẽ.
 2. **Hai tầng chiến đấu.** Tầng luật (`js/battle.js` thuần, không có màn hình, không lưu trữ; số trong `data/config.json`) không phụ thuộc hình. Tầng nội dung (quái, vũ khí, động tác) lấy từ truyện và danh sách hình.
-3. **Không thêm tính năng** khi Khang chưa tự đòi. Ý tưởng mới ghi vào mục "Để sau" của `BACKLOG.md`, chỉ làm khi Bố nói.
+3. **Tính năng mới do Bố quyết.** Mỗi tính năng ghi vào `BACKLOG.md` trước khi làm, để không mất dấu.
 4. **Nội dung là dữ liệu, code là bộ máy.** Lời thoại, tên, số, bản đồ, danh sách từ nằm trong `data/` hoặc `story/` (một file cho mỗi vùng, ví dụ `story/act-1.json`). Không viết chữ truyện hay số trong file `.js`. Lưu game bằng `localStorage`, có số `version` và chuyển đổi khi đổi định dạng.
 5. **"Xong" nghĩa là:** Khang chơi 10 phút và xin chơi tiếp.
 
@@ -57,7 +58,7 @@ Hình do một AI khác (do Bố làm việc với nó) vẽ, KHÔNG phải agen
 - Web tĩnh: HTML + JavaScript thuần (ES modules) + Phaser 3. Không backend, không tài khoản. Không bước build; nếu bắt buộc thì chỉ một lệnh.
 - Chạy một lệnh: `python3 serve.py` (in địa chỉ để mở trên iPad cùng Wi-Fi). Phải chạy được khi chỉ là các file tĩnh.
 - iPad nằm ngang là chính; có cần điều khiển ảo. Bàn phím để thử trên máy: mũi tên/WASD, phím A/B/X/Y.
-- Pixel hiển thị sắc nét (nearest-neighbour).
+- Pixel hiển thị sắc nét (nearest-neighbour). Canvas 1024×768, camera zoom ×2 số nguyên, WebGL, `pixelArt` + `roundPixels` (xem `ART-CONTRACT.md` mục A). Hiệu ứng HD-2D làm rẻ trước, nặng sau, đo fps trên iPad.
 
 ## Đã có sẵn từ dự án cũ (chép từ `../KhangPhieuLuuKy/game`)
 - `js/battle.js` – luật trận, thuần.
