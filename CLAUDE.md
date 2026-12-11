@@ -7,14 +7,14 @@ Bố (chủ sản phẩm) chỉ có ~30 phút/ngày và không muốn đọc nhi
 - Chỉ MỘT agent (Claude Code), MỘT thư mục, MỘT bản game. Không tạo thêm "vai", không tạo thư mục game song song.
 - Agent tự quyết thiết kế, cốt truyện, tên gọi, số liệu. Bố chỉ trả lời: "Khang thấy vui không?" và "Hình có đồng bộ không?".
 - Mỗi ngày làm MỘT việc trong `BACKLOG.md`, rồi DỪNG và báo cáo bằng tiếng Việt đơn giản, **tối đa 8 dòng**, kèm 1 ảnh chụp hoặc 1 lệnh để chạy thử. Không viết file báo cáo dài.
-- Tài liệu chỉ có 3 file: `CLAUDE.md` (luật), `BACKLOG.md` (việc tiếp theo), `DECISIONS.md` (mỗi quyết định 1 dòng). Ngoại lệ: `story/hoi-1.json` (truyện) và `DANH-SACH-VE.md` (danh sách hình cần vẽ).
+- Tài liệu chỉ có 3 file: `CLAUDE.md` (luật), `BACKLOG.md` (việc tiếp theo), `DECISIONS.md` (mỗi quyết định 1 dòng). Ngoại lệ: `story/act-1.json` (truyện) và `ART-LIST.md` (danh sách hình cần vẽ).
 - Không tạo "bản nháp" hay file trùng tên ("xxx 2"). Sửa file đã có.
 - Việc nào cần Bố đọc dài thì phải rút gọn thành tối đa 10 dòng trước khi đưa cho Bố.
 
 ## Cách làm hình (đổi 2026-12-12)
 Hình do một AI khác (do Bố làm việc với nó) vẽ, KHÔNG phải agent này. Thứ tự: hệ thống và truyện trước, hình sau.
 1. Agent viết truyện và hệ thống trước, giữ truyện gọn (Hồi 1: 3–4 vùng, khoảng 8 nhân vật, 1 trùm).
-2. Từ truyện, agent rút ra `DANH-SACH-VE.md`: mỗi hình một dòng gồm tên file, kích thước, một dòng mô tả. Chia thành lô nhỏ (Khang, quái vùng 1, ô bản đồ vùng 1, chân dung...) để Bố gửi từng lô.
+2. Từ truyện, agent rút ra `ART-LIST.md`: mỗi hình một dòng gồm tên file, kích thước, một dòng mô tả. Chia thành lô nhỏ (Khang, quái vùng 1, ô bản đồ vùng 1, chân dung...) để Bố gửi từng lô.
 3. **Chốt phong cách bằng 3 hình mẫu** (Khang, một quái, một ô cỏ) mà Bố duyệt MỘT lần. Mọi hình sau dùng 3 hình đó làm tham chiếu cùng một bảng màu. Sau khi chốt, không đổi phong cách.
 4. Trong lúc chờ hình, agent làm bản đồ và trận đánh bằng hình tạm (ô màu, hình vuông ghi tên). Code đọc hình qua tên file ghi trong dữ liệu, nên thay hình thật không phải sửa code. Thiếu file thì hiện hình tạm, không lỗi.
 5. Agent KHÔNG vẽ pixel art. Không dùng nhân vật/tên/hình của franchise có sẵn (Pokémon, Dragon Quest...). Ghi nguồn và công cụ tạo hình vào `CREDITS.md`.
@@ -27,14 +27,21 @@ Hình do một AI khác (do Bố làm việc với nó) vẽ, KHÔNG phải agen
 - **Hình trong trận đánh: 64x64, dáng BÌNH THƯỜNG (không chibi), nhìn NGANG (từ bên cạnh).** Khang đứng bên trái và quay mặt sang phải; quái đứng bên phải và quay mặt sang trái. Mỗi nhân vật/quái 1 hình chính + 1 khung "bị đánh". Khang cần thêm 1 khung ra đòn. Chỉ vẽ một hướng (quay phải); quái quay trái do code lật hình.
 - Chân dung hội thoại: 96x96, mỗi biểu cảm một file.
 - Biểu tượng vật phẩm/phép: 32x32.
-- Tên file không dấu, chữ thường, nối bằng gạch: `khang-di-bo.png`, `soc-loc.png`.
+- Tên file bằng TIẾNG ANH, chữ thường, nối bằng gạch: `hero-walk.png`, `monster-squirrel.png`, `portrait-elder-happy.png`, `tileset-forest.png`.
 - Hiệu ứng phép (lửa, nước, gió, đất) do code tạo bằng hạt: KHÔNG cần vẽ.
+
+## Đặt tên (đổi 2026-12-12)
+- **Tên file, thư mục, biến, hàm, khóa JSON, id trong dữ liệu: TIẾNG ANH** (ví dụ `story/act-1.json`, `data/monsters.json`, `heroWalk`, `speaker`, `portraitMood`). Không dùng tiếng Việt, kể cả không dấu.
+- Chữ hiện ra cho bé (lời thoại, tên quái, tên phép, nút bấm) vẫn là tiếng Việt, nằm trong file dữ liệu hoặc `js/strings.js`, không nằm rải trong code.
+- Tên tiếng Anh dùng để gọi, tên tiếng Việt dùng để hiện. Ví dụ id `rock-dragon` hiện là "Rồng Đá".
+- Từ chuyên dụng: Hồi = act, vùng = zone/area, trùm = boss, Giáp Chữ = word armor (`wordArmor`), nguyên tố = element.
+- Tên file hình ghi trong `ART-LIST.md` và gửi cho AI vẽ cũng theo luật này.
 
 ## Luật bất di bất dịch
 1. **Phong cách hình chốt một lần** (xem "Cách làm hình") và không đổi sau đó. Truyện không bị kho hình ràng buộc nữa, nhưng giữ gọn để ít hình cần vẽ.
 2. **Hai tầng chiến đấu.** Tầng luật (`js/battle.js` thuần, không có màn hình, không lưu trữ; số trong `data/config.json`) không phụ thuộc hình. Tầng nội dung (quái, vũ khí, động tác) lấy từ truyện và danh sách hình.
 3. **Không thêm tính năng** khi Khang chưa tự đòi. Ý tưởng mới ghi vào mục "Để sau" của `BACKLOG.md`, chỉ làm khi Bố nói.
-4. **Nội dung là dữ liệu, code là bộ máy.** Lời thoại, tên, số, bản đồ, danh sách từ nằm trong `data/` hoặc `story/` (một file cho mỗi vùng). Không viết chữ truyện hay số trong file `.js`. Lưu game bằng `localStorage`, có số `version` và chuyển đổi khi đổi định dạng.
+4. **Nội dung là dữ liệu, code là bộ máy.** Lời thoại, tên, số, bản đồ, danh sách từ nằm trong `data/` hoặc `story/` (một file cho mỗi vùng, ví dụ `story/act-1.json`). Không viết chữ truyện hay số trong file `.js`. Lưu game bằng `localStorage`, có số `version` và chuyển đổi khi đổi định dạng.
 5. **"Xong" nghĩa là:** Khang chơi 10 phút và xin chơi tiếp.
 
 ## Luật chiến đấu (giữ từ bản cũ)
