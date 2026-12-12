@@ -4,3 +4,4 @@
 - 2026-12-12: Tên file, thư mục, biến, khóa JSON, id đều bằng tiếng Anh; chữ hiện cho bé vẫn là tiếng Việt.
 - 2026-12-12: Bố chọn phong cách HD-2D-inspired pixel art. Bỏ luật "không thêm tính năng". Thêm ART-CONTRACT.md (hợp đồng kỹ thuật với AI vẽ). Chờ Bố quyết 4 điều ở mục Q của ART-CONTRACT.md.
 - 2026-12-12: Bố chọn phương án A cho paper doll: trang bị chỉ thay đổi hình trong trận; Khang trên bản đồ là một sheet cố định. Cập nhật ART-CONTRACT.md mục C, D, J, L, O, Q.
+- 2026-12-12: Bố chốt quái trong trận 64x64 / mini boss 96x96 / trùm 128x128; HD-2D làm hiệu ứng rẻ trước, FX toàn màn chỉ giữ nếu iPad đủ 60 fps.

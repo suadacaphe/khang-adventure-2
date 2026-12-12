@@ -11,7 +11,7 @@ Phong cách: **LOCKED = HD-2D-inspired pixel art** (Bố chọn 2026-12-12). Hì
 | Bảng màu | Master palette ≤32 màu (mã hex do Art cung cấp), trong suốt KHÔNG tính vào 32 | LOCKED (cách hiểu: PROPOSED, xem mục 8) |
 | Ô bản đồ / nhân vật / NPC / quái bản đồ | 32×32 (chibi) | LOCKED |
 | Mini boss / trùm trên bản đồ | 48×48 / 64×64 | LOCKED |
-| Quái trong trận | 64×64, dáng bình thường, nhìn ngang, 2 trạng thái: normal + hurt | LOCKED |
+| Quái trong trận | Quái thường 64×64; mini boss 96×96; trùm 128×128. Dáng bình thường, nhìn ngang, 2 trạng thái: normal + hurt | LOCKED (cỡ mini boss/trùm: Bố duyệt 2026-12-12) |
 | Chân dung | 96×96, mỗi biểu cảm một file | LOCKED |
 | Icon vật phẩm/phép | 32×32 | LOCKED |
 | Sheet đi bộ | 4 hướng × 4 khung; hàng: down, left, right, up; sheet nhân vật 32×32 = 128×128 | LOCKED |
@@ -112,7 +112,7 @@ Trả lời 10 câu:
 | Điểm gắn vũ khí | Tay phải của Khang, ghi trong metadata mỗi khung ra đòn (tọa độ x,y) | PROPOSED |
 | Đội hình | Khang bên trái-dưới, quái bên phải; tối đa **1 người chơi và 1 quái** ở v1 | PROPOSED |
 | Camera trận | Cố định; rung màn khi trúng đòn | PROPOSED |
-| Kích thước quái thường / mini boss / trùm trong trận | 64×64 / **96×96** / **128×128** (hiện 64×64 cho mọi quái là LOCKED; việc nâng cỡ cho mini boss và trùm cần Bố duyệt) | CONFLICT nhẹ, chờ Bố |
+| Kích thước quái thường / mini boss / trùm trong trận | 64×64 / 96×96 / 128×128 | LOCKED |
 Canvas lớn hơn silhouette: để chừa 2–4 px quanh hình; ghi chiều cao silhouette thật trong metadata.
 
 Hoạt hình Khang trong trận (PROPOSED, đủ cho v1):
@@ -131,7 +131,7 @@ Hoạt hình Khang trong trận (PROPOSED, đủ cho v1):
 ## F. Quái và trùm
 - **Bản đồ:** thường 32×32, mini boss 48×48, trùm 64×64. Pivot (0.5,1). Hộp va chạm bằng nửa dưới của hình. Bóng do code. 1 khung hoặc 2 khung "thở" 4 fps.
 - **Trận:** xem mục E. Quái thường 64×64, normal + hurt. Hướng vẽ: quay phải, code lật.
-- Quái lớn: TBD (phụ thuộc quyết định kích thước cuối file).
+- Quái lớn: mini boss 96×96 và trùm 128×128 trong trận (LOCKED). Cùng quy tắc: quay phải, pivot (0.5,1) ở giữa đáy trừ 4 px, normal + hurt. Trên bản đồ vẫn 48×48 và 64×64.
 
 ## G. Tileset và môi trường
 | Mục | Giá trị | Trạng thái |
@@ -211,8 +211,8 @@ Khang trên bản đồ: 1 sheet cố định. Khang trong trận: 1 thân + 2 o
 ## P. Bàn giao thiết kế game
 Cốt truyện, nhân vật, quái, vật phẩm: **TBD – chưa viết** (ngày 2 của BACKLOG). Sẽ gửi theo lô từ `ART-LIST.md`. Không có Class/Job, Faction, Skill Database ở Hồi 1.
 
-## Q. Quyết định (mục 1 đã chốt; 2–4 còn chờ Bố)
+## Q. Quyết định (mục 1–3 đã chốt; mục 4 phông chữ chờ ngày 4)
 1. **Paper doll: ĐÃ CHỐT phương án A** (trang bị chỉ hiện trong trận; bản đồ dùng một sheet cố định). Không còn chờ.
-2. **Kích thước quái trong trận:** mini boss 96×96, trùm 128×128 (thay vì 64×64 hết)?
-3. **Hiệu ứng HD-2D:** làm rẻ trước, FX toàn màn chỉ giữ nếu iPad đủ 60 fps. Đồng ý?
+2. **Kích thước quái trong trận: ĐÃ CHỐT** (64×64 / 96×96 / 128×128).
+3. **Hiệu ứng HD-2D: ĐÃ CHỐT** làm rẻ trước; FX toàn màn chỉ giữ nếu iPad đủ 60 fps.
 4. **Phông chữ có dấu tiếng Việt:** Coder đưa 2 lựa chọn ở ngày 4.
