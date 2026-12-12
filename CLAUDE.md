@@ -24,7 +24,7 @@ Hình do một AI khác (do Bố làm việc với nó) vẽ, KHÔNG phải agen
 - Định dạng PNG, nền trong suốt, không viền mờ, không khử răng cưa. Một bảng màu chung (tối đa 32 màu), cùng nét vẽ, cùng hướng ánh sáng.
 - Ô bản đồ: 32x32, ghép liền không lộ đường nối. Sprite sheet lưới đều, không có khoảng cách giữa các ô.
 - Nhân vật và NPC đi trên bản đồ: 32x32, dáng chibi. Sprite sheet lưới đều; mỗi hàng một hướng theo thứ tự xuống, trái, phải, lên; mỗi hướng 4 khung (khung 1 là đứng yên).
-- Quái trên bản đồ: 32x32 (mini boss 48x48, trùm 64x64 trên bản đồ).
+- Quái trên bản đồ: 32x32 (mini boss 48x48, trùm 64x64). Quái trong trận: thường 64x64, mini boss 96x96, trùm 128x128.
 - **Hình trong trận đánh: 64x64, dáng BÌNH THƯỜNG (không chibi), nhìn NGANG (từ bên cạnh).** Khang đứng bên trái và quay mặt sang phải; quái đứng bên phải và quay mặt sang trái. Mỗi nhân vật/quái 1 hình chính + 1 khung "bị đánh". Khang cần thêm 1 khung ra đòn. Chỉ vẽ một hướng (quay phải); quái quay trái do code lật hình.
 - Chân dung hội thoại: 96x96, mỗi biểu cảm một file.
 - Biểu tượng vật phẩm/phép: 32x32.
