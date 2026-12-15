@@ -20,24 +20,24 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 ## Lô 3 – Trên bản đồ, Rừng Suối Reo
 | File | Cỡ | Mô tả | Trạng thái |
 |---|---|---|---|
-| characters/npc/elder.png | 64x64 | Bà Lá: bà cụ nhỏ, tóc bạc búi cài chiếc lá, cầm muôi | todo |
-| characters/npc/smith.png | 64x64 | Chú Đe: thợ rèn to khỏe, râu nâu, tạp dề da | todo |
-| characters/npc/girl.png | 64x64 | Bé Na: cô bé 6 tuổi, hai bím tóc, váy vàng | todo |
-| monsters/overworld/slime-water.png | 128x64 (2 khung) | Slime nước, dùng cho cả Bọt | todo |
-| monsters/overworld/fox-fire.png | 128x64 (2 khung) | Cáo Đuôi Lửa bản chibi | todo |
-| monsters/overworld/squirrel-wind.png | 128x64 (2 khung) | Sóc Lốc Xoáy bản chibi | todo |
-| monsters/overworld/hedgehog-earth.png | 192x96 (2 khung) | Nhím Khiên Đá nằm chắn cầu | todo |
+| characters/npc/elder.png | 64x64 | Bà Lá: bà cụ nhỏ, tóc bạc búi cài chiếc lá, cầm muôi | done |
+| characters/npc/smith.png | 64x64 | Chú Đe: thợ rèn to khỏe, râu nâu, tạp dề da | done |
+| characters/npc/girl.png | 64x64 | Bé Na: cô bé 6 tuổi, hai bím tóc, váy vàng | done |
+| monsters/overworld/slime-water.png | 128x64 (2 khung) | Slime nước, dùng cho cả Bọt | done |
+| monsters/overworld/fox-fire.png | 128x64 (2 khung) | Cáo Đuôi Lửa bản chibi | done |
+| monsters/overworld/squirrel-wind.png | 128x64 (2 khung) | Sóc Lốc Xoáy bản chibi | done |
+| monsters/overworld/hedgehog-earth.png | 192x96 (2 khung) | Nhím Khiên Đá nằm chắn cầu | done |
 
 ## Lô 4 – Ô bản đồ (`assets/tilesets/`)
 | File | Cỡ | Mô tả | Trạng thái |
 |---|---|---|---|
 | grass.png | 64x64 | Ô cỏ | done |
-| forest-path.png | 256x256 | Đường đất và 16 ô chuyển tiếp cỏ↔đường | todo |
-| forest-water.png | 256x256 | Suối và 16 ô chuyển tiếp cỏ↔nước | todo |
-| forest-trees.png | 256x256 | Cây to, cây nhỏ, bụi rậm, gốc cây, hoa, đá | todo |
-| village-house.png | 256x256 | Nhà gỗ mái rơm | todo |
-| village-forge.png | 256x256 | Lò rèn có ống khói | todo |
-| forest-objects.png | 256x128 | Cầu gỗ cũ, Đèn Nhớ, hàng rào, biển chỉ đường | todo |
+| forest-path.png | 256x256 | Đường đất và 16 ô chuyển tiếp cỏ↔đường | done |
+| forest-water.png | 256x256 | Suối và 16 ô chuyển tiếp cỏ↔nước | done |
+| forest-trees.png | 256x256 (4 ô 128) | Cây tròn, cây thông, bụi hoa, đá rêu có gốc cây | done |
+| village-house.png | 256x256 | Nhà gỗ mái rơm | done |
+| village-forge.png | 256x256 | Lò rèn có ống khói | done |
+| forest-objects.png | 512x128 (4 ô 128) | Cầu gỗ cũ, Đèn Nhớ, hàng rào, biển chỉ đường | done |
 
 ## Lô 5 – Chân dung 192x192 (`assets/portraits/`), mỗi biểu cảm một file
 | File | Mô tả | Trạng thái |

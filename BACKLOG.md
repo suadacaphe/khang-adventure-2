@@ -5,7 +5,7 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 
 - [x] **Ngày 1. Hệ thống.** (xong 2026-12-15) Cắt gọn `data/config.json` (bỏ phần gắn truyện/hình cũ, giữ số). Chốt luật cho Hồi 1 (act 1): nguyên tố, cấp, XP, Giáp Chữ, loại vũ khí (chỉ liệt kê, tối đa 3 loại). Đưa Bố bản tóm tắt tối đa 10 dòng.
 - [x] **Ngày 2. Truyện.** (xong, Bố duyệt 2026-12-15) Viết truyện Hồi 1 thành dữ liệu thoại (`story/act-1.json`). Đưa Bố tóm tắt 10 dòng (nhân vật chính, phụ, kẻ thù, cái kết, các vùng). Bố chỉ duyệt tóm tắt.
-- [ ] **Ngày 3. Danh sách hình.** (2026-12-15: xong `ART-LIST.md`; lô 1 quái trận, lô 2 Khang trong trận đã duyệt; còn lô 3–6) Rút `ART-LIST.md` từ truyện và hệ thống, chia lô nhỏ, dùng "Thông số hình" trong `CLAUDE.md`. Gọi Codex vẽ từng lô và đưa Bố duyệt (cách làm trong `CLAUDE.md`). Hình mẫu Khang đã duyệt.
+- [ ] **Ngày 3. Danh sách hình.** (2026-12-15: xong `ART-LIST.md`; lô 1–4 đã duyệt; còn lô 5–6) Rút `ART-LIST.md` từ truyện và hệ thống, chia lô nhỏ, dùng "Thông số hình" trong `CLAUDE.md`. Gọi Codex vẽ từng lô và đưa Bố duyệt (cách làm trong `CLAUDE.md`). Hình mẫu Khang đã duyệt.
 - [ ] **Ngày 4. Bản đồ.** Một vùng, Khang đi bộ (cần điều khiển ảo + bàn phím), va chạm, camera; dùng hình tạm nếu hình thật chưa tới. Làm theo `ART-CONTRACT.md`: cấu hình Phaser (mục A), kiểm tra đường nối ô và độ sắc nét trên iPad thật, các hiệu ứng HD-2D rẻ (che phía trước, bóng, lớp phủ màu).
 - [ ] **Ngày 5. Trận đánh.** Nối `battle.js`, màn trận nhìn ngang, hiệu ứng nguyên tố, XP và lên cấp.
 - [ ] **Ngày 6. Nhân vật nói chuyện, trùm với Giáp Chữ, lưu game.** Ghép hình thật những lô đã có.

@@ -13,3 +13,5 @@
 - 2026-12-15: Hình Hồi 1 chia 6 lô trong ART-LIST.md. Khang trong trận Hồi 1 là một hình liền 4 khung (các lớp trang bị để sau, khi có trang bị). NPC đứng yên chỉ cần 1 khung. Cắt và kiểm hình bằng tools/art.mjs.
 - 2026-12-15: Bố duyệt lô 1 (4 quái trận Rừng Suối Reo). Bảng màu chung tăng lên 52 màu.
 - 2026-12-15: Bố duyệt lô 2 (Khang trong trận, khung: đứng thủ, ra phép, bị đánh, ăn mừng).
+- 2026-12-15: Bố duyệt lô 3 (3 dân làng và 4 quái trên bản đồ).
+- 2026-12-15: Bố duyệt lô 4 (ô bản đồ làng và rừng). Ô chuyển tiếp: số ô = tổng các góc là đường/nước (trên-trái 1, trên-phải 2, dưới-trái 4, dưới-phải 8). Bảng màu chung 58 màu.

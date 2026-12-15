@@ -9,3 +9,16 @@
 | assets/monsters/battle/squirrel-wind.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
 | assets/monsters/battle/hedgehog-earth.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
 | assets/characters/hero/battle/hero.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/characters/npc/elder.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/characters/npc/smith.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/characters/npc/girl.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/monsters/overworld/slime-water.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/monsters/overworld/fox-fire.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/monsters/overworld/squirrel-wind.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/monsters/overworld/hedgehog-earth.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/tilesets/forest-path.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt, ghép mép bằng tools/art.mjs | 2026-12-15 |
+| assets/tilesets/forest-water.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt, ghép mép bằng tools/art.mjs | 2026-12-15 |
+| assets/tilesets/forest-trees.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt, ghép mép bằng tools/art.mjs | 2026-12-15 |
+| assets/tilesets/forest-objects.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt, ghép mép bằng tools/art.mjs | 2026-12-15 |
+| assets/tilesets/village-house.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt, ghép mép bằng tools/art.mjs | 2026-12-15 |
+| assets/tilesets/village-forge.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt, ghép mép bằng tools/art.mjs | 2026-12-15 |

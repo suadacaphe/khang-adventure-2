@@ -4,6 +4,9 @@
 //     hard edges, colours from assets/palette.json plus up to [extra colours] new ones.
 //     fill = how much of the cell the creature takes (1 = as big as fits, 0.75 = smaller).
 //     feet = centre every frame on the feet, so a character does not slide when the pose changes.
+//   node tools/art.mjs terrain <texture-original.png> <out.png> <edge colour> <inner colour>
+//     Makes a 4x4 sheet of 64px tiles joining assets/tilesets/grass.png to another ground.
+//     Tile number = corners that are the other ground: top-left 1, top-right 2, bottom-left 4, bottom-right 8.
 //   node tools/art.mjs check <cell> <file.png>...
 //     Size, hard transparency, number of colours, colours outside the palette, feet line.
 import { execFileSync } from "node:child_process";
@@ -108,6 +111,50 @@ function makeSheet(input, output, cell, frames, extraCount, fill, onFeet) {
   console.log(output, `${out.width}x${out.height}`, "new colours:", extra.map(hex).join(" ") || "none");
 }
 
+/** A 64px tile that repeats without a seam: the last pixels fade, in a dither, into what lies before the first ones. */
+function seamlessTile(file, size = 64, shrunk = 160, fade = 14) {
+  const { width, data } = load(file);
+  const scale = width / shrunk, start = fade + 4;
+  const at = (x, y) => {
+    const sum = [0, 0, 0]; let n = 0;
+    for (let sy = Math.floor(y * scale); sy < (y + 1) * scale; sy++) for (let sx = Math.floor(x * scale); sx < (x + 1) * scale; sx++) {
+      const i = (Math.min(sy, width - 1) * width + Math.min(sx, width - 1)) * 4;
+      n++; for (let k = 0; k < 3; k++) sum[k] += data[i + k];
+    }
+    return sum.map((v) => v / n);
+  };
+  const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const wrap = (v, other) => (v >= size - fade && (v - size + fade + 0.5) / fade > (bayer[(v % 4) * 4 + (other % 4)] + 0.5) / 16 ? v - size : v);
+  return (x, y) => nearest(at(start + wrap(x, y), start + wrap(y, x)), palette);
+}
+
+function makeTerrain(input, output, edgeHex, innerHex) {
+  const size = 64, grass = load(new URL("../assets/tilesets/grass.png", import.meta.url).pathname);
+  const texture = seamlessTile(input);
+  const parse = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const edge = parse(edgeHex), inner = parse(innerHex);
+  const wave = (x, y) => { // repeats every tile, so neighbouring tiles always meet
+    const a = (2 * Math.PI * x) / size, b = (2 * Math.PI * y) / size;
+    return 0.035 * Math.sin(a + 2 * b) + 0.03 * Math.sin(3 * a - b + 1) + 0.02 * Math.cos(3 * b + a);
+  };
+  const out = { width: size * 4, height: size * 4, data: Buffer.alloc(size * size * 64) };
+  for (let tile = 0; tile < 16; tile++) for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const [tl, tr, bl, br] = [1, 2, 4, 8].map((bit) => (tile & bit ? 1 : 0));
+    const height = (px, py) => {
+      const u = (px + 0.5) / size, v = (py + 0.5) / size;
+      return (tl * (1 - u) + tr * u) * (1 - v) + (bl * (1 - u) + br * u) * v + wave(px, py) - 0.5;
+    };
+    const slope = Math.hypot(height(x + 1, y) - height(x - 1, y), height(x, y + 1) - height(x, y - 1)) / 2;
+    const depth = height(x, y) / Math.max(slope, 0.008); // about how many pixels inside the edge
+    const g = (y * size + x) * 4;
+    const colour = tile === 0 || (tile !== 15 && depth < 0) ? [...grass.data.subarray(g, g + 3)]
+      : tile !== 15 && depth < 2 ? edge : tile !== 15 && depth < 4 ? inner : texture(x, y);
+    out.data.set([...colour, 255], (((tile >> 2) * size + y) * out.width + (tile % 4) * size + x) * 4);
+  }
+  save(out, output);
+  console.log(output, "16 tiles");
+}
+
 function check(cell, files) {
   const known = new Set(palette.map(hex));
   for (const file of files) {
@@ -126,5 +173,6 @@ function check(cell, files) {
 
 const [command, ...args] = process.argv.slice(2);
 if (command === "sheet") makeSheet(args[0], args[1], Number(args[2]), Number(args[3]), Number(args[4] ?? 0), Number(args[5] ?? 1), args[6] === "feet");
+else if (command === "terrain") makeTerrain(...args);
 else if (command === "check") check(Number(args[0]), args.slice(1));
-else console.log("node tools/art.mjs sheet|check ... (see the top of this file)");
+else console.log("node tools/art.mjs sheet|terrain|check ... (see the top of this file)");
