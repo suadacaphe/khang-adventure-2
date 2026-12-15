@@ -5,6 +5,8 @@
 //     fill = how much of the cell the creature takes (1 = as big as fits, 0.75 = smaller).
 //     feet = centre every frame on the feet, so a character does not slide when the pose changes.
 //     portrait = the same, and the drawing touches the bottom of the cell.
+//   node tools/art.mjs picture <original.png> <out.png> <width> <height> [extra colours]
+//     Fills the whole output with the drawing (backgrounds, frames); a magenta border is cut off first.
 //   node tools/art.mjs terrain <texture-original.png> <out.png> <edge colour> <inner colour>
 //     Makes a 4x4 sheet of 64px tiles joining assets/tilesets/grass.png to another ground.
 //     Tile number = corners that are the other ground: top-left 1, top-right 2, bottom-left 4, bottom-right 8.
@@ -112,6 +114,33 @@ function makeSheet(input, output, cell, frames, extraCount, fill, align) {
   console.log(output, `${out.width}x${out.height}`, "new colours:", extra.map(hex).join(" ") || "none");
 }
 
+function makePicture(input, output, width, height, extraCount) {
+  const source = load(input), data = source.data;
+  const solid = new Uint8Array(source.width * source.height);
+  for (let i = 0; i < solid.length; i++) solid[i] = data[i * 4 + 3] > 127 && !isMagenta(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) ? 1 : 0;
+  const box = bounds(solid, source.width, source.height, 0, source.width);
+  const stepX = (box.right + 1 - box.left) / width, stepY = (box.bottom + 1 - box.top) / height;
+  const pixels = [];
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const x0 = box.left + x * stepX, y0 = box.top + y * stepY;
+    let all = 0, n = 0; const sum = [0, 0, 0];
+    for (let sy = Math.floor(y0); sy < y0 + stepY && sy < source.height; sy++) for (let sx = Math.floor(x0); sx < x0 + stepX && sx < source.width; sx++) {
+      all++;
+      if (!solid[sy * source.width + sx]) continue;
+      n++; for (let k = 0; k < 3; k++) sum[k] += data[(sy * source.width + sx) * 4 + k];
+    }
+    if (n * 2 >= all && n) pixels.push({ at: (y * width + x) * 4, colour: sum.map((v) => v / n) });
+  }
+  const sample = pixels.filter((_, i) => i % Math.ceil(pixels.length / 40000) === 0).map((p) => p.colour);
+  const extra = findExtraColours(sample, extraCount);
+  const colours = [...palette, ...extra];
+  const out = { width, height, data: Buffer.alloc(width * height * 4) };
+  for (const { at, colour } of pixels) out.data.set([...nearest(colour, colours), 255], at);
+  save(out, output);
+  if (trialPalette) writeFileSync(trialPalette, JSON.stringify(colours.map(hex).sort(), null, 2) + "\n");
+  console.log(output, `${width}x${height}`, "new colours:", extra.map(hex).join(" ") || "none");
+}
+
 /** A 64px tile that repeats without a seam: the last pixels fade, in a dither, into what lies before the first ones. */
 function seamlessTile(file, size = 64, shrunk = 160, fade = 14) {
   const { width, data } = load(file);
@@ -174,6 +203,7 @@ function check(cell, files) {
 
 const [command, ...args] = process.argv.slice(2);
 if (command === "sheet") makeSheet(args[0], args[1], Number(args[2]), Number(args[3]), Number(args[4] ?? 0), Number(args[5] ?? 1), args[6]);
+else if (command === "picture") makePicture(args[0], args[1], Number(args[2]), Number(args[3]), Number(args[4] ?? 0));
 else if (command === "terrain") makeTerrain(...args);
 else if (command === "check") check(Number(args[0]), args.slice(1));
-else console.log("node tools/art.mjs sheet|terrain|check ... (see the top of this file)");
+else console.log("node tools/art.mjs sheet|picture|terrain|check ... (see the top of this file)");

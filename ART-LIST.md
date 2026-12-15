@@ -51,10 +51,10 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 ## Lô 6 – Trận và giao diện
 | File | Cỡ | Mô tả | Trạng thái |
 |---|---|---|---|
-| backgrounds/battle-forest.png | 1024x768 | Nền trận: bãi cỏ trong rừng có sương, nhìn ngang | todo |
-| icons/skills/water, fire, wind, earth | 64x64 | Bốn biểu tượng nguyên tố | todo |
-| icons/items/stone-e.png | 64x64 | Viên đá tròn khắc chữ E phát sáng | todo |
-| ui/panel.png, ui/button.png | 24x24 | Khung gỗ chia 8-8-8 | todo |
+| backgrounds/battle-forest.png | 1024x768 | Nền trận: bãi cỏ trong rừng có sương, nhìn ngang | done |
+| icons/skills/water, fire, wind, earth | 64x64 | Bốn biểu tượng nguyên tố | done |
+| icons/items/stone-e.png | 64x64 | Viên đá tròn khắc chữ E phát sáng | done |
+| ui/panel.png, ui/button.png | 96x96 | Khung gỗ chia 16-64-16 | done |
 
 ## Sau tuần 1 (chưa vẽ)
 - Hang Nấm Sáng: bat-wind, mushroom-earth, spider-fire (mini boss) cho trận và bản đồ; Bác Chũi (NPC, chân dung neutral, happy); bộ ô hang; nền trận; stone-c, stone-h, mole-glasses.

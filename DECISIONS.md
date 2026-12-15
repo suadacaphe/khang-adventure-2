@@ -16,3 +16,5 @@
 - 2026-12-15: Bố duyệt lô 3 (3 dân làng và 4 quái trên bản đồ).
 - 2026-12-15: Bố duyệt lô 4 (ô bản đồ làng và rừng). Ô chuyển tiếp: số ô = tổng các góc là đường/nước (trên-trái 1, trên-phải 2, dưới-trái 4, dưới-phải 8). Bảng màu chung 58 màu.
 - 2026-12-15: Bố duyệt lô 5 (14 chân dung). Bảng màu chung 61 màu.
+- 2026-12-15: Nền trận dùng bảng màu riêng (48 màu) để giữ được sương; nhân vật, ô bản đồ, chân dung, biểu tượng vẫn dùng bảng chung 61 màu. Khung gỗ 96x96, chia 16-64-16.
+- 2026-12-15: Bố duyệt lô 6. Đủ hình cho vùng Rừng Suối Reo.

@@ -23,3 +23,8 @@
 | assets/tilesets/village-house.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt, ghép mép bằng tools/art.mjs | 2026-12-15 |
 | assets/tilesets/village-forge.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt, ghép mép bằng tools/art.mjs | 2026-12-15 |
 | assets/portraits/ (14 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/backgrounds/battle-forest.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/icons/skills/ (4 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/icons/items/stone-e.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/ui/panel.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
+| assets/ui/button.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
