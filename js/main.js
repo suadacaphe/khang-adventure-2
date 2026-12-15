@@ -1,5 +1,5 @@
 // Starts the game: reads the data files, offers the saved game, opens the zone. director.js leads from there.
-// Add ?debug to the address to see the speed (fps) and what blocks the way.
+// Add ?fps to the address to see the speed, or ?debug to see also what blocks the way.
 import { createAdventure } from "./adventure.js";
 import { createBattlePanel } from "./battle-panel.js";
 import { BattleScene } from "./battle-scene.js";
@@ -13,7 +13,8 @@ import { createStory } from "./story.js";
 import { strings } from "./strings.js";
 
 const $ = (id) => document.getElementById(id);
-const debug = new URLSearchParams(location.search).has("debug");
+const asked = new URLSearchParams(location.search);
+const debug = asked.has("debug"), showSpeed = debug || asked.has("fps");
 
 async function readJson(file) {
   const answer = await fetch(file);
@@ -85,7 +86,7 @@ async function start() {
     $("game").className = "ready";
     $("zone-name").textContent = zone.name;
     $("zone-name").hidden = false;
-    if (debug) showDebug(scene, { adventure, story, game, director });
+    if (showSpeed) showDebug(scene, { adventure, story, game, director });
     director.start(scene);
   };
   game.scene.add("battle", BattleScene, false);

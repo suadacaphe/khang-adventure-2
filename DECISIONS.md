@@ -24,3 +24,4 @@
 - 2026-12-15: Thua thì về Đèn Nhớ gần nhất đã ghé, đầy máu, giữ XP. Lên cấp thì đầy máu. Nút bấm là HTML đặt khít trên hình game.
 - 2026-12-15: Lối đi đóng khi truyện còn cảnh "touch" cho chỗ đó, mở khi hết cảnh (không có danh sách riêng). Dấu "!" trên đầu người có chuyện mới. Bọt đi theo sau Khang bằng hình slime nước.
 - 2026-12-15: Lưu game (localStorage, version 1, js/save.js): sau mỗi cảnh, mỗi trận, khi tới Đèn Nhớ và khi rời trang. Mở lại thì hỏi "Chơi tiếp" hay "Chơi lại từ đầu". Hang Nấm Sáng chưa có bản đồ nên lối ra chỉ báo hẹn lần sau.
+- 2026-12-15: Chơi trên iPad bằng địa chỉ tên máy (.local) đặt ra màn hình chính: đầy màn hình và không bị Safari xóa phần lưu. Địa chỉ ?fps chỉ hiện tốc độ. Biểu tượng app ghép từ chân dung Khang đã duyệt, không vẽ mới.
