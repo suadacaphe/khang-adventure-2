@@ -1,0 +1,61 @@
+# ART-LIST – hình cần vẽ cho Hồi 1
+
+Luật hình: `ART-CONTRACT.md`. Mỗi dòng một file. Trạng thái: `todo` → `review` (chờ Bố xem) → `done` (đã vào `assets/`).
+Quái: `normal` và `hurt` nằm cạnh nhau trong một file, quay PHẢI. NPC Hồi 1 chỉ đứng yên nên cần 1 khung nhìn xuống.
+Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); các lớp trang bị vẽ khi Bố mở tính năng đó.
+
+## Lô 1 – Quái trong trận, Rừng Suối Reo (`assets/monsters/battle/`)
+| File | Cỡ | Mô tả | Trạng thái |
+|---|---|---|---|
+| slime-water.png | 256x128 (2 khung) | Giữ khung đã duyệt, thêm khung bị đánh | done |
+| fox-fire.png | 256x128 (2 khung) | Cáo nhỏ lông cam, chóp đuôi là ngọn lửa, gầm gừ mà vẫn dễ thương | done |
+| squirrel-wind.png | 256x128 (2 khung) | Sóc má phồng vì ngậm hạt dẻ, đuôi cuộn như lốc xoáy xanh nhạt | done |
+| hedgehog-earth.png | 384x192 (2 khung) | Mini boss: nhím to, gai là phiến đá phủ rêu, mặt cau có | done |
+
+## Lô 2 – Khang trong trận (`assets/characters/hero/battle/`)
+| File | Cỡ | Mô tả | Trạng thái |
+|---|---|---|---|
+| hero.png | 512x128 (4 khung) | Đứng thủ, giơ trượng ra phép, bị đánh, ăn mừng. Trượng gỗ trông như cán chổi | done |
+
+## Lô 3 – Trên bản đồ, Rừng Suối Reo
+| File | Cỡ | Mô tả | Trạng thái |
+|---|---|---|---|
+| characters/npc/elder.png | 64x64 | Bà Lá: bà cụ nhỏ, tóc bạc búi cài chiếc lá, cầm muôi | todo |
+| characters/npc/smith.png | 64x64 | Chú Đe: thợ rèn to khỏe, râu nâu, tạp dề da | todo |
+| characters/npc/girl.png | 64x64 | Bé Na: cô bé 6 tuổi, hai bím tóc, váy vàng | todo |
+| monsters/overworld/slime-water.png | 128x64 (2 khung) | Slime nước, dùng cho cả Bọt | todo |
+| monsters/overworld/fox-fire.png | 128x64 (2 khung) | Cáo Đuôi Lửa bản chibi | todo |
+| monsters/overworld/squirrel-wind.png | 128x64 (2 khung) | Sóc Lốc Xoáy bản chibi | todo |
+| monsters/overworld/hedgehog-earth.png | 192x96 (2 khung) | Nhím Khiên Đá nằm chắn cầu | todo |
+
+## Lô 4 – Ô bản đồ (`assets/tilesets/`)
+| File | Cỡ | Mô tả | Trạng thái |
+|---|---|---|---|
+| grass.png | 64x64 | Ô cỏ | done |
+| forest-path.png | 256x256 | Đường đất và 16 ô chuyển tiếp cỏ↔đường | todo |
+| forest-water.png | 256x256 | Suối và 16 ô chuyển tiếp cỏ↔nước | todo |
+| forest-trees.png | 256x256 | Cây to, cây nhỏ, bụi rậm, gốc cây, hoa, đá | todo |
+| village-house.png | 256x256 | Nhà gỗ mái rơm | todo |
+| village-forge.png | 256x256 | Lò rèn có ống khói | todo |
+| forest-objects.png | 256x128 | Cầu gỗ cũ, Đèn Nhớ, hàng rào, biển chỉ đường | todo |
+
+## Lô 5 – Chân dung 192x192 (`assets/portraits/`), mỗi biểu cảm một file
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| hero-neutral, hero-happy, hero-worried, hero-determined | Khang, giống hình đi bộ đã duyệt | todo |
+| bubble-neutral, bubble-happy, bubble-worried | Bọt, giống slime nước đã duyệt | todo |
+| elder-neutral, elder-happy, elder-worried | Bà Lá | todo |
+| smith-neutral, smith-worried | Chú Đe | todo |
+| girl-happy, girl-worried | Bé Na | todo |
+
+## Lô 6 – Trận và giao diện
+| File | Cỡ | Mô tả | Trạng thái |
+|---|---|---|---|
+| backgrounds/battle-forest.png | 1024x768 | Nền trận: bãi cỏ trong rừng có sương, nhìn ngang | todo |
+| icons/skills/water, fire, wind, earth | 64x64 | Bốn biểu tượng nguyên tố | todo |
+| icons/items/stone-e.png | 64x64 | Viên đá tròn khắc chữ E phát sáng | todo |
+| ui/panel.png, ui/button.png | 24x24 | Khung gỗ chia 8-8-8 | todo |
+
+## Sau tuần 1 (chưa vẽ)
+- Hang Nấm Sáng: bat-wind, mushroom-earth, spider-fire (mini boss) cho trận và bản đồ; Bác Chũi (NPC, chân dung neutral, happy); bộ ô hang; nền trận; stone-c, stone-h, mole-glasses.
+- Đỉnh Núi Im Lặng: rock-dragon (trùm, trận 512x256, bản đồ 256x128); bộ ô đỉnh núi; nền trận; stone-o.

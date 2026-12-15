@@ -10,3 +10,6 @@
 - 2026-12-15: Bố duyệt 3 hình mẫu cỡ B (Khang đi bộ, slime nước, ô cỏ). Chốt phong cách; bảng màu ở assets/palette.json.
 - 2026-12-15: Chốt luật Hồi 1 trong data/config.json: 4 nguyên tố, 3 bậc quái (normal/miniBoss/boss), Giáp Chữ 3 lớp (còn giáp thì đòn còn nửa), 200 XP lên cấp 2; 3 loại vũ khí kiếm/cung/trượng chỉ liệt kê, chưa có tác dụng.
 - 2026-12-15: Truyện Hồi 1 "Ngọn Núi Quên Tên" (story/act-1.json, Bố duyệt; dự kiến chơi 45–60 phút): Sương Quên lấy mất tên, tiếng Anh là "Tiếng Cổ"; 3 vùng, 5 quái thường, 2 mini boss, 1 trùm; bạn đồng hành Bọt dùng hình slime nước. Khang cầm trượng trong Hồi 1. Tuần 1 chỉ làm vùng đầu (Rừng Suối Reo).
+- 2026-12-15: Hình Hồi 1 chia 6 lô trong ART-LIST.md. Khang trong trận Hồi 1 là một hình liền 4 khung (các lớp trang bị để sau, khi có trang bị). NPC đứng yên chỉ cần 1 khung. Cắt và kiểm hình bằng tools/art.mjs.
+- 2026-12-15: Bố duyệt lô 1 (4 quái trận Rừng Suối Reo). Bảng màu chung tăng lên 52 màu.
+- 2026-12-15: Bố duyệt lô 2 (Khang trong trận, khung: đứng thủ, ra phép, bị đánh, ăn mừng).
