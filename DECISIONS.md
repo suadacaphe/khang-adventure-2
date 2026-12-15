@@ -18,3 +18,5 @@
 - 2026-12-15: Bố duyệt lô 5 (14 chân dung). Bảng màu chung 61 màu.
 - 2026-12-15: Nền trận dùng bảng màu riêng (48 màu) để giữ được sương; nhân vật, ô bản đồ, chân dung, biểu tượng vẫn dùng bảng chung 61 màu. Khung gỗ 96x96, chia 16-64-16.
 - 2026-12-15: Bố duyệt lô 6. Đủ hình cho vùng Rừng Suối Reo.
+- 2026-12-15: Phaser 3.90.0 (npm, MIT) để trong vendor/. Bản đồ viết thẳng bằng JSON, không dùng Tiled. Thêm ?debug vào địa chỉ để xem fps và vùng chặn. Quái chưa hiện trên bản đồ, chờ Ngày 5 có trận đánh.
+- 2026-12-15: Bố phát hiện dân làng không cùng tỉ lệ với Khang; vẽ lại 3 dân làng kiểu chibi (đầu nửa người), Bố duyệt. Căn lại đường chân 4 hướng của Khang.

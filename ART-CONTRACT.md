@@ -1,7 +1,7 @@
 # ART-CONTRACT v0.1 (2026-12-12) – Hợp đồng kỹ thuật giữa Coder và Art
 
 Một file thay cho 9 tài liệu. Trạng thái: **IMPLEMENTED** (đã có trong code) · **LOCKED** (Bố đã chốt) · **PROPOSED** (đề xuất, chờ duyệt) · **TBD** · **FUTURE** · **NOT SUPPORTED** · **CONFLICT**.
-**Hiện tại chưa có dòng code game nào (không có mục IMPLEMENTED).** Chỉ `battle.js`, `words.json`, `config.json` chép từ dự án cũ.
+Đã có code (2026-12-15): bản đồ đi bộ (mục A, D, G và hiệu ứng rẻ ở mục B). Trận đánh, hộp thoại, lưu game chưa có.
 Phong cách: **LOCKED = HD-2D-inspired pixel art** (Bố chọn 2026-12-12). Hình pixel crisp + ánh sáng/hiệu ứng mượt chồng lên.
 
 ## 0. Quyết định đã chốt
@@ -94,7 +94,7 @@ Trả lời 10 câu:
 10. Có, mỗi mô-đun một sheet riêng, trong suốt, cùng lưới với `body`.
 
 ## D. Nhân vật trên bản đồ (PROPOSED)
-- Ô 64×64, sheet 256×256. Cao thực tế ~52 px, rộng ~32 px, tỉ lệ đầu:thân ≈ 1:2 (chibi). **Chân ở gần đáy ô, mọi khung cùng một đường chân** (Coder đo từ hình).
+- Ô 64×64, sheet 256×256. Cao thực tế ~52 px, rộng ~32 px, chibi theo hình Khang: đầu (kể cả tóc) chiếm khoảng MỘT NỬA chiều cao và rộng hơn vai, áp dụng cho cả người lớn. Mọi nhân vật mới phải đặt cạnh Khang để so trước khi duyệt. **Chân ở gần đáy ô, mọi khung cùng một đường chân** (Coder đo từ hình).
 - Pivot/anchor: (0.5, 1) tại giữa hai chân, tức (32, đường chân) trong ô.
 - Hộp va chạm: 28×20 tại chân, giữa ô. Hộp tương tác: 48×48 đặt phía trước hướng nhìn.
 - Hướng di chuyển: 4 hướng (không đi chéo). Tốc độ: 192 px/giây (3 ô/giây).
@@ -136,7 +136,7 @@ Hoạt hình Khang trong trận (PROPOSED, đủ cho v1):
 ## G. Tileset và môi trường
 | Mục | Giá trị | Trạng thái |
 |---|---|---|
-| Công cụ/định dạng bản đồ | Tiled, xuất JSON, Phaser đọc trực tiếp | PROPOSED |
+| Công cụ/định dạng bản đồ | Không dùng Tiled: agent viết thẳng `data/maps/<zone>.json` (nền theo góc ô, đồ vật theo điểm ảnh); loại đồ vật ở `data/objects.json` | IMPLEMENTED |
 | Lớp | `ground`, `ground-detail`, `objects-low` (đặt sau Khang), `foreground` (che Khang), `collision` (lớp đối tượng/thuộc tính), `triggers` (cửa, quái, thoại) | PROPOSED |
 | Bố cục tileset | Lưới đều **16 cột**, tối đa 1024×1024 mỗi sheet (16×16 ô), spacing 0, margin 0 | PROPOSED |
 | Mã ô (tile ID) | Theo vị trí trong sheet (Tiled tự đánh) | PROPOSED |
