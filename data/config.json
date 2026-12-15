@@ -16,11 +16,11 @@
   "_levels_note": "Level 2 needs firstLevelXp. Each level after that needs extraXpPerLevel more than the one before. Every level adds hp and damage. With 100 XP per monster: level 2 after 2 wins, level 3 after 5, level 4 after 9.",
   "levels": { "firstLevelXp": 200, "extraXpPerLevel": 100, "hp": 10, "damage": 2 },
 
-  "_monsterTiers_note": "Starting numbers by kind of monster. A monster in the act's data only needs a name, an element and a tier; it may override any number. wordArmor true = starts behind word armor. respawns true = comes back after being beaten.",
+  "_monsterTiers_note": "Starting numbers by kind of monster. A monster in the act's data only needs a name, an element and a tier; it may override any number. wordArmor true = starts behind word armor. respawns true = comes back after being beaten. mapSize / battleSize = size of its pictures.",
   "monsterTiers": {
-    "normal":   { "hp": 130, "attack": 9,  "xp": 100, "wordArmor": false, "respawns": true },
-    "miniBoss": { "hp": 150, "attack": 11, "xp": 200, "wordArmor": true,  "respawns": false },
-    "boss":     { "hp": 200, "attack": 12, "xp": 300, "wordArmor": true,  "respawns": false }
+    "normal":   { "hp": 130, "attack": 9,  "xp": 100, "wordArmor": false, "respawns": true,  "mapSize": 64,  "battleSize": 128 },
+    "miniBoss": { "hp": 150, "attack": 11, "xp": 200, "wordArmor": true,  "respawns": false, "mapSize": 96,  "battleSize": 192 },
+    "boss":     { "hp": 200, "attack": 12, "xp": 300, "wordArmor": true,  "respawns": false, "mapSize": 128, "battleSize": 256 }
   },
 
   "_wordArmor_note": "Shown as Giáp Chữ. layers = how many, one word each (the words the boy gets wrong most). A right answer breaks one layer; a missed word is asked again. While any layer is left, hits do only damageShare of their damage. wordPool = how many of his hardest words the whole fight uses.",
@@ -32,17 +32,21 @@
   "_healing_note": "HP is kept between battles. afterWin = share of full HP back after each win. tilesPerHp = 1 HP back every this many tiles walked. tiredBelow = under this share of full HP Khang gets one warning. restRadius = how close (tiles) to a rest point to rest (full HP, free). Losing = back to the last rest point with full HP, XP kept. A level up also fills HP.",
   "healing": { "afterWin": 0.25, "tilesPerHp": 5, "tiredBelow": 0.3, "restRadius": 1.2 },
 
-  "_readSeconds_note": "How long the answer stays on screen before the next turn.",
-  "readSeconds": 2,
+  "_roaming_note": "Monsters walking on the map: speed (pixels per second), how far from home (pixels), how close to Khang a battle starts, and how many seconds he is left alone after a battle.",
+  "roaming": { "speed": 40, "radius": 90, "touch": 40, "safeSeconds": 2 },
 
-  "_words_note": "acts = which groups of the word file are used (1 = the 100 words prepared by the teacher; words are not tied to the story).",
-  "words": { "file": "data/words.json", "acts": [1] },
+  "_readSeconds_note": "How long the answer stays on screen before the next turn: after a right answer, after a missed one. A tap goes on sooner, but not before tapAfter.",
+  "readSeconds": { "right": 2, "missed": 4.5, "tapAfter": 0.8 },
 
+  "_words_note": "acts = which groups of the word file are used (1 = the 100 words prepared by the teacher; words are not tied to the story). A battle uses perElement words of each element: up to missedFirst of them are words he missed before, the rest are the ones he has met least.",
+  "words": { "file": "data/words.json", "acts": [1], "perElement": 5, "missedFirst": 2 },
+
+  "_elements_note": "colors, gravity and spread = the sparks of its spell.",
   "elements": {
-    "water": { "name": "Nước", "color": "#4db4f0" },
-    "fire":  { "name": "Lửa",  "color": "#ff9a4a" },
-    "wind":  { "name": "Gió",  "color": "#a5e8e4" },
-    "earth": { "name": "Đất",  "color": "#d2a679" }
+    "water": { "name": "Nước", "color": "#4db4f0", "colors": ["#2e8ec3", "#4ebacc", "#8fe4de", "#fbf7e0"], "gravity": 500, "spread": 170 },
+    "fire":  { "name": "Lửa",  "color": "#ff9a4a", "colors": ["#d7160e", "#f87d1c", "#fcbf1c", "#fddea2"], "gravity": -320, "spread": 130 },
+    "wind":  { "name": "Gió",  "color": "#a5e8e4", "colors": ["#62b297", "#a8e1bb", "#e2f6e4", "#8fe4de"], "gravity": 0, "spread": 260 },
+    "earth": { "name": "Đất",  "color": "#d2a679", "colors": ["#633e23", "#8e695b", "#c8a78e", "#637f39"], "gravity": 800, "spread": 200 }
   },
 
   "_matchups_note": "Row = the hero's spell, column = the monster's element. 2 = super effective, 1 = normal, 0.5 = resisted. Water beats fire, fire beats wind, wind beats earth, earth beats water.",

@@ -12,11 +12,56 @@ html, body {
 #touch { touch-action: none; }
 
 .panel { border: 16px solid; border-image: url(assets/ui/panel.png) 16 fill; padding: 4px 14px; image-rendering: pixelated; }
-#zone-name, #notice { position: fixed; left: 50%; transform: translateX(-50%); pointer-events: none; text-align: center; }
-#zone-name { top: calc(24px + env(safe-area-inset-top)); animation: zone-name 3.5s both; }
+#zone-name, #toast, #notice { position: absolute; left: 50%; transform: translateX(-50%); pointer-events: none; text-align: center; }
+#zone-name { top: 24px; animation: zone-name 3.5s both; }
+#toast { top: 130px; white-space: nowrap; animation: zone-name 3.5s both; }
 #notice { top: 42%; }
 #notice:empty { display: none; }
 @keyframes zone-name { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
+
+/* The stage is always 1024 x 768, laid exactly over the game picture (js/main.js scales it). */
+#stage { position: fixed; left: 0; top: 0; width: 1024px; height: 768px; transform-origin: 0 0; pointer-events: none; }
+#flash { position: fixed; inset: 0; background: #fbf7e0; pointer-events: none; animation: flash 0.55s both; }
+@keyframes flash { 0%, 50% { opacity: 0; } 25%, 100% { opacity: 1; } }
+#flash.out { animation: flash-out 0.35s both; }
+@keyframes flash-out { from { opacity: 1; } to { opacity: 0; } }
+
+.card { position: absolute; top: 20px; width: 300px; padding: 0 8px; }
+#hud, .hero-card { left: 20px; }
+.monster-card { right: 20px; }
+.card .title { display: flex; align-items: center; gap: 8px; height: 32px; font-size: 22px; white-space: nowrap; }
+.card .title img { width: 32px; height: 32px; }
+.small { font-size: 16px; min-height: 22px; color: #633e23; }
+.bar { height: 16px; padding: 3px; background: #3b3432; }
+.bar i { display: block; height: 10px; background: #6a8339; transition: width 0.35s; }
+.bar i.low { background: #d7160e; }
+.bar.xp { height: 10px; padding: 2px; margin-top: 4px; }
+.bar.xp i { height: 6px; background: #fcbf1c; }
+
+#battle { position: absolute; inset: 0; pointer-events: auto; }
+#battle p { margin: 0 0 4px; }
+.message { position: absolute; left: 20px; bottom: 18px; width: 440px; height: 184px; display: flex; flex-direction: column; justify-content: center; font-size: 23px; }
+.message:empty { display: none; }
+.message .big { font-size: 34px; line-height: 1.15; }
+.message .hint { font-size: 23px; line-height: 1.2; }
+.message .pair { font-size: 27px; line-height: 1.2; color: #4e6f36; }
+.message .example { font-size: 20px; line-height: 1.25; }
+.choices { position: absolute; right: 20px; bottom: 18px; width: 534px; height: 184px; display: grid; gap: 8px; grid-template: 1fr 1fr / 1fr 1fr; }
+.choices.spells { grid-template: 1fr 1fr / 1fr; }
+button { font: inherit; text-align: left; -webkit-appearance: none; appearance: none; background: none; border-radius: 0; }
+button.wood { border-image-source: url(assets/ui/button.png); color: #fbf7e0; display: flex; align-items: center; gap: 12px; padding: 0 6px; min-width: 0; touch-action: none; }
+.choices.words button { font-size: 23px; line-height: 1.05; }
+.choices.spells button { font-size: 28px; }
+.choices.spells img { width: 56px; height: 56px; margin: -6px 0; }
+.letter { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; color: #fbf7e0; border: 2px solid #262426; }
+.letter.A { background: #4e6f36; } .letter.B { background: #ba3a18; } .letter.X { background: #19547d; } .letter.Y { background: #985834; }
+button.right { filter: brightness(1.25); outline: 5px solid #cecc3a; outline-offset: -5px; }
+button.wrong { outline: 5px solid #d7160e; outline-offset: -5px; opacity: 0.8; }
+button.faded { opacity: 0.45; }
+.result { position: absolute; left: 50%; top: 112px; transform: translateX(-50%); width: 480px; text-align: center; padding: 12px 20px 18px; }
+.result-title { font-size: 38px; }
+.result .level-up { font-size: 30px; color: #ba3a18; }
+.result button { margin: 14px auto 0; padding: 4px 34px; min-height: 64px; font-size: 26px; }
 
 #stick { position: fixed; width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%; pointer-events: none;
   background: #fbf7e033; border: 4px solid #fbf7e0aa; }
@@ -24,6 +69,6 @@ html, body {
 #stick i { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
   background: #fbf7e0cc; border: 4px solid #633e23; }
 
-#debug { position: fixed; left: 8px; top: 8px; padding: 4px 8px; background: #000a; color: #fff; font: 14px monospace; pointer-events: none; white-space: pre; }
+#debug { position: fixed; left: 8px; bottom: 8px; padding: 4px 8px; background: #000a; color: #fff; font: 14px monospace; pointer-events: none; white-space: pre; }
 #rotate { position: fixed; inset: 0; display: none; place-items: center; background: #181615; text-align: center; }
 @media (orientation: portrait) and (pointer: coarse) { #rotate { display: grid; } }

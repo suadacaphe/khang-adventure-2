@@ -9,6 +9,7 @@ export function createControls({ area, stick, radius, dead }) {
   const held = []; // directions of the keys held down, newest last
   let thumb = null; // { id, x, y } = where the thumb landed
   let stickDirection = null;
+  let paused = false;
 
   const place = (x, y) => { stick.style.left = `${x}px`; stick.style.top = `${y}px`; };
   function rest() {
@@ -18,7 +19,7 @@ export function createControls({ area, stick, radius, dead }) {
   }
 
   area.addEventListener("pointerdown", (e) => {
-    if (thumb) return;
+    if (thumb || paused) return;
     thumb = { id: e.pointerId, x: e.clientX, y: e.clientY };
     area.setPointerCapture(e.pointerId);
     stick.hidden = false; stick.classList.remove("resting");
@@ -56,5 +57,10 @@ export function createControls({ area, stick, radius, dead }) {
 
   rest();
   stick.hidden = !window.matchMedia("(pointer: coarse)").matches; // on a Mac it only shows when used
-  return { direction: () => stickDirection ?? held[held.length - 1] ?? null };
+  const touchScreen = window.matchMedia("(pointer: coarse)").matches;
+  return {
+    direction: () => (paused ? null : stickDirection ?? held[held.length - 1] ?? null),
+    /** During a battle the stick goes away. */
+    pause(on) { paused = on; held.length = 0; rest(); stick.hidden = on || !touchScreen; },
+  };
 }

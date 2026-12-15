@@ -1,5 +1,5 @@
 {
-  "_note": "Map of the zone brook-forest. ground = one letter per tile CORNER (49 x 27 for 48 x 26 tiles): . grass, # path, ~ water. Path and water must be at least two corners apart. Everything else is in pixels (64 = one tile): objects = [x, y of the ground line], walls and bridges = [left, top, width, height] (walls are invisible, bridges let Khang cross water), spots = the places named in story/act-1.json, plus where each person stands.",
+  "_note": "Map of the zone brook-forest. ground = one letter per tile CORNER (49 x 27 for 48 x 26 tiles): . grass, # path, ~ water. Path and water must be at least two corners apart. Everything else is in pixels (64 = one tile): objects = [x, y of the ground line], walls and bridges = [left, top, width, height] (walls are invisible, bridges let Khang cross water), monsters = homes of the normal monsters, spots = the places named in story/act-1.json, plus where each person stands.",
   "ground": [
     "..........................................~~.....",
     "..........................................~~.....",
@@ -43,6 +43,11 @@
   },
   "walls": [[1180, 0, 72, 850], [1180, 1010, 72, 654], [0, 0, 3072, 60], [0, 0, 40, 1664], [0, 1634, 3072, 30]],
   "bridges": [[2540, 890, 232, 76]],
+  "monsters": {
+    "slime-water": [[1500, 935], [2440, 620], [2312, 1196]],
+    "fox-fire": [[1720, 620], [2070, 1100], [1560, 1300]],
+    "squirrel-wind": [[1900, 420], [1990, 930], [1740, 1350]]
+  },
   "spots": {
     "hero-start": [560, 950],
     "elder": [470, 880],

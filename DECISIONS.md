@@ -20,3 +20,5 @@
 - 2026-12-15: Bố duyệt lô 6. Đủ hình cho vùng Rừng Suối Reo.
 - 2026-12-15: Phaser 3.90.0 (npm, MIT) để trong vendor/. Bản đồ viết thẳng bằng JSON, không dùng Tiled. Thêm ?debug vào địa chỉ để xem fps và vùng chặn. Quái chưa hiện trên bản đồ, chờ Ngày 5 có trận đánh.
 - 2026-12-15: Bố phát hiện dân làng không cùng tỉ lệ với Khang; vẽ lại 3 dân làng kiểu chibi (đầu nửa người), Bố duyệt. Căn lại đường chân 4 hướng của Khang.
+- 2026-12-15: Trận đánh: chạm quái trên bản đồ là vào trận (9 quái, thua hay thắng xong được yên 2 giây). Mỗi trận 20 từ, mỗi nguyên tố 5, ưu tiên từ từng trả lời sai rồi đến từ ít gặp. Đáp án hiện 2 giây khi đúng, 4,5 giây khi sai; chạm để đi nhanh hơn. Số nằm trong data/config.json.
+- 2026-12-15: Thua thì về Đèn Nhớ gần nhất đã ghé, đầy máu, giữ XP. Lên cấp thì đầy máu. Nút bấm là HTML đặt khít trên hình game.

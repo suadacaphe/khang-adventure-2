@@ -1,4 +1,6 @@
 // Draws one zone and lets Khang walk in it. The rules of the ground are in world.js.
+import { Roamers } from "./roamers.js";
+import { strings } from "./strings.js";
 import { createWorld } from "./world.js";
 
 const DIRECTIONS = ["down", "left", "right", "up"]; // rows of a walking sheet
@@ -8,15 +10,23 @@ const DEPTH = { ground: -20, flat: -10, light: 1e5, fog: 1e5 + 1, shade: 1e5 + 2
 export class MapScene extends Phaser.Scene {
   constructor() { super("map"); }
 
-  /** data = { config, objectTypes, zone, map, controls, debug, onReady } */
+  /** data = { config, objectTypes, zone, map, controls, adventure, hud, debug, onReady, onError, onMeet } */
   init(data) { this.setup = data; }
 
   preload() {
-    const { zone, objectTypes } = this.setup;
+    const { zone, objectTypes, map, adventure } = this.setup;
     this.load.spritesheet("hero", "assets/characters/hero/overworld/hero.png", { frameWidth: PERSON.cell, frameHeight: PERSON.cell });
     for (const id of zone.people) this.load.image(`npc-${id}`, `assets/characters/npc/${id}.png`);
     for (const { sheet, cell } of Object.values(objectTypes)) {
       this.load.spritesheet(sheet, `assets/tilesets/${sheet}.png`, { frameWidth: cell, frameHeight: cell });
+    }
+    this.load.image("battle-bg", "assets/backgrounds/battle-forest.png");
+    for (const element of Object.keys(this.setup.config.elements)) this.load.image(`spell-${element}`, `assets/icons/skills/${element}.png`);
+    this.load.spritesheet("battle-hero", "assets/characters/hero/battle/hero.png", { frameWidth: 128, frameHeight: 128 });
+    const kinds = [...Object.keys(map.monsters), ...zone.guards.map((g) => g.monster)].map(adventure.monster);
+    for (const { sprite, mapSize, battleSize } of kinds) {
+      this.load.spritesheet(`map-${sprite}`, `assets/monsters/overworld/${sprite}.png`, { frameWidth: mapSize, frameHeight: mapSize });
+      this.load.spritesheet(`battle-${sprite}`, `assets/monsters/battle/${sprite}.png`, { frameWidth: battleSize, frameHeight: battleSize });
     }
     this.load.image("ground-path", "assets/tilesets/forest-path.png");
     this.load.image("ground-water", "assets/tilesets/forest-water.png");
@@ -35,6 +45,10 @@ export class MapScene extends Phaser.Scene {
     this.drawObjects(objectTypes);
     for (const person of people) this.addPerson(`npc-${person.id}`, person.x, person.y);
     this.addHero(...map.spots["hero-start"]);
+    const homes = Object.entries(map.monsters).flatMap(([id, places]) => places.map(([x, y]) => ({ ...this.setup.adventure.monster(id), x, y })));
+    this.roamers = new Roamers(this, { homes, world: this.world, config });
+    this.restPlaces = zone.restSpots.map((spot) => ({ spot, x: map.spots[spot][0], y: map.spots[spot][1] }));
+    this.lastRest = this.restPlaces[0];
     this.drawMood(config.mood);
 
     const camera = this.cameras.main;
@@ -132,6 +146,9 @@ export class MapScene extends Phaser.Scene {
     this.walk(seconds);
     this.driftFog(seconds);
     const { x, y } = this.heroAt;
+    this.restByLantern();
+    const met = this.roamers.update(seconds, this.heroAt);
+    if (met) this.setup.onMeet(met);
     for (const { sprite, reach, tall } of this.hiders) {
       const behind = y < sprite.y && y > sprite.y - tall && Math.abs(x - sprite.x) < reach + 16;
       sprite.alpha += ((behind ? this.setup.config.mood.behindAlpha : 1) - sprite.alpha) * Math.min(1, seconds * 10);
@@ -142,7 +159,9 @@ export class MapScene extends Phaser.Scene {
     const direction = this.setup.controls.direction();
     if (direction) {
       this.facing = direction;
-      this.heroAt = this.world.move(this.heroAt, direction, this.speed * seconds, this.walking.heroFeet, this.walking.cornerSlide);
+      const from = this.heroAt;
+      this.heroAt = this.world.move(from, direction, this.speed * seconds, this.walking.heroFeet, this.walking.cornerSlide);
+      this.setup.adventure.walk(Math.abs(this.heroAt.x - from.x) + Math.abs(this.heroAt.y - from.y));
       this.hero.anims.play(`walk-${direction}`, true);
     } else {
       this.hero.anims.stop();
@@ -151,6 +170,29 @@ export class MapScene extends Phaser.Scene {
     const x = Math.round(this.heroAt.x), y = Math.round(this.heroAt.y);
     this.hero.setPosition(x, y).setDepth(y);
     this.heroShadow.setPosition(x, y - 2);
+  }
+
+  /** Standing by a memory lantern: full HP, and the place to wake up after losing. */
+  restByLantern() {
+    const { adventure, config, hud } = this.setup;
+    const reach = config.healing.restRadius * config.world.tileSize;
+    const near = this.restPlaces.find((p) => Math.hypot(p.x - this.heroAt.x, p.y - this.heroAt.y) < reach);
+    if (!near) return;
+    this.lastRest = near;
+    if (adventure.hero.hp === adventure.fullHp()) return;
+    adventure.rest();
+    hud.toast(strings.rested);
+  }
+
+  /** Back from a battle. */
+  afterBattle(outcome, met) {
+    if (outcome === "win") this.roamers.beaten(met);
+    else {
+      this.heroAt = { x: this.lastRest.x, y: this.lastRest.y };
+      this.facing = "down";
+      this.cameras.main.centerOn(this.heroAt.x, this.heroAt.y);
+    }
+    this.roamers.calm();
   }
 
   driftFog(seconds) {
