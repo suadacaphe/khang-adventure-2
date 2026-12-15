@@ -11,31 +11,25 @@ Bố (chủ sản phẩm) chỉ có ~30 phút/ngày và không muốn đọc nhi
 - Không tạo "bản nháp" hay file trùng tên ("xxx 2"). Sửa file đã có.
 - Việc nào cần Bố đọc dài thì phải rút gọn thành tối đa 10 dòng trước khi đưa cho Bố.
 
-## Cách làm hình (đổi 2026-12-12)
-Hình do một AI khác (do Bố làm việc với nó) vẽ, KHÔNG phải agent này. Thứ tự: hệ thống và truyện trước, hình sau.
-1. Agent viết truyện và hệ thống trước, giữ truyện gọn (Hồi 1: 3–4 vùng, khoảng 8 nhân vật, 1 trùm).
-2. Từ truyện, agent rút ra `ART-LIST.md`: mỗi hình một dòng gồm tên file, kích thước, một dòng mô tả. Chia thành lô nhỏ (Khang, quái vùng 1, ô bản đồ vùng 1, chân dung...) để Bố gửi từng lô.
-3. **Chốt phong cách bằng 3 hình mẫu** (Khang, một quái, một ô cỏ) mà Bố duyệt MỘT lần. Mọi hình sau dùng 3 hình đó làm tham chiếu cùng một bảng màu. Sau khi chốt, không đổi phong cách.
-4. Trong lúc chờ hình, agent làm bản đồ và trận đánh bằng hình tạm (ô màu, hình vuông ghi tên). Code đọc hình qua tên file ghi trong dữ liệu, nên thay hình thật không phải sửa code. Thiếu file thì hiện hình tạm, không lỗi.
-5. Agent KHÔNG vẽ pixel art. Không dùng nhân vật/tên/hình của franchise có sẵn (Pokémon, Dragon Quest...). Ghi nguồn và công cụ tạo hình vào `CREDITS.md`.
-
-## Chuyển hình giữa Bố và AI Art (Art Director là ChatGPT)
-Bố chỉ làm người đưa thư: không phải đổi tên, sắp xếp hay đọc phần kỹ thuật.
-1. Mỗi lô hình, agent viết sẵn MỘT tin nhắn ngắn trong `ART-LIST.md` (đủ tên file, kích thước, mô tả) để Bố chép và dán.
-2. Bố tải hết hình ChatGPT vẽ vào `assets/incoming/`, giữ nguyên tên tải về.
-3. Agent kiểm kích thước, nền trong suốt, bảng màu; đổi tên và chuyển vào đúng thư mục theo `ART-CONTRACT.md`. Không chắc hình nào là hình nào thì hỏi Bố một câu ngắn kèm ảnh.
-4. Hình lỗi: agent viết sẵn tin nhắn yêu cầu sửa để Bố dán lại; không tự vẽ sửa.
-5. `assets/incoming/` là hộp thư tạm: game không đọc hình từ đó, không commit.
+## Cách làm hình (đổi 2026-12-15)
+Hình do Codex (OpenAI) vẽ, agent này gọi trực tiếp; agent KHÔNG tự vẽ pixel art. Thứ tự: hệ thống và truyện trước, hình sau.
+1. Từ truyện, agent rút ra `ART-LIST.md`: mỗi hình một dòng (tên file, kích thước, mô tả). Làm theo lô nhỏ.
+2. Phong cách đã chốt theo hình mẫu (Khang: `assets/characters/hero/overworld/hero.png`). Mọi hình sau dùng hình mẫu làm tham chiếu, không đổi phong cách.
+3. Lệnh gọi: `codex exec -m gpt-5.6-terra -c model_reasoning_effort=medium --sandbox workspace-write -C "$PWD" '$imagegen <yêu cầu>' < /dev/null` (chạy nền). Yêu cầu nó chỉ dùng công cụ vẽ có sẵn, lưu vào `assets/incoming/`, giữ ảnh gốc `*-original.png`, không commit.
+4. Agent kiểm kích thước, nền trong suốt, số màu, độ khớp khung; đưa Bố xem hình; Bố nói "được" mới chuyển vào đúng thư mục và ghi `CREDITS.md`.
+5. Dự phòng: Bố vẽ trong khung chat ChatGPT và tải hình vào `assets/incoming/`.
+6. Trong lúc chờ hình, dùng hình tạm; code đọc hình qua tên file trong dữ liệu.
+7. Không dùng nhân vật/tên/hình của franchise có sẵn.
 
 ## Thông số hình (đã chốt; đưa nguyên cho AI vẽ hình)
 **Phong cách: HD-2D-inspired pixel art (Bố chọn 2026-12-12).** Chi tiết đầy đủ (camera, ánh sáng, paper doll, bản đồ, UI, đặt tên) nằm trong `ART-CONTRACT.md`; khi hai nơi khác nhau thì `ART-CONTRACT.md` đúng.
-- Định dạng PNG, nền trong suốt, không viền mờ, không khử răng cưa. Một bảng màu chung (tối đa 32 màu), cùng nét vẽ, cùng hướng ánh sáng.
-- Ô bản đồ: 32x32, ghép liền không lộ đường nối. Sprite sheet lưới đều, không có khoảng cách giữa các ô.
-- Nhân vật và NPC đi trên bản đồ: 32x32, dáng chibi. Sprite sheet lưới đều; mỗi hàng một hướng theo thứ tự xuống, trái, phải, lên; mỗi hướng 4 khung (khung 1 là đứng yên).
-- Quái trên bản đồ: 32x32 (mini boss 48x48, trùm 64x64). Quái trong trận: thường 64x64, mini boss 96x96, trùm 128x128.
-- **Hình trong trận đánh: 64x64, dáng BÌNH THƯỜNG (không chibi), nhìn NGANG (từ bên cạnh).** Khang đứng bên trái và quay mặt sang phải; quái đứng bên phải và quay mặt sang trái. Mỗi nhân vật/quái 1 hình chính + 1 khung "bị đánh". Khang cần thêm 1 khung ra đòn. Chỉ vẽ một hướng (quay phải); quái quay trái do code lật hình.
-- Chân dung hội thoại: 96x96, mỗi biểu cảm một file.
-- Biểu tượng vật phẩm/phép: 32x32.
+- Định dạng PNG, nền trong suốt, không viền mờ, không khử răng cưa. Một bảng màu chung (tối đa 64 màu), cùng nét vẽ, cùng hướng ánh sáng.
+- Ô bản đồ: 64x64, ghép liền không lộ đường nối. Sprite sheet lưới đều, không có khoảng cách giữa các ô.
+- Nhân vật và NPC đi trên bản đồ: 64x64, dáng chibi. Sprite sheet lưới đều; mỗi hàng một hướng theo thứ tự xuống, trái, phải, lên; mỗi hướng 4 khung (khung 1 là đứng yên).
+- Quái trên bản đồ: 64x64 (mini boss 96x96, trùm 128x128). Quái trong trận: thường 128x128, mini boss 192x192, trùm 256x256.
+- **Hình trong trận đánh: 128x128, dáng BÌNH THƯỜNG (không chibi), nhìn NGANG (từ bên cạnh).** Khang đứng bên trái và quay mặt sang phải; quái đứng bên phải và quay mặt sang trái. Mỗi nhân vật/quái 1 hình chính + 1 khung "bị đánh". Khang cần thêm 1 khung ra đòn. Chỉ vẽ một hướng (quay phải); quái quay trái do code lật hình.
+- Chân dung hội thoại: 192x192, mỗi biểu cảm một file.
+- Biểu tượng vật phẩm/phép: 64x64.
 - Tên file bằng TIẾNG ANH, chữ thường, nối bằng gạch: `hero-walk.png`, `monster-squirrel.png`, `portrait-elder-happy.png`, `tileset-forest.png`.
 - Hiệu ứng phép (lửa, nước, gió, đất) do code tạo bằng hạt: KHÔNG cần vẽ.
 
@@ -66,7 +60,7 @@ Bố chỉ làm người đưa thư: không phải đổi tên, sắp xếp hay 
 - Web tĩnh: HTML + JavaScript thuần (ES modules) + Phaser 3. Không backend, không tài khoản. Không bước build; nếu bắt buộc thì chỉ một lệnh.
 - Chạy một lệnh: `python3 serve.py` (in địa chỉ để mở trên iPad cùng Wi-Fi). Phải chạy được khi chỉ là các file tĩnh.
 - iPad nằm ngang là chính; có cần điều khiển ảo. Bàn phím để thử trên máy: mũi tên/WASD, phím A/B/X/Y.
-- Pixel hiển thị sắc nét (nearest-neighbour). Canvas 1024×768, camera zoom ×2 số nguyên, WebGL, `pixelArt` + `roundPixels` (xem `ART-CONTRACT.md` mục A). Hiệu ứng HD-2D làm rẻ trước, nặng sau, đo fps trên iPad.
+- Pixel hiển thị sắc nét (nearest-neighbour). Canvas 1024×768, camera zoom ×1 (cỡ B), WebGL, `pixelArt` + `roundPixels` (xem `ART-CONTRACT.md` mục A). Hiệu ứng HD-2D làm rẻ trước, nặng sau, đo fps trên iPad.
 
 ## Đã có sẵn từ dự án cũ (chép từ `../KhangPhieuLuuKy/game`)
 - `js/battle.js` – luật trận, thuần.

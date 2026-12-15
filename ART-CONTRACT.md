@@ -8,13 +8,13 @@ Phong cách: **LOCKED = HD-2D-inspired pixel art** (Bố chọn 2026-12-12). Hì
 | Mục | Giá trị | Trạng thái |
 |---|---|---|
 | Định dạng | PNG, nền trong suốt, alpha chỉ 0 hoặc 255, không khử răng cưa | LOCKED |
-| Bảng màu | Master palette ≤32 màu (mã hex do Art cung cấp), trong suốt KHÔNG tính vào 32 | LOCKED (cách hiểu: PROPOSED, xem mục 8) |
-| Ô bản đồ / nhân vật / NPC / quái bản đồ | 32×32 (chibi) | LOCKED |
-| Mini boss / trùm trên bản đồ | 48×48 / 64×64 | LOCKED |
-| Quái trong trận | Quái thường 64×64; mini boss 96×96; trùm 128×128. Dáng bình thường, nhìn ngang, 2 trạng thái: normal + hurt | LOCKED (cỡ mini boss/trùm: Bố duyệt 2026-12-12) |
-| Chân dung | 96×96, mỗi biểu cảm một file | LOCKED |
-| Icon vật phẩm/phép | 32×32 | LOCKED |
-| Sheet đi bộ | 4 hướng × 4 khung; hàng: down, left, right, up; sheet nhân vật 32×32 = 128×128 | LOCKED |
+| Bảng màu | Master palette ≤64 màu (mã hex do Art cung cấp), trong suốt KHÔNG tính vào 64 | LOCKED (cách hiểu: PROPOSED, xem mục 8) |
+| Ô bản đồ / nhân vật / NPC / quái bản đồ | 64×64 (chibi) | LOCKED |
+| Mini boss / trùm trên bản đồ | 96×96 / 128×128 | LOCKED |
+| Quái trong trận | Quái thường 128×128; mini boss 192×192; trùm 256×256. Dáng bình thường, nhìn ngang, 2 trạng thái: normal + hurt | LOCKED (cỡ mini boss/trùm: Bố duyệt 2026-12-12) |
+| Chân dung | 192×192, mỗi biểu cảm một file | LOCKED |
+| Icon vật phẩm/phép | 64×64 | LOCKED |
+| Sheet đi bộ | 4 hướng × 4 khung; hàng: down, left, right, up; sheet nhân vật 64×64 = 256×256 | LOCKED |
 | Công nghệ | Phaser 3, JavaScript thuần ES modules, không build, không backend, localStorage, JSON | LOCKED |
 | Thiết bị | iPad Safari, nằm ngang | LOCKED |
 | Tên file/ID | Tiếng Anh, chữ thường, gạch nối | LOCKED |
@@ -26,8 +26,8 @@ Phong cách: **LOCKED = HD-2D-inspired pixel art** (Bố chọn 2026-12-12). Hì
 | Phiên bản Phaser | 3.90 (bản 3.x cuối cùng), để cục bộ trong `vendor/`, ghim phiên bản | PROPOSED |
 | Kết xuất | WebGL (cần cho hiệu ứng HD-2D). Canvas chỉ là dự phòng, không có hiệu ứng | PROPOSED |
 | Độ phân giải canvas (không gian game) | **1024×768** (4:3) | PROPOSED |
-| Camera zoom mặc định | **×2 (số nguyên)** → thấy 512×384 điểm ảnh thế giới = 16×12 ô | PROPOSED |
-| Giới hạn zoom | Chỉ ×2 khi chơi. ×1 và ×3 chỉ để thử nghiệm | PROPOSED |
+| Camera zoom mặc định | **×1** → thấy 1024×768 điểm ảnh thế giới = 16×12 ô 64×64 | PROPOSED |
+| Giới hạn zoom | Chỉ ×1 khi chơi. ×2 chỉ để thử nghiệm | PROPOSED |
 | Pixel art | `pixelArt:true`, `antialias:false`, `roundPixels:true`, camera `roundPixels=true` | PROPOSED |
 | Tỉ lệ khung | 4:3; iPad khác tỉ lệ thì viền đen hoặc kéo dãn nhẹ | PROPOSED |
 | Scale mode | `Scale.FIT` + `autoCenter`; CSS `image-rendering: pixelated` cho canvas | PROPOSED |
@@ -38,7 +38,7 @@ Phong cách: **LOCKED = HD-2D-inspired pixel art** (Bố chọn 2026-12-12). Hì
 | Ngân sách | Mục tiêu 60 fps; ≤300 sprite trên màn; ≤150 hạt; mỗi texture ≤2048×2048; tổng ảnh giải nén ≤64 MB; tải ban đầu ≤10 MB | PROPOSED |
 
 **Vì sao không bị mờ/xê dịch/hở đường nối:** (1) mọi vị trí thế giới được làm tròn thành số nguyên, (2) zoom luôn là số nguyên, (3) lọc nearest, (4) ô bản đồ Art nộp **spacing 0, margin 0**; Coder tự "đùn viền" 1 px cho mỗi ô khi nạp (script `tools/extrude-tiles`) để WebGL không hở khe. Art không cần làm gì thêm.
-**Vì sao canvas 1024×768 mà thế giới 512×384:** hình pixel được phóng ×2 chính xác, còn hiệu ứng ánh sáng, mờ, sương chạy ở độ phân giải đầy đủ nên mượt (đúng kiểu HD-2D).
+**Cỡ B (Bố chốt 2026-12-15):** hình vẽ gấp đôi độ chi tiết, hiện 1:1 trên canvas; hiệu ứng ánh sáng, mờ, sương cùng độ phân giải nên mượt.
 
 ## B. Khả năng HD-2D (khả năng Phaser và việc đã làm là khác nhau; hiện chưa làm gì)
 Mức ảnh hưởng iPad: Thấp / Vừa / Cao.
@@ -65,7 +65,7 @@ Mức ảnh hưởng iPad: Thấp / Vừa / Cao.
 **Lưu ý với Art:** quy tắc alpha 0/255 áp dụng cho PNG. Độ mờ của sương/ánh sáng do code tạo ở lúc chạy, không phải do Art vẽ.
 
 ## C. Paper doll (kiến trúc nhân vật theo trang bị)
-**LOCKED (Bố chọn phương án A, 2026-12-12):** trang bị thay đổi ngoại hình **chỉ trong trận**. Trên bản đồ, Khang là MỘT sprite sheet cố định 32×32 (128×128), đã vẽ liền thân + áo + tóc, không có lớp, không đổi theo trang bị. Lý do: bản đồ chibi 32×32 và trận 64×64 là hai bộ hình khác nhau; làm theo phương án B thì mỗi món phải vẽ 2 lần.
+**LOCKED (Bố chọn phương án A, 2026-12-12):** trang bị thay đổi ngoại hình **chỉ trong trận**. Trên bản đồ, Khang là MỘT sprite sheet cố định 64×64 (256×256), đã vẽ liền thân + áo + tóc, không có lớp, không đổi theo trang bị. Lý do: bản đồ chibi 64×64 và trận 128×128 là hai bộ hình khác nhau; làm theo phương án B thì mỗi món phải vẽ 2 lần.
 
 **Kiến trúc PROPOSED (áp dụng cho Khang TRONG TRẬN):** mỗi lớp là một sprite sheet riêng, **cùng cỡ ô, cùng lưới, cùng thứ tự khung** với thân người. Coder xếp chồng trong một Container và đặt cùng chỉ số khung cho mọi lớp mỗi nhịp (đồng bộ bằng chỉ số khung chung). Thứ tự vẽ cố định theo hướng nhìn (bảng trong `ART-CONTRACT.json` sau này); riêng đòn chém có thể có bảng ghi đè theo khung.
 
@@ -83,7 +83,7 @@ Mức ảnh hưởng iPad: Thấp / Vừa / Cao.
 
 Trả lời 10 câu:
 1. Đổi ngoại hình theo trang bị ở bản đồ: **KHÔNG** (LOCKED, phương án A). Một sheet cố định.
-2. Trong trận: **CÓ** (outfit, helmet, weapon-main), các lớp 64×64.
+2. Trong trận: **CÓ** (outfit, helmet, weapon-main), các lớp 128×128.
 3. Tóc/màu da/body type: v1 một body type, một kiểu tóc, một màu da. Đổi là FUTURE.
 4. Tint/palette swap: **không tint** (làm hỏng bảng màu). Biến thể màu do Art xuất sẵn; palette-swap bằng shader là FUTURE.
 5. Vũ khí: một tay có; hai tay và khiên là FUTURE.
@@ -94,26 +94,26 @@ Trả lời 10 câu:
 10. Có, mỗi mô-đun một sheet riêng, trong suốt, cùng lưới với `body`.
 
 ## D. Nhân vật trên bản đồ (PROPOSED)
-- Ô 32×32, sheet 128×128. Cao thực tế ~28 px, rộng ~16 px, tỉ lệ đầu:thân ≈ 1:2 (chibi). **Chân chạm hàng dưới cùng của ô (y=31)**.
-- Pivot/anchor: (0.5, 1) tại giữa hai chân, tức (16, 32) trong ô.
-- Hộp va chạm: 14×10 tại chân (lệch x=9, y=22). Hộp tương tác: 24×24 đặt phía trước hướng nhìn.
-- Hướng di chuyển: 4 hướng (không đi chéo). Tốc độ: 96 px/giây (3 ô/giây).
+- Ô 64×64, sheet 256×256. Cao thực tế ~52 px, rộng ~32 px, tỉ lệ đầu:thân ≈ 1:2 (chibi). **Chân ở gần đáy ô, mọi khung cùng một đường chân** (Coder đo từ hình).
+- Pivot/anchor: (0.5, 1) tại giữa hai chân, tức (32, đường chân) trong ô.
+- Hộp va chạm: 28×20 tại chân, giữa ô. Hộp tương tác: 48×48 đặt phía trước hướng nhìn.
+- Hướng di chuyển: 4 hướng (không đi chéo). Tốc độ: 192 px/giây (3 ô/giây).
 - Đi bộ: 8 fps, vòng lặp khung 0-1-2-3; khi đứng yên hiện khung 0 (Idle).
-- Bóng: do code vẽ (elip 16×6, mờ) dưới chân. Art không vẽ.
+- Bóng: do code vẽ (elip 32×12, mờ) dưới chân. Art không vẽ.
 - Lớp trang bị trên bản đồ: NOT NEEDED (phương án A).
 - Trạng thái thêm: Run, Sit, Sleep, Fishing, Mining, Gathering, Emote = FUTURE. Attack/Cast/Knockout trên bản đồ = NOT NEEDED (chiến đấu ở màn trận). Interact = dùng khung Idle.
 
 ## E. Trận đánh nhìn ngang
 | Mục | Giá trị | Trạng thái |
 |---|---|---|
-| Hình Khang trong trận | 64×64, dáng thường, nhìn ngang, **quay phải** | PROPOSED |
+| Hình Khang trong trận | 128×128, dáng thường, nhìn ngang, **quay phải** | PROPOSED |
 | Hướng hình | **Art vẽ MỌI hình trận quay phải**; code lật ngang cho quái. Ánh sáng chiếu **từ phía trên** (không từ trái/phải) để lật không sai bóng | LOCKED (hướng), PROPOSED (ánh sáng) |
-| Đường chân | Chân nằm ở y=60 của ô 64×64 (chừa 4 px); pivot (0.5, 1) tại (32, 60) | PROPOSED |
+| Đường chân | Chân nằm ở y=120 của ô 128×128 (chừa 8 px); pivot (0.5, 1) tại (64, 120) | PROPOSED |
 | Điểm gắn vũ khí | Tay phải của Khang, ghi trong metadata mỗi khung ra đòn (tọa độ x,y) | PROPOSED |
 | Đội hình | Khang bên trái-dưới, quái bên phải; tối đa **1 người chơi và 1 quái** ở v1 | PROPOSED |
 | Camera trận | Cố định; rung màn khi trúng đòn | PROPOSED |
-| Kích thước quái thường / mini boss / trùm trong trận | 64×64 / 96×96 / 128×128 | LOCKED |
-Canvas lớn hơn silhouette: để chừa 2–4 px quanh hình; ghi chiều cao silhouette thật trong metadata.
+| Kích thước quái thường / mini boss / trùm trong trận | 128×128 / 192×192 / 256×256 | LOCKED |
+Canvas lớn hơn silhouette: để chừa 4–8 px quanh hình; ghi chiều cao silhouette thật trong metadata.
 
 Hoạt hình Khang trong trận (PROPOSED, đủ cho v1):
 | Hoạt hình | Cần? | Khung | FPS | Lặp | Sự kiện |
@@ -129,43 +129,43 @@ Hoạt hình Khang trong trận (PROPOSED, đủ cho v1):
 Âm thanh: chưa làm (TBD). Quái: `idle` 2–4 khung lặp (hoặc 1 khung), `hurt` 1 khung, hiệu ứng chết do code (mờ dần + hạt), nên Art không vẽ khung chết. Đổi pha trùm: dùng hình khác (`boss-x-phase2`), TBD.
 
 ## F. Quái và trùm
-- **Bản đồ:** thường 32×32, mini boss 48×48, trùm 64×64. Pivot (0.5,1). Hộp va chạm bằng nửa dưới của hình. Bóng do code. 1 khung hoặc 2 khung "thở" 4 fps.
-- **Trận:** xem mục E. Quái thường 64×64, normal + hurt. Hướng vẽ: quay phải, code lật.
-- Quái lớn: mini boss 96×96 và trùm 128×128 trong trận (LOCKED). Cùng quy tắc: quay phải, pivot (0.5,1) ở giữa đáy trừ 4 px, normal + hurt. Trên bản đồ vẫn 48×48 và 64×64.
+- **Bản đồ:** thường 64×64, mini boss 96×96, trùm 128×128. Pivot (0.5,1). Hộp va chạm bằng nửa dưới của hình. Bóng do code. 1 khung hoặc 2 khung "thở" 4 fps.
+- **Trận:** xem mục E. Quái thường 128×128, normal + hurt. Hướng vẽ: quay phải, code lật.
+- Quái lớn: mini boss 192×192 và trùm 256×256 trong trận (LOCKED). Cùng quy tắc: quay phải, pivot (0.5,1) ở giữa đáy trừ 8 px, normal + hurt. Trên bản đồ 96×96 và 128×128.
 
 ## G. Tileset và môi trường
 | Mục | Giá trị | Trạng thái |
 |---|---|---|
 | Công cụ/định dạng bản đồ | Tiled, xuất JSON, Phaser đọc trực tiếp | PROPOSED |
 | Lớp | `ground`, `ground-detail`, `objects-low` (đặt sau Khang), `foreground` (che Khang), `collision` (lớp đối tượng/thuộc tính), `triggers` (cửa, quái, thoại) | PROPOSED |
-| Bố cục tileset | Lưới đều **16 cột**, tối đa 512×512 mỗi sheet (16×16 ô), spacing 0, margin 0 | PROPOSED |
+| Bố cục tileset | Lưới đều **16 cột**, tối đa 1024×1024 mỗi sheet (16×16 ô), spacing 0, margin 0 | PROPOSED |
 | Mã ô (tile ID) | Theo vị trí trong sheet (Tiled tự đánh) | PROPOSED |
 | Chuyển tiếp địa hình | **Wang/auto 16 ô (4-bit)** cho mỗi cặp địa hình chính (cỏ↔đường, cỏ↔nước). 47 ô blob là FUTURE. Thứ khác đặt tay | PROPOSED |
 | Ô hoạt hình | Nước: 4 khung; Art nộp 4 ô liền kề, Coder đổi ô theo giờ | PROPOSED |
 | Nhà | Ghép từ ô; mái và tường phía trên là lớp `foreground` để Khang đi sau nhà thì bị che | PROPOSED |
-| Vật thể lớn (cây, đá) | Ô 32×32 ghép, hoặc sprite riêng bội số 32 đặt trong lớp đối tượng | PROPOSED |
+| Vật thể lớn (cây, đá) | Ô 64×64 ghép, hoặc sprite riêng bội số 64 đặt trong lớp đối tượng | PROPOSED |
 | Chia nhỏ bản đồ | Không cần (bản đồ nhỏ) | PROPOSED |
 | Khu vực/biome cần làm đầu tiên | **TBD** – chốt sau khi truyện Hồi 1 xong (dự kiến: làng, rừng; vùng tiếp theo theo truyện) | TBD |
 
 ## H. Bảng màu
-- **PROPOSED:** một Master Palette 32 màu cho mọi sprite, ô bản đồ và chân dung. **UI** có thể thêm tối đa 8 màu riêng (khung, chữ). **Hiệu ứng (VFX)** do code tạo nên không bị giới hạn, nhưng dùng màu lấy từ bảng khi có thể. Ánh sáng chạy lúc chạy tạo thêm sắc độ: chấp nhận được, và không bị kiểm.
-- Màu trong suốt không tính vào 32.
+- **PROPOSED:** một Master Palette 64 màu cho mọi sprite, ô bản đồ và chân dung. **UI** có thể thêm tối đa 8 màu riêng (khung, chữ). **Hiệu ứng (VFX)** do code tạo nên không bị giới hạn, nhưng dùng màu lấy từ bảng khi có thể. Ánh sáng chạy lúc chạy tạo thêm sắc độ: chấp nhận được, và không bị kiểm.
+- Màu trong suốt không tính vào 64.
 - Art cung cấp: `palette.json` (danh sách hex) và `palette.png` để Coder đưa vào công cụ kiểm.
 
 ## I. Chân dung
-- 96×96, nền trong suốt. Bố cục: đầu và vai, mắt ở khoảng 1/3 chiều cao, dùng chung cho mọi nhân vật để đổi người nói không giật.
-- Hiện trong hộp thoại: bên trái, phóng ×2 hoặc ×3 nguyên (192 hoặc 288 px), nearest.
+- 192×192, nền trong suốt. Bố cục: đầu và vai, mắt ở khoảng 1/3 chiều cao, dùng chung cho mọi nhân vật để đổi người nói không giật.
+- Hiện trong hộp thoại: bên trái, hiện 1:1 (192 px), nearest.
 - Lật ngang: có hỗ trợ. Hoạt hình chân dung: NOT NEEDED, chỉ đổi biểu cảm.
 - **Bắt buộc ở v1:** `neutral`, `happy`, `worried`, `determined`. Còn lại (angry, sad, surprised, injured) là FUTURE, chỉ làm cho nhân vật chính khi truyện cần.
 
 ## J. Vật phẩm và trang bị
 - Phân loại và slot: **TBD** (chờ hệ thống ngày 1). Dự kiến slot: `main-hand`, `head`, `body` (đã gộp áo, quần, giày, giáp).
-- Mỗi vật phẩm chỉ cần **icon 32×32** trừ khi là trang bị có mô-đun nhân vật. Chỉ trang bị ở các slot có lớp (xem mục C) mới cần mô-đun, và mô-đun chỉ cần **bản trận 64×64** (không cần bản đồ).
+- Mỗi vật phẩm chỉ cần **icon 64×64** trừ khi là trang bị có mô-đun nhân vật. Chỉ trang bị ở các slot có lớp (xem mục C) mới cần mô-đun, và mô-đun chỉ cần **bản trận 128×128** (không cần bản đồ).
 - Trường dữ liệu: `id`, `name`, `category`, `slot`, `icon`, `battleModule` (có thể rỗng; không có `overworldModule`); các trường lore/rarity/material = TBD, không bắt buộc.
 
 ## K. Giao diện (UI)
 - **Dựng bằng code (HTML/CSS đặt trên canvas):** chữ, nút, thanh máu, thẻ phép, hộp thoại, menu. Dễ chạm trên iPad, chữ luôn sắc nét.
-- **Art cung cấp:** khung viền nine-slice (hộp thoại, bảng, nút: PNG nhỏ, vd 24×24 chia 8-8-8), icon 32×32, nền màn hình trận, nền tựa đề.
+- **Art cung cấp:** khung viền nine-slice (hộp thoại, bảng, nút: PNG nhỏ, vd 24×24 chia 8-8-8), icon 64×64, nền màn hình trận, nền tựa đề.
 - Điểm chạm tối thiểu: 44×44 điểm CSS. Cỡ chữ ≥16 px CSS. Vùng an toàn: chừa 24 px.
 - Phông chữ: **TBD – bắt buộc hỗ trợ đầy đủ tiếng Việt có dấu** (nhiều phông pixel không có). Coder tìm phông giấy phép mở và đưa ra 2 lựa chọn.
 - Màn hình v1: Tựa đề, HUD (máu, cấp), Trận (thẻ phép, A/B/X/Y), Hộp thoại, Lưu/Tiếp tục. Kho đồ, trang bị, hồ sơ nhân vật, sổ nhiệm vụ, cửa hàng, chế tạo = FUTURE.
@@ -174,8 +174,8 @@ Hoạt hình Khang trong trận (PROPOSED, đủ cho v1):
 ## L. Cấu trúc thư mục, đặt tên, nạp bằng Phaser (PROPOSED)
 ```
 assets/
-  characters/hero/overworld/hero.png            # sheet 128x128, cố định, liền thân+áo+tóc
-  characters/hero/battle/body.png               # ô 64x64, nhiều hàng hoạt hình
+  characters/hero/overworld/hero.png            # sheet 256x256, cố định, liền thân+áo+tóc
+  characters/hero/battle/body.png               # ô 128x128, nhiều hàng hoạt hình
   characters/hero/battle/outfit-leather.png     # cùng lưới với body
   characters/hero/battle/weapon-sword.png       # cùng lưới với body
   monsters/overworld/slime-water.png
@@ -186,10 +186,10 @@ assets/
 ```
 ID = tên file không đuôi, tiếng Anh, chữ thường, gạch nối (`slime-water`). Không đổi ID/đường dẫn khi Art đã bắt đầu sản xuất nếu chưa ghi vào `CHANGELOG`.
 ```js
-this.load.spritesheet('hero-overworld', 'assets/characters/hero/overworld/hero.png', { frameWidth: 32, frameHeight: 32 });
-this.load.spritesheet('hero-battle-body', 'assets/characters/hero/battle/body.png', { frameWidth: 64, frameHeight: 64 });
-this.load.spritesheet('hero-battle-outfit-leather', 'assets/characters/hero/battle/outfit-leather.png', { frameWidth: 64, frameHeight: 64 });
-this.load.spritesheet('slime-water-battle', 'assets/monsters/battle/slime-water.png', { frameWidth: 64, frameHeight: 64 });
+this.load.spritesheet('hero-overworld', 'assets/characters/hero/overworld/hero.png', { frameWidth: 64, frameHeight: 64 });
+this.load.spritesheet('hero-battle-body', 'assets/characters/hero/battle/body.png', { frameWidth: 128, frameHeight: 128 });
+this.load.spritesheet('hero-battle-outfit-leather', 'assets/characters/hero/battle/outfit-leather.png', { frameWidth: 128, frameHeight: 128 });
+this.load.spritesheet('slime-water-battle', 'assets/monsters/battle/slime-water.png', { frameWidth: 128, frameHeight: 128 });
 this.load.image('tiles-forest', 'assets/tilesets/forest.png');
 this.load.tilemapTiledJSON('map-village', 'assets/maps/village.json');
 this.load.image('portrait-elder-happy', 'assets/portraits/elder-happy.png');
@@ -213,7 +213,7 @@ Cốt truyện, nhân vật, quái, vật phẩm: **TBD – chưa viết** (ngà
 
 ## Q. Quyết định (mục 1–3 đã chốt; mục 4 phông chữ chờ ngày 4)
 1. **Paper doll: ĐÃ CHỐT phương án A** (trang bị chỉ hiện trong trận; bản đồ dùng một sheet cố định). Không còn chờ.
-2. **Kích thước quái trong trận: ĐÃ CHỐT** (64×64 / 96×96 / 128×128).
+2. **Kích thước quái trong trận: ĐÃ CHỐT** (cỡ B: 128×128 / 192×192 / 256×256).
 3. **Hiệu ứng HD-2D: ĐÃ CHỐT** làm rẻ trước; FX toàn màn chỉ giữ nếu iPad đủ 60 fps.
 4. **Phông chữ có dấu tiếng Việt:** Coder đưa 2 lựa chọn ở ngày 4.
 
@@ -224,10 +224,10 @@ Cảm ơn bản yêu cầu. Trạng thái dự án: chưa có code game, chưa c
 Project Owner đã chốt:
 1. Phong cách HD-2D-inspired pixel art.
 2. Paper doll chỉ trong trận; trên bản đồ Khang là một sprite sheet cố định.
-3. Quái trong trận: thường 64x64, mini boss 96x96, trùm 128x128.
+3. Cỡ hình (cỡ B): ô/nhân vật bản đồ 64x64; quái trong trận thường 128x128, mini boss 192x192, trùm 256x256.
 4. Hiệu ứng HD-2D làm rẻ trước; hiệu ứng toàn màn chỉ giữ nếu iPad đủ 60 fps.
 
 Mọi chi tiết nằm trong ART-CONTRACT.md đính kèm. File này thay cho 9 tài liệu bạn đề nghị. Mục nào ghi PROPOSED hoặc TBD, xin góp ý bằng văn bản ngắn. Hồi 1 không cần Class/Job, Faction, Skill Database. Cốt truyện và danh sách hình (ART-LIST.md) sẽ gửi theo lô nhỏ sau.
 
-Việc đầu tiên: 3 hình mẫu (Khang trên bản đồ, một quái, một ô cỏ) cùng palette.json tối đa 32 màu, để Project Owner duyệt phong cách một lần.
+Việc đầu tiên: 3 hình mẫu (Khang trên bản đồ, một quái, một ô cỏ) cùng palette.json tối đa 64 màu, để Project Owner duyệt phong cách một lần.
 ```
