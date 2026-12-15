@@ -42,11 +42,11 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 ## Lô 5 – Chân dung 192x192 (`assets/portraits/`), mỗi biểu cảm một file
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| hero-neutral, hero-happy, hero-worried, hero-determined | Khang, giống hình đi bộ đã duyệt | todo |
-| bubble-neutral, bubble-happy, bubble-worried | Bọt, giống slime nước đã duyệt | todo |
-| elder-neutral, elder-happy, elder-worried | Bà Lá | todo |
-| smith-neutral, smith-worried | Chú Đe | todo |
-| girl-happy, girl-worried | Bé Na | todo |
+| hero-neutral, hero-happy, hero-worried, hero-determined | Khang, giống hình đi bộ đã duyệt | done |
+| bubble-neutral, bubble-happy, bubble-worried | Bọt, giống slime nước đã duyệt | done |
+| elder-neutral, elder-happy, elder-worried | Bà Lá | done |
+| smith-neutral, smith-worried | Chú Đe | done |
+| girl-happy, girl-worried | Bé Na | done |
 
 ## Lô 6 – Trận và giao diện
 | File | Cỡ | Mô tả | Trạng thái |

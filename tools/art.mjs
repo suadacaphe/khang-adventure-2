@@ -1,9 +1,10 @@
 // Development tool only (the game never runs it). Needs ffmpeg.
-//   node tools/art.mjs sheet <original.png> <out.png> <cell> <frames> [extra colours] [fill] [feet]
+//   node tools/art.mjs sheet <original.png> <out.png> <cell> <frames> [extra colours] [fill] [feet|portrait]
 //     Cuts a drawing on a magenta background into a row of frames: same scale, feet on one line,
 //     hard edges, colours from assets/palette.json plus up to [extra colours] new ones.
 //     fill = how much of the cell the creature takes (1 = as big as fits, 0.75 = smaller).
 //     feet = centre every frame on the feet, so a character does not slide when the pose changes.
+//     portrait = the same, and the drawing touches the bottom of the cell.
 //   node tools/art.mjs terrain <texture-original.png> <out.png> <edge colour> <inner colour>
 //     Makes a 4x4 sheet of 64px tiles joining assets/tilesets/grass.png to another ground.
 //     Tile number = corners that are the other ground: top-left 1, top-right 2, bottom-left 4, bottom-right 8.
@@ -68,7 +69,7 @@ function findExtraColours(pixels, count) {
   return centres;
 }
 
-function makeSheet(input, output, cell, frames, extraCount, fill, onFeet) {
+function makeSheet(input, output, cell, frames, extraCount, fill, align) {
   const { width, height, data } = load(input);
   const solid = new Uint8Array(width * height);
   for (let i = 0; i < solid.length; i++) {
@@ -76,10 +77,10 @@ function makeSheet(input, output, cell, frames, extraCount, fill, onFeet) {
   }
   const part = width / frames;
   const boxes = Array.from({ length: frames }, (_, i) => bounds(solid, width, height, Math.floor(i * part), Math.floor((i + 1) * part)));
-  const foot = footMargin(cell);
+  const foot = align === "portrait" ? 0 : footMargin(cell);
   const centres = boxes.map((b, i) => {
     const sole = Math.round((b.bottom - b.top) * 0.05);
-    const base = onFeet ? bounds(solid.subarray((b.bottom - sole) * width), width, sole, Math.floor(i * part), Math.floor((i + 1) * part)) : b;
+    const base = align ? bounds(solid.subarray((b.bottom - sole) * width), width, sole, Math.floor(i * part), Math.floor((i + 1) * part)) : b;
     return (base.left + base.right + 1) / 2;
   });
   const widest = 2 * Math.max(...boxes.map((b, i) => Math.max(b.right + 1 - centres[i], centres[i] - b.left)));
@@ -172,7 +173,7 @@ function check(cell, files) {
 }
 
 const [command, ...args] = process.argv.slice(2);
-if (command === "sheet") makeSheet(args[0], args[1], Number(args[2]), Number(args[3]), Number(args[4] ?? 0), Number(args[5] ?? 1), args[6] === "feet");
+if (command === "sheet") makeSheet(args[0], args[1], Number(args[2]), Number(args[3]), Number(args[4] ?? 0), Number(args[5] ?? 1), args[6]);
 else if (command === "terrain") makeTerrain(...args);
 else if (command === "check") check(Number(args[0]), args.slice(1));
 else console.log("node tools/art.mjs sheet|terrain|check ... (see the top of this file)");
