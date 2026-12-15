@@ -7,3 +7,4 @@
 - 2026-12-12: Bố chốt quái trong trận 64x64 / mini boss 96x96 / trùm 128x128; HD-2D làm hiệu ứng rẻ trước, FX toàn màn chỉ giữ nếu iPad đủ 60 fps.
 - 2026-12-15: Art Director là ChatGPT. Bố chuyển tin nhắn và tải hình vào assets/incoming/; agent kiểm, đổi tên, xếp chỗ.
 - 2026-12-15: Art do Codex vẽ (agent gọi trực tiếp). Đổi sang cỡ B: ô/nhân vật 64, quái trận 128/192/256, chân dung 192, icon 64, camera x1, bảng màu <=64. Bố duyệt Khang đi bộ.
+- 2026-12-15: Bố duyệt 3 hình mẫu cỡ B (Khang đi bộ, slime nước, ô cỏ). Chốt phong cách; bảng màu ở assets/palette.json.

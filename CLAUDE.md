@@ -14,7 +14,7 @@ Bố (chủ sản phẩm) chỉ có ~30 phút/ngày và không muốn đọc nhi
 ## Cách làm hình (đổi 2026-12-15)
 Hình do Codex (OpenAI) vẽ, agent này gọi trực tiếp; agent KHÔNG tự vẽ pixel art. Thứ tự: hệ thống và truyện trước, hình sau.
 1. Từ truyện, agent rút ra `ART-LIST.md`: mỗi hình một dòng (tên file, kích thước, mô tả). Làm theo lô nhỏ.
-2. Phong cách đã chốt theo hình mẫu (Khang: `assets/characters/hero/overworld/hero.png`). Mọi hình sau dùng hình mẫu làm tham chiếu, không đổi phong cách.
+2. Phong cách đã chốt (Bố duyệt 2026-12-15) theo 3 hình mẫu: `assets/characters/hero/overworld/hero.png`, `assets/monsters/battle/slime-water.png`, `assets/tilesets/grass.png`; bảng màu `assets/palette.json`. Mọi hình sau dùng hình mẫu làm tham chiếu, không đổi phong cách.
 3. Lệnh gọi: `codex exec -m gpt-5.6-terra -c model_reasoning_effort=medium --sandbox workspace-write -C "$PWD" '$imagegen <yêu cầu>' < /dev/null` (chạy nền). Yêu cầu nó chỉ dùng công cụ vẽ có sẵn, lưu vào `assets/incoming/`, giữ ảnh gốc `*-original.png`, không commit.
 4. Agent kiểm kích thước, nền trong suốt, số màu, độ khớp khung; đưa Bố xem hình; Bố nói "được" mới chuyển vào đúng thư mục và ghi `CREDITS.md`.
 5. Dự phòng: Bố vẽ trong khung chat ChatGPT và tải hình vào `assets/incoming/`.
