@@ -53,6 +53,12 @@ export function createAdventure({ config, monsters, words }) {
   }
 
   return {
+    toSave: () => ({ ...hero, memory }),
+    load({ level, xp, hp, memory: known }) {
+      Object.assign(hero, { level, xp });
+      hero.hp = Math.min(fullHp(), Math.max(1, hp));
+      Object.assign(memory, known);
+    },
     hero, memory, fullHp, damage, xpNeeded, monster, battleWords, remember, win, walk,
     rest: () => { hero.hp = fullHp(); },
     isTired: () => hero.hp < fullHp() * healing.tiredBelow,

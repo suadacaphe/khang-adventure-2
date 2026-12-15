@@ -24,8 +24,16 @@ export function createWorld({ map, objectTypes, tileSize, people = [], personBlo
     ...people.map((p) => box(p.x, p.y, personBlock)),
     ...map.walls.map(([left, top, w, h]) => ({ left, top, right: left + w, bottom: top + h })),
   ];
+  const gates = Object.fromEntries(Object.entries(map.gates ?? {}).map(([spot, [left, top, w, h]]) => [spot, { left, top, right: left + w, bottom: top + h }]));
   const bridges = map.bridges.map(([left, top, w, h]) => ({ left, top, right: left + w, bottom: top + h }));
   const inside = (x, y, b) => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+
+  /** A gate is a way that something blocks until the story opens it. */
+  function setGate(spot, closed) {
+    const at = blocks.indexOf(gates[spot]);
+    if (closed && at < 0) blocks.push(gates[spot]);
+    if (!closed && at >= 0) blocks.splice(at, 1);
+  }
 
   function isWater(x, y) {
     const c = Math.min(columns - 1, Math.floor(x / tileSize)), r = Math.min(rows - 1, Math.floor(y / tileSize));
@@ -72,5 +80,5 @@ export function createWorld({ map, objectTypes, tileSize, people = [], personBlo
     return 0;
   }
 
-  return { width, height, columns, rows, tiles, objects, blocks, bridges, isFree, isWater, move };
+  return { width, height, columns, rows, tiles, objects, blocks, gates, bridges, setGate, isFree, isWater, move };
 }

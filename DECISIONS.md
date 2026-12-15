@@ -22,3 +22,5 @@
 - 2026-12-15: Bố phát hiện dân làng không cùng tỉ lệ với Khang; vẽ lại 3 dân làng kiểu chibi (đầu nửa người), Bố duyệt. Căn lại đường chân 4 hướng của Khang.
 - 2026-12-15: Trận đánh: chạm quái trên bản đồ là vào trận (9 quái, thua hay thắng xong được yên 2 giây). Mỗi trận 20 từ, mỗi nguyên tố 5, ưu tiên từ từng trả lời sai rồi đến từ ít gặp. Đáp án hiện 2 giây khi đúng, 4,5 giây khi sai; chạm để đi nhanh hơn. Số nằm trong data/config.json.
 - 2026-12-15: Thua thì về Đèn Nhớ gần nhất đã ghé, đầy máu, giữ XP. Lên cấp thì đầy máu. Nút bấm là HTML đặt khít trên hình game.
+- 2026-12-15: Lối đi đóng khi truyện còn cảnh "touch" cho chỗ đó, mở khi hết cảnh (không có danh sách riêng). Dấu "!" trên đầu người có chuyện mới. Bọt đi theo sau Khang bằng hình slime nước.
+- 2026-12-15: Lưu game (localStorage, version 1, js/save.js): sau mỗi cảnh, mỗi trận, khi tới Đèn Nhớ và khi rời trang. Mở lại thì hỏi "Chơi tiếp" hay "Chơi lại từ đầu". Hang Nấm Sáng chưa có bản đồ nên lối ra chỉ báo hẹn lần sau.

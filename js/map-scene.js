@@ -1,5 +1,5 @@
 // Draws one zone and lets Khang walk in it. The rules of the ground are in world.js.
-import { Roamers } from "./roamers.js";
+import { addMonster, Roamers } from "./roamers.js";
 import { strings } from "./strings.js";
 import { createWorld } from "./world.js";
 
@@ -10,7 +10,7 @@ const DEPTH = { ground: -20, flat: -10, light: 1e5, fog: 1e5 + 1, shade: 1e5 + 2
 export class MapScene extends Phaser.Scene {
   constructor() { super("map"); }
 
-  /** data = { config, objectTypes, zone, map, controls, adventure, hud, debug, onReady, onError, onMeet } */
+  /** data = { config, objectTypes, zone, map, characters, controls, adventure, story, hud, director, saved, debug, onReady, onError } */
   init(data) { this.setup = data; }
 
   preload() {
@@ -34,22 +34,32 @@ export class MapScene extends Phaser.Scene {
   }
 
   create() {
-    const { config, zone, map, objectTypes, onReady } = this.setup;
+    const { config, zone, map, objectTypes, adventure, saved, onReady } = this.setup;
     const { tileSize } = config.world;
     this.walking = config.walking;
     this.speed = config.world.heroSpeed;
-    const people = zone.people.map((id) => ({ id, x: map.spots[id][0], y: map.spots[id][1] }));
-    this.world = createWorld({ map, objectTypes, tileSize, people, personBlock: this.walking.personFeet });
+    this.still = true; // true while he talks or fights: nobody moves
+    this.people = zone.people.map((id) => ({ id, x: map.spots[id][0], y: map.spots[id][1] }));
+    this.world = createWorld({ map, objectTypes, tileSize, people: this.people, personBlock: this.walking.personFeet });
 
     this.drawGround(tileSize);
     this.drawObjects(objectTypes);
-    for (const person of people) this.addPerson(`npc-${person.id}`, person.x, person.y);
-    this.addHero(...map.spots["hero-start"]);
-    const homes = Object.entries(map.monsters).flatMap(([id, places]) => places.map(([x, y]) => ({ ...this.setup.adventure.monster(id), x, y })));
+    for (const person of this.people) {
+      this.addPerson(`npc-${person.id}`, person.x, person.y);
+      person.mark = this.add.text(person.x, person.y - 60, "!", { fontFamily: "Avenir Next, system-ui, sans-serif", fontStyle: "bold", fontSize: 34, color: "#fcdb6f", stroke: "#262426", strokeThickness: 8 }).setOrigin(0.5, 1).setDepth(DEPTH.light);
+    }
+    this.tweens.add({ targets: this.people.map((p) => p.mark), y: "-=8", duration: 450, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+    const free = saved && this.world.isFree(saved.at.x, saved.at.y, this.walking.heroFeet);
+    this.addHero(...(free ? [saved.at.x, saved.at.y] : map.spots["hero-start"]));
+    const homes = Object.entries(map.monsters).flatMap(([id, places]) => places.map(([x, y]) => ({ ...adventure.monster(id), x, y })));
     this.roamers = new Roamers(this, { homes, world: this.world, config });
     this.restPlaces = zone.restSpots.map((spot) => ({ spot, x: map.spots[spot][0], y: map.spots[spot][1] }));
-    this.lastRest = this.restPlaces[0];
+    this.lastRest = this.restPlaces.find((p) => p.spot === saved?.rest) ?? this.restPlaces[0];
     this.drawMood(config.mood);
+    this.addGuards(zone.guards, map.spots);
+    this.followers = new Map(); // character id -> { body, trail }
+    this.inside = null; // the gate or exit he is standing at, so it speaks only once
+    this.followStory();
 
     const camera = this.cameras.main;
     camera.setBounds(0, 0, this.world.width, this.world.height).setRoundPixels(true);
@@ -143,12 +153,10 @@ export class MapScene extends Phaser.Scene {
   update() {
     // Real time, not Phaser's smoothed time, so Khang is not slower on a slow screen. After a pause, do not jump.
     const seconds = Math.min(this.game.loop.rawDelta, 100) / 1000;
-    this.walk(seconds);
     this.driftFog(seconds);
+    this.walk(this.still ? 0 : seconds);
+    if (!this.still) this.lookAround(seconds);
     const { x, y } = this.heroAt;
-    this.restByLantern();
-    const met = this.roamers.update(seconds, this.heroAt);
-    if (met) this.setup.onMeet(met);
     for (const { sprite, reach, tall } of this.hiders) {
       const behind = y < sprite.y && y > sprite.y - tall && Math.abs(x - sprite.x) < reach + 16;
       sprite.alpha += ((behind ? this.setup.config.mood.behindAlpha : 1) - sprite.alpha) * Math.min(1, seconds * 10);
@@ -157,7 +165,7 @@ export class MapScene extends Phaser.Scene {
 
   walk(seconds) {
     const direction = this.setup.controls.direction();
-    if (direction) {
+    if (direction && seconds) {
       this.facing = direction;
       const from = this.heroAt;
       this.heroAt = this.world.move(from, direction, this.speed * seconds, this.walking.heroFeet, this.walking.cornerSlide);
@@ -170,6 +178,74 @@ export class MapScene extends Phaser.Scene {
     const x = Math.round(this.heroAt.x), y = Math.round(this.heroAt.y);
     this.hero.setPosition(x, y).setDepth(y);
     this.heroShadow.setPosition(x, y - 2);
+    for (const { body, trail } of this.followers.values()) this.follow(body, trail);
+  }
+
+  /** Friends step where Khang stepped, a little later. */
+  follow(body, trail) {
+    const last = trail[trail.length - 1], { x, y } = this.heroAt;
+    const step = Math.abs(x - last.x) + Math.abs(y - last.y);
+    if (step > 200) trail.length = 0; // he woke up somewhere else
+    if (step) trail.push({ x, y });
+    let behind = 0, i = trail.length - 1;
+    while (i > 0 && behind < this.walking.followGap) { behind += Math.abs(trail[i].x - trail[i - 1].x) + Math.abs(trail[i].y - trail[i - 1].y); i--; }
+    trail.splice(0, i);
+    const at = trail[0];
+    if (Math.abs(at.x - body.sprite.x) > 0.6) body.sprite.setFlipX(at.x < body.sprite.x);
+    body.place(at.x, at.y - 1);
+  }
+
+  /** What is near him: a lantern, a person, a gate, the way out, a monster. Tells the director. */
+  lookAround(seconds) {
+    const { director, zone, map } = this.setup, { x, y } = this.heroAt;
+    this.restByLantern();
+    const far = (p) => Math.hypot(p.x - x, p.y - y);
+    const nearest = this.people.reduce((a, b) => (a && far(a) <= far(b) ? a : b), null);
+    director.onNear(nearest && far(nearest) < this.walking.talkReach ? nearest.id : null);
+
+    const edge = this.walking.gateReach;
+    const gate = Object.entries(this.world.gates).find(([, b]) => x > b.left - edge && x < b.right + edge && y > b.top - edge && y < b.bottom + edge);
+    const exit = zone.exits.find(({ spot }) => Math.hypot(map.spots[spot][0] - x, map.spots[spot][1] - y) < this.walking.exitReach);
+    const now = gate?.[0] ?? exit?.spot ?? null;
+    if (now !== this.inside) {
+      this.inside = now;
+      if (gate && this.closed.has(gate[0])) { director.onTouch(gate[0]); return; }
+      if (exit) { director.onExit(exit); return; }
+    }
+    const met = this.roamers.update(seconds, this.heroAt);
+    if (met) director.onMeet(met);
+  }
+
+  addGuards(guards, spots) {
+    this.guards = guards.map(({ monster, spot }) => {
+      const body = addMonster(this, this.setup.adventure.monster(monster), ...spots[spot]);
+      body.sprite.setFlipX(true);
+      const [x, y] = spots[spot];
+      const fog = [-60, -10, 45].map((dy) => this.add.image(x, y + dy, "soft-fog").setScale(0.8, 0.6).setDepth(DEPTH.light - 1));
+      return { monster, spot, body, fog };
+    });
+  }
+
+  /** Call when something happened in the story: who stands where, which way is closed, who has news. */
+  followStory() {
+    const { story, zone, characters, adventure } = this.setup;
+    this.closed = new Set();
+    for (const { monster, spot, body, fog } of this.guards) {
+      const scene = story.find({ type: "touch", spot, zone: zone.id });
+      if (scene) this.closed.add(spot);
+      this.world.setGate(spot, Boolean(scene));
+      body.setVisible(scene?.battle === monster);
+      for (const cloud of fog) cloud.setVisible(Boolean(scene) && !scene.battle);
+    }
+    for (const { id, mark } of this.people) {
+      const scene = story.find({ type: "talk", who: id, zone: zone.id });
+      mark.setVisible(Boolean(scene) && !scene.repeat);
+    }
+    for (const id of story.followers()) {
+      if (this.followers.has(id)) continue;
+      const { mapSize } = adventure.monster(id);
+      this.followers.set(id, { body: addMonster(this, { sprite: characters[id].overworld, mapSize }, this.heroAt.x, this.heroAt.y), trail: [{ ...this.heroAt }] });
+    }
   }
 
   /** Standing by a memory lantern: full HP, and the place to wake up after losing. */
@@ -178,7 +254,7 @@ export class MapScene extends Phaser.Scene {
     const reach = config.healing.restRadius * config.world.tileSize;
     const near = this.restPlaces.find((p) => Math.hypot(p.x - this.heroAt.x, p.y - this.heroAt.y) < reach);
     if (!near) return;
-    this.lastRest = near;
+    if (this.lastRest !== near) { this.lastRest = near; this.setup.director.onRest(); }
     if (adventure.hero.hp === adventure.fullHp()) return;
     adventure.rest();
     hud.toast(strings.rested);
@@ -186,10 +262,10 @@ export class MapScene extends Phaser.Scene {
 
   /** Back from a battle. */
   afterBattle(outcome, met) {
-    if (outcome === "win") this.roamers.beaten(met);
-    else {
+    if (outcome === "win") { if (met) this.roamers.beaten(met); } else {
       this.heroAt = { x: this.lastRest.x, y: this.lastRest.y };
       this.facing = "down";
+      this.inside = null;
       this.cameras.main.centerOn(this.heroAt.x, this.heroAt.y);
     }
     this.roamers.calm();

@@ -4,8 +4,8 @@
   "_world_note": "heroSpeed = pixels per second (192 = 3 tiles). Canvas and camera: ART-CONTRACT.md section A.",
   "world": { "tileSize": 64, "heroSpeed": 192 },
 
-  "_walking_note": "heroFeet / personFeet = [width, height] of the box at the feet that bumps into things. cornerSlide = how far (pixels) Khang slips around a corner by himself. walkFps = speed of the walking pictures. cameraFollow = how fast the camera catches up (1 = at once). stickRadius / stickDead = size of the on-screen stick and how far the thumb must move before Khang walks (screen points).",
-  "walking": { "heroFeet": [28, 20], "personFeet": [32, 18], "cornerSlide": 18, "walkFps": 8, "cameraFollow": 0.1, "stickRadius": 56, "stickDead": 12 },
+  "_walking_note": "heroFeet / personFeet = [width, height] of the box at the feet that bumps into things. cornerSlide = how far (pixels) Khang slips around a corner by himself. walkFps = speed of the walking pictures. cameraFollow = how fast the camera catches up (1 = at once). followGap = how far behind a friend walks. talkReach / gateReach / exitReach = how near (pixels) Khang must be to talk, to wake what blocks a gate, to leave the zone. stickRadius / stickDead = size of the on-screen stick and how far the thumb must move before Khang walks (screen points).",
+  "walking": { "heroFeet": [28, 20], "personFeet": [32, 18], "cornerSlide": 18, "walkFps": 8, "cameraFollow": 0.1, "followGap": 46, "talkReach": 84, "gateReach": 26, "exitReach": 60, "stickRadius": 56, "stickDead": 12 },
 
   "_mood_note": "Light and fog drawn over the map. fog = how many clouds, how strong (0-1) and how fast (pixels per second). glow = strength of lanterns and fire. shade = darkness of the screen corners. behindAlpha = how see-through a tree or house becomes when Khang is behind it.",
   "mood": { "fog": { "count": 10, "alpha": 0.2, "speed": 10 }, "glow": 0.55, "shade": 0.4, "behindAlpha": 0.55 },

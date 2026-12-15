@@ -72,3 +72,24 @@ button.faded { opacity: 0.45; }
 #debug { position: fixed; left: 8px; bottom: 8px; padding: 4px 8px; background: #000a; color: #fff; font: 14px monospace; pointer-events: none; white-space: pre; }
 #rotate { position: fixed; inset: 0; display: none; place-items: center; background: #181615; text-align: center; }
 @media (orientation: portrait) and (pointer: coarse) { #rotate { display: grid; } }
+
+#goal { position: absolute; top: 20px; right: 20px; max-width: 320px; font-size: 18px; line-height: 1.25; padding: 0 6px; }
+#talk { position: absolute; right: 24px; bottom: 24px; min-height: 76px; padding: 0 18px; font-size: 25px; pointer-events: auto; }
+#toast img { width: 64px; height: 64px; margin: -8px 10px -8px -4px; vertical-align: middle; image-rendering: pixelated; }
+
+#dialogue { position: absolute; inset: 0; pointer-events: auto; }
+#dialogue img { position: absolute; bottom: 206px; width: 192px; height: 192px; image-rendering: pixelated; }
+#dialogue.left img { left: 44px; }
+#dialogue.right img { right: 44px; }
+.speech { position: absolute; left: 20px; right: 20px; bottom: 18px; height: 190px; padding: 4px 20px; }
+.speech .who { font-size: 22px; color: #ba3a18; height: 32px; }
+.speech p { margin: 4px 0 0; font-size: 28px; line-height: 1.3; }
+.right .who { text-align: right; }
+.teller .speech p { color: #633e23; margin-top: -10px; }
+.unread { opacity: 0; }
+.more { position: absolute; right: 8px; bottom: 2px; border: 11px solid transparent; border-top: 14px solid #ba3a18; border-bottom: 0; animation: more 0.7s infinite alternate steps(2); }
+@keyframes more { to { transform: translateY(6px); } }
+
+#welcome { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 440px; text-align: center; padding: 14px 24px 20px; }
+#welcome div { font-size: 32px; margin-bottom: 14px; }
+#welcome button { width: 100%; min-height: 76px; justify-content: center; margin-top: 8px; font-size: 25px; }

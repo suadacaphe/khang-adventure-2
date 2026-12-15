@@ -1,20 +1,27 @@
 // The monsters that stroll around on the map. Touching one starts a battle.
 const DIRECTIONS = ["left", "right", "up", "down"];
 
+/** A monster (or Bọt) standing on the map, hopping on the spot, with its shadow. */
+export function addMonster(scene, { sprite: name, mapSize: cell }, x, y) {
+  const key = `map-${name}`;
+  if (!scene.anims.exists(key)) {
+    scene.anims.create({ key, frameRate: 2.5, repeat: -1, frames: scene.anims.generateFrameNumbers(key, { start: 0, end: 1 }) });
+  }
+  const shadow = scene.addShadow(x, y, cell * 0.6);
+  const sprite = scene.add.sprite(x, y, key).setOrigin(0.5, (cell - 5) / cell).setDepth(y).play({ key, startFrame: Math.round(Math.random()) });
+  return {
+    shadow, sprite,
+    place(px, py) { sprite.setPosition(Math.round(px), Math.round(py)).setDepth(Math.round(py)); shadow.setPosition(Math.round(px), Math.round(py) - 2); },
+    setVisible(on) { sprite.setVisible(on); shadow.setVisible(on); },
+  };
+}
+
 export class Roamers {
   /** homes = [{ id, sprite, x, y }] */
   constructor(scene, { homes, world, config }) {
     this.scene = scene; this.world = world; this.config = config;
     this.safe = 0;
-    this.all = homes.map((home) => {
-      const key = `map-${home.sprite}`, cell = home.mapSize;
-      if (!scene.anims.exists(key)) {
-        scene.anims.create({ key, frameRate: 2.5, repeat: -1, frames: scene.anims.generateFrameNumbers(key, { start: 0, end: 1 }) });
-      }
-      const shadow = scene.addShadow(home.x, home.y, cell * 0.6);
-      const sprite = scene.add.sprite(home.x, home.y, key).setOrigin(0.5, (cell - 5) / cell).play({ key, startFrame: Math.round(Math.random()) });
-      return { home, shadow, sprite, at: { x: home.x, y: home.y }, direction: null, until: 0, goneFor: null };
-    });
+    this.all = homes.map((home) => ({ home, body: addMonster(scene, home, home.x, home.y), at: { x: home.x, y: home.y }, direction: null, until: 0, goneFor: null }));
   }
 
   /** Returns the monster Khang has bumped into, or null. */
@@ -43,11 +50,9 @@ export class Roamers {
       const stuck = next.x === monster.at.x && next.y === monster.at.y;
       if (stuck || Math.hypot(next.x - monster.home.x, next.y - monster.home.y) > radius) monster.until = 0;
       else monster.at = next;
-      if (monster.direction === "left" || monster.direction === "right") monster.sprite.setFlipX(monster.direction === "left");
+      if (monster.direction === "left" || monster.direction === "right") monster.body.sprite.setFlipX(monster.direction === "left");
     }
-    const x = Math.round(monster.at.x), y = Math.round(monster.at.y);
-    monster.sprite.setPosition(x, y).setDepth(y);
-    monster.shadow.setPosition(x, y - 2);
+    monster.body.place(monster.at.x, monster.at.y);
   }
 
   waitToReturn(monster, seconds, hero) {
@@ -60,7 +65,7 @@ export class Roamers {
   show(monster, visible) {
     monster.goneFor = visible ? null : 0;
     monster.at = { x: monster.home.x, y: monster.home.y };
-    monster.sprite.setVisible(visible); monster.shadow.setVisible(visible);
+    monster.body.setVisible(visible);
   }
 
   beaten(monster) { this.show(monster, false); }

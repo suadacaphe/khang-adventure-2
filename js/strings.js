@@ -4,6 +4,15 @@ export const strings = {
   loadFailed: "Không mở được game. Bố kiểm tra lại giúp nhé!",
   rotate: "Xoay ngang iPad để chơi nhé!",
 
+  title: "Khang phiêu lưu ký 2",
+  continueGame: (level) => `Chơi tiếp (cấp ${level})`,
+  newGame: "Chơi lại từ đầu",
+  newGameSure: "Chắc chưa? Bấm lần nữa!",
+
+  talkTo: (name) => `Nói chuyện: ${name}`,
+  gotItem: (name) => `Nhặt được ${name}!`,
+  zoneNotReady: (name) => `Sương còn che kín ${name}. Khang đã làm rất tốt, hẹn lần sau mình vào nhé!`,
+
   level: (level) => `Cấp ${level}`,
   tired: "Khang mệt rồi! Đến bên Đèn Nhớ nghỉ một lát nhé.",
   rested: "Ánh đèn ấm áp. Khang khỏe lại rồi!",
