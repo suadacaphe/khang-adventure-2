@@ -216,3 +216,18 @@ Cốt truyện, nhân vật, quái, vật phẩm: **TBD – chưa viết** (ngà
 2. **Kích thước quái trong trận: ĐÃ CHỐT** (64×64 / 96×96 / 128×128).
 3. **Hiệu ứng HD-2D: ĐÃ CHỐT** làm rẻ trước; FX toàn màn chỉ giữ nếu iPad đủ 60 fps.
 4. **Phông chữ có dấu tiếng Việt:** Coder đưa 2 lựa chọn ở ngày 4.
+
+## R. Lời nhắn gửi AI Art (gửi kèm file này)
+```text
+Cảm ơn bản yêu cầu. Trạng thái dự án: chưa có code game, chưa có Phaser. Đây là dự án nhỏ: một bé 10 tuổi chơi để học từ vựng tiếng Anh, Hồi 1 chỉ khoảng vài chục hình.
+
+Project Owner đã chốt:
+1. Phong cách HD-2D-inspired pixel art.
+2. Paper doll chỉ trong trận; trên bản đồ Khang là một sprite sheet cố định.
+3. Quái trong trận: thường 64x64, mini boss 96x96, trùm 128x128.
+4. Hiệu ứng HD-2D làm rẻ trước; hiệu ứng toàn màn chỉ giữ nếu iPad đủ 60 fps.
+
+Mọi chi tiết nằm trong ART-CONTRACT.md đính kèm. File này thay cho 9 tài liệu bạn đề nghị. Mục nào ghi PROPOSED hoặc TBD, xin góp ý bằng văn bản ngắn. Hồi 1 không cần Class/Job, Faction, Skill Database. Cốt truyện và danh sách hình (ART-LIST.md) sẽ gửi theo lô nhỏ sau.
+
+Việc đầu tiên: 3 hình mẫu (Khang trên bản đồ, một quái, một ô cỏ) cùng palette.json tối đa 32 màu, để Project Owner duyệt phong cách một lần.
+```
