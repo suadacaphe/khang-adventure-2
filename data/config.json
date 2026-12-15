@@ -1,55 +1,42 @@
 {
-  "_note": "Data shared by the whole real game. Save the file, then reload the page.",
+  "_note": "Numbers and rules of the game (no story, no pictures). Act 1 rules fixed 2026-12-15. Save the file, then reload the page.",
 
-  "_acts_note": "Each act is one folder of data files. firstAct = where a new game starts.",
-  "firstAct": "hoi-1",
-  "acts": {
-    "hoi-1": "data/hoi-1/hoi.json"
+  "_world_note": "heroSpeed = pixels per second (192 = 3 tiles). Canvas and camera: ART-CONTRACT.md section A.",
+  "world": { "tileSize": 64, "heroSpeed": 192 },
+
+  "_heroStats_note": "Khang at level 1.",
+  "heroStats": { "hp": 100, "damage": 20 },
+
+  "_levels_note": "Level 2 needs firstLevelXp. Each level after that needs extraXpPerLevel more than the one before. Every level adds hp and damage. With 100 XP per monster: level 2 after 2 wins, level 3 after 5, level 4 after 9.",
+  "levels": { "firstLevelXp": 200, "extraXpPerLevel": 100, "hp": 10, "damage": 2 },
+
+  "_monsterTiers_note": "Starting numbers by kind of monster. A monster in the act's data only needs a name, an element and a tier; it may override any number. wordArmor true = starts behind word armor. respawns true = comes back after being beaten.",
+  "monsterTiers": {
+    "normal":   { "hp": 130, "attack": 9,  "xp": 100, "wordArmor": false, "respawns": true },
+    "miniBoss": { "hp": 150, "attack": 11, "xp": 200, "wordArmor": true,  "respawns": false },
+    "boss":     { "hp": 200, "attack": 12, "xp": 300, "wordArmor": true,  "respawns": false }
   },
 
-  "_world_note": "heroSpeed = walking speed. tilesOnShortSide = how many map tiles fit on the short side of the screen (bigger = see more, smaller pictures).",
-  "world": { "heroSpeed": 80, "tilesOnShortSide": 14 },
+  "_wordArmor_note": "Shown as Giáp Chữ. layers = how many, one word each (the words the boy gets wrong most). A right answer breaks one layer; a missed word is asked again. While any layer is left, hits do only damageShare of their damage. wordPool = how many of his hardest words the whole fight uses.",
+  "wordArmor": { "layers": 3, "damageShare": 0.5, "wordPool": 8 },
 
-  "hero": "khang",
+  "_respawn_note": "A beaten normal monster comes back after this many seconds, once the hero is this many tiles away.",
+  "respawn": { "seconds": 90, "heroTilesAway": 6 },
 
-  "_battle_note": "Numbers for every battle. Copied from the MVP's config.json (numbers balanced in Round 3). hero hp/damage = at level 1.",
-  "heroStats": { "hp": 100, "damage": 20 },
-  "_levels_note": "Numbers from GAMEPLAY-SYSTEMS.md 12.3. Level 2 needs firstLevelXp. Each level after that needs extraXpPerLevel more than the one before. Every level adds hp and damage.",
-  "levels": { "firstLevelXp": 300, "extraXpPerLevel": 250, "hp": 10, "damage": 2 },
+  "_healing_note": "HP is kept between battles. afterWin = share of full HP back after each win. tilesPerHp = 1 HP back every this many tiles walked. tiredBelow = under this share of full HP Khang gets one warning. restRadius = how close (tiles) to a rest point to rest (full HP, free). Losing = back to the last rest point with full HP, XP kept. A level up also fills HP.",
+  "healing": { "afterWin": 0.25, "tilesPerHp": 5, "tiredBelow": 0.3, "restRadius": 1.2 },
+
   "_readSeconds_note": "How long the answer stays on screen before the next turn.",
   "readSeconds": 2,
-  "_respawn_note": "A beaten small monster comes back after this many seconds, once the hero is this many tiles away. Monsters with respawns false never come back.",
-  "respawnSeconds": 90,
-  "respawnTiles": 6,
-  "_healing_note": "Getting HP back (GAMEPLAY-SYSTEMS.md 12.4). HP is kept between battles. healAfterWin = share of full HP back after each win (0.25 = 25%). regenSteps = 1 HP back every this many tiles walked. tiredBelow = under this share of full HP Khang is tired: one warning, and fewer random battles. restRadius = how close (tiles) to a rest point to rest. Texts: {hp} = HP gained.",
-  "healing": {
-    "healAfterWin": 0.25,
-    "regenSteps": 5,
-    "tiredBelow": 0.3,
-    "restRadius": 1.2,
-    "winText": "Khang lấy lại sức: +{hp} máu",
-    "tiredText": "Khang mệt rồi, tìm chỗ nghỉ nhé!",
-    "restText": "Khang nghỉ một chút. Máu đã đầy!",
-    "wakeText": "Khang về chỗ nghỉ. Máu đã đầy!"
-  },
-  "_bossSeals_note": "Khóa Chữ of a boss (used from Step 3).",
-  "bossSeals": { "count": 3, "damage": 0.5 },
-  "bossWords": 8,
 
-  "_words_note": "Words come from data/words.json. acts = which of its groups are used (for now only the 100 words prepared by the teacher; vocabulary is not tied to the story's acts).",
+  "_words_note": "acts = which groups of the word file are used (1 = the 100 words prepared by the teacher; words are not tied to the story).",
   "words": { "file": "data/words.json", "acts": [1] },
 
-  "_scenery_note": "Picture numbers in assets/town.png for the forest behind a battle.",
-  "scenery": {
-    "forest": { "grass": [0, 0, 1, 0, 0, 2, 0, 1], "trees": 19, "treeEdge": 31 },
-    "golden": { "grass": [0, 0, 1, 0, 0, 2, 0, 1], "trees": 22, "treeEdge": 34 }
-  },
-
   "elements": {
-    "water": { "name": "Nước", "frame": 46, "color": "#4db4f0" },
-    "fire":  { "name": "Lửa",  "frame": 45, "color": "#ff9a4a" },
-    "wind":  { "name": "Gió",  "frame": 48, "color": "#a5e8e4" },
-    "earth": { "name": "Đất",  "frame": 47, "color": "#d2a679" }
+    "water": { "name": "Nước", "color": "#4db4f0" },
+    "fire":  { "name": "Lửa",  "color": "#ff9a4a" },
+    "wind":  { "name": "Gió",  "color": "#a5e8e4" },
+    "earth": { "name": "Đất",  "color": "#d2a679" }
   },
 
   "_matchups_note": "Row = the hero's spell, column = the monster's element. 2 = super effective, 1 = normal, 0.5 = resisted. Water beats fire, fire beats wind, wind beats earth, earth beats water.",
@@ -60,15 +47,10 @@
     "earth": { "water": 2,   "fire": 1,   "wind": 0.5, "earth": 1   }
   },
 
-  "_people_note": "Everyone who walks or talks. frame = picture number in the sheet (characters.png: row x 12 + column; creatures.png: row x 10 + column). image (optional) = your own PNG in assets/custom/, used instead of frame. Vèo's picture is temporary (a small fairy) until the boy draws one.",
-  "people": {
-    "khang": { "name": "Khang", "sheet": "characters", "frame": 98, "image": "khang.png" },
-    "ong-goc-cay": { "name": "Ông Gốc Cây", "sheet": "characters", "frame": 84, "image": "ong-goc-cay.png" },
-    "chan-minh": { "name": "Chân Minh", "sheet": "characters", "frame": 87, "image": "chan-minh.png" },
-    "nguoi-la": { "name": "Người lạ", "sheet": "characters", "frame": 87, "image": "chan-minh.png" },
-    "veo": { "name": "Vèo", "sheet": "creatures", "frame": 119, "image": "voeo.png" },
-    "ba-tu": { "name": "Bà Tư", "sheet": "characters", "frame": 84, "image": "ba-tu.png" },
-    "man": { "name": "Mận", "sheet": "creatures", "frame": 169, "image": "man.png" },
-    "chu-gui": { "name": "Chú Gùi", "sheet": "characters", "frame": 87, "image": "chu-gui.png" }
+  "_weapons_note": "The only weapon types of Act 1 (a list for the story and the pictures). They have no numbers and no effect yet: weapons wait for the father's go (BACKLOG.md, ideas).",
+  "weapons": {
+    "sword": { "name": "Kiếm" },
+    "bow":   { "name": "Cung" },
+    "staff": { "name": "Trượng" }
   }
 }

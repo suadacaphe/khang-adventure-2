@@ -8,3 +8,5 @@
 - 2026-12-15: Art Director là ChatGPT. Bố chuyển tin nhắn và tải hình vào assets/incoming/; agent kiểm, đổi tên, xếp chỗ.
 - 2026-12-15: Art do Codex vẽ (agent gọi trực tiếp). Đổi sang cỡ B: ô/nhân vật 64, quái trận 128/192/256, chân dung 192, icon 64, camera x1, bảng màu <=64. Bố duyệt Khang đi bộ.
 - 2026-12-15: Bố duyệt 3 hình mẫu cỡ B (Khang đi bộ, slime nước, ô cỏ). Chốt phong cách; bảng màu ở assets/palette.json.
+- 2026-12-15: Chốt luật Hồi 1 trong data/config.json: 4 nguyên tố, 3 bậc quái (normal/miniBoss/boss), Giáp Chữ 3 lớp (còn giáp thì đòn còn nửa), 200 XP lên cấp 2; 3 loại vũ khí kiếm/cung/trượng chỉ liệt kê, chưa có tác dụng.
+- 2026-12-15: Truyện Hồi 1 "Ngọn Núi Quên Tên" (story/act-1.json, Bố duyệt; dự kiến chơi 45–60 phút): Sương Quên lấy mất tên, tiếng Anh là "Tiếng Cổ"; 3 vùng, 5 quái thường, 2 mini boss, 1 trùm; bạn đồng hành Bọt dùng hình slime nước. Khang cầm trượng trong Hồi 1. Tuần 1 chỉ làm vùng đầu (Rừng Suối Reo).

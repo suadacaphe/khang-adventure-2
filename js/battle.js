@@ -13,11 +13,11 @@ export function shuffle(list) {
 
 /**
  * words = the ones that get asked; allWords = where wrong answers come from.
- * seals = { count, damage }: the first words guard the monster until each is answered right.
+ * wordArmor = { layers, damageShare }: the first words guard the monster until each is answered right.
  * hero.hp = full HP; hero.currentHp = HP at the start (HP is kept between battles), full if missing.
  */
-export function createBattle({ words, allWords = words, hero, monster, matchups, seals = { count: 0, damage: 1 } }) {
-  const state = { heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, question: null, missed: [], caught: [], seals: words.slice(0, seals.count) };
+export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 } }) {
+  const state = { heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, question: null, missed: [], caught: [], armorWords: words.slice(0, wordArmor.layers) };
   const power = (element) => matchups[element][monster.element];
   const elements = [...new Set(words.map((w) => w.element))];
   const pairs = elements.flatMap((a, i) => elements.slice(i + 1).map((b) => [a, b]));
@@ -43,7 +43,7 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
   }
 
   function castSpell(element) {
-    const word = state.seals[0] || pickWord(element); // a missed seal word is asked again
+    const word = state.armorWords[0] || pickWord(element); // a missed armor word is asked again
     const distractors = shuffle(allWords.filter((w) => w !== word)).slice(0, 3);
     state.question = {
       word,
@@ -59,14 +59,14 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     const { word, element } = state.question;
     const correct = wordId === word.id;
     const multiplier = power(element);
-    const sealed = state.seals.length > 0;
-    const damage = correct ? Math.round(hero.damage * multiplier * (sealed ? seals.damage : 1)) : 0;
-    const sealBroken = sealed && correct;
-    if (sealBroken) state.seals.shift();
+    const armored = state.armorWords.length > 0;
+    const damage = correct ? Math.round(hero.damage * multiplier * (armored ? wordArmor.damageShare : 1)) : 0;
+    const armorBroken = armored && correct;
+    if (armorBroken) state.armorWords.shift();
     state.monsterHp = Math.max(0, state.monsterHp - damage);
     const list = correct ? state.caught : state.missed;
     if (!list.includes(word)) list.push(word);
-    return { correct, damage, multiplier, sealBroken, word, outcome: state.monsterHp === 0 ? "win" : null };
+    return { correct, damage, multiplier, armorBroken, word, outcome: state.monsterHp === 0 ? "win" : null };
   }
 
   function monsterAttack() {
