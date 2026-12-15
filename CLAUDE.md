@@ -19,6 +19,14 @@ Hình do một AI khác (do Bố làm việc với nó) vẽ, KHÔNG phải agen
 4. Trong lúc chờ hình, agent làm bản đồ và trận đánh bằng hình tạm (ô màu, hình vuông ghi tên). Code đọc hình qua tên file ghi trong dữ liệu, nên thay hình thật không phải sửa code. Thiếu file thì hiện hình tạm, không lỗi.
 5. Agent KHÔNG vẽ pixel art. Không dùng nhân vật/tên/hình của franchise có sẵn (Pokémon, Dragon Quest...). Ghi nguồn và công cụ tạo hình vào `CREDITS.md`.
 
+## Chuyển hình giữa Bố và AI Art (Art Director là ChatGPT)
+Bố chỉ làm người đưa thư: không phải đổi tên, sắp xếp hay đọc phần kỹ thuật.
+1. Mỗi lô hình, agent viết sẵn MỘT tin nhắn ngắn trong `ART-LIST.md` (đủ tên file, kích thước, mô tả) để Bố chép và dán.
+2. Bố tải hết hình ChatGPT vẽ vào `assets/incoming/`, giữ nguyên tên tải về.
+3. Agent kiểm kích thước, nền trong suốt, bảng màu; đổi tên và chuyển vào đúng thư mục theo `ART-CONTRACT.md`. Không chắc hình nào là hình nào thì hỏi Bố một câu ngắn kèm ảnh.
+4. Hình lỗi: agent viết sẵn tin nhắn yêu cầu sửa để Bố dán lại; không tự vẽ sửa.
+5. `assets/incoming/` là hộp thư tạm: game không đọc hình từ đó, không commit.
+
 ## Thông số hình (đã chốt; đưa nguyên cho AI vẽ hình)
 **Phong cách: HD-2D-inspired pixel art (Bố chọn 2026-12-12).** Chi tiết đầy đủ (camera, ánh sáng, paper doll, bản đồ, UI, đặt tên) nằm trong `ART-CONTRACT.md`; khi hai nơi khác nhau thì `ART-CONTRACT.md` đúng.
 - Định dạng PNG, nền trong suốt, không viền mờ, không khử răng cưa. Một bảng màu chung (tối đa 32 màu), cùng nét vẽ, cùng hướng ánh sáng.
