@@ -28,7 +28,7 @@
 | assets/icons/items/stone-e.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
 | assets/ui/panel.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
 | assets/ui/button.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-15 |
-| assets/audio/words/ (114 từ) | Giọng đọc có sẵn của macOS (Samantha), chỉnh bằng tools/voice.mjs; chỉ dùng trong nhà | 2026-12-16 |
+| assets/audio/words/ (114 từ) | Giọng đọc của macOS (Ava Premium), chỉnh bằng tools/voice.mjs; chỉ dùng trong nhà | 2026-12-16 |
 | assets/monsters/battle/ và monsters/overworld/ (bat-wind, mushroom-earth, spider-fire) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
 | assets/characters/npc/mole.png, portraits/mole-neutral.png, portraits/mole-happy.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
 | assets/icons/items/ (stone-c, stone-h, mole-glasses) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |

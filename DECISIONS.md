@@ -32,3 +32,5 @@
 - 2026-12-17: Bố chọn giọng A và muốn hô mạnh hơn: âm nhấn vọt cao và to hơn (số chỉnh ở đầu tools/voice.mjs).
 - 2026-12-17: Khang thích khám phá và cày cấp, nên Hang Nấm Sáng rộng gần gấp đôi rừng: 10 khu nối vòng, 23 quái, 3 Đèn Nhớ; Dơi và Nấm cho 140 XP.
 - 2026-12-17: Bố duyệt lô 7 và 8, mở cửa Hang Nấm Sáng. Bảng màu chung đủ 64 màu (tối đa); nền trận trong hang dùng bảng màu riêng.
+- 2026-12-17: Giọng hô mạnh bị chói nên bỏ; giọng mới êm, chậm, vào tiếng nhẹ. Codex không tạo được giọng nói (đã hỏi), nên vẫn dùng giọng máy Mac.
+- 2026-12-17: Giọng hô: Ava (Premium) chỉnh thành giọng trẻ em, đọc kiểu thần chú (kéo dài và nâng giọng ở âm nhấn), tông hạ chút cho đỡ méo. Chỗ nhấn theo trọng âm từng từ, ghi trong tools/voice.mjs.

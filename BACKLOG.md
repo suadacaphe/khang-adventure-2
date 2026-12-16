@@ -11,7 +11,7 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 - [ ] **Ngày 6. Nhân vật nói chuyện, trùm với Giáp Chữ, lưu game.** (2026-12-15: làm xong, chơi được hết vùng Rừng Suối Reo trên máy; chờ thử trên iPad) Ghép hình thật những lô đã có.
 - [ ] **Ngày 7.** (2026-12-15: đã chơi thử hết vùng bằng bộ máy WebKit của Safari ở 4 cỡ iPad, không lỗi; chờ Khang chơi trên iPad thật) Kiểm tra cuối trên iPad cùng Khang, chỉnh theo lời Khang.
 - [ ] **Khang xin (2026-12-16): bạn đi theo cùng đánh quái.** Khang trả lời đúng thì bạn đồng hành (Hồi 1: Bọt) đánh thêm một đòn nhỏ theo nguyên tố của mình. Chờ Khang thử.
-- [ ] **Âm thanh (Bố xin 2026-12-16).** Nhạc nền, tiếng phép, nút tắt tiếng ♪; trả lời đúng thì giọng trẻ con hô từ tiếng Anh. Làm xong trên máy; Bố chọn giọng A, hô mạnh hơn (đã chỉnh 2026-12-17); chờ nghe thử trên iPad.
+- [ ] **Âm thanh (Bố xin 2026-12-16).** Nhạc nền, tiếng phép, nút tắt tiếng ♪; trả lời đúng thì giọng trẻ con hô từ tiếng Anh. Làm xong trên máy; Bố nghe trên iPad: giọng hô mạnh bị chói, giật mình; đổi sang giọng Ava chỉnh thành trẻ em đọc thần chú, nhấn nhiều, hạ tông chút theo lời Bố (2026-12-17); chờ Khang nghe trên iPad.
 - [ ] **Vùng Hang Nấm Sáng (Bố xin 2026-12-16).** Bản đồ, quái, Bác Chũi, Nhện và chuyển vùng đã chạy trên bản thử. Bố muốn rộng hơn rừng để Khang khám phá, cày cấp: đã làm rộng gần gấp đôi (2026-12-17). Bố duyệt hình và mở cửa hang 2026-12-17; chờ Khang chơi trên iPad.
 
 ## Ý tưởng chờ xếp lịch (Bố quyết thứ tự)
