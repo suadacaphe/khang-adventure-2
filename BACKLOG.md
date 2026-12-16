@@ -10,6 +10,7 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 - [ ] **Ngày 5. Trận đánh.** (2026-12-15: làm xong và chạy đúng trên máy; chờ Bố và Khang thử trên iPad) Nối `battle.js`, màn trận nhìn ngang, hiệu ứng nguyên tố, XP và lên cấp.
 - [ ] **Ngày 6. Nhân vật nói chuyện, trùm với Giáp Chữ, lưu game.** (2026-12-15: làm xong, chơi được hết vùng Rừng Suối Reo trên máy; chờ thử trên iPad) Ghép hình thật những lô đã có.
 - [ ] **Ngày 7.** (2026-12-15: đã chơi thử hết vùng bằng bộ máy WebKit của Safari ở 4 cỡ iPad, không lỗi; chờ Khang chơi trên iPad thật) Kiểm tra cuối trên iPad cùng Khang, chỉnh theo lời Khang.
+- [ ] **Khang xin (2026-12-16): bạn đi theo cùng đánh quái.** Khang trả lời đúng thì bạn đồng hành (Hồi 1: Bọt) đánh thêm một đòn nhỏ theo nguyên tố của mình. Chờ Khang thử.
 
 ## Ý tưởng chờ xếp lịch (Bố quyết thứ tự)
 Vàng, nâng cấp phép, vũ khí và rương, kỹ năng quái, Hồi 2, các vùng thêm, Khang tự vẽ nhân vật.

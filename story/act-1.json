@@ -9,10 +9,10 @@
   "startZone": "brook-forest",
   "heroWeapon": "staff",
 
-  "_characters_note": "portraits = the moods that have a picture (file <id>-<mood>.png). follows = walks behind Khang once this flag is set. unknownName = shown instead of name until the flag nameFlag is set. No portraits = the box shows only the name.",
+  "_characters_note": "portraits = the moods that have a picture (file <id>-<mood>.png). follows = walks behind Khang and fights beside him once this flag is set (needs element and attackLine; overworld = picture name on the map and in battle). unknownName = shown instead of name until the flag nameFlag is set. No portraits = the box shows only the name.",
   "characters": {
     "hero": { "name": "Khang", "portraits": ["neutral", "happy", "worried", "determined"] },
-    "bubble": { "name": "Bọt", "overworld": "slime-water", "portraits": ["neutral", "happy", "worried"], "follows": "bubble-joined" },
+    "bubble": { "name": "Bọt", "overworld": "slime-water", "portraits": ["neutral", "happy", "worried"], "follows": "bubble-joined", "element": "water", "attackLine": "Bọt phồng má… Ợ! Một quả bóng nước bay ra!" },
     "elder": { "name": "Bà Lá", "portraits": ["neutral", "happy", "worried"] },
     "smith": { "name": "Chú Đe", "portraits": ["neutral", "worried"] },
     "girl": { "name": "Bé Na", "unknownName": "Cô bé ???", "nameFlag": "girl-name-found", "portraits": ["happy", "worried"] },

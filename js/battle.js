@@ -1,5 +1,6 @@
 // Battle rules only: no screen, no storage.
 // One round = the hero's turn:    offerSpells() -> castSpell(element) -> answer(wordId)
+//         then, if he was right, his friends: friendAttack(friend)
 //         then the monster's turn: monsterAttack(), unless the hero just won.
 
 export function shuffle(list) {
@@ -14,9 +15,10 @@ export function shuffle(list) {
 /**
  * words = the ones that get asked; allWords = where wrong answers come from.
  * wordArmor = { layers, damageShare }: the first words guard the monster until each is answered right.
+ * friendShare = a friend's damage as a share of the hero's.
  * hero.hp = full HP; hero.currentHp = HP at the start (HP is kept between battles), full if missing.
  */
-export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 } }) {
+export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0 }) {
   const state = { heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, question: null, missed: [], caught: [], armorWords: words.slice(0, wordArmor.layers) };
   const power = (element) => matchups[element][monster.element];
   const elements = [...new Set(words.map((w) => w.element))];
@@ -69,10 +71,19 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     return { correct, damage, multiplier, armorBroken, word, outcome: state.monsterHp === 0 ? "win" : null };
   }
 
+  /** A friend ({ element }) helps after a right answer. It never breaks armor: only words do. */
+  function friendAttack({ element }) {
+    const multiplier = power(element);
+    const armored = state.armorWords.length > 0;
+    const damage = Math.max(1, Math.round(hero.damage * friendShare * multiplier * (armored ? wordArmor.damageShare : 1)));
+    state.monsterHp = Math.max(0, state.monsterHp - damage);
+    return { damage, multiplier, outcome: state.monsterHp === 0 ? "win" : null };
+  }
+
   function monsterAttack() {
     state.heroHp = Math.max(0, state.heroHp - monster.attack);
     return { damage: monster.attack, outcome: state.heroHp === 0 ? "lose" : null };
   }
 
-  return { state, offerSpells, castSpell, answer, monsterAttack };
+  return { state, offerSpells, castSpell, answer, friendAttack, monsterAttack };
 }

@@ -47,8 +47,9 @@ export function createDirector({ game, config, zone, data, words, story, adventu
     await flash(false);
     hud.show(false); zoneName.hidden = true;
     map.scene.setVisible(false); // stays paused behind the battle
+    const friends = story.followers().map((id) => { const { overworld, element, attackLine } = data.characters[id]; return { id, sprite: overworld, element, attackLine }; });
     const outcome = await new Promise((onEnd) => {
-      game.scene.start("battle", { monster, adventure, config, panel, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
+      game.scene.start("battle", { monster, friends, adventure, config, panel, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
       flash(true);
     });
     await flash(false);

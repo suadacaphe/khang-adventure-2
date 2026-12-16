@@ -26,6 +26,9 @@
   "_wordArmor_note": "Shown as Giáp Chữ. layers = how many, one word each (the words the boy gets wrong most). A right answer breaks one layer; a missed word is asked again. While any layer is left, hits do only damageShare of their damage. wordPool = how many of his hardest words the whole fight uses.",
   "wordArmor": { "layers": 3, "damageShare": 0.5, "wordPool": 8 },
 
+  "_friends_note": "Friends who walk with Khang attack too, after each right answer. damageShare = their damage as a share of Khang's (their own element counts; they do not break word armor).",
+  "friends": { "damageShare": 0.4 },
+
   "_respawn_note": "A beaten normal monster comes back after this many seconds, once the hero is this many tiles away.",
   "respawn": { "seconds": 90, "heroTilesAway": 6 },
 
