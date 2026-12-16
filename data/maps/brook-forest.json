@@ -1,5 +1,6 @@
 {
   "_note": "Map of the zone brook-forest. ground = one letter per tile CORNER (49 x 27 for 48 x 26 tiles): . grass, # path, ~ water. Path and water must be at least two corners apart. Everything else is in pixels (64 = one tile): objects = [x, y of the ground line], walls and bridges = [left, top, width, height] (walls are invisible, bridges let Khang cross water), monsters = homes of the normal monsters, gates = the box that is closed while the story has a scene for that spot, spots = the places named in story/act-1.json, plus where each person stands.",
+  "look": { "grounds": { "#": "forest-path", "~": "forest-water" }, "background": "battle-forest", "music": "forest" },
   "ground": [
     "..........................................~~.....",
     "..........................................~~.....",

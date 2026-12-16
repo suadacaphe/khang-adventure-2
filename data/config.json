@@ -7,8 +7,8 @@
   "_walking_note": "heroFeet / personFeet = [width, height] of the box at the feet that bumps into things. cornerSlide = how far (pixels) Khang slips around a corner by himself. walkFps = speed of the walking pictures. cameraFollow = how fast the camera catches up (1 = at once). followGap = how far behind a friend walks. talkReach / gateReach / exitReach = how near (pixels) Khang must be to talk, to wake what blocks a gate, to leave the zone. stickRadius / stickDead = size of the on-screen stick and how far the thumb must move before Khang walks (screen points).",
   "walking": { "heroFeet": [28, 20], "personFeet": [32, 18], "cornerSlide": 18, "walkFps": 8, "cameraFollow": 0.1, "followGap": 46, "talkReach": 84, "gateReach": 26, "exitReach": 60, "stickRadius": 56, "stickDead": 12 },
 
-  "_mood_note": "Light and fog drawn over the map. fog = how many clouds, how strong (0-1) and how fast (pixels per second). glow = strength of lanterns and fire. shade = darkness of the screen corners. behindAlpha = how see-through a tree or house becomes when Khang is behind it.",
-  "mood": { "fog": { "count": 10, "alpha": 0.2, "speed": 10 }, "glow": 0.55, "shade": 0.4, "behindAlpha": 0.55 },
+  "_mood_note": "Light and fog drawn over the map. fog = how many clouds, how strong (0-1) and how fast (pixels per second). glow = strength of lanterns and fire. shade = darkness of the screen corners, dark = of the middle (0-1). A map can change any of these under look.mood. behindAlpha = how see-through a tree or house becomes when Khang is behind it.",
+  "mood": { "fog": { "count": 10, "alpha": 0.2, "speed": 10 }, "glow": 0.55, "shade": 0.4, "dark": 0, "behindAlpha": 0.55 },
 
   "_heroStats_note": "Khang at level 1.",
   "heroStats": { "hp": 100, "damage": 20 },
@@ -38,8 +38,8 @@
   "_roaming_note": "Monsters walking on the map: speed (pixels per second), how far from home (pixels), how close to Khang a battle starts, and how many seconds he is left alone after a battle.",
   "roaming": { "speed": 40, "radius": 90, "touch": 40, "safeSeconds": 2 },
 
-  "_readSeconds_note": "How long the answer stays on screen before the next turn: after a right answer, after a missed one. A tap goes on sooner, but not before tapAfter.",
-  "readSeconds": { "right": 2, "missed": 4.5, "tapAfter": 0.8 },
+  "_readSeconds_note": "How long the answer stays on screen before the next turn: after a right answer, after a missed one. A tap goes on sooner, but not before tapAfter. voice = the spell waits at most this long for the spoken word.",
+  "readSeconds": { "right": 2.4, "missed": 4.5, "tapAfter": 0.8, "voice": 1.3 },
 
   "_words_note": "acts = which groups of the word file are used (1 = the 100 words prepared by the teacher; words are not tied to the story). A battle uses perElement words of each element: up to missedFirst of them are words he missed before, the rest are the ones he has met least.",
   "words": { "file": "data/words.json", "acts": [1], "perElement": 5, "missedFirst": 2 },

@@ -77,6 +77,10 @@ button.faded { opacity: 0.45; }
 #talk { position: absolute; right: 24px; bottom: 24px; min-height: 76px; padding: 0 18px; font-size: 25px; pointer-events: auto; }
 #toast img { width: 64px; height: 64px; margin: -8px 10px -8px -4px; vertical-align: middle; image-rendering: pixelated; }
 
+#sound { position: absolute; left: 328px; top: 20px; width: 64px; height: 64px; padding: 0; justify-content: center; font-size: 32px; line-height: 1; pointer-events: auto; }
+#sound.off { opacity: 0.65; }
+#sound.off::after { content: ""; position: absolute; width: 5px; height: 44px; background: #d7160e; transform: rotate(45deg); }
+
 #dialogue { position: absolute; inset: 0; pointer-events: auto; }
 #dialogue img { position: absolute; bottom: 206px; width: 192px; height: 192px; image-rendering: pixelated; }
 #dialogue.left img { left: 44px; }

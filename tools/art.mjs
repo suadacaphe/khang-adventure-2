@@ -7,8 +7,8 @@
 //     portrait = the same, and the drawing touches the bottom of the cell.
 //   node tools/art.mjs picture <original.png> <out.png> <width> <height> [extra colours]
 //     Fills the whole output with the drawing (backgrounds, frames); a magenta border is cut off first.
-//   node tools/art.mjs terrain <texture-original.png> <out.png> <edge colour> <inner colour>
-//     Makes a 4x4 sheet of 64px tiles joining assets/tilesets/grass.png to another ground.
+//   node tools/art.mjs terrain <texture-original.png> <out.png> <edge colour> <inner colour> [base-original.png]
+//     Makes a 4x4 sheet of 64px tiles joining a base ground (assets/tilesets/grass.png if none is given) to another ground.
 //     Tile number = corners that are the other ground: top-left 1, top-right 2, bottom-left 4, bottom-right 8.
 //   node tools/art.mjs check <cell> <file.png>...
 //     Size, hard transparency, number of colours, colours outside the palette, feet line.
@@ -158,9 +158,10 @@ function seamlessTile(file, size = 64, shrunk = 160, fade = 14) {
   return (x, y) => nearest(at(start + wrap(x, y), start + wrap(y, x)), palette);
 }
 
-function makeTerrain(input, output, edgeHex, innerHex) {
+function makeTerrain(input, output, edgeHex, innerHex, baseInput) {
   const size = 64, grass = load(new URL("../assets/tilesets/grass.png", import.meta.url).pathname);
-  const texture = seamlessTile(input);
+  const texture = seamlessTile(input), other = baseInput && seamlessTile(baseInput);
+  const base = other ?? ((x, y) => [...grass.data.subarray((y * size + x) * 4, (y * size + x) * 4 + 3)]);
   const parse = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const edge = parse(edgeHex), inner = parse(innerHex);
   const wave = (x, y) => { // repeats every tile, so neighbouring tiles always meet
@@ -176,8 +177,7 @@ function makeTerrain(input, output, edgeHex, innerHex) {
     };
     const slope = Math.hypot(height(x + 1, y) - height(x - 1, y), height(x, y + 1) - height(x, y - 1)) / 2;
     const depth = height(x, y) / Math.max(slope, 0.008); // about how many pixels inside the edge
-    const g = (y * size + x) * 4;
-    const colour = tile === 0 || (tile !== 15 && depth < 0) ? [...grass.data.subarray(g, g + 3)]
+    const colour = tile === 0 || (tile !== 15 && depth < 0) ? base(x, y)
       : tile !== 15 && depth < 2 ? edge : tile !== 15 && depth < 4 ? inner : texture(x, y);
     out.data.set([...colour, 255], (((tile >> 2) * size + y) * out.width + (tile % 4) * size + x) * 4);
   }

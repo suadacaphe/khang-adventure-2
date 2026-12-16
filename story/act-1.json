@@ -49,17 +49,17 @@
       "win": "Giáp Chữ vỡ tan. Những cái tên bị nhốt bay vút lên trời!"
     },
     "bat-wind": {
-      "name": "Dơi Gió Hú", "element": "wind", "tier": "normal",
+      "name": "Dơi Gió Hú", "element": "wind", "tier": "normal", "hp": 165, "attack": 11, "xp": 140,
       "intro": "Dơi Gió Hú bay lộn ngược… à không, dơi vốn thế mà!",
       "win": "Dơi Gió Hú tỉnh sương, treo mình lên trần ngủ tiếp."
     },
     "mushroom-earth": {
-      "name": "Nấm Lầm Lì", "element": "earth", "tier": "normal",
+      "name": "Nấm Lầm Lì", "element": "earth", "tier": "normal", "hp": 160, "attack": 11, "xp": 140,
       "intro": "Một cây nấm đứng dậy. Trông nó không vui chút nào!",
       "win": "Nấm Lầm Lì tỉnh sương, ngồi xuống làm nấm."
     },
     "spider-fire": {
-      "name": "Nhện Than Hồng", "element": "fire", "tier": "miniBoss",
+      "name": "Nhện Than Hồng", "element": "fire", "tier": "miniBoss", "hp": 215, "attack": 14,
       "intro": "Nhện Than Hồng giăng ba lớp Giáp Chữ đỏ rực!",
       "win": "Mạng nhện cháy rụi. Những cái tên bị nhốt bay vút ra ngoài!"
     },
@@ -79,10 +79,10 @@
     "mole-glasses": { "name": "Kính của Bác Chũi" }
   },
 
-  "_zones_note": "In order. monsters = normal monsters that walk around. guards = story monsters standing at a spot, gone once beaten. needs = flags that open an exit; locked = what Khang says before that. Rest points are memory lanterns (Đèn Nhớ): full HP, and where he wakes up after losing. Maps come later and must have every spot named here.",
+  "_zones_note": "In order. ready = its map and pictures are there; if not, Khang is told to come back later. monsters = normal monsters that walk around. guards = story monsters standing at a spot, gone once beaten. needs = flags that open an exit; locked = what Khang says before that. Rest points are memory lanterns (Đèn Nhớ): full HP, and where he wakes up after losing. Maps come later and must have every spot named here.",
   "zones": [
     {
-      "id": "brook-forest", "name": "Rừng Suối Reo", "look": "A corner of the village (two houses, a forge) beside a brook, then green forest with grey fog between the trees.",
+      "id": "brook-forest", "ready": true, "name": "Rừng Suối Reo", "look": "A corner of the village (two houses, a forge) beside a brook, then green forest with grey fog between the trees.",
       "people": ["elder", "smith", "girl"],
       "monsters": ["slime-water", "fox-fire", "squirrel-wind"],
       "guards": [{ "monster": "bubble", "spot": "forest-gate" }, { "monster": "hedgehog-earth", "spot": "old-bridge" }],
@@ -90,18 +90,18 @@
       "exits": [{ "spot": "to-cave", "to": "glow-cave", "needs": ["cave-open"], "locked": "Mình nên về làng gặp Bà Lá trước đã." }]
     },
     {
-      "id": "glow-cave", "name": "Hang Nấm Sáng", "look": "A dark blue cave lit by glowing mushrooms, with threads of ember-red web near the end.",
+      "id": "glow-cave", "ready": true, "name": "Hang Nấm Sáng", "look": "A dark blue cave lit by glowing mushrooms, with threads of ember-red web near the end.",
       "people": ["mole"],
       "monsters": ["slime-water", "bat-wind", "mushroom-earth"],
       "guards": [{ "monster": "spider-fire", "spot": "web-gate" }],
-      "restSpots": ["cave-lantern"],
+      "restSpots": ["cave-lantern", "north-lantern", "web-lantern"],
       "exits": [
         { "spot": "to-forest", "to": "brook-forest", "needs": [] },
         { "spot": "to-peak", "to": "echo-peak", "needs": ["spider-beaten", "has-stone-c"], "locked": "Còn thiếu một viên đá chữ. Bác Chũi có biết gì không nhỉ?" }
       ]
     },
     {
-      "id": "echo-peak", "name": "Đỉnh Núi Im Lặng", "look": "A bare rocky mountain top above the clouds, golden evening light, a ring of old standing stones.",
+      "id": "echo-peak", "ready": false, "name": "Đỉnh Núi Im Lặng", "look": "A bare rocky mountain top above the clouds, golden evening light, a ring of old standing stones.",
       "people": [],
       "monsters": ["fox-fire", "squirrel-wind", "bat-wind"],
       "guards": [{ "monster": "rock-dragon", "spot": "stone-ring" }],
@@ -118,6 +118,7 @@
     { "flags": ["hedgehog-beaten"], "text": "Về làng báo tin cho cô bé" },
     { "flags": ["girl-name-found"], "text": "Hỏi Bà Lá về viên đá chữ" },
     { "flags": ["cave-open"], "text": "Đi qua cầu cũ, vào Hang Nấm Sáng" },
+    { "flags": ["cave-entered"], "text": "Hỏi chuyện người đứng cạnh Đèn Nhớ" },
     { "flags": ["mole-met"], "text": "Tìm kính cho Bác Chũi: lũ dơi đã lấy mất" },
     { "flags": ["has-glasses"], "text": "Trả kính cho Bác Chũi" },
     { "flags": ["has-stone-c"], "text": "Vượt qua Nhện Than Hồng" },
@@ -288,14 +289,15 @@
         { "text": "Trong hang tối, hàng trăm cây nấm phát sáng như những ngôi sao nhỏ." },
         { "speaker": "bubble", "portraitMood": "worried", "text": "Tớ không sợ tối. Tớ chỉ đứng sau lưng cậu để… bảo vệ lưng cậu thôi." },
         { "speaker": "hero", "portraitMood": "happy", "text": "Ừ, cảm ơn vệ sĩ Bọt nhé!" }
-      ]
+      ],
+      "setFlags": ["cave-entered"]
     },
     {
       "id": "mole-gives-stone", "trigger": { "type": "talk", "who": "mole", "zone": "glow-cave" }, "flags": ["has-glasses"], "notFlags": ["has-stone-c"],
       "lines": [
         { "speaker": "mole", "portraitMood": "happy", "text": "Kính của bác! Ôi, sáng quá! Ơ… cháu không phải là cây nấm à?" },
         { "speaker": "hero", "portraitMood": "happy", "text": "Dạ không, cháu là Khang ạ." },
-        { "speaker": "mole", "portraitMood": "neutral", "text": "Thế còn cái bánh bác gặm từ sáng… Trời đất, là một viên đá! Có chữ C này." },
+        { "speaker": "mole", "portraitMood": "happy", "text": "Thế còn cái bánh bác gặm từ sáng… Trời đất, là một viên đá! Có chữ C này." },
         { "speaker": "bubble", "portraitMood": "happy", "text": "Bác gặm đá cả buổi sáng á? Răng bác xịn thật!" },
         { "speaker": "mole", "portraitMood": "happy", "text": "Cho cháu đấy. Đường lên đỉnh núi ở cuối hang, sau đám mạng nhện đỏ." }
       ],

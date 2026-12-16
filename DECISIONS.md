@@ -26,3 +26,9 @@
 - 2026-12-15: Lưu game (localStorage, version 1, js/save.js): sau mỗi cảnh, mỗi trận, khi tới Đèn Nhớ và khi rời trang. Mở lại thì hỏi "Chơi tiếp" hay "Chơi lại từ đầu". Hang Nấm Sáng chưa có bản đồ nên lối ra chỉ báo hẹn lần sau.
 - 2026-12-15: Chơi trên iPad bằng địa chỉ tên máy (.local) đặt ra màn hình chính: đầy màn hình và không bị Safari xóa phần lưu. Địa chỉ ?fps chỉ hiện tốc độ. Biểu tượng app ghép từ chân dung Khang đã duyệt, không vẽ mới.
 - 2026-12-16: Khang xin bạn đi theo cùng đánh: mỗi lần Khang trả lời ĐÚNG, bạn đánh thêm một đòn nhỏ (40% sức Khang, có tính khắc hệ, không phá Giáp Chữ); trả lời sai thì bạn không đánh, để từ vựng vẫn là chính. Dùng lại hình Bọt đã duyệt.
+- 2026-12-16: Nhạc và tiếng động do game tự phát từ nốt trong data/sounds.json (không có file nhạc). Chỉ từ tiếng Anh là file ghi sẵn (assets/audio/words/, tạo bằng tools/voice.mjs): giọng máy Mac chỉnh thành giọng trẻ con hô thần chú, chỉ hô khi trả lời đúng.
+- 2026-12-16: Mỗi bản đồ có mục "look" (nền, nhạc, ánh sáng) và chữ "x" là vách hang. Vùng có "ready": false thì lối vào báo hẹn lần sau. Qua vùng mới thì đứng ngay cửa vừa đi qua.
+- 2026-12-16: Dơi, Nấm, Nhện trong hang mạnh hơn quái rừng để trận vẫn 6–8 lượt khi Khang cấp 3–5 và có Bọt giúp.
+- 2026-12-17: Bố chọn giọng A và muốn hô mạnh hơn: âm nhấn vọt cao và to hơn (số chỉnh ở đầu tools/voice.mjs).
+- 2026-12-17: Khang thích khám phá và cày cấp, nên Hang Nấm Sáng rộng gần gấp đôi rừng: 10 khu nối vòng, 23 quái, 3 Đèn Nhớ; Dơi và Nấm cho 140 XP.
+- 2026-12-17: Bố duyệt lô 7 và 8, mở cửa Hang Nấm Sáng. Bảng màu chung đủ 64 màu (tối đa); nền trận trong hang dùng bảng màu riêng.

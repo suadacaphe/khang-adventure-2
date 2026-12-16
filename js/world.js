@@ -1,7 +1,8 @@
 // Map rules only: no screen. Where the ground is, what blocks the way, how someone moves.
 // A map file (data/maps/*.json) gives the ground at tile CORNERS, so neighbouring tiles always join.
 
-const PATH = "#", WATER = "~";
+// Order of the tile numbers: 0-15 = ground to path, 16-31 = ground to water, 32-47 = ground to cave wall.
+const GROUND_KINDS = ["#", "~", "x"];
 
 /** objectTypes = data/objects.json. people = [{ id, x, y }] standing on the map. */
 export function createWorld({ map, objectTypes, tileSize, people = [], personBlock = [0, 0] }) {
@@ -11,10 +12,9 @@ export function createWorld({ map, objectTypes, tileSize, people = [], personBlo
   const cornerMask = (c, r, kind) =>
     (corner(c, r) === kind ? 1 : 0) + (corner(c + 1, r) === kind ? 2 : 0) + (corner(c, r + 1) === kind ? 4 : 0) + (corner(c + 1, r + 1) === kind ? 8 : 0);
 
-  /** Tile numbers: 0-15 = grass to path, 16-31 = grass to water (the order of the tileset pictures). */
   const tiles = Array.from({ length: rows }, (_, r) => Array.from({ length: columns }, (_, c) => {
-    const water = cornerMask(c, r, WATER);
-    return water ? 16 + water : cornerMask(c, r, PATH);
+    for (const kind of [2, 1]) { const mask = cornerMask(c, r, GROUND_KINDS[kind]); if (mask) return 16 * kind + mask; }
+    return cornerMask(c, r, GROUND_KINDS[0]);
   }));
 
   const objects = Object.entries(map.objects).flatMap(([type, places]) => places.map(([x, y]) => ({ type, x, y })));
@@ -35,10 +35,11 @@ export function createWorld({ map, objectTypes, tileSize, people = [], personBlo
     if (!closed && at >= 0) blocks.splice(at, 1);
   }
 
-  function isWater(x, y) {
+  /** Water or cave wall: nobody can stand there. */
+  function isDeep(x, y) {
     const c = Math.min(columns - 1, Math.floor(x / tileSize)), r = Math.min(rows - 1, Math.floor(y / tileSize));
-    const mask = tiles[r][c] - 16;
-    if (mask <= 0) return false;
+    if (tiles[r][c] < 16) return false;
+    const mask = tiles[r][c] % 16;
     const u = x / tileSize - c, v = y / tileSize - r;
     const at = (bit) => (mask & bit ? 1 : 0);
     return (at(1) * (1 - u) + at(2) * u) * (1 - v) + (at(4) * (1 - u) + at(8) * u) * v > 0.45;
@@ -50,7 +51,7 @@ export function createWorld({ map, objectTypes, tileSize, people = [], personBlo
     if (b.left < 0 || b.top < 0 || b.right >= width || b.bottom >= height) return false;
     if (blocks.some((o) => b.left < o.right && b.right > o.left && b.top < o.bottom && b.bottom > o.top)) return false;
     return [[b.left, b.top], [b.right, b.top], [b.left, b.bottom], [b.right, b.bottom]]
-      .every(([px, py]) => !isWater(px, py) || bridges.some((bridge) => inside(px, py, bridge)));
+      .every(([px, py]) => !isDeep(px, py) || bridges.some((bridge) => inside(px, py, bridge)));
   }
 
   /** One step of `distance` pixels. Blocked by a corner: slide around it, up to `slide` pixels sideways. */
@@ -80,5 +81,5 @@ export function createWorld({ map, objectTypes, tileSize, people = [], personBlo
     return 0;
   }
 
-  return { width, height, columns, rows, tiles, objects, blocks, gates, bridges, setGate, isFree, isWater, move };
+  return { width, height, columns, rows, tiles, objects, blocks, gates, bridges, setGate, isFree, move, groundKinds: GROUND_KINDS };
 }

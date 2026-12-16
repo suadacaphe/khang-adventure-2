@@ -10,7 +10,7 @@ function element(tag, className, text) {
   return node;
 }
 
-export function createBattlePanel({ root, elements }) {
+export function createBattlePanel({ root, elements, sound }) {
   const heroCard = createCard("hero-card"), monsterCard = createCard("monster-card");
   const message = element("div", "panel message");
   const choices = element("div", "choices");
@@ -43,7 +43,7 @@ export function createBattlePanel({ root, elements }) {
   /** Shows buttons and waits for one of them. items = [{ letter, value, content }] */
   function pick(items, className) {
     return new Promise((done) => {
-      const choose = (value) => { keys = {}; for (const b of choices.children) b.disabled = true; done(value); };
+      const choose = (value) => { sound.play("tap"); keys = {}; for (const b of choices.children) b.disabled = true; done(value); };
       choices.className = `choices ${className}`;
       keys = {};
       choices.replaceChildren(...items.map(({ letter, value, content }) => {
@@ -110,7 +110,7 @@ export function createBattlePanel({ root, elements }) {
       return new Promise((done) => {
         choices.replaceChildren(); say("");
         const go = element("button", "panel wood", button);
-        const end = () => { keys = {}; done(); };
+        const end = () => { sound.play("tap"); keys = {}; done(); };
         go.addEventListener("pointerdown", (e) => { e.preventDefault(); end(); });
         result.replaceChildren(element("div", "result-title", title), ...lines.map(({ text, className }) => element("p", className, text)), go);
         result.hidden = false;

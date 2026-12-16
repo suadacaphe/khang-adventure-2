@@ -4,8 +4,9 @@ import { strings } from "./strings.js";
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export function createDirector({ game, config, zone, data, words, story, adventure, controls, hud, panel, dialogue, flashBox, zoneName, onProblem }) {
+export function createDirector({ game, config, data, words, story, adventure, controls, hud, panel, dialogue, sound, openZone, flashBox, zoneName, onProblem }) {
   let map = null; // the MapScene, once it is ready
+  let zone = null, look = null; // where he is, and how it looks and sounds there ("look" in data/maps/)
   let busy = true;
 
   function setBusy(on) {
@@ -36,6 +37,7 @@ export function createDirector({ game, config, zone, data, words, story, adventu
     const gained = story.finish(scene);
     map.followStory();
     hud.setGoal(story.goal());
+    if (gained.length) sound.play("item");
     for (const id of gained) hud.toast(strings.gotItem(data.items[id].name), `assets/icons/items/${id}.png`);
     if (!scene.battle) save(); // with a battle: saved after it
     if (scene.battle) await fight(adventure.monster(scene.battle));
@@ -44,16 +46,19 @@ export function createDirector({ game, config, zone, data, words, story, adventu
   /** met = the roaming monster on the map; none for a story monster. */
   async function fight(monster, met = null) {
     map.scene.pause();
+    sound.play("encounter");
+    sound.music("battle");
     await flash(false);
     hud.show(false); zoneName.hidden = true;
     map.scene.setVisible(false); // stays paused behind the battle
     const friends = story.followers().map((id) => { const { overworld, element, attackLine } = data.characters[id]; return { id, sprite: overworld, element, attackLine }; });
     const outcome = await new Promise((onEnd) => {
-      game.scene.start("battle", { monster, friends, adventure, config, panel, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
+      game.scene.start("battle", { monster, friends, background: look.background, adventure, config, panel, sound, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
       flash(true);
     });
     await flash(false);
     game.scene.stop("battle");
+    sound.music(look.music);
     map.scene.setVisible(true).resume();
     map.afterBattle(outcome, met);
     hud.show(true);
@@ -70,7 +75,35 @@ export function createDirector({ game, config, zone, data, words, story, adventu
 
   async function leave(exit) {
     if (!story.isOpen(exit)) await dialogue.play([{ speaker: "hero", portraitMood: "worried", text: exit.locked }]);
-    else await dialogue.play([{ text: strings.zoneNotReady(data.zones.find((z) => z.id === exit.to).name) }]); // next week: open that zone
+    else {
+      const next = data.zones.find((z) => z.id === exit.to);
+      if (next.ready) await goTo(next);
+      else await dialogue.play([{ text: strings.zoneNotReady(next.name) }]);
+    }
+  }
+
+  async function goTo(next) {
+    await flash(false);
+    hud.show(false);
+    const from = zone.id;
+    arrive(await openZone(next, { from }));
+    save();
+    await flash(true);
+    await playScene({ type: "enterZone", zone: zone.id });
+  }
+
+  /** Khang stands in a zone: its music, its people, its goal. */
+  function arrive(mapScene) {
+    map = mapScene;
+    ({ zone } = map.setup);
+    ({ look } = map.setup.map);
+    map.still = true;
+    sound.music(look.music);
+    hud.setGoal(story.goal());
+    hud.show(true);
+    zoneName.textContent = zone.name;
+    zoneName.hidden = true; void zoneName.offsetWidth; // starts the animation again
+    zoneName.hidden = false;
   }
 
   // Leaving the page or locking the iPad: keep everything up to now.
@@ -79,10 +112,8 @@ export function createDirector({ game, config, zone, data, words, story, adventu
 
   return {
     async start(mapScene) {
-      map = mapScene;
+      arrive(mapScene);
       setBusy(true);
-      hud.setGoal(story.goal());
-      hud.show(true);
       busy = false;
       await lead(() => playScene({ type: "enterZone", zone: zone.id }));
     },

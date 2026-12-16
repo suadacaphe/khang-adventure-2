@@ -10,6 +10,7 @@ import { createHud } from "./hud.js";
 import { MapScene } from "./map-scene.js";
 import { loadGame } from "./save.js";
 import { createStory } from "./story.js";
+import { createSound } from "./sound.js";
 import { strings } from "./strings.js";
 
 const $ = (id) => document.getElementById(id);
@@ -49,12 +50,14 @@ function chooseGame(saved) {
 async function start() {
   $("notice").textContent = strings.loading;
   $("rotate").firstElementChild.textContent = strings.rotate;
-  const [config, objectTypes, data] = await Promise.all(["data/config.json", "data/objects.json", "story/act-1.json"].map(readJson));
+  const [config, objectTypes, sounds, data] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "story/act-1.json"].map(readJson));
+  const sound = createSound(sounds);
+  showSoundButton(sound);
   let saved = loadGame();
   if (saved) { $("notice").textContent = ""; saved = await chooseGame(saved); $("notice").textContent = strings.loading; }
 
   const zone = data.zones.find((z) => z.id === (saved?.zone ?? data.startZone));
-  const [map, wordFile] = await Promise.all([`data/maps/${zone.id}.json`, config.words.file].map(readJson));
+  const wordFile = await readJson(config.words.file);
   const words = wordFile.words.filter((w) => config.words.acts.includes(w.act));
 
   const story = createStory(data);
@@ -62,8 +65,8 @@ async function start() {
   if (saved) { story.load(saved.story); adventure.load(saved.adventure); }
   const controls = createControls({ area: $("touch"), stick: $("stick"), radius: config.walking.stickRadius, dead: config.walking.stickDead });
   const hud = createHud({ root: $("hud"), goalBox: $("goal"), talkButton: $("talk"), toastBox: $("toast"), heroName: story.nameOf("hero"), adventure });
-  const panel = createBattlePanel({ root: $("battle"), elements: config.elements });
-  const dialogue = createDialogue({ root: $("dialogue"), characters: data.characters, nameOf: story.nameOf });
+  const panel = createBattlePanel({ root: $("battle"), elements: config.elements, sound });
+  const dialogue = createDialogue({ root: $("dialogue"), characters: data.characters, nameOf: story.nameOf, sound });
 
   // Canvas and camera: ART-CONTRACT.md section A.
   const game = new Phaser.Game({
@@ -73,24 +76,40 @@ async function start() {
     banner: false, audio: { noAudio: true }, scene: [],
   });
   const director = createDirector({
-    game, config, zone, data, words, story, adventure, controls, hud, panel, dialogue,
+    game, config, data, words, story, adventure, controls, hud, panel, dialogue, sound, openZone,
     flashBox: $("flash"), zoneName: $("zone-name"), onProblem: showError,
   });
 
-  const onReady = (scene) => {
-    fitStage(game);
-    game.scale.on("resize", () => fitStage(game));
-    window.addEventListener("resize", () => setTimeout(() => fitStage(game), 100));
-    scene.events.on("update", hud.update);
-    $("notice").textContent = "";
-    $("game").className = "ready";
-    $("zone-name").textContent = zone.name;
-    $("zone-name").hidden = false;
-    if (showSpeed) showDebug(scene, { adventure, story, game, director });
-    director.start(scene);
-  };
+  /** Puts Khang in a zone; gives the map scene once it is drawn. place = { saved, from }, see map-scene.js. */
+  async function openZone(zone, place) {
+    const map = await readJson(`data/maps/${zone.id}.json`);
+    const scene = await new Promise((onReady) => game.scene.start("map", {
+      config, objectTypes, zone, map, characters: data.characters, controls, adventure, story, hud, sound, director, debug, onReady, onError: showError, ...place,
+    }));
+    if (showSpeed) Object.assign(window, { mapScene: scene, debugParts: { adventure, story, game, director, sound } }); // for tests in the browser console
+    return scene;
+  }
+
   game.scene.add("battle", BattleScene, false);
-  game.scene.add("map", MapScene, true, { config, objectTypes, zone, map, characters: data.characters, controls, adventure, story, hud, director, saved, debug, onReady, onError: showError });
+  game.scene.add("map", MapScene, false);
+  await new Promise((done) => (game.isBooted ? done() : game.events.once(Phaser.Core.Events.READY, done)));
+  const scene = await openZone(zone, { saved });
+  fitStage(game);
+  game.scale.on("resize", () => fitStage(game));
+  window.addEventListener("resize", () => setTimeout(() => fitStage(game), 100));
+  scene.events.on("update", hud.update);
+  $("notice").textContent = "";
+  $("game").className = "ready";
+  if (showSpeed) showDebug(game);
+  director.start(scene);
+}
+
+function showSoundButton(sound) {
+  const button = $("sound");
+  const show = () => { button.className = `panel wood ${sound.isOn() ? "" : "off"}`; button.ariaLabel = sound.isOn() ? strings.soundOff : strings.soundOn; };
+  button.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); sound.toggle(); show(); });
+  show();
+  button.hidden = false;
 }
 
 /** Lays the HTML stage exactly over the game picture. */
@@ -99,14 +118,13 @@ function fitStage(game) {
   $("stage").style.transform = `translate(${left}px, ${top}px) scale(${width / 1024})`;
 }
 
-function showDebug(scene, parts) {
-  Object.assign(window, { mapScene: scene, debugParts: parts }); // for tests in the browser console
+function showDebug(game) {
   $("debug").hidden = false;
   let slowest = Infinity;
   setTimeout(() => setInterval(() => {
-    const fps = scene.game.loop.actualFps;
+    const fps = game.loop.actualFps;
     slowest = Math.min(slowest, fps);
-    const { x, y } = scene.heroAt;
+    const { x, y } = window.mapScene.heroAt;
     $("debug").textContent = `fps ${fps.toFixed(0)}  min ${slowest.toFixed(0)}  x ${x.toFixed(0)}  y ${y.toFixed(0)}`;
   }, 500), 3000);
 }

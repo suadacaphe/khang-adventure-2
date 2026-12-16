@@ -13,6 +13,9 @@ export const strings = {
   gotItem: (name) => `Nhặt được ${name}!`,
   zoneNotReady: (name) => `Sương còn che kín ${name}. Khang đã làm rất tốt, hẹn lần sau mình vào nhé!`,
 
+  soundOn: "Bật âm thanh",
+  soundOff: "Tắt âm thanh",
+
   level: (level) => `Cấp ${level}`,
   tired: "Khang mệt rồi! Đến bên Đèn Nhớ nghỉ một lát nhé.",
   rested: "Ánh đèn ấm áp. Khang khỏe lại rồi!",

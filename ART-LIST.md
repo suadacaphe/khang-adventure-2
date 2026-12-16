@@ -56,6 +56,24 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 | icons/items/stone-e.png | 64x64 | Viên đá tròn khắc chữ E phát sáng | done |
 | ui/panel.png, ui/button.png | 96x96 | Khung gỗ chia 16-64-16 | done |
 
-## Sau tuần 1 (chưa vẽ)
-- Hang Nấm Sáng: bat-wind, mushroom-earth, spider-fire (mini boss) cho trận và bản đồ; Bác Chũi (NPC, chân dung neutral, happy); bộ ô hang; nền trận; stone-c, stone-h, mole-glasses.
+## Lô 7 – Nhân vật Hang Nấm Sáng
+| File | Cỡ | Mô tả | Trạng thái |
+|---|---|---|---|
+| monsters/battle/bat-wind.png, mushroom-earth.png | 256x128 (2 khung) | Dơi Gió Hú; Nấm Lầm Lì | done |
+| monsters/battle/spider-fire.png | 384x192 (2 khung) | Mini boss Nhện Than Hồng | done |
+| monsters/overworld/bat-wind.png, mushroom-earth.png | 128x64 (2 khung) | Bản chibi | done |
+| monsters/overworld/spider-fire.png | 192x96 (2 khung) | Nhện chắn lối | done |
+| characters/npc/mole.png | 64x64 | Bác Chũi: mũ thợ mỏ vàng, cầm xẻng | done |
+| portraits/mole-neutral.png, mole-happy.png | 192x192 | Chưa có kính; đeo kính dày | done |
+| icons/items/stone-c.png, stone-h.png, mole-glasses.png | 64x64 | Hai viên đá chữ, cặp kính | done |
+
+## Lô 8 – Cảnh Hang Nấm Sáng
+| File | Cỡ | Mô tả | Trạng thái |
+|---|---|---|---|
+| tilesets/cave-path.png, cave-water.png, cave-wall.png | 256x256 | 16 ô chuyển tiếp từ nền hang sang đường, hồ, vách tối | done |
+| tilesets/cave-rocks.png | 512x128 (4 ô 128) | Cột đá, măng đá, đống đá, pha lê | done |
+| tilesets/cave-objects.png | 512x128 (4 ô 128) | Nấm cao, nấm nhỏ, mạng nhện đỏ, xe mỏ | done |
+| backgrounds/battle-cave.png | 1024x768 | Nền trận trong hang | done |
+
+## Chưa vẽ
 - Đỉnh Núi Im Lặng: rock-dragon (trùm, trận 512x256, bản đồ 256x128); bộ ô đỉnh núi; nền trận; stone-o.
