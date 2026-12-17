@@ -1,24 +1,24 @@
-// Khang in the coat and hat he wears now, on the map and in battle. The pictures are laid over each other on one
-// canvas, so any coat goes with any hat. Where the pieces go: "outfit" in data/gear.json.
+// Khang with the coat, hat, charm and staff he wears now, on the map and in battle. The pictures are laid over each
+// other on one canvas, so any thing goes with any other. Where the pieces go: "outfit" in data/gear.json.
 const BASE = "assets/characters/hero";
 const MAP_VIEWS = [{ view: 0 }, { view: 1, mirrored: true }, { view: 1 }, { view: 2 }]; // rows down, left, right, up; pieces are drawn from the front, the right, the back
 const KINDS = {
   map: {
     width: 64, height: 64, rows: 4,
-    pictures: ({ body, hat }) => [`${BASE}/overworld/hero.png`, body && `${BASE}/overworld/body-${body}.png`, hat && `${BASE}/overworld/hat-${hat}.png`],
+    pictures: ({ body, hat, charm, staff }) => [`${BASE}/overworld/hero.png`, body && `${BASE}/overworld/body-${body}.png`, hat && `${BASE}/overworld/hat-${hat}.png`, charm && `${BASE}/overworld/charm-${charm}.png`, staff && `${BASE}/overworld/staff-${staff}.png`],
   },
   battle: { // above the 128 x 128 picture there is room for high hats
     width: 128, height: 144, rows: 1,
-    pictures: ({ body, hat }) => [`${BASE}/battle/hero${body ? `-${body}` : ""}.png`, null, hat && `${BASE}/battle/hat-${hat}.png`],
+    pictures: ({ body, hat, charm, staff }) => [`${BASE}/battle/hero${body ? `-${body}` : ""}.png`, null, hat && `${BASE}/battle/hat-${hat}.png`, charm && `${BASE}/battle/charm-${charm}.png`, staff && `${BASE}/battle/staff-${staff}.png`],
   },
 };
 const FRAMES = 4;
 
 const worn = (gear, slot) => { const item = gear.wearing(slot); return item && `${item.set}-${item.element}`; };
-const picturesOf = (kind, gear) => KINDS[kind].pictures({ body: worn(gear, "body"), hat: worn(gear, "hat") });
+const picturesOf = (kind, gear) => KINDS[kind].pictures(Object.fromEntries(["body", "hat", "charm", "staff"].map((slot) => [slot, worn(gear, slot)])));
 
-/** A coat or hat: the game goes on without its picture. */
-export const isClothes = (key) => key.startsWith(BASE) && /\/(body|hat)-/.test(key);
+/** Something he wears: the game goes on without its picture. */
+export const isClothes = (key) => key.startsWith(BASE) && /\/(body|hat|charm|staff)-/.test(key);
 
 export const battleHeight = KINDS.battle.height;
 
@@ -66,7 +66,7 @@ export function paintOutfit(scene, kind, gear, outfit) {
   const texture = canvasOf(scene, kind), files = picturesOf(kind, gear), look = files.join();
   if (texture.look === look) return texture.key;
   texture.look = look;
-  const [hero, body, hat] = files.map((file) => file && scene.textures.exists(file) && scene.textures.get(file).getSourceImage()); // a missing coat or hat is left off
+  const [hero, body, hat, charm, staff] = files.map((file) => file && scene.textures.exists(file) && scene.textures.get(file).getSourceImage()); // a missing piece is left off
   const { width, height, rows } = KINDS[kind], ink = texture.getContext();
   ink.clearRect(0, 0, width * FRAMES, height * rows);
   ink.imageSmoothingEnabled = false;
@@ -77,10 +77,21 @@ export function paintOutfit(scene, kind, gear, outfit) {
     if (kind === "battle") {
       const size = width, floor = top + height - size;
       ink.drawImage(hero, left, 0, size, size, left, floor, size, size);
+      if (charm) {
+        const [dx, dy, seen] = outfit.battleCharm[frame];
+        ink.save(); // what hangs behind his arm and the staff is cut off along a line
+        if (seen) { ink.beginPath(); for (const [px, py] of seen) ink.lineTo(left + px, floor + py); ink.clip(); }
+        ink.drawImage(charm, left + dx, floor + dy);
+        ink.restore();
+      }
       if (hat) {
         const [dx, dy, hairRight] = outfit.battleHat[frame], [hairLeft, hairTop, hairBottom] = outfit.battleHair, x = left + dx, y = floor + dy;
         tuckHair(ink, hat, 0, hat.height, x, y, [hairLeft, hairTop, hairRight, hairBottom]);
         ink.drawImage(hat, x, y);
+      }
+      if (staff) { // the head of the staff, on the tip of the wooden stick he holds in every picture
+        const [tipX, tipY] = outfit.battleStaff[frame];
+        ink.drawImage(staff, left + tipX - staff.width / 2, floor + tipY - staff.height);
       }
     } else {
       ink.drawImage(hero, left, top, width, height, left, top, width, height);
@@ -89,7 +100,9 @@ export function paintOutfit(scene, kind, gear, outfit) {
       if (mirrored) ink.scale(-1, 1);
       const lay = (piece) => ink.drawImage(piece, view * width, 0, width, height, 0, 0, width, height);
       if (body) lay(body);
+      if (charm) lay(charm);
       if (hat) { tuckHair(ink, hat, view, width, 0, 0, outfit.mapHair, view !== 1); lay(hat); }
+      if (staff) ink.drawImage(staff, ...outfit.mapStaff[view]);
     }
     ink.restore();
   }

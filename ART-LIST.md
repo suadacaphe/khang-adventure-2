@@ -99,5 +99,13 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 | characters/hero/overworld/body-<bộ>-<hệ>.png, hat-<bộ>-<hệ>.png (70 hình) | 192x64: nhìn trước, bên phải, sau; khớp ô của hero.png | done |
 | characters/hero/battle/hat-<bộ>-<hệ>.png (35 hình) | 64x64, nhìn ngang quay phải | done |
 
+## Lô 14 – Trượng và bùa trên người Khang (7 bộ, 5 hệ)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| characters/hero/battle/staff-<bộ>-<hệ>.png (35 hình) | 48x48: đầu trượng, gắn lên ngọn gậy gỗ có sẵn | done |
+| characters/hero/overworld/staff-<bộ>-<hệ>.png (35 hình) | 64x64: cả cây trượng, dùng cho mọi hướng | done |
+| characters/hero/battle/charm-<bộ>-<hệ>.png (35 hình) | 24x24: bùa thu nhỏ từ hình vật phẩm | done |
+| characters/hero/overworld/charm-<bộ>-<hệ>.png (35 hình) | 128x64: nhìn trước, bên phải | done |
+
 ## Chưa vẽ
 - Đỉnh Núi Im Lặng: rock-dragon (trùm, trận 512x256, bản đồ 256x128); bộ ô đỉnh núi; nền trận; stone-o.

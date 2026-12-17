@@ -66,6 +66,7 @@ Mức ảnh hưởng iPad: Thấp / Vừa / Cao.
 
 ## C. Paper doll (kiến trúc nhân vật theo trang bị)
 **ĐỔI 2026-12-17 (thay phương án A):** áo và mũ hiện cả trên bản đồ lẫn trong trận. Bản đồ: sheet `hero.png` cố định + lớp áo `body-*` + lớp mũ `hat-*`, mỗi lớp 192×64 (nhìn trước, bên phải, sau; bên trái do code lật). Trận: Khang mặc áo vẽ liền (`hero-*`) + lớp mũ 64×64. `js/outfit.js` ghép và giấu tóc lòi ra ngoài mũ; vị trí ở `outfit` trong `data/gear.json`. Trượng và bùa chưa hiện. Chỗ nào bên dưới còn nói "phương án A" thì đoạn này đúng.
+**Trượng và bùa (2026-12-17):** cũng là lớp chồng. Bản đồ: `staff-*` 64×64 (một hình cho mọi hướng), `charm-*` 128×64 (trước, bên phải). Trận: `staff-*` 48×48 chỉ có đầu trượng, gắn lên ngọn gậy gỗ; `charm-*` 24×24. Vị trí ở "outfit" trong `data/gear.json`.
 
 **Kiến trúc PROPOSED (áp dụng cho Khang TRONG TRẬN):** mỗi lớp là một sprite sheet riêng, **cùng cỡ ô, cùng lưới, cùng thứ tự khung** với thân người. Coder xếp chồng trong một Container và đặt cùng chỉ số khung cho mọi lớp mỗi nhịp (đồng bộ bằng chỉ số khung chung). Thứ tự vẽ cố định theo hướng nhìn (bảng trong `ART-CONTRACT.json` sau này); riêng đòn chém có thể có bảng ghi đè theo khung.
 

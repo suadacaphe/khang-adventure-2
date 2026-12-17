@@ -38,3 +38,4 @@
 | assets/icons/items/ (trượng, mũ, áo, bùa của 7 bộ), characters/hero/battle/hero-<bộ>-<hệ>.png (35 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
 | assets/icons/items/coin, potion-health, potion-mana, element-stone | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
 | assets/characters/hero/overworld/ (body-*, hat-*: 70 hình), characters/hero/battle/hat-* (35 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
+| assets/characters/hero/overworld/ và battle/ (staff-*, charm-*: 140 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |

@@ -16,7 +16,8 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 - [ ] **Phép và mana (Bố xin 2026-12-17).** 5 hệ, mỗi hệ 4 chiêu tốn mana theo hệ của trượng; lên cấp được điểm để học hoặc nâng chiêu; đổi trượng trong trận mất 1 lượt. Làm xong và chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
 - [ ] **Trang bị.** Bố đã duyệt thiết kế: 7 bộ theo quái, mỗi bộ có trượng, mũ, áo, bùa; hệ ngẫu nhiên; khắc hệ của quái thì đỡ đau, cùng hệ thì chiêu mạnh hơn; 5 cấp bậc; hiện trên người Khang trong trận. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
 - [ ] **Lò rèn và cửa hàng.** Nói chuyện với Chú Đe để vào: ghép 2 món cùng loại cùng bậc, mua, bán, đổi hệ; quái rơi vàng; bình máu, bình mana uống trong Túi đồ. Làm xong và chạy đúng trên máy (2026-12-17), hình Bố đã duyệt; chờ Khang chơi trên iPad.
-- [ ] **Khang báo (2026-12-17): không thấy đồ đang mặc.** Hiện áo, mũ khi đi trên bản đồ và mũ trong trận, áo mũ khác hệ vẫn hiện đủ. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad. Còn trượng và bùa chưa hiện trên người.
+- [ ] **Khang báo (2026-12-17): không thấy đồ đang mặc.** Hiện áo, mũ khi đi trên bản đồ và mũ trong trận, áo mũ khác hệ vẫn hiện đủ. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
+- [ ] **Trượng và bùa hiện trên người Khang (Bố xin 2026-12-17).** Trượng cầm tay đúng hình đang dùng, bùa đeo trước ngực, cả trên bản đồ và trong trận. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
 - [ ] **Chiêu kết hợp các hệ.** Làm sau.
 
 ## Ý tưởng chờ xếp lịch (Bố quyết thứ tự)
