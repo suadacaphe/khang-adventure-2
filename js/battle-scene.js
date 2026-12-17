@@ -1,5 +1,6 @@
 // One battle on the screen. The rules are in battle.js, the buttons in battle-panel.js, the look of the moves in spell-show.js.
 import { createBattle } from "./battle.js";
+import { battleHeight, drawOutfit, loadOutfit, paintOutfit } from "./outfit.js";
 import { createSpellShow } from "./spell-show.js";
 import { strings } from "./strings.js";
 
@@ -18,6 +19,8 @@ export class BattleScene extends Phaser.Scene {
   /** data = { monster, friends: [{ id, sprite, element, attackLine }], background, adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName, onEnd } */
   init(data) { this.setup = data; }
 
+  preload() { loadOutfit(this, "battle", this.setup.adventure.gear); }
+
   create() {
     const { monster, adventure, config, panel, heroName } = this.setup;
     this.add.image(512, 384, `background-${this.setup.background}`);
@@ -27,8 +30,7 @@ export class BattleScene extends Phaser.Scene {
     }
     for (const [x, width] of [[HERO_X, 70], [MONSTER_X, monster.battleSize * 0.7]]) this.add.ellipse(x, GROUND - 2, width, 18, 0x181615, 0.3);
     const size = monster.battleSize;
-    this.hero = this.add.sprite(HERO_X, GROUND, "battle-hero", POSE.stance).setOrigin(0.5, (128 - FOOT) / 128);
-    this.dress();
+    this.hero = this.add.sprite(HERO_X, GROUND, paintOutfit(this, "battle", adventure.gear, this.setup.gearData.outfit), POSE.stance).setOrigin(0.5, (battleHeight - FOOT) / battleHeight);
     this.foe = this.add.sprite(MONSTER_X, GROUND, `battle-${monster.sprite}`, 0).setOrigin(0.5, (size - FOOT) / size).setFlipX(true);
     this.friends = this.setup.friends.map((friend, i) => {
       const x = FRIEND_X - i * FRIEND_GAP;
@@ -155,15 +157,9 @@ export class BattleScene extends Phaser.Scene {
     return true;
   }
 
-  /** Khang in the coat he wears now. */
-  async dress() {
-    const look = this.setup.adventure.gear.look();
-    if (look && !this.textures.exists(look)) {
-      await new Promise((done) => {
-        this.load.spritesheet(look, `assets/characters/hero/battle/${look}.png`, { frameWidth: 128, frameHeight: 128 }).once("complete", done).start();
-      });
-    }
-    this.hero.setTexture(look && this.textures.exists(look) ? look : "battle-hero", this.hero.frame.name);
+  /** Khang in the coat and hat he wears now. */
+  dress() {
+    return drawOutfit(this, "battle", this.setup.adventure.gear, this.setup.gearData.outfit);
   }
 
   sparksOf(element) {

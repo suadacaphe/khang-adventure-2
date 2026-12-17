@@ -72,8 +72,6 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     armor: () => allWorn().filter((item) => item.slot !== "staff").map((item) => item.element),
     icon: ({ slot, set, element }) => `items/${slot}-${sets[set].pictures ?? set}-${element}`, // picture in assets/icons/
     name: ({ slot, set }, elementName) => `${slots[slot].name} ${sets[set].name} hệ ${elementName}`,
-    /** The picture of Khang in his coat, or null. */
-    look() { const coat = wearing("body"); return coat && sets[coat.set].look ? `hero-${coat.set}-${coat.element}` : null; },
     toSave: () => ({ owned, worn, misses, helped }),
     load(saved) {
       owned = saved.owned.filter((item) => slots[item.slot] && sets[item.set] && grades[item.grade] && elements.includes(item.element));

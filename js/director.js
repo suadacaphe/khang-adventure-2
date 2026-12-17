@@ -20,7 +20,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
   async function lead(action) {
     if (busy) return;
     setBusy(true);
-    try { await action(); } catch (problem) { onProblem(problem); return; }
+    try { await action(); await map.dressHero(); } catch (problem) { onProblem(problem); return; }
     await wait(250); // so the tap that closed a box does not also start the next one
     map.roamers.calm();
     setBusy(false);
@@ -59,6 +59,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
       flash(true);
     });
     await flash(false);
+    await map.dressHero();
     game.scene.stop("battle");
     sound.music(look.music);
     map.scene.setVisible(true).resume();

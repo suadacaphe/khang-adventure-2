@@ -65,7 +65,7 @@ Mức ảnh hưởng iPad: Thấp / Vừa / Cao.
 **Lưu ý với Art:** quy tắc alpha 0/255 áp dụng cho PNG. Độ mờ của sương/ánh sáng do code tạo ở lúc chạy, không phải do Art vẽ.
 
 ## C. Paper doll (kiến trúc nhân vật theo trang bị)
-**LOCKED (Bố chọn phương án A, 2026-12-12):** trang bị thay đổi ngoại hình **chỉ trong trận**. Trên bản đồ, Khang là MỘT sprite sheet cố định 64×64 (256×256), đã vẽ liền thân + áo + tóc, không có lớp, không đổi theo trang bị. Lý do: bản đồ chibi 64×64 và trận 128×128 là hai bộ hình khác nhau; làm theo phương án B thì mỗi món phải vẽ 2 lần.
+**ĐỔI 2026-12-17 (thay phương án A):** áo và mũ hiện cả trên bản đồ lẫn trong trận. Bản đồ: sheet `hero.png` cố định + lớp áo `body-*` + lớp mũ `hat-*`, mỗi lớp 192×64 (nhìn trước, bên phải, sau; bên trái do code lật). Trận: Khang mặc áo vẽ liền (`hero-*`) + lớp mũ 64×64. `js/outfit.js` ghép và giấu tóc lòi ra ngoài mũ; vị trí ở `outfit` trong `data/gear.json`. Trượng và bùa chưa hiện. Chỗ nào bên dưới còn nói "phương án A" thì đoạn này đúng.
 
 **Kiến trúc PROPOSED (áp dụng cho Khang TRONG TRẬN):** mỗi lớp là một sprite sheet riêng, **cùng cỡ ô, cùng lưới, cùng thứ tự khung** với thân người. Coder xếp chồng trong một Container và đặt cùng chỉ số khung cho mọi lớp mỗi nhịp (đồng bộ bằng chỉ số khung chung). Thứ tự vẽ cố định theo hướng nhìn (bảng trong `ART-CONTRACT.json` sau này); riêng đòn chém có thể có bảng ghi đè theo khung.
 
@@ -212,7 +212,7 @@ Khang trên bản đồ: 1 sheet cố định. Khang trong trận: 1 thân + 2 o
 Cốt truyện, nhân vật, quái, vật phẩm: **TBD – chưa viết** (ngày 2 của BACKLOG). Sẽ gửi theo lô từ `ART-LIST.md`. Không có Class/Job, Faction, Skill Database ở Hồi 1.
 
 ## Q. Quyết định (mục 1–3 đã chốt; mục 4 phông chữ chờ ngày 4)
-1. **Paper doll: ĐÃ CHỐT phương án A** (trang bị chỉ hiện trong trận; bản đồ dùng một sheet cố định). Không còn chờ.
+1. **Paper doll:** đổi 2026-12-17, xem mục C (áo và mũ hiện ở cả bản đồ và trận).
 2. **Kích thước quái trong trận: ĐÃ CHỐT** (cỡ B: 128×128 / 192×192 / 256×256).
 3. **Hiệu ứng HD-2D: ĐÃ CHỐT** làm rẻ trước; FX toàn màn chỉ giữ nếu iPad đủ 60 fps.
 4. **Phông chữ có dấu tiếng Việt:** Coder đưa 2 lựa chọn ở ngày 4.
@@ -223,7 +223,7 @@ Cảm ơn bản yêu cầu. Trạng thái dự án: chưa có code game, chưa c
 
 Project Owner đã chốt:
 1. Phong cách HD-2D-inspired pixel art.
-2. Paper doll chỉ trong trận; trên bản đồ Khang là một sprite sheet cố định.
+2. Trên bản đồ Khang là một sheet cố định, áo và mũ là lớp chồng lên (mục C).
 3. Cỡ hình (cỡ B): ô/nhân vật bản đồ 64x64; quái trong trận thường 128x128, mini boss 192x192, trùm 256x256.
 4. Hiệu ứng HD-2D làm rẻ trước; hiệu ứng toàn màn chỉ giữ nếu iPad đủ 60 fps.
 

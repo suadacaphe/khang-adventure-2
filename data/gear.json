@@ -19,16 +19,19 @@
   ],
   "bossGrade": 1,
 
-  "_sets_note": "from = the monsters that drop it (ids in story/act-1.json). pictures (optional) = borrows the icons of that set. look = there are pictures of Khang wearing its coat in battle (assets/characters/hero/battle/hero-<set>-<element>.png).",
+  "_sets_note": "from = the monsters that drop it (ids in story/act-1.json). pictures (optional) = borrows the icons of that set.",
   "sets": {
-    "fox":      { "name": "Cáo",   "from": ["fox-fire"], "look": true },
-    "slime":    { "name": "Slime", "from": ["bubble", "slime-water"], "look": true },
-    "squirrel": { "name": "Sóc",   "from": ["squirrel-wind"], "look": true },
-    "hedgehog": { "name": "Nhím",  "from": ["hedgehog-earth"], "look": true },
-    "bat":      { "name": "Dơi",   "from": ["bat-wind"], "look": true },
-    "mushroom": { "name": "Nấm",   "from": ["mushroom-earth", "rock-dragon"], "look": true },
-    "spider":   { "name": "Nhện",  "from": ["spider-fire"], "look": true }
+    "fox":      { "name": "Cáo",   "from": ["fox-fire"] },
+    "slime":    { "name": "Slime", "from": ["bubble", "slime-water"] },
+    "squirrel": { "name": "Sóc",   "from": ["squirrel-wind"] },
+    "hedgehog": { "name": "Nhím",  "from": ["hedgehog-earth"] },
+    "bat":      { "name": "Dơi",   "from": ["bat-wind"] },
+    "mushroom": { "name": "Nấm",   "from": ["mushroom-earth", "rock-dragon"] },
+    "spider":   { "name": "Nhện",  "from": ["spider-fire"] }
   },
+
+  "_outfit_note": "Khang in his coat and hat: assets/characters/hero/battle/hero-<set>-<element>.png (coat) and hat-…; on the map overworld/body-… and hat-… (from the front, the right, the back). battleHat = [x, y, hair] in his four poses (guard, casting, hit, cheering): where the 64 x 64 hat picture goes, and how far to the right hair is hidden. battleHair = [left, top, bottom] and mapHair = [left, top, right, bottom] in the hat picture: hair here that sticks out around the hat is hidden.",
+  "outfit": { "battleHat": [[30, -12, 50], [29, -12, 56], [13, -12, 50], [29, -12, 56]], "battleHair": [0, 0, 39], "mapHair": [12, 0, 52, 23] },
 
   "_wearing_note": "sameElement = extra share of damage for the moves of an element when he wears 0, 1, 2, 3, 4 things of it. Hat, coat and charm each: less = share of a hit stopped when its element beats the monster's, more = extra share when the monster's element beats it.",
   "sameElement": [0, 0, 0.1, 0.15, 0.25],

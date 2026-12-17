@@ -29,6 +29,7 @@ Hình do Codex (OpenAI) vẽ, agent này gọi trực tiếp; agent KHÔNG tự 
 - Quái trên bản đồ: 64x64 (mini boss 96x96, trùm 128x128). Quái trong trận: thường 128x128, mini boss 192x192, trùm 256x256.
 - **Hình trong trận đánh: 128x128, dáng BÌNH THƯỜNG (không chibi), nhìn NGANG (từ bên cạnh).** Khang đứng bên trái và quay mặt sang phải; quái đứng bên phải và quay mặt sang trái. Mỗi nhân vật/quái 1 hình chính + 1 khung "bị đánh". Khang cần thêm 1 khung ra đòn. Chỉ vẽ một hướng (quay phải); quái quay trái do code lật hình.
 - Chân dung hội thoại: 192x192, mỗi biểu cảm một file.
+- Áo và mũ của Khang là lớp mặc chồng (`js/outfit.js`): trên bản đồ mỗi món 192x64 (nhìn trước, bên phải, sau); mũ trong trận 64x64. Áo trong trận vẽ liền người.
 - Biểu tượng vật phẩm/phép: 64x64.
 - Tên file bằng TIẾNG ANH, chữ thường, nối bằng gạch: `hero-walk.png`, `monster-squirrel.png`, `portrait-elder-happy.png`, `tileset-forest.png`.
 - Hiệu ứng phép (lửa, nước, gió, đất) do code tạo bằng hạt: KHÔNG cần vẽ.

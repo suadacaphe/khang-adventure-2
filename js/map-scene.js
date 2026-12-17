@@ -1,4 +1,5 @@
 // Draws one zone and lets Khang walk in it. The rules of the ground are in world.js.
+import { isClothes, loadOutfit, paintOutfit, drawOutfit } from "./outfit.js";
 import { addMonster, Roamers } from "./roamers.js";
 import { strings } from "./strings.js";
 import { createWorld } from "./world.js";
@@ -10,7 +11,7 @@ const DEPTH = { ground: -20, flat: -10, light: 1e5, fog: 1e5 + 1, shade: 1e5 + 2
 export class MapScene extends Phaser.Scene {
   constructor() { super("map"); }
 
-  /** data = { config, objectTypes, zone, map, characters, controls, adventure, story, hud, sound, director, saved, from, debug, onReady, onError }
+  /** data = { config, gearData, objectTypes, zone, map, characters, controls, adventure, story, hud, sound, director, saved, from, debug, onReady, onError }
    *  saved = { at, rest } in this zone; from = the zone he comes from. Starts again for every zone; pictures stay loaded. */
   init(data) { this.setup = data; }
 
@@ -18,8 +19,7 @@ export class MapScene extends Phaser.Scene {
     const { zone, objectTypes, map, adventure, characters, config } = this.setup;
     const picture = (key, file) => { if (!this.textures.exists(key)) this.load.image(key, `assets/${file}.png`); };
     const sheet = (key, file, size) => { if (!this.textures.exists(key)) this.load.spritesheet(key, `assets/${file}.png`, { frameWidth: size, frameHeight: size }); };
-    sheet("hero", "characters/hero/overworld/hero", PERSON.cell);
-    sheet("battle-hero", "characters/hero/battle/hero", 128);
+    for (const kind of ["map", "battle"]) loadOutfit(this, kind, adventure.gear);
     for (const id of zone.people) picture(`npc-${id}`, `characters/npc/${id}`);
     for (const type of Object.keys(map.objects)) sheet(objectTypes[type].sheet, `tilesets/${objectTypes[type].sheet}`, objectTypes[type].cell);
     for (const name of Object.values(map.look.grounds)) picture(name, `tilesets/${name}`);
@@ -31,7 +31,7 @@ export class MapScene extends Phaser.Scene {
       sheet(`map-${sprite}`, `monsters/overworld/${sprite}`, mapSize);
       sheet(`battle-${sprite}`, `monsters/battle/${sprite}`, battleSize);
     }
-    this.load.once("loaderror", (file) => this.setup.onError(file.src));
+    this.load.on("loaderror", (file) => { if (!isClothes(file.key)) this.setup.onError(file.src); });
   }
 
   create() {
@@ -99,14 +99,22 @@ export class MapScene extends Phaser.Scene {
   }
 
   addHero(x, y) {
+    const { adventure, gearData } = this.setup;
+    const look = paintOutfit(this, "map", adventure.gear, gearData.outfit);
     if (!this.anims.exists("walk-down")) DIRECTIONS.forEach((direction, row) => this.anims.create({
       key: `walk-${direction}`, frameRate: this.walking.walkFps, repeat: -1,
-      frames: this.anims.generateFrameNumbers("hero", { start: row * 4, end: row * 4 + 3 }),
+      frames: this.anims.generateFrameNumbers(look, { start: row * 4, end: row * 4 + 3 }),
     }));
     this.heroAt = { x, y };
     this.facing = "down";
     this.heroShadow = this.addShadow(x, y, 34);
-    this.hero = this.add.sprite(x, y, "hero", 0).setOrigin(0.5, (PERSON.base + 1) / PERSON.cell);
+    this.hero = this.add.sprite(x, y, look, 0).setOrigin(0.5, (PERSON.base + 1) / PERSON.cell);
+  }
+
+  /** Khang in what he wears now. */
+  dressHero() {
+    const { adventure, gearData } = this.setup;
+    return drawOutfit(this, "map", adventure.gear, gearData.outfit);
   }
 
   /** Soft light and fog: cheap pictures made here, so they can be see-through (the art files cannot). */

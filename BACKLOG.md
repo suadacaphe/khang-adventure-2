@@ -14,8 +14,9 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 - [ ] **Âm thanh (Bố xin 2026-12-16).** Nhạc nền, tiếng phép, nút tắt tiếng ♪; trả lời đúng thì giọng trẻ con hô từ tiếng Anh. Làm xong trên máy; Bố nghe trên iPad: giọng hô mạnh bị chói, giật mình; đổi sang giọng Ava chỉnh thành trẻ em đọc thần chú, nhấn nhiều, hạ tông chút theo lời Bố (2026-12-17); chờ Khang nghe trên iPad.
 - [ ] **Vùng Hang Nấm Sáng (Bố xin 2026-12-16).** Bản đồ, quái, Bác Chũi, Nhện và chuyển vùng đã chạy trên bản thử. Bố muốn rộng hơn rừng để Khang khám phá, cày cấp: đã làm rộng gần gấp đôi (2026-12-17). Bố duyệt hình và mở cửa hang 2026-12-17; chờ Khang chơi trên iPad.
 - [ ] **Phép và mana (Bố xin 2026-12-17).** 5 hệ, mỗi hệ 4 chiêu tốn mana theo hệ của trượng; lên cấp được điểm để học hoặc nâng chiêu; đổi trượng trong trận mất 1 lượt. Làm xong và chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
-- [ ] **Trang bị.** Bố đã duyệt thiết kế: 7 bộ theo quái, mỗi bộ có trượng, mũ, áo, bùa; hệ ngẫu nhiên; khắc hệ của quái thì đỡ đau, cùng hệ thì chiêu mạnh hơn; 5 cấp bậc; hiện trên người Khang trong trận. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad. Trong trận chỉ hiện áo, chưa hiện mũ và trượng.
+- [ ] **Trang bị.** Bố đã duyệt thiết kế: 7 bộ theo quái, mỗi bộ có trượng, mũ, áo, bùa; hệ ngẫu nhiên; khắc hệ của quái thì đỡ đau, cùng hệ thì chiêu mạnh hơn; 5 cấp bậc; hiện trên người Khang trong trận. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
 - [ ] **Lò rèn và cửa hàng.** Nói chuyện với Chú Đe để vào: ghép 2 món cùng loại cùng bậc, mua, bán, đổi hệ; quái rơi vàng; bình máu, bình mana uống trong Túi đồ. Làm xong và chạy đúng trên máy (2026-12-17), hình Bố đã duyệt; chờ Khang chơi trên iPad.
+- [ ] **Khang báo (2026-12-17): không thấy đồ đang mặc.** Hiện áo, mũ khi đi trên bản đồ và mũ trong trận, áo mũ khác hệ vẫn hiện đủ. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad. Còn trượng và bùa chưa hiện trên người.
 - [ ] **Chiêu kết hợp các hệ.** Làm sau.
 
 ## Ý tưởng chờ xếp lịch (Bố quyết thứ tự)

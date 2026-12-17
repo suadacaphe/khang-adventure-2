@@ -6,6 +6,9 @@
 //     feet = centre every frame on the feet, so a character does not slide when the pose changes.
 //     portrait = the same, and the drawing touches the bottom of the cell.
 //     icon = in the middle of the cell, both ways.
+//   node tools/art.mjs place <original.png> <pieces> <out.png> <cell> <piece:x,y,width,height>...
+//     Clothes laid over a character: the original has <pieces> drawings in a row; each named piece (0 = first)
+//     is made to fit its box in a cell of its own. The cell lies exactly over the cell of the character.
 //   node tools/art.mjs picture <original.png> <out.png> <width> <height> [extra colours]
 //     Fills the whole output with the drawing (backgrounds, frames); a magenta border is cut off first.
 //   node tools/art.mjs terrain <texture-original.png> <out.png> <edge colour> <inner colour> [base-original.png]
@@ -144,6 +147,38 @@ function makePicture(input, output, width, height, extraCount) {
   console.log(output, `${width}x${height}`, "new colours:", extra.map(hex).join(" ") || "none");
 }
 
+function placePieces(input, pieces, output, cell, places) {
+  const { width, height, data } = load(input), part = width / pieces;
+  const solid = new Uint8Array(width * height);
+  for (let i = 0; i < solid.length; i++) solid[i] = data[i * 4 + 3] > 127 && !isMagenta(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) ? 1 : 0;
+  // A thin dark line across an opening (where the face goes) is not part of the clothes.
+  const thin = Math.round(width * 0.006), open = (i) => !solid[i], lines = [];
+  const near = (i, step) => { for (let k = 1; k <= thin; k++) if (open(i + k * step)) return k; return Infinity; };
+  for (let y = thin; y < height - thin; y++) for (let x = thin; x < width - thin; x++) {
+    const i = y * width + x;
+    if (solid[i] && Math.max(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) < 110 && [1, width].some((step) => near(i, step) + near(i, -step) <= thin + 1)) lines.push(i);
+  }
+  for (const i of lines) solid[i] = 0;
+  const out = { width: cell * places.length, height: cell, data: Buffer.alloc(places.length * cell * cell * 4) };
+  places.forEach((place, f) => {
+    const [piece, left, top, wide, tall] = place.split(/[:,]/).map(Number);
+    const box = bounds(solid, width, height, Math.floor(piece * part), Math.floor((piece + 1) * part));
+    const stepX = (box.right + 1 - box.left) / wide, stepY = (box.bottom + 1 - box.top) / tall;
+    for (let y = 0; y < tall; y++) for (let x = 0; x < wide; x++) {
+      if (left + x < 0 || left + x >= cell || top + y < 0 || top + y >= cell) continue;
+      let all = 0, n = 0; const sum = [0, 0, 0];
+      for (let sy = Math.floor(box.top + y * stepY); sy < box.top + (y + 1) * stepY; sy++) for (let sx = Math.floor(box.left + x * stepX); sx < box.left + (x + 1) * stepX; sx++) {
+        all++;
+        if (sx >= width || sy >= height || !solid[sy * width + sx]) continue;
+        n++; for (let k = 0; k < 3; k++) sum[k] += data[(sy * width + sx) * 4 + k];
+      }
+      if (n * 2 >= all && n) out.data.set([...nearest(sum.map((v) => v / n), palette), 255], ((top + y) * out.width + f * cell + left + x) * 4);
+    }
+  });
+  save(out, output);
+  console.log(output, `${out.width}x${out.height}`);
+}
+
 /** A 64px tile that repeats without a seam: the last pixels fade, in a dither, into what lies before the first ones. */
 function seamlessTile(file, size = 64, shrunk = 160, fade = 14) {
   const { width, data } = load(file);
@@ -206,7 +241,8 @@ function check(cell, files) {
 
 const [command, ...args] = process.argv.slice(2);
 if (command === "sheet") makeSheet(args[0], args[1], Number(args[2]), Number(args[3]), Number(args[4] ?? 0), Number(args[5] ?? 1), args[6]);
+else if (command === "place") placePieces(args[0], Number(args[1]), args[2], Number(args[3]), args.slice(4));
 else if (command === "picture") makePicture(args[0], args[1], Number(args[2]), Number(args[3]), Number(args[4] ?? 0));
 else if (command === "terrain") makeTerrain(...args);
 else if (command === "check") check(Number(args[0]), args.slice(1));
-else console.log("node tools/art.mjs sheet|picture|terrain|check ... (see the top of this file)");
+else console.log("node tools/art.mjs sheet|place|picture|terrain|check ... (see the top of this file)");

@@ -99,7 +99,7 @@ async function start() {
   async function openZone(zone, place) {
     const map = await readJson(`data/maps/${zone.id}.json`);
     const scene = await new Promise((onReady) => game.scene.start("map", {
-      config, objectTypes, zone, map, characters: data.characters, controls, adventure, story, hud, sound, director, debug, onReady, onError: showError, ...place,
+      config, gearData, objectTypes, zone, map, characters: data.characters, controls, adventure, story, hud, sound, director, debug, onReady, onError: showError, ...place,
     }));
     if (showSpeed) Object.assign(window, { mapScene: scene, debugParts: { adventure, story, game, director, sound } }); // for tests in the browser console
     return scene;
