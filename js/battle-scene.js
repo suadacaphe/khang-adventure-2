@@ -15,7 +15,7 @@ const toColor = (hex) => parseInt(hex.slice(1), 16);
 export class BattleScene extends Phaser.Scene {
   constructor() { super("battle"); }
 
-  /** data = { monster, friends: [{ id, sprite, element, attackLine }], background, adventure, config, gearData, bag, panel, spellCanvas, sound, heroName, onEnd } */
+  /** data = { monster, friends: [{ id, sprite, element, attackLine }], background, adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName, onEnd } */
   init(data) { this.setup = data; }
 
   create() {
@@ -79,7 +79,7 @@ export class BattleScene extends Phaser.Scene {
   async heroTurn() {
     const { panel, adventure, config, monster, sound } = this.setup, { battle } = this;
     const move = await panel.chooseMove(battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })));
-    if (move === "gear") return (await this.changeGear()) ? null : this.heroTurn();
+    if (move === "gear") return (await this.openBag()) ? null : this.heroTurn();
 
     const chosen = await panel.ask(battle.castMove(move));
     const result = battle.answer(chosen), { element: spell, guard } = config.moves[move];
@@ -134,15 +134,19 @@ export class BattleScene extends Phaser.Scene {
     this.shield = null;
   }
 
-  /** Opens the bag. Other gear takes his turn; gives false if he changed nothing. */
-  async changeGear() {
-    const { adventure, sound, panel, bag } = this.setup;
+  /** Opens the bag. Other gear or a potion takes his turn; gives false if he did nothing. */
+  async openBag() {
+    const { adventure, sound, panel, bag, tradeData } = this.setup;
     panel.clearChoices();
-    if (!(await bag.open({ inBattle: true }))) return false;
-    this.battle.changeGear(adventure.fighter());
-    panel.say(strings.gearChanged);
-    sound.play("move");
-    await this.dress();
+    const { changed, potion } = await bag.open({ battle: this.battle.state });
+    if (!changed && !potion) return false;
+    if (changed) { this.battle.changeGear(adventure.fighter()); await this.dress(); }
+    if (potion) {
+      const healed = this.battle.drink(adventure.trade.usePotion(potion));
+      if (healed) this.number(HERO_X, GROUND - 130, `+${healed}`, "#b7e08a");
+    }
+    panel.say(potion ? strings.drank(tradeData.potions[potion].name) : strings.gearChanged);
+    sound.play(potion ? "rest" : "move");
     this.showHp();
     this.hero.setFrame(POSE.victory);
     this.burst(HERO_X, GROUND - 90, this.sparksOf(adventure.gear.wearing("staff").element).colors, 50, -120, 220);
@@ -278,7 +282,7 @@ export class BattleScene extends Phaser.Scene {
     this.tween({ targets: this.foe, x: 1024 + monster.battleSize, duration: 900, ease: "Quad.easeIn" });
     const levels = adventure.win(monster.xp);
     const found = adventure.gear.drop(monster);
-    const lines = [{ text: strings.xp(monster.xp) }];
+    const lines = [{ text: strings.xp(monster.xp, adventure.trade.win(monster)) }];
     if (levels) {
       sound.play("level-up");
       this.burst(HERO_X, GROUND - 60, [0xfcdb6f, 0xfbf7e0, 0xfcbf1c], 60, -200, 260);

@@ -15,7 +15,7 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 - [ ] **Vùng Hang Nấm Sáng (Bố xin 2026-12-16).** Bản đồ, quái, Bác Chũi, Nhện và chuyển vùng đã chạy trên bản thử. Bố muốn rộng hơn rừng để Khang khám phá, cày cấp: đã làm rộng gần gấp đôi (2026-12-17). Bố duyệt hình và mở cửa hang 2026-12-17; chờ Khang chơi trên iPad.
 - [ ] **Phép và mana (Bố xin 2026-12-17).** 5 hệ, mỗi hệ 4 chiêu tốn mana theo hệ của trượng; lên cấp được điểm để học hoặc nâng chiêu; đổi trượng trong trận mất 1 lượt. Làm xong và chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
 - [ ] **Trang bị.** Bố đã duyệt thiết kế: 7 bộ theo quái, mỗi bộ có trượng, mũ, áo, bùa; hệ ngẫu nhiên; khắc hệ của quái thì đỡ đau, cùng hệ thì chiêu mạnh hơn; 5 cấp bậc; hiện trên người Khang trong trận. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad. Trong trận chỉ hiện áo, chưa hiện mũ và trượng.
-- [ ] **Lò rèn và cửa hàng (đang làm).** Ghép 2 món cùng loại cùng bậc để lên bậc, có tỉ lệ hỏng (hỏng thì chỉ mất món phụ, lần sau dễ hơn, đúng một từ thì thêm cơ hội); quái rơi vàng; bán đồ, mua đồ, bình máu, bình mana, đá đổi hệ.
+- [ ] **Lò rèn và cửa hàng.** Nói chuyện với Chú Đe để vào: ghép 2 món cùng loại cùng bậc, mua, bán, đổi hệ; quái rơi vàng; bình máu, bình mana uống trong Túi đồ. Làm xong và chạy đúng trên máy (2026-12-17), hình Bố đã duyệt; chờ Khang chơi trên iPad.
 - [ ] **Chiêu kết hợp các hệ.** Làm sau.
 
 ## Ý tưởng chờ xếp lịch (Bố quyết thứ tự)

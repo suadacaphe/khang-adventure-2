@@ -128,7 +128,7 @@
     { "flags": ["act-1-done"], "text": "Hết Hồi 1. Hẹn gặp ở Lò Rèn Cũ!" }
   ],
 
-  "_scenes_note": "On a trigger, play the first scene in this list that matches. trigger: enterZone (zone), talk (who, zone), touch (spot, zone), battleWon (monster). flags = must be set, notFlags = must not be set. A scene plays once, unless repeat is true. Lines: no speaker = the storyteller. Afterwards: setFlags, giveItems, takeItems, battle (starts at once), goToZone.",
+  "_scenes_note": "On a trigger, play the first scene in this list that matches. trigger: enterZone (zone), talk (who, zone), touch (spot, zone), battleWon (monster). flags = must be set, notFlags = must not be set. A scene plays once, unless repeat is true. Lines: no speaker = the storyteller. Afterwards: setFlags, giveItems, takeItems, battle (starts at once), opens (\"workshop\" = Chú Đe's forge and shop), goToZone.",
   "scenes": [
     {
       "id": "opening", "trigger": { "type": "enterZone", "zone": "brook-forest" },
@@ -196,18 +196,28 @@
     },
 
     {
-      "id": "smith-chat-fog", "trigger": { "type": "talk", "who": "smith", "zone": "brook-forest" }, "notFlags": ["dragon-named"], "repeat": true,
+      "id": "smith-opens", "trigger": { "type": "talk", "who": "smith", "zone": "brook-forest" }, "notFlags": ["dragon-named"],
       "lines": [
         { "speaker": "smith", "portraitMood": "worried", "text": "Chú đang tìm cái… cái cốc-cốc. Cái để đập cốc cốc ấy!" },
         { "speaker": "hero", "portraitMood": "happy", "text": "Cái búa ạ? Chú đang ngồi lên nó kìa!" },
-        { "speaker": "smith", "portraitMood": "neutral", "text": "À! Thảo nào ghế hôm nay cứng thế." }
-      ]
+        { "speaker": "smith", "portraitMood": "neutral", "text": "À! Thảo nào ghế hôm nay cứng thế. Có búa là chú mở lò được rồi!" },
+        { "speaker": "smith", "portraitMood": "neutral", "text": "Cháu nhặt được hai món cùng loại, cùng bậc thì mang đến, chú ghép thành một món xịn hơn." },
+        { "speaker": "smith", "portraitMood": "neutral", "text": "Đồ thừa chú mua, đồ hay chú bán. Riêng tiếng “cốc cốc” thì miễn phí!" }
+      ],
+      "opens": "workshop"
     },
     {
-      "id": "smith-chat-clear", "trigger": { "type": "talk", "who": "smith", "zone": "brook-forest" }, "flags": ["dragon-named"], "repeat": true,
+      "id": "smith-chat-clear", "trigger": { "type": "talk", "who": "smith", "zone": "brook-forest" }, "flags": ["dragon-named"],
       "lines": [
         { "speaker": "smith", "portraitMood": "worried", "text": "Bộ giáp ấy… Chú cứ tưởng nó đã mất từ lâu rồi." }
       ]
+    },
+    {
+      "id": "smith-work", "trigger": { "type": "talk", "who": "smith", "zone": "brook-forest" }, "repeat": true,
+      "lines": [
+        { "speaker": "smith", "portraitMood": "neutral", "text": "Khang đấy à? Lò đang đỏ, vào đây!" }
+      ],
+      "opens": "workshop"
     },
 
     {

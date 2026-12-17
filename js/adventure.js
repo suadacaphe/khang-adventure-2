@@ -1,7 +1,7 @@
 // Khang's progress: HP, mana, XP, level, the moves he learned, and which words he knows. Rules only: no screen, no storage.
 import { shuffle } from "./battle.js";
 
-export function createAdventure({ config, monsters, words, gear }) {
+export function createAdventure({ config, monsters, words, gear, trade }) {
   const { heroStats, levels, healing, monsterTiers, learning, moves, mana } = config;
   const hero = { level: 1, xp: 0, hp: heroStats.hp, mana: mana.most }; // xp = since the last level up
   const memory = {}; // word id -> { seen, missed: was the last answer wrong }
@@ -87,22 +87,29 @@ export function createAdventure({ config, monsters, words, gear }) {
   }
 
   return {
-    toSave: () => ({ ...hero, memory, ranks, gear: gear.toSave() }),
-    load({ level, xp, hp, mana: left, memory: known, ranks: raised, gear: things }) {
+    toSave: () => ({ ...hero, memory, ranks, gear: gear.toSave(), trade: trade.toSave() }),
+    load({ level, xp, hp, mana: left, memory: known, ranks: raised, gear: things, trade: deals }) {
       Object.assign(hero, { level, xp });
       gear.load(things);
+      trade.load(deals);
       for (const id in ranks) ranks[id] = raised[id] ?? ranks[id];
       hero.mana = Math.min(mostMana(), left);
       hero.hp = Math.min(fullHp(), Math.max(1, hp));
       Object.assign(memory, known);
     },
-    hero, memory, ranks, gear, fullHp, damage, power, points, movesOf, isLearned, costOf, canImprove, fighter, changeGear, mostMana, xpNeeded,
+    hero, memory, ranks, gear, trade, fullHp, damage, power, points, movesOf, isLearned, costOf, canImprove, fighter, changeGear, mostMana, xpNeeded,
     /** Learns a move, or makes a known one stronger. */
     improve: (id) => { if (canImprove(id)) ranks[id]++; },
     canImproveAny: () => Object.keys(ranks).some(canImprove),
     friendShare: () => config.friends.damageShare,
     monster, battleWords, remember, win, walk,
     rest,
+    /** A potion on the map (in battle: drink in battle.js). */
+    drink(id) {
+      const { heal: share = 0, mana: more = 0 } = trade.usePotion(id);
+      heal(Math.round(fullHp() * share));
+      hero.mana = Math.min(mostMana(), hero.mana + more);
+    },
     isTired: () => hero.hp < fullHp() * healing.tiredBelow,
   };
 }

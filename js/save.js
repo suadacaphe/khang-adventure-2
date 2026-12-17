@@ -1,6 +1,6 @@
 // Keeps the game on this iPad (localStorage). Only this file knows the format.
 const KEY = "khang-adventure";
-const VERSION = 4;
+const VERSION = 5;
 
 // When the format changes: raise VERSION and add a step here, from the old version to the next.
 const upgrades = {
@@ -27,6 +27,8 @@ const upgrades = {
     }
     return { ...old, version: 4, adventure: { ...old.adventure, gear: { owned: things, worn: wornNow, misses } } };
   },
+  // Version 5 (2026-12-17): gold, potions and the shop.
+  4: (old) => ({ ...old, version: 5, adventure: { ...old.adventure, trade: null } }),
 };
 
 /** Returns the saved game, or null when there is none (or it cannot be read). */

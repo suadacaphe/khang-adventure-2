@@ -5,6 +5,7 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
   let owned = []; // every thing he has: { id, slot, set, element, grade }
   const worn = {}; // slot -> id
   let misses = 0; // wins since the last find
+  let helped = false; // he has had staffs of two elements: no more sure finds
 
   const find = (id) => owned.find((item) => item.id === id);
   const wearing = (slot) => find(worn[slot]);
@@ -19,6 +20,7 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
   function add({ slot, set, element, grade }) {
     const item = { id: Math.max(0, ...owned.map((other) => other.id)) + 1, slot, set, element, grade };
     owned.push(item);
+    helped ||= staffElements().length > 1;
     if (!wearing(slot)) wear(item.id);
     return item;
   }
@@ -32,7 +34,7 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
   function drop(monster) {
     const set = any(Object.keys(sets).filter((id) => sets[id].from.includes(monster.id)));
     const boss = monster.tier !== "normal", mine = staffElements();
-    if (mine.length < 2) return add({ slot: "staff", set, element: any(elements.filter((element) => !mine.includes(element))), grade: boss ? bossGrade : 0 });
+    if (!helped) return add({ slot: "staff", set, element: any(elements.filter((element) => !mine.includes(element))), grade: boss ? bossGrade : 0 });
     if (!boss && random() >= drops.chance + drops.extraPerMiss * misses) { misses++; return null; }
     misses = 0;
     const element = random() < drops.ownElement ? monster.element : any(elements.filter((other) => other !== monster.element));
@@ -42,14 +44,18 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
   start.forEach(add);
 
   return {
+    all: (slot) => owned.filter((item) => item.slot === slot),
+    /** Things of a slot that he does not wear. */
+    spare: (slot) => owned.filter((item) => item.slot === slot && worn[slot] !== item.id),
+    remove(id) { owned = owned.filter((item) => item.id !== id); },
     wearing, allWorn, staffElements, effect, wear, add, drop,
     takeOff(slot) { if (slot !== "staff") delete worn[slot]; }, // never without a weapon
     isWorn: (item) => worn[item.slot] === item.id,
-    /** The things of a slot, best first; equal ones together: [{ item, count }]. */
-    stacks(slot) {
+    /** The things of a slot that pass the test, best first; equal ones together: [{ item, count }]. luck = from the forge, see trade.js. */
+    stacks(slot, test = () => true) {
       const list = [];
-      for (const item of owned.filter((one) => one.slot === slot)) {
-        const same = list.find((stack) => ["set", "element", "grade"].every((key) => stack.item[key] === item[key]));
+      for (const item of owned.filter((one) => one.slot === slot && test(one))) {
+        const same = list.find((stack) => ["set", "element", "grade", "luck"].every((key) => stack.item[key] === item[key]));
         if (!same) list.push({ item, count: 1 });
         else { same.count++; if (worn[slot] === item.id) same.item = item; }
       }
@@ -68,12 +74,13 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     name: ({ slot, set }, elementName) => `${slots[slot].name} ${sets[set].name} hệ ${elementName}`,
     /** The picture of Khang in his coat, or null. */
     look() { const coat = wearing("body"); return coat && sets[coat.set].look ? `hero-${coat.set}-${coat.element}` : null; },
-    toSave: () => ({ owned, worn, misses }),
+    toSave: () => ({ owned, worn, misses, helped }),
     load(saved) {
       owned = saved.owned.filter((item) => slots[item.slot] && sets[item.set] && grades[item.grade] && elements.includes(item.element));
       for (const slot in worn) delete worn[slot];
       for (const id of Object.values(saved.worn)) if (find(id)) wear(id);
       ({ misses } = saved);
+      helped = Boolean(saved.helped) || staffElements().length > 1;
       if (!wearing("staff")) { const staff = owned.find((item) => item.slot === "staff"); if (staff) wear(staff.id); else start.forEach(add); }
     },
   };

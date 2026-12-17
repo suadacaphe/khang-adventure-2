@@ -2,22 +2,20 @@
 import { button, element, iconOf } from "./element.js";
 import { strings } from "./strings.js";
 
-const PER_PAGE = 12; // things on one page
-
 /** storyItems = () => [{ id, name }]. */
-export function createBag({ root, config, gearData, adventure, sound, heroName, storyItems }) {
-  const { gear } = adventure, { elements, moves, matchups, learning } = config, { slots, grades, sameElement } = gearData;
+export function createBag({ root, config, gearData, tradeData, adventure, view, sound, heroName, storyItems }) {
+  const { gear, trade } = adventure, { elements, moves, learning } = config, { slots, sameElement } = gearData;
   let tab = "gear", slot = "staff", chosen = null, sheet = 0; // what he looks at: slot, thing, page
-  let move = null, news = "", close = null, inBattle = false;
+  let move = null, news = "", close = null;
+  let inBattle = null, potion = null; // the battle's state (HP and mana right now); the potion he drinks there
 
   window.addEventListener("keydown", (e) => {
     if (close && !e.repeat && ["Escape", "KeyI"].includes(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); close(); }
   });
 
   const act = (change) => () => { sound.play("tap"); news = ""; change(); draw(); };
-  const elementName = (id) => elements[id].name;
-  const nameOf = (item) => gear.name(item, elementName(item.element));
-  const look = (next) => { slot = next; chosen = gear.wearing(slot) ?? null; sheet = Math.max(0, Math.floor(gear.stacks(slot).findIndex(({ item }) => gear.isWorn(item)) / PER_PAGE)); };
+  const { framed, elementName } = view;
+  const look = (next) => { slot = next; chosen = gear.wearing(slot) ?? null; sheet = view.pageOf(gear.stacks(slot).findIndex(({ item }) => gear.isWorn(item))); };
 
   function draw() {
     const tabs = element("div", "tabs");
@@ -33,18 +31,10 @@ export function createBag({ root, config, gearData, adventure, sound, heroName, 
     root.replaceChildren(tabs, page);
   }
 
-  /** A picture in a frame with the colour of its grade. */
-  function framed(item) {
-    const picture = element("span", `item grade-${item.grade}`);
-    picture.style.setProperty("--color", grades[item.grade].color);
-    picture.append(iconOf(gear.icon(item)));
-    return picture;
-  }
-
   function drawHero() {
     const side = element("div", "side"), face = element("img", "face");
     face.src = "assets/portraits/hero-happy.png";
-    side.append(face, element("div", "name", `${heroName} · ${strings.level(adventure.hero.level)}`), element("p", "stats", strings.heroStats(adventure.fullHp(), adventure.mostMana())));
+    side.append(face, element("div", "name", `${heroName} · ${strings.level(adventure.hero.level)}`), element("p", "stats", strings.heroStats(adventure.fullHp(), adventure.mostMana(), trade.state.gold)));
     for (const [id, { name }] of Object.entries(slots)) {
       const item = gear.wearing(id), text = element("span");
       text.append(element("small", "", name), item ? `${gearData.sets[item.set].name} · ${elementName(item.element)}` : strings.emptySlot);
@@ -60,41 +50,31 @@ export function createBag({ root, config, gearData, adventure, sound, heroName, 
   }
 
   function drawThings() {
-    const main = element("div", "main"), grid = element("div", "things"), stacks = gear.stacks(slot), pages = Math.max(1, Math.ceil(stacks.length / PER_PAGE));
-    sheet = Math.min(sheet, pages - 1);
-    const top = element("div", "top");
-    top.append(element("div", "name", slots[slot].name));
-    if (pages > 1) {
-      top.append(button("turn", [strings.previous], act(() => { sheet = (sheet + pages - 1) % pages; })), element("b", "", `${sheet + 1}/${pages}`), button("turn", [strings.next], act(() => { sheet = (sheet + 1) % pages; })));
-    }
-    for (const { item, count } of stacks.slice(sheet * PER_PAGE, (sheet + 1) * PER_PAGE)) {
-      const tile = button(`tile ${item.id === chosen?.id ? "chosen" : ""}`, [framed(item)], act(() => { chosen = item; }));
-      tile.dataset.value = item.id;
-      tile.ariaLabel = nameOf(item);
-      if (count > 1) tile.append(element("b", "plus", `×${count}`));
-      if (gear.isWorn(item)) tile.append(element("b", "worn", "✓"));
-      grid.append(tile);
-    }
-    if (!stacks.length) grid.append(element("p", "empty", strings.nothingHere));
-    main.append(top, grid);
+    const main = element("div", "main");
+    main.append(...view.things({
+      title: slots[slot].name, stacks: gear.stacks(slot), sheet, chosen, empty: strings.nothingHere,
+      turn: (page) => act(() => { sheet = page; })(), choose: (item) => act(() => { chosen = item; })(),
+    }));
     if (chosen) main.append(drawThing(chosen));
-    const kept = inBattle ? [] : storyItems();
-    if (kept.length) {
-      const row = element("div", "kept");
-      row.append(...kept.map(({ id }) => iconOf(`items/${id}`)));
-      main.append(row);
-    }
+    const kept = element("div", "kept");
+    for (const [id, count] of Object.entries(trade.state.potions)) if (count) kept.append(drawPotion(id, count));
+    if (!inBattle) kept.append(...storyItems().map(({ id }) => iconOf(`items/${id}`)));
+    if (kept.children.length) main.append(kept);
     return main;
   }
 
+  /** On the map he drinks at once; in battle it ends his choice. */
+  function drawPotion(id, count) {
+    const { name, picture, heal = 0, mana = 0 } = tradeData.potions[id], now = inBattle || { heroHp: adventure.hero.hp, mana: adventure.hero.mana };
+    const node = button("potion", [iconOf(picture), `${name} ×${count}`], inBattle ? () => { sound.play("tap"); potion = id; close(); } : () => { adventure.drink(id); sound.play("rest"); draw(); });
+    node.dataset.value = id;
+    node.disabled = !((heal && now.heroHp < adventure.fullHp()) || (mana && now.mana < adventure.mostMana()));
+    return node;
+  }
+
   function drawThing(item) {
-    const detail = element("div", "detail"), text = element("div"), grade = grades[item.grade], own = item.element, isStaff = item.slot === "staff";
-    const names = (test) => Object.keys(elements).filter(test).map(elementName).join(", ");
-    const strong = names((id) => matchups[own][id] > 1), weak = names((id) => matchups[id][own] > 1), title = element("div", "name", nameOf(item));
-    title.style.color = grade.color;
-    text.append(title, element("p", "", `${grade.name} · ${strings.effect[item.slot](gear.effect(item))}`), element("p", "small", (isStaff ? strings.attackNote : strings.armorNote)(strong, weak)));
-    detail.append(text);
-    const on = gear.isWorn(item);
+    const detail = element("div", "detail"), isStaff = item.slot === "staff", on = gear.isWorn(item);
+    detail.append(view.describe(item));
     if (!on) detail.append(button("wear", [isStaff ? strings.hold : strings.wear], act(() => adventure.changeGear(() => gear.wear(item.id)))));
     else if (!isStaff) detail.append(button("wear", [strings.takeOff], act(() => adventure.changeGear(() => gear.takeOff(item.slot)))));
     return detail;
@@ -139,12 +119,12 @@ export function createBag({ root, config, gearData, adventure, sound, heroName, 
   }
 
   return {
-    /** Resolves when Khang closes the bag: true if he wears other things now. inBattle = only the gear. */
-    open({ inBattle: fighting = false } = {}) {
+    /** Resolves when Khang closes the bag: { changed: he wears other things now, potion: the one he drinks }. battle = its state, in battle: only gear and potions. */
+    open({ battle = null } = {}) {
       return new Promise((done) => {
         const worn = () => gear.allWorn().map((item) => item.id).join(), before = worn();
-        close = () => { close = null; root.hidden = true; done(worn() !== before); };
-        inBattle = fighting;
+        close = () => { close = null; root.hidden = true; done({ changed: worn() !== before, potion }); };
+        inBattle = battle; potion = null;
         tab = !inBattle && adventure.canImproveAny() ? "spells" : "gear";
         look("staff"); move = null; news = "";
         draw();

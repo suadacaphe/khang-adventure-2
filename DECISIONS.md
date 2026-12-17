@@ -39,3 +39,4 @@
 - 2026-12-17: Bố duyệt bản thiết kế phép, trang bị và hình mẫu. Làm theo thứ tự: phép và mana, trang bị (bộ theo quái, hệ ngẫu nhiên, 5 cấp bậc), lò rèn và cửa hàng. Lưu game version 3, bản cũ tự chuyển và được trả lại điểm.
 - 2026-12-17: Trang bị (data/gear.json): trượng tăng sức mọi chiêu, mũ thêm mana, áo thêm máu, bùa tăng chiêu cùng hệ; mặc từ 2 món cùng hệ thì chiêu hệ đó mạnh thêm. Quái thường rơi bậc Thường, Tốt, Hiếm; trùm luôn rơi bậc Tốt; bậc cao hơn phải qua lò rèn. Lưu game version 4, đồ cũ tự đổi sang đồ mới.
 - 2026-12-17: Bố duyệt hình 7 bộ trang bị; Khang mặc áo không có đuôi.
+- 2026-12-17: Lò rèn và cửa hàng ở chỗ Chú Đe (số trong data/trade.json): tỉ lệ thành công 90/75/60/45%, mỗi lần hỏng thêm 15% cho món đó, đúng một từ thêm 10%; hỏng chỉ mất món phụ và tiền công. Bốn món mới sau mỗi 5 trận thắng. Đá đổi hệ dùng ngay tại chỗ Chú Đe, không mang theo. Lưu game version 5.

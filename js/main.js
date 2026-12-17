@@ -8,12 +8,15 @@ import { createControls } from "./controls.js";
 import { createDialogue } from "./dialogue.js";
 import { createDirector } from "./director.js";
 import { createGear } from "./gear.js";
+import { createGearView } from "./gear-view.js";
 import { createHud } from "./hud.js";
 import { MapScene } from "./map-scene.js";
 import { loadGame } from "./save.js";
 import { createStory } from "./story.js";
 import { createSound } from "./sound.js";
 import { strings } from "./strings.js";
+import { createTrade } from "./trade.js";
+import { createWorkshop } from "./workshop.js";
 
 const $ = (id) => document.getElementById(id);
 const asked = new URLSearchParams(location.search);
@@ -52,7 +55,7 @@ function chooseGame(saved) {
 async function start() {
   $("notice").textContent = strings.loading;
   $("rotate").firstElementChild.textContent = strings.rotate;
-  const [config, objectTypes, sounds, gearData, data] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "story/act-1.json"].map(readJson));
+  const [config, objectTypes, sounds, gearData, tradeData, data] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json", "story/act-1.json"].map(readJson));
   const sound = createSound(sounds);
   showSoundButton(sound);
   let saved = loadGame();
@@ -63,13 +66,16 @@ async function start() {
   const words = wordFile.words.filter((w) => config.words.acts.includes(w.act));
 
   const story = createStory(data);
-  const adventure = createAdventure({ config, monsters: data.monsters, words, gear: createGear(gearData, Object.keys(config.elements)) });
+  const elements = Object.keys(config.elements), gear = createGear(gearData, elements);
+  const adventure = createAdventure({ config, monsters: data.monsters, words, gear, trade: createTrade(tradeData, gearData, gear, elements) });
   if (saved) { story.load(saved.story); adventure.load(saved.adventure); }
   const controls = createControls({ area: $("touch"), stick: $("stick"), radius: config.walking.stickRadius, dead: config.walking.stickDead });
   const hud = createHud({ root: $("hud"), goalBox: $("goal"), talkButton: $("talk"), bagButton: $("bag-button"), toastBox: $("toast"), heroName: story.nameOf("hero"), adventure });
   const panel = createBattlePanel({ root: $("battle"), elements: config.elements, moves: config.moves, sound });
+  const view = createGearView({ config, gearData, gear });
+  const workshop = createWorkshop({ root: $("workshop"), config, gearData, tradeData, adventure, view, sound, allWords: words });
   const bag = createBag({
-    root: $("bag"), config, gearData, adventure, sound, heroName: story.nameOf("hero"),
+    root: $("bag"), config, gearData, tradeData, adventure, view, sound, heroName: story.nameOf("hero"),
     storyItems: () => story.items.map((id) => ({ id, name: data.items[id].name })),
   });
   const dialogue = createDialogue({ root: $("dialogue"), characters: data.characters, nameOf: story.nameOf, sound });
@@ -82,7 +88,7 @@ async function start() {
     banner: false, audio: { noAudio: true }, scene: [],
   });
   const director = createDirector({
-    game, config, gearData, data, words, bag, story, adventure, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
+    game, config, gearData, tradeData, data, words, bag, workshop, story, adventure, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
     flashBox: $("flash"), zoneName: $("zone-name"), onProblem: showError,
   });
 

@@ -88,5 +88,10 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 | icons/items/<staff, hat, body, charm>-<bộ>-<hệ>.png | Biểu tượng 64x64; bộ: fox, slime, squirrel, hedgehog, bat, mushroom, spider | done |
 | characters/hero/battle/hero-<bộ>-<hệ>.png (35 hình) | Khang mặc áo, 512x128, 4 dáng như hero.png; Bố xin không có đuôi | done |
 
+## Lô 11 – Lò rèn và cửa hàng (biểu tượng 64x64)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/items/coin.png, potion-health.png, potion-mana.png, element-stone.png | Đồng vàng, bình máu, bình mana, đá đổi hệ | done |
+
 ## Chưa vẽ
 - Đỉnh Núi Im Lặng: rock-dragon (trùm, trận 512x256, bản đồ 256x128); bộ ô đỉnh núi; nền trận; stone-o.

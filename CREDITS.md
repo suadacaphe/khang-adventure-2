@@ -36,3 +36,4 @@
 | assets/backgrounds/battle-cave.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
 | assets/icons/moves/ (20 hình), icons/skills/ice.png, icons/items/staff-fox-* (5 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
 | assets/icons/items/ (trượng, mũ, áo, bùa của 7 bộ), characters/hero/battle/hero-<bộ>-<hệ>.png (35 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
+| assets/icons/items/coin, potion-health, potion-mana, element-stone | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |

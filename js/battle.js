@@ -1,5 +1,5 @@
 // Battle rules only: no screen, no storage.
-// One round = the hero's turn:    castMove(id) -> answer(wordId), or changeGear(hero) instead
+// One round = the hero's turn:    castMove(id) -> answer(wordId), or changeGear(hero) or drink(potion) instead
 //         then, if he was right, his friends: friendAttack(friend)
 //         then the monster's turn: burn(), monsterAttack(), unless the hero just won.
 
@@ -10,6 +10,12 @@ export function shuffle(list) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+/** A question about a word: { word, promptType, options }. */
+export function askAbout(word, allWords) {
+  const distractors = shuffle(allWords.filter((w) => w !== word)).slice(0, 3);
+  return { word, promptType: Math.random() < 0.5 ? "vi" : "hint_en", options: shuffle([word, ...distractors]) };
 }
 
 /**
@@ -46,8 +52,7 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
 
   function castMove(id) {
     const word = state.armorWords[0] || pickWord(); // a missed armor word is asked again
-    const distractors = shuffle(allWords.filter((w) => w !== word)).slice(0, 3);
-    state.question = { word, move: id, promptType: Math.random() < 0.5 ? "vi" : "hint_en", options: shuffle([word, ...distractors]) };
+    state.question = { ...askAbout(word, allWords), move: id };
     return state.question;
   }
 
@@ -106,5 +111,13 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     state.mana = Math.min(state.mana, hero.mostMana);
   }
 
-  return { state, knownMoves, canUse, castMove, answer, friendAttack, burn, monsterAttack, armorTimes, changeGear };
+  /** potion = { heal: share of full HP, mana: points }. It takes his whole turn. Gives what he got back. */
+  function drink({ heal = 0, mana = 0 }) {
+    const healed = Math.min(hero.hp - state.heroHp, Math.round(hero.hp * heal));
+    state.heroHp += healed;
+    state.mana = Math.min(hero.mostMana, state.mana + mana);
+    return healed;
+  }
+
+  return { state, knownMoves, canUse, castMove, answer, friendAttack, burn, monsterAttack, armorTimes, changeGear, drink };
 }

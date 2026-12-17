@@ -37,6 +37,6 @@
   "_start_note": "What he has from the start.",
   "start": [{ "slot": "staff", "set": "fox", "element": "earth", "grade": 0 }],
 
-  "_drops_note": "chance = of finding something after a win; extraPerMiss is added after every win without a find. ownElement = how often it has the element of the monster, else any of the others. While he has staffs of only one element, a win always drops a staff of another element.",
+  "_drops_note": "chance = of finding something after a win; extraPerMiss is added after every win without a find. ownElement = how often it has the element of the monster, else any of the others. Until he has had staffs of two elements, a win always drops a staff of another element.",
   "drops": { "chance": 0.55, "extraPerMiss": 0.2, "ownElement": 0.6 }
 }
