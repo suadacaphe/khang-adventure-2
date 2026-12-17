@@ -14,8 +14,8 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 - [ ] **Âm thanh (Bố xin 2026-12-16).** Nhạc nền, tiếng phép, nút tắt tiếng ♪; trả lời đúng thì giọng trẻ con hô từ tiếng Anh. Làm xong trên máy; Bố nghe trên iPad: giọng hô mạnh bị chói, giật mình; đổi sang giọng Ava chỉnh thành trẻ em đọc thần chú, nhấn nhiều, hạ tông chút theo lời Bố (2026-12-17); chờ Khang nghe trên iPad.
 - [ ] **Vùng Hang Nấm Sáng (Bố xin 2026-12-16).** Bản đồ, quái, Bác Chũi, Nhện và chuyển vùng đã chạy trên bản thử. Bố muốn rộng hơn rừng để Khang khám phá, cày cấp: đã làm rộng gần gấp đôi (2026-12-17). Bố duyệt hình và mở cửa hang 2026-12-17; chờ Khang chơi trên iPad.
 - [ ] **Phép và mana (Bố xin 2026-12-17).** 5 hệ, mỗi hệ 4 chiêu tốn mana theo hệ của trượng; lên cấp được điểm để học hoặc nâng chiêu; đổi trượng trong trận mất 1 lượt. Làm xong và chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
-- [ ] **Trang bị (tiếp theo).** Bố đã duyệt thiết kế: 7 bộ theo quái, mỗi bộ có trượng, mũ, áo, bùa; hệ ngẫu nhiên; khắc hệ của quái thì đỡ đau, cùng hệ thì chiêu mạnh hơn; 5 cấp bậc; hiện trên người Khang trong trận. Cần vẽ: 6 bộ còn lại đủ 5 hệ, Khang mặc đồ đủ 4 khung.
-- [ ] **Lò rèn và cửa hàng.** Ghép 2 món cùng loại cùng bậc để lên bậc, có tỉ lệ hỏng (hỏng thì chỉ mất món phụ, lần sau dễ hơn, đúng một từ thì thêm cơ hội); quái rơi vàng; bán đồ, mua đồ, bình máu, bình mana, đá đổi hệ.
+- [ ] **Trang bị.** Bố đã duyệt thiết kế: 7 bộ theo quái, mỗi bộ có trượng, mũ, áo, bùa; hệ ngẫu nhiên; khắc hệ của quái thì đỡ đau, cùng hệ thì chiêu mạnh hơn; 5 cấp bậc; hiện trên người Khang trong trận. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad. Trong trận chỉ hiện áo, chưa hiện mũ và trượng.
+- [ ] **Lò rèn và cửa hàng (đang làm).** Ghép 2 món cùng loại cùng bậc để lên bậc, có tỉ lệ hỏng (hỏng thì chỉ mất món phụ, lần sau dễ hơn, đúng một từ thì thêm cơ hội); quái rơi vàng; bán đồ, mua đồ, bình máu, bình mana, đá đổi hệ.
 - [ ] **Chiêu kết hợp các hệ.** Làm sau.
 
 ## Ý tưởng chờ xếp lịch (Bố quyết thứ tự)

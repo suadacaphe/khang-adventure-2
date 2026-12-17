@@ -4,7 +4,7 @@ import { strings } from "./strings.js";
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export function createDirector({ game, config, data, words, bag, story, adventure, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, onProblem }) {
+export function createDirector({ game, config, gearData, data, words, bag, story, adventure, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, onProblem }) {
   let map = null; // the MapScene, once it is ready
   let zone = null, look = null; // where he is, and how it looks and sounds there ("look" in data/maps/)
   let busy = true;
@@ -53,7 +53,7 @@ export function createDirector({ game, config, data, words, bag, story, adventur
     map.scene.setVisible(false); // stays paused behind the battle
     const friends = story.followers().map((id) => { const { overworld, element, attackLine } = data.characters[id]; return { id, sprite: overworld, element, attackLine }; });
     const outcome = await new Promise((onEnd) => {
-      game.scene.start("battle", { monster, friends, background: look.background, adventure, config, panel, spellCanvas, sound, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
+      game.scene.start("battle", { monster, friends, background: look.background, adventure, config, gearData, bag, panel, spellCanvas, sound, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
       flash(true);
     });
     await flash(false);

@@ -82,5 +82,11 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 | icons/skills/ice.png | Biểu tượng hệ Băng (dùng hình chiêu Kỷ Băng Hà) | done |
 | icons/items/staff-fox-<hệ>.png (5 hình) | Trượng Đuôi Cáo, 5 hệ | done |
 
+## Lô 10 – Trang bị (7 bộ × 5 hệ)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/items/<staff, hat, body, charm>-<bộ>-<hệ>.png | Biểu tượng 64x64; bộ: fox, slime, squirrel, hedgehog, bat, mushroom, spider | done |
+| characters/hero/battle/hero-<bộ>-<hệ>.png (35 hình) | Khang mặc áo, 512x128, 4 dáng như hero.png; Bố xin không có đuôi | done |
+
 ## Chưa vẽ
 - Đỉnh Núi Im Lặng: rock-dragon (trùm, trận 512x256, bản đồ 256x128); bộ ô đỉnh núi; nền trận; stone-o.

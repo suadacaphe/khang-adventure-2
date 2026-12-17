@@ -64,14 +64,6 @@ export function createBattlePanel({ root, elements, moves, sound }) {
     return box;
   }
 
-  /** One more button, above the others. */
-  function addSmall(label, value) {
-    const one = woodButton("extra", [label], () => choose(value));
-    one.dataset.value = value;
-    choices.append(one);
-    keys.C = () => choose(value);
-  }
-
   const icon = (name) => ready[name].cloneNode();
 
   return {
@@ -94,26 +86,18 @@ export function createBattlePanel({ root, elements, moves, sound }) {
     },
     clearChoices: () => choices.replaceChildren(),
 
-    /**
-     * Waits for a move or another staff: gives { move } or { element }.
-     * moves = [{ id, name, mana, usable }] of the staff in his hand; others = elements of his other staffs.
-     */
-    async chooseMove({ moves, others }) {
-      for (;;) {
-        say(strings.chooseMove);
-        const picking = pick(moves.map(({ id, name, mana, usable }, i) => ({
-          letter: LETTERS[i], value: id, off: !usable,
-          content: [icon(`moves/${id}`), text(name, mana ? strings.manaCost(mana) : "")],
-        })), "moves");
-        if (others.length) addSmall(strings.changeStaff, "change");
-        const move = await picking;
-        if (move !== "change") return { move };
-        say(strings.chooseStaff, element("p", "small", strings.staffTakesTurn));
-        const staffs = pick(others.map((id, i) => ({ letter: LETTERS[i], value: id, content: [iconOf(`items/staff-fox-${id}`), element("span", "", elements[id].name)] })), "moves");
-        addSmall(strings.back, "back");
-        const staff = await staffs;
-        if (staff !== "back") return { element: staff };
-      }
+    /** Waits for a move, or "gear" when he wants to change his gear. moves = [{ id, name, mana, usable }] of the staff in his hand. */
+    chooseMove(moves) {
+      say(strings.chooseMove);
+      const picking = pick(moves.map(({ id, name, mana, usable }, i) => ({
+        letter: LETTERS[i], value: id, off: !usable,
+        content: [icon(`moves/${id}`), text(name, mana ? strings.manaCost(mana) : "")],
+      })), "moves");
+      const gear = woodButton("extra", [strings.changeGear], () => choose("gear"));
+      gear.dataset.value = "gear";
+      choices.append(gear);
+      keys.C = () => choose("gear");
+      return picking;
     },
 
     ask({ word, promptType, options }) {

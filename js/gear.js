@@ -1,52 +1,80 @@
 // What Khang owns and wears, and what monsters drop (data/gear.json). Rules only: no screen, no storage.
 
 /** elements = the ids of all elements. */
-export function createGear({ sets, start, drops }, elements, random = Math.random) {
-  let owned = []; // every thing he has: { id, slot, set, element }
+export function createGear({ slots, sets, grades, bossGrade, sameElement, start, drops }, elements, random = Math.random) {
+  let owned = []; // every thing he has: { id, slot, set, element, grade }
   const worn = {}; // slot -> id
   let misses = 0; // wins since the last find
-  let older = null; // things from an older kind of gear, kept for later
 
   const find = (id) => owned.find((item) => item.id === id);
   const wearing = (slot) => find(worn[slot]);
-  const elementsOf = (slot) => elements.filter((element) => owned.some((item) => item.slot === slot && item.element === element));
+  const allWorn = () => Object.keys(slots).map(wearing).filter(Boolean);
   const any = (list) => list[Math.floor(random() * list.length)];
+  const effect = ({ slot, grade }) => slots[slot].effect[grade];
+  const staffElements = () => elements.filter((element) => owned.some((item) => item.slot === "staff" && item.element === element));
 
   function wear(id) { worn[find(id).slot] = id; }
 
-  function add({ slot, set, element }) {
-    const item = { id: Math.max(0, ...owned.map((other) => other.id)) + 1, slot, set, element };
+  /** Puts a thing in the bag; worn at once if he wears nothing there. */
+  function add({ slot, set, element, grade }) {
+    const item = { id: Math.max(0, ...owned.map((other) => other.id)) + 1, slot, set, element, grade };
     owned.push(item);
-    if (!worn[slot]) wear(item.id);
+    if (!wearing(slot)) wear(item.id);
     return item;
+  }
+
+  function anyGrade() {
+    let left = random();
+    return Math.max(0, grades.findIndex(({ chance }) => (left -= chance) < 0));
   }
 
   /** After a win: what the monster dropped, or null. */
   function drop(monster) {
-    const mine = elementsOf("staff"), others = elements.filter((element) => element !== monster.element);
-    const staff = (element) => { misses = 0; return add({ slot: "staff", set: any(Object.keys(sets)), element }); };
-    if (mine.length < 2) return staff(any(elements.filter((element) => !mine.includes(element))));
-    if (random() >= drops.chance + drops.extraPerMiss * misses) { misses++; return null; }
-    return staff(random() < drops.ownElement ? monster.element : any(others));
+    const set = any(Object.keys(sets).filter((id) => sets[id].from.includes(monster.id)));
+    const boss = monster.tier !== "normal", mine = staffElements();
+    if (mine.length < 2) return add({ slot: "staff", set, element: any(elements.filter((element) => !mine.includes(element))), grade: boss ? bossGrade : 0 });
+    if (!boss && random() >= drops.chance + drops.extraPerMiss * misses) { misses++; return null; }
+    misses = 0;
+    const element = random() < drops.ownElement ? monster.element : any(elements.filter((other) => other !== monster.element));
+    return add({ slot: any(Object.keys(slots)), set, element, grade: boss ? bossGrade : anyGrade() });
   }
 
   start.forEach(add);
 
   return {
-    wearing, elementsOf, wear, add, drop,
-    all: () => [...owned],
-    icon: ({ slot, set, element }) => `items/${slot}-${set}-${element}`, // picture in assets/icons/
-    name: ({ slot, set }, elementName) => `${sets[set][slot]} hệ ${elementName}`,
-    count: (slot, element) => owned.filter((item) => item.slot === slot && item.element === element).length,
-    /** Puts on something of that slot and element. */
-    change(slot, element) { wear(owned.find((item) => item.slot === slot && item.element === element).id); },
-    toSave: () => ({ owned, worn, misses, older }),
+    wearing, allWorn, staffElements, effect, wear, add, drop,
+    takeOff(slot) { if (slot !== "staff") delete worn[slot]; }, // never without a weapon
+    isWorn: (item) => worn[item.slot] === item.id,
+    /** The things of a slot, best first; equal ones together: [{ item, count }]. */
+    stacks(slot) {
+      const list = [];
+      for (const item of owned.filter((one) => one.slot === slot)) {
+        const same = list.find((stack) => ["set", "element", "grade"].every((key) => stack.item[key] === item[key]));
+        if (!same) list.push({ item, count: 1 });
+        else { same.count++; if (worn[slot] === item.id) same.item = item; }
+      }
+      return list.sort((a, b) => b.item.grade - a.item.grade || elements.indexOf(a.item.element) - elements.indexOf(b.item.element));
+    },
+    /** What he wears, added up, for one slot: hat = mana, body = HP. */
+    bonus: (slot) => (wearing(slot) ? effect(wearing(slot)) : 0),
+    /** Extra share of damage for the moves of an element. */
+    power(element) {
+      const charm = wearing("charm");
+      return effect(wearing("staff")) + (charm?.element === element ? effect(charm) : 0) + sameElement[allWorn().filter((item) => item.element === element).length];
+    },
+    /** Elements of the things that protect him. */
+    armor: () => allWorn().filter((item) => item.slot !== "staff").map((item) => item.element),
+    icon: ({ slot, set, element }) => `items/${slot}-${sets[set].pictures ?? set}-${element}`, // picture in assets/icons/
+    name: ({ slot, set }, elementName) => `${slots[slot].name} ${sets[set].name} hệ ${elementName}`,
+    /** The picture of Khang in his coat, or null. */
+    look() { const coat = wearing("body"); return coat && sets[coat.set].look ? `hero-${coat.set}-${coat.element}` : null; },
+    toSave: () => ({ owned, worn, misses }),
     load(saved) {
-      owned = saved.owned.filter((item) => elements.includes(item.element));
+      owned = saved.owned.filter((item) => slots[item.slot] && sets[item.set] && grades[item.grade] && elements.includes(item.element));
       for (const slot in worn) delete worn[slot];
       for (const id of Object.values(saved.worn)) if (find(id)) wear(id);
-      ({ misses, older } = saved);
-      for (const item of start) if (!wearing(item.slot)) add(item); // never without a weapon
+      ({ misses } = saved);
+      if (!wearing("staff")) { const staff = owned.find((item) => item.slot === "staff"); if (staff) wear(staff.id); else start.forEach(add); }
     },
   };
 }

@@ -1,14 +1,42 @@
 {
-  "_note": "Gear: what Khang wears and what monsters drop. For now only staffs; hats, coats and charms come next (BACKLOG.md).",
+  "_note": "Gear: what Khang wears and what monsters drop. A thing = slot + set (its shape, from the monster) + element (its colour, by chance) + grade. Pictures: assets/icons/items/<slot>-<set>-<element>.png. Finding the same thing twice does not make it stronger: that is for the forge (BACKLOG.md).",
 
-  "_sets_note": "A set gives the shape, the element gives the colour. Pictures: assets/icons/items/<slot>-<set>-<element>.png. name = said before the element, e.g. Trượng Đuôi Cáo hệ Lửa.",
-  "sets": {
-    "fox": { "staff": "Trượng Đuôi Cáo" }
+  "_slots_note": "effect = what it gives, one number per grade. staff: extra share of damage of every move. hat: mana. body: HP. charm: extra share of damage of the moves of its own element. The staff's element also decides which four moves he has.",
+  "slots": {
+    "staff": { "name": "Trượng", "effect": [0, 0.12, 0.24, 0.4, 0.6] },
+    "hat":   { "name": "Mũ",     "effect": [1, 2, 3, 4, 6] },
+    "body":  { "name": "Áo",     "effect": [10, 20, 35, 50, 75] },
+    "charm": { "name": "Bùa",    "effect": [0.05, 0.1, 0.15, 0.22, 0.3] }
   },
 
-  "_start_note": "What he has from the start. The staff's element decides which four moves he has.",
-  "start": [{ "slot": "staff", "set": "fox", "element": "earth" }],
+  "_grades_note": "From weak to strong. chance = how often a normal monster's thing has this grade; a mini boss or boss always drops one of bossGrade (0 = the first).",
+  "grades": [
+    { "name": "Thường",      "color": "#8e695b", "chance": 0.76 },
+    { "name": "Tốt",         "color": "#527337", "chance": 0.2 },
+    { "name": "Hiếm",        "color": "#2282bd", "chance": 0.04 },
+    { "name": "Sử Thi",      "color": "#ba3a18", "chance": 0 },
+    { "name": "Huyền Thoại", "color": "#df9c36", "chance": 0 }
+  ],
+  "bossGrade": 1,
 
-  "_drops_note": "chance = of finding something after a win; extraPerMiss is added after every win without a find. ownElement = how often it has the element of the monster, else any of the others. While he has staffs of only one element, a win always drops one of another element.",
-  "drops": { "chance": 0.35, "extraPerMiss": 0.15, "ownElement": 0.6 }
+  "_sets_note": "from = the monsters that drop it (ids in story/act-1.json). pictures (optional) = borrows the icons of that set. look = there are pictures of Khang wearing its coat in battle (assets/characters/hero/battle/hero-<set>-<element>.png).",
+  "sets": {
+    "fox":      { "name": "Cáo",   "from": ["fox-fire"], "look": true },
+    "slime":    { "name": "Slime", "from": ["bubble", "slime-water"], "look": true },
+    "squirrel": { "name": "Sóc",   "from": ["squirrel-wind"], "look": true },
+    "hedgehog": { "name": "Nhím",  "from": ["hedgehog-earth"], "look": true },
+    "bat":      { "name": "Dơi",   "from": ["bat-wind"], "look": true },
+    "mushroom": { "name": "Nấm",   "from": ["mushroom-earth", "rock-dragon"], "look": true },
+    "spider":   { "name": "Nhện",  "from": ["spider-fire"], "look": true }
+  },
+
+  "_wearing_note": "sameElement = extra share of damage for the moves of an element when he wears 0, 1, 2, 3, 4 things of it. Hat, coat and charm each: less = share of a hit stopped when its element beats the monster's, more = extra share when the monster's element beats it.",
+  "sameElement": [0, 0, 0.1, 0.15, 0.25],
+  "armor": { "less": 0.1, "more": 0.05 },
+
+  "_start_note": "What he has from the start.",
+  "start": [{ "slot": "staff", "set": "fox", "element": "earth", "grade": 0 }],
+
+  "_drops_note": "chance = of finding something after a win; extraPerMiss is added after every win without a find. ownElement = how often it has the element of the monster, else any of the others. While he has staffs of only one element, a win always drops a staff of another element.",
+  "drops": { "chance": 0.55, "extraPerMiss": 0.2, "ownElement": 0.6 }
 }

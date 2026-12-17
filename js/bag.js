@@ -1,77 +1,107 @@
-// Khang's bag: his staffs, and the moves he learns with his points. Opened from the map.
+// Khang's bag: what he wears, what he found, and the moves he learns with his points. Opened from the map, or in battle to change gear.
 import { button, element, iconOf } from "./element.js";
 import { strings } from "./strings.js";
 
+const PER_PAGE = 12; // things on one page
+
 /** storyItems = () => [{ id, name }]. */
-export function createBag({ root, config, adventure, sound, heroName, storyItems }) {
-  const { gear } = adventure, { elements, moves, matchups, learning } = config, { most } = config.mana;
-  let tab = "gear", staff = null, move = null, news = "", close = null; // staff = element looked at, move = move looked at
+export function createBag({ root, config, gearData, adventure, sound, heroName, storyItems }) {
+  const { gear } = adventure, { elements, moves, matchups, learning } = config, { slots, grades, sameElement } = gearData;
+  let tab = "gear", slot = "staff", chosen = null, sheet = 0; // what he looks at: slot, thing, page
+  let move = null, news = "", close = null, inBattle = false;
 
   window.addEventListener("keydown", (e) => {
     if (close && !e.repeat && ["Escape", "KeyI"].includes(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); close(); }
   });
 
   const act = (change) => () => { sound.play("tap"); news = ""; change(); draw(); };
-  const inHand = () => gear.wearing("staff").element;
+  const elementName = (id) => elements[id].name;
+  const nameOf = (item) => gear.name(item, elementName(item.element));
+  const look = (next) => { slot = next; chosen = gear.wearing(slot) ?? null; sheet = Math.max(0, Math.floor(gear.stacks(slot).findIndex(({ item }) => gear.isWorn(item)) / PER_PAGE)); };
 
   function draw() {
     const tabs = element("div", "tabs");
-    for (const id of ["gear", "spells"]) {
+    if (inBattle) tabs.append(element("div", "panel note", strings.battleBag));
+    else for (const id of ["gear", "spells"]) {
       const choice = button(id === tab ? "chosen" : "", [strings.bagTabs[id]], act(() => { tab = id; }));
       if (id === "spells" && adventure.canImproveAny()) choice.append(element("b", "badge", adventure.points()));
       tabs.append(choice);
     }
-    tabs.append(button("close", [strings.close], () => { sound.play("tap"); close(); }));
+    tabs.append(button("close", [inBattle ? strings.done : strings.close], () => { sound.play("tap"); close(); }));
     const page = element("div", `panel page ${tab}`);
-    page.append(...(tab === "gear" ? [drawHero(), drawStaffs()] : drawMoves()));
+    page.append(...(tab === "gear" ? [drawHero(), drawThings()] : drawMoves()));
     root.replaceChildren(tabs, page);
   }
 
+  /** A picture in a frame with the colour of its grade. */
+  function framed(item) {
+    const picture = element("span", `item grade-${item.grade}`);
+    picture.style.setProperty("--color", grades[item.grade].color);
+    picture.append(iconOf(gear.icon(item)));
+    return picture;
+  }
+
   function drawHero() {
-    const side = element("div", "side"), face = element("img", "face"), hand = element("div", "slot"), text = element("div");
+    const side = element("div", "side"), face = element("img", "face");
     face.src = "assets/portraits/hero-happy.png";
-    text.append(element("div", "small", strings.wearing), element("div", "", gear.name(gear.wearing("staff"), elements[inHand()].name)));
-    hand.append(iconOf(gear.icon(gear.wearing("staff"))), text);
-    side.append(face, element("div", "name", `${heroName} · ${strings.level(adventure.hero.level)}`),
-      element("p", "stats", strings.heroStats(adventure.fullHp(), adventure.damage(), most)), hand);
-    const kept = storyItems();
-    if (kept.length) {
-      const row = element("div", "kept");
-      row.append(...kept.map(({ id }) => iconOf(`items/${id}`)));
+    side.append(face, element("div", "name", `${heroName} · ${strings.level(adventure.hero.level)}`), element("p", "stats", strings.heroStats(adventure.fullHp(), adventure.mostMana())));
+    for (const [id, { name }] of Object.entries(slots)) {
+      const item = gear.wearing(id), text = element("span");
+      text.append(element("small", "", name), item ? `${gearData.sets[item.set].name} · ${elementName(item.element)}` : strings.emptySlot);
+      const row = button(`slot ${id === slot ? "chosen" : ""}`, [item ? framed(item) : element("span", "item"), text], act(() => look(id)));
+      row.dataset.value = id;
       side.append(row);
+    }
+    for (const id of Object.keys(elements)) {
+      const share = sameElement[gear.allWorn().filter((item) => item.element === id).length];
+      if (share) side.append(element("p", "small", strings.sameElement(elementName(id), share)));
     }
     return side;
   }
 
-  function drawStaffs() {
-    const main = element("div", "main"), grid = element("div", "staffs"), four = element("div", "four"), mine = gear.elementsOf("staff");
-    staff ??= inHand();
-    for (const [id, { color }] of Object.entries(elements)) {
-      const has = mine.includes(id), count = gear.count("staff", id);
-      const tile = button(`tile ${id === staff ? "chosen" : ""} ${has ? "" : "unknown"}`, [iconOf(`items/staff-fox-${id}`)], act(() => { staff = id; }));
-      tile.style.setProperty("--color", color);
-      tile.dataset.value = id;
+  function drawThings() {
+    const main = element("div", "main"), grid = element("div", "things"), stacks = gear.stacks(slot), pages = Math.max(1, Math.ceil(stacks.length / PER_PAGE));
+    sheet = Math.min(sheet, pages - 1);
+    const top = element("div", "top");
+    top.append(element("div", "name", slots[slot].name));
+    if (pages > 1) {
+      top.append(button("turn", [strings.previous], act(() => { sheet = (sheet + pages - 1) % pages; })), element("b", "", `${sheet + 1}/${pages}`), button("turn", [strings.next], act(() => { sheet = (sheet + 1) % pages; })));
+    }
+    for (const { item, count } of stacks.slice(sheet * PER_PAGE, (sheet + 1) * PER_PAGE)) {
+      const tile = button(`tile ${item.id === chosen?.id ? "chosen" : ""}`, [framed(item)], act(() => { chosen = item; }));
+      tile.dataset.value = item.id;
+      tile.ariaLabel = nameOf(item);
       if (count > 1) tile.append(element("b", "plus", `×${count}`));
-      if (id === inHand()) tile.append(element("b", "worn", "✓"));
+      if (gear.isWorn(item)) tile.append(element("b", "worn", "✓"));
       grid.append(tile);
     }
-    for (const id of adventure.movesOf(staff)) {
-      const one = element("div", adventure.isLearned(id) ? "" : "unknown");
-      one.append(iconOf(`moves/${id}`), moves[id].name);
-      four.append(one);
+    if (!stacks.length) grid.append(element("p", "empty", strings.nothingHere));
+    main.append(top, grid);
+    if (chosen) main.append(drawThing(chosen));
+    const kept = inBattle ? [] : storyItems();
+    if (kept.length) {
+      const row = element("div", "kept");
+      row.append(...kept.map(({ id }) => iconOf(`items/${id}`)));
+      main.append(row);
     }
-    const row = Object.entries(matchups[staff]), names = (test) => row.filter(([, times]) => test(times)).map(([id]) => elements[id].name).join(", ");
-    const detail = element("div", "detail"), text = element("div");
-    text.append(element("div", "name", mine.includes(staff) ? elements[staff].name : `${elements[staff].name} · ${strings.none}`),
-      element("p", "", strings.strongAgainst(names((times) => times > 1))), element("p", "", strings.weakAgainst(names((times) => times < 1))));
-    detail.append(text);
-    if (mine.includes(staff) && staff !== inHand()) detail.append(button("wear", [strings.wear], act(() => gear.change("staff", staff))));
-    main.append(element("div", "name", strings.staffs), element("p", "small", strings.staffHint), grid, four, detail);
     return main;
   }
 
+  function drawThing(item) {
+    const detail = element("div", "detail"), text = element("div"), grade = grades[item.grade], own = item.element, isStaff = item.slot === "staff";
+    const names = (test) => Object.keys(elements).filter(test).map(elementName).join(", ");
+    const strong = names((id) => matchups[own][id] > 1), weak = names((id) => matchups[id][own] > 1), title = element("div", "name", nameOf(item));
+    title.style.color = grade.color;
+    text.append(title, element("p", "", `${grade.name} · ${strings.effect[item.slot](gear.effect(item))}`), element("p", "small", (isStaff ? strings.attackNote : strings.armorNote)(strong, weak)));
+    detail.append(text);
+    const on = gear.isWorn(item);
+    if (!on) detail.append(button("wear", [isStaff ? strings.hold : strings.wear], act(() => adventure.changeGear(() => gear.wear(item.id)))));
+    else if (!isStaff) detail.append(button("wear", [strings.takeOff], act(() => adventure.changeGear(() => gear.takeOff(item.slot)))));
+    return detail;
+  }
+
   function drawMoves() {
-    move ??= Object.keys(moves).find((id) => moves[id].element === inHand());
+    move ??= Object.keys(moves).find((id) => moves[id].element === gear.wearing("staff").element);
     const rows = Object.entries(elements).map(([id, { name }]) => {
       const row = element("div", "row"), label = element("div", "element");
       label.append(iconOf(`skills/${id}`), name);
@@ -93,7 +123,7 @@ export function createBag({ root, config, adventure, sound, heroName, storyItems
     const { name, text: about, mana, power, element: own } = moves[move], box = element("div", "detail"), text = element("div");
     const learned = adventure.isLearned(move), cost = adventure.costOf(move), line = adventure.movesOf(own);
     text.append(element("div", "name", news || name), element("p", "", about),
-      element("p", "small", strings.moveNumbers(Math.round(adventure.damage() * power * (learned ? adventure.power(move) : 1)), mana)));
+      element("p", "small", strings.moveNumbers(Math.round(adventure.damage() * power * adventure.power(move)), mana)));
     box.append(iconOf(`moves/${move}`), text);
     if (adventure.canImprove(move)) {
       box.append(button("wear improve", [(learned ? strings.raise : strings.learn)(cost)], () => {
@@ -109,12 +139,14 @@ export function createBag({ root, config, adventure, sound, heroName, storyItems
   }
 
   return {
-    /** Resolves when Khang closes the bag. */
-    open() {
+    /** Resolves when Khang closes the bag: true if he wears other things now. inBattle = only the gear. */
+    open({ inBattle: fighting = false } = {}) {
       return new Promise((done) => {
-        close = () => { close = null; root.hidden = true; done(); };
-        tab = adventure.canImproveAny() ? "spells" : "gear";
-        staff = move = null; news = "";
+        const worn = () => gear.allWorn().map((item) => item.id).join(), before = worn();
+        close = () => { close = null; root.hidden = true; done(worn() !== before); };
+        inBattle = fighting;
+        tab = !inBattle && adventure.canImproveAny() ? "spells" : "gear";
+        look("staff"); move = null; news = "";
         draw();
         root.hidden = false;
       });

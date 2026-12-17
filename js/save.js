@@ -1,6 +1,6 @@
 // Keeps the game on this iPad (localStorage). Only this file knows the format.
 const KEY = "khang-adventure";
-const VERSION = 3;
+const VERSION = 4;
 
 // When the format changes: raise VERSION and add a step here, from the old version to the next.
 const upgrades = {
@@ -12,6 +12,20 @@ const upgrades = {
     const owned = ["earth", ...Object.keys(staffs).filter((id) => id in old.adventure.gear.owned).map((id) => staffs[id])]
       .map((element, i) => ({ id: i + 1, slot: "staff", set: "fox", element }));
     return { ...old, version: 3, adventure: { ...old.adventure, mana: 10, ranks: {}, gear: { owned, worn: { staff: 1 }, misses: 0, older: old.adventure.gear } } };
+  },
+  // Version 4 (2026-12-17): hats, coats and charms, all with a set, an element and a grade. Finds from version 2 come back as these.
+  3: (old) => {
+    const { owned, worn, misses, older } = old.adventure.gear, things = owned.map((item) => ({ ...item, grade: 0 })), wornNow = { ...worn };
+    const now = {
+      "drop-coat": ["body", "slime", "water", 0], "fox-scarf": ["charm", "fox", "fire", 0], "acorn-charm": ["charm", "squirrel", "wind", 0], "spike-armor": ["body", "hedgehog", "earth", 1],
+      "bat-cloak": ["body", "bat", "wind", 0], "wind-bell": ["charm", "bat", "wind", 1], "mushroom-hat": ["hat", "mushroom", "earth", 0], "ember-web": ["charm", "spider", "fire", 1],
+    };
+    for (const name of Object.keys(older?.owned ?? {}).filter((one) => now[one])) {
+      const [slot, set, element, grade] = now[name], id = Math.max(0, ...things.map((item) => item.id)) + 1;
+      things.push({ id, slot, set, element, grade });
+      wornNow[slot] ??= id;
+    }
+    return { ...old, version: 4, adventure: { ...old.adventure, gear: { owned: things, worn: wornNow, misses } } };
   },
 };
 

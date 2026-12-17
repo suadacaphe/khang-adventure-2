@@ -15,7 +15,7 @@ const toColor = (hex) => parseInt(hex.slice(1), 16);
 export class BattleScene extends Phaser.Scene {
   constructor() { super("battle"); }
 
-  /** data = { monster, friends: [{ id, sprite, element, attackLine }], background, adventure, config, panel, spellCanvas, sound, heroName, onEnd } */
+  /** data = { monster, friends: [{ id, sprite, element, attackLine }], background, adventure, config, gearData, bag, panel, spellCanvas, sound, heroName, onEnd } */
   init(data) { this.setup = data; }
 
   create() {
@@ -28,6 +28,7 @@ export class BattleScene extends Phaser.Scene {
     for (const [x, width] of [[HERO_X, 70], [MONSTER_X, monster.battleSize * 0.7]]) this.add.ellipse(x, GROUND - 2, width, 18, 0x181615, 0.3);
     const size = monster.battleSize;
     this.hero = this.add.sprite(HERO_X, GROUND, "battle-hero", POSE.stance).setOrigin(0.5, (128 - FOOT) / 128);
+    this.dress();
     this.foe = this.add.sprite(MONSTER_X, GROUND, `battle-${monster.sprite}`, 0).setOrigin(0.5, (size - FOOT) / size).setFlipX(true);
     this.friends = this.setup.friends.map((friend, i) => {
       const x = FRIEND_X - i * FRIEND_GAP;
@@ -44,7 +45,7 @@ export class BattleScene extends Phaser.Scene {
     this.battle = createBattle({
       words,
       allWords: this.setup.allWords,
-      hero: adventure.fighter(), moves: config.moves, mana: config.mana,
+      hero: adventure.fighter(), moves: config.moves, perRight: config.mana.perRight, armorRules: this.setup.gearData.armor,
       monster, matchups: config.matchups, wordArmor: armor, friendShare: adventure.friendShare(),
     });
     this.show = createSpellShow({ canvas: this.setup.spellCanvas, hero: HERO_X, foe: MONSTER_X, ground: GROUND });
@@ -56,8 +57,8 @@ export class BattleScene extends Phaser.Scene {
   }
 
   showHp() {
-    const { panel, adventure, monster, config } = this.setup, { state } = this.battle;
-    panel.setHero(state.heroHp, adventure.fullHp(), adventure.hero.level, { now: state.mana, most: config.mana.most });
+    const { panel, adventure, monster } = this.setup, { state } = this.battle;
+    panel.setHero(state.heroHp, adventure.fullHp(), adventure.hero.level, { now: state.mana, most: adventure.mostMana() });
     panel.setMonster(state.monsterHp, monster.hp, state.armorWords.length);
   }
 
@@ -77,9 +78,8 @@ export class BattleScene extends Phaser.Scene {
 
   async heroTurn() {
     const { panel, adventure, config, monster, sound } = this.setup, { battle } = this;
-    const others = adventure.gear.elementsOf("staff").filter((element) => element !== battle.state.element);
-    const { move, element } = await panel.chooseMove({ moves: battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })), others });
-    if (element) return this.changeStaff(element);
+    const move = await panel.chooseMove(battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })));
+    if (move === "gear") return (await this.changeGear()) ? null : this.heroTurn();
 
     const chosen = await panel.ask(battle.castMove(move));
     const result = battle.answer(chosen), { element: spell, guard } = config.moves[move];
@@ -134,20 +134,32 @@ export class BattleScene extends Phaser.Scene {
     this.shield = null;
   }
 
-  /** Another staff, other moves. It takes his turn. */
-  async changeStaff(element) {
-    const { adventure, config, sound, panel } = this.setup;
-    adventure.gear.change("staff", element);
-    this.battle.changeElement(element);
+  /** Opens the bag. Other gear takes his turn; gives false if he changed nothing. */
+  async changeGear() {
+    const { adventure, sound, panel, bag } = this.setup;
     panel.clearChoices();
-    panel.say(strings.staffChanged(config.elements[element].name));
+    if (!(await bag.open({ inBattle: true }))) return false;
+    this.battle.changeGear(adventure.fighter());
+    panel.say(strings.gearChanged);
     sound.play("move");
+    await this.dress();
+    this.showHp();
     this.hero.setFrame(POSE.victory);
-    const { colors } = this.sparksOf(element);
-    this.burst(HERO_X, GROUND - 90, colors, 50, -120, 220);
+    this.burst(HERO_X, GROUND - 90, this.sparksOf(adventure.gear.wearing("staff").element).colors, 50, -120, 220);
     await panel.pause(0.4, 1.2);
     this.hero.setFrame(POSE.stance);
-    return null;
+    return true;
+  }
+
+  /** Khang in the coat he wears now. */
+  async dress() {
+    const look = this.setup.adventure.gear.look();
+    if (look && !this.textures.exists(look)) {
+      await new Promise((done) => {
+        this.load.spritesheet(look, `assets/characters/hero/battle/${look}.png`, { frameWidth: 128, frameHeight: 128 }).once("complete", done).start();
+      });
+    }
+    this.hero.setTexture(look && this.textures.exists(look) ? look : "battle-hero", this.hero.frame.name);
   }
 
   sparksOf(element) {
@@ -270,21 +282,22 @@ export class BattleScene extends Phaser.Scene {
     if (levels) {
       sound.play("level-up");
       this.burst(HERO_X, GROUND - 60, [0xfcdb6f, 0xfbf7e0, 0xfcbf1c], 60, -200, 260);
-      panel.setHero(adventure.fullHp(), adventure.fullHp(), adventure.hero.level, { now: config.mana.most, most: config.mana.most });
+      panel.setHero(adventure.fullHp(), adventure.fullHp(), adventure.hero.level, { now: adventure.mostMana(), most: adventure.mostMana() });
       lines.push({ text: strings.levelUp(adventure.hero.level), className: "level-up" }, { text: strings.levelUpGain(config.levels.hp * levels, config.levels.damage * levels) });
       lines.push({ text: strings.pointsGained(levels * config.learning.pointsPerLevel), className: "learned" });
     }
     const buttons = [{ text: strings.goOn }];
     let find;
     if (found) {
-      const { name, color } = config.elements[found.element];
-      find = { icon: adventure.gear.icon(found), color };
+      const { grades } = this.setup.gearData, { gear } = adventure, grade = grades[found.grade];
+      find = { icon: gear.icon(found), color: grade.color };
       if (!levels) sound.play("item");
-      lines.unshift({ text: strings.foundNew(adventure.gear.name(found, name)), className: "learned" });
-      if (adventure.gear.wearing(found.slot).element !== found.element) buttons.push({ text: strings.wearNow, value: "wear" });
+      lines.unshift({ text: strings.foundNew(gear.name(found, config.elements[found.element].name)), className: "learned" }, { text: `${grade.name} · ${strings.effect[found.slot](gear.effect(found))}`, className: "small" });
+      if (!gear.isWorn(found)) buttons.push({ text: strings.wearNow, value: "wear" });
+      else lines.splice(2, 0, { text: strings.nowWorn, className: "small" });
     }
     const answer = await panel.finish({ title: strings.won, lines, buttons, find });
-    if (answer === "wear") adventure.gear.wear(found.id);
+    if (answer === "wear") adventure.changeGear(() => adventure.gear.wear(found.id));
   }
 
   async lost() {

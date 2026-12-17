@@ -29,7 +29,7 @@
       "win": "Làn sương xám bay khỏi người Slime. Nó chớp mắt ngơ ngác."
     },
     "slime-water": {
-      "name": "Slime Nước", "element": "water", "tier": "normal",
+      "name": "Slime Nước", "element": "water", "tier": "normal", "hp": 135, "attack": 9,
       "intro": "Slime Nước nhảy tõm ra chặn đường!",
       "win": "Slime Nước tỉnh sương, lạch bạch về suối."
     },

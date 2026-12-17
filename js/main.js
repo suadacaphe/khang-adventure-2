@@ -69,7 +69,7 @@ async function start() {
   const hud = createHud({ root: $("hud"), goalBox: $("goal"), talkButton: $("talk"), bagButton: $("bag-button"), toastBox: $("toast"), heroName: story.nameOf("hero"), adventure });
   const panel = createBattlePanel({ root: $("battle"), elements: config.elements, moves: config.moves, sound });
   const bag = createBag({
-    root: $("bag"), config, adventure, sound, heroName: story.nameOf("hero"),
+    root: $("bag"), config, gearData, adventure, sound, heroName: story.nameOf("hero"),
     storyItems: () => story.items.map((id) => ({ id, name: data.items[id].name })),
   });
   const dialogue = createDialogue({ root: $("dialogue"), characters: data.characters, nameOf: story.nameOf, sound });
@@ -82,7 +82,7 @@ async function start() {
     banner: false, audio: { noAudio: true }, scene: [],
   });
   const director = createDirector({
-    game, config, data, words, bag, story, adventure, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
+    game, config, gearData, data, words, bag, story, adventure, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
     flashBox: $("flash"), zoneName: $("zone-name"), onProblem: showError,
   });
 

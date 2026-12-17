@@ -37,3 +37,5 @@
 - 2026-12-17: Bố đổi hệ phép (bỏ cách dùng sao): 5 hệ (thêm Băng), mỗi hệ 4 chiêu tốn mana, vũ khí hệ nào dùng chiêu hệ đó. Trượng đầu tiên hệ Đất; thắng trận đầu chắc chắn rơi trượng hệ khác. Trong trận không giải thích chiêu, chỉ giải thích trong Túi đồ lúc học.
 - 2026-12-17: Lúc đầu hệ nào cũng chỉ có chiêu thường. Mỗi cấp được 2 điểm: học chiêu 2, 3, 4 tốn 1, 2, 3 điểm (học theo thứ tự), nâng một chiêu tốn 1 điểm (+15%, tối đa 3 lần). Số nằm trong data/config.json.
 - 2026-12-17: Bố duyệt bản thiết kế phép, trang bị và hình mẫu. Làm theo thứ tự: phép và mana, trang bị (bộ theo quái, hệ ngẫu nhiên, 5 cấp bậc), lò rèn và cửa hàng. Lưu game version 3, bản cũ tự chuyển và được trả lại điểm.
+- 2026-12-17: Trang bị (data/gear.json): trượng tăng sức mọi chiêu, mũ thêm mana, áo thêm máu, bùa tăng chiêu cùng hệ; mặc từ 2 món cùng hệ thì chiêu hệ đó mạnh thêm. Quái thường rơi bậc Thường, Tốt, Hiếm; trùm luôn rơi bậc Tốt; bậc cao hơn phải qua lò rèn. Lưu game version 4, đồ cũ tự đổi sang đồ mới.
+- 2026-12-17: Bố duyệt hình 7 bộ trang bị; Khang mặc áo không có đuôi.

@@ -1,5 +1,5 @@
 // Battle rules only: no screen, no storage.
-// One round = the hero's turn:    castMove(id) -> answer(wordId), or changeElement(element) instead
+// One round = the hero's turn:    castMove(id) -> answer(wordId), or changeGear(hero) instead
 //         then, if he was right, his friends: friendAttack(friend)
 //         then the monster's turn: burn(), monsterAttack(), unless the hero just won.
 
@@ -17,12 +17,13 @@ export function shuffle(list) {
  * wordArmor = { layers, damageShare }: the first words guard the monster until each is answered right.
  * friendShare = a friend's damage as a share of the hero's.
  * moves = { id: { element, mana, power, hits, heal, guard, guardHits, burn, burnTurns, boost } } (data/config.json). They work only with a right answer.
- * mana = { most, perRight }.
- * hero = { hp, currentHp, mana, damage, element, power: { move id: times } }: HP and mana are kept between battles; only moves in power are known.
+ * perRight = mana back after a right answer with a free move.
+ * armorRules = { less, more }: what each thing in hero.armor does to a hit (data/gear.json).
+ * hero = { hp, currentHp, mana, mostMana, damage, element, armor: [elements], power: { move id: times } }: HP and mana are kept between battles; only moves in power are known.
  */
-export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, mana }) {
+export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, perRight, armorRules }) {
   const state = {
-    heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, mana: Math.min(mana.most, hero.mana ?? mana.most), element: hero.element,
+    heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, mana: Math.min(hero.mostMana, hero.mana ?? hero.mostMana),
     guard: { share: 0, hits: 0 }, burn: { damage: 0, turns: 0 }, boost: 0,
     question: null, missed: [], caught: [], armorWords: words.slice(0, wordArmor.layers),
   };
@@ -40,7 +41,7 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     return deck.pop();
   }
 
-  const knownMoves = () => Object.keys(moves).filter((id) => moves[id].element === state.element && hero.power[id]);
+  const knownMoves = () => Object.keys(moves).filter((id) => moves[id].element === hero.element && hero.power[id]);
   const canUse = (id) => state.mana >= moves[id].mana;
 
   function castMove(id) {
@@ -62,7 +63,7 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     result.damage = Math.round(normal * move.power * (1 + state.boost));
     result.armorBroken = state.armorWords.length > 0;
     state.armorWords.shift();
-    state.mana = move.mana ? state.mana - move.mana : Math.min(mana.most, state.mana + mana.perRight);
+    state.mana = move.mana ? state.mana - move.mana : Math.min(hero.mostMana, state.mana + perRight);
     state.boost = move.boost ?? 0;
     if (move.heal) result.healed = Math.min(hero.hp - state.heroHp, Math.round(hero.hp * move.heal));
     state.heroHp += result.healed;
@@ -86,16 +87,24 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     return { damage: state.burn.damage, outcome: hurt(state.burn.damage) };
   }
 
+  /** What his hat, coat and charm do to the monster's hits. */
+  const armorTimes = () => hero.armor.reduce((times, element) => times
+    - (matchups[element][monster.element] > 1 ? armorRules.less : 0) + (matchups[monster.element][element] > 1 ? armorRules.more : 0), 1);
+
   function monsterAttack() {
     const guarded = state.guard.hits > 0;
-    const damage = Math.max(1, Math.round(monster.attack * (guarded ? 1 - state.guard.share : 1)));
+    const damage = Math.max(1, Math.round(monster.attack * armorTimes() * (guarded ? 1 - state.guard.share : 1)));
     if (guarded) state.guard.hits--;
     state.heroHp = Math.max(0, state.heroHp - damage);
     return { damage, guarded, outcome: state.heroHp === 0 ? "lose" : null };
   }
 
-  /** Another weapon: other moves. It takes his whole turn. */
-  function changeElement(element) { state.element = element; }
+  /** Other gear (a new hero, as above). It takes his whole turn. */
+  function changeGear(changed) {
+    hero = changed;
+    state.heroHp = Math.min(state.heroHp, hero.hp);
+    state.mana = Math.min(state.mana, hero.mostMana);
+  }
 
-  return { state, knownMoves, canUse, castMove, answer, friendAttack, burn, monsterAttack, changeElement };
+  return { state, knownMoves, canUse, castMove, answer, friendAttack, burn, monsterAttack, armorTimes, changeGear };
 }

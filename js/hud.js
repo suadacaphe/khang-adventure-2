@@ -23,13 +23,13 @@ export function createHud({ root, goalBox, talkButton, bagButton, toastBox, hero
   /** Cheap to call every frame: only draws when something changed. */
   function update() {
     const { level, hp, mana, xp } = adventure.hero;
-    const state = `${level} ${hp} ${mana} ${xp} ${adventure.fullHp()} ${adventure.points()}`;
+    const state = `${level} ${hp} ${mana} ${xp} ${adventure.fullHp()} ${adventure.mostMana()} ${adventure.points()}`;
     if (state === shown) return;
     shown = state;
     title.textContent = `${heroName} · ${strings.level(level)}`;
     hpBar.firstChild.style.width = `${(100 * hp) / adventure.fullHp()}%`;
     hpBar.firstChild.className = adventure.isTired() ? "low" : "";
-    manaBar.firstChild.style.width = `${(100 * mana) / adventure.mostMana}%`;
+    manaBar.firstChild.style.width = `${(100 * mana) / adventure.mostMana()}%`;
     xpBar.firstChild.style.width = `${(100 * xp) / adventure.xpNeeded()}%`;
     bagButton.replaceChildren(strings.bag, ...(adventure.canImproveAny() ? [element("b", "badge", adventure.points())] : []));
     if (adventure.isTired() && !wasTired) toast(strings.tired);

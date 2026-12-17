@@ -10,9 +10,10 @@ export function createAdventure({ config, monsters, words, gear }) {
   for (const element in config.elements) ranks[movesOf(element)[0]] = 1;
   let walked = 0;
 
-  const fullHp = () => heroStats.hp + levels.hp * (hero.level - 1);
+  const fullHp = () => heroStats.hp + levels.hp * (hero.level - 1) + gear.bonus("body");
+  const mostMana = () => mana.most + gear.bonus("hat");
   const damage = () => heroStats.damage + levels.damage * (hero.level - 1);
-  const power = (id) => 1 + learning.damage * (ranks[id] - 1);
+  const power = (id) => (1 + learning.damage * (Math.max(1, ranks[id]) - 1)) * (1 + gear.power(moves[id].element)); // a move that is not learned yet counts as just learned
   const place = (id) => movesOf(moves[id].element).indexOf(id);
   const isLearned = (id) => ranks[id] > 0;
   /** Points he put into a move so far. */
@@ -30,9 +31,16 @@ export function createAdventure({ config, monsters, words, gear }) {
   /** Khang as a battle needs him (see battle.js). */
   function fighter() {
     return {
-      hp: fullHp(), currentHp: hero.hp, mana: hero.mana, damage: damage(), element: gear.wearing("staff").element,
+      hp: fullHp(), currentHp: hero.hp, mana: hero.mana, mostMana: mostMana(), damage: damage(), element: gear.wearing("staff").element, armor: gear.armor(),
       power: Object.fromEntries(Object.keys(ranks).filter(isLearned).map((id) => [id, power(id)])),
     };
+  }
+
+  /** Other things on: other full HP and mana, and he never has more than that. */
+  function changeGear(change) {
+    change();
+    hero.hp = Math.min(hero.hp, fullHp());
+    hero.mana = Math.min(hero.mana, mostMana());
   }
 
   /** Everything about a monster: its tier, then what the story changes. */
@@ -59,7 +67,7 @@ export function createAdventure({ config, monsters, words, gear }) {
     memory[word.id] = { seen: (memory[word.id]?.seen ?? 0) + 1, missed: !correct };
   }
 
-  function rest() { hero.hp = fullHp(); hero.mana = mana.most; }
+  function rest() { hero.hp = fullHp(); hero.mana = mostMana(); }
 
   /** After a won battle. Returns how many levels he went up. */
   function win(xp) {
@@ -67,7 +75,7 @@ export function createAdventure({ config, monsters, words, gear }) {
     hero.xp += xp;
     while (hero.xp >= xpNeeded()) { hero.xp -= xpNeeded(); hero.level++; }
     if (hero.level > before) rest();
-    else { heal(Math.round(fullHp() * healing.afterWin)); hero.mana = Math.min(mana.most, hero.mana + mana.afterWin); }
+    else { heal(Math.round(fullHp() * healing.afterWin)); hero.mana = Math.min(mostMana(), hero.mana + mana.afterWin); }
     return hero.level - before;
   }
 
@@ -84,15 +92,14 @@ export function createAdventure({ config, monsters, words, gear }) {
       Object.assign(hero, { level, xp });
       gear.load(things);
       for (const id in ranks) ranks[id] = raised[id] ?? ranks[id];
-      hero.mana = Math.min(mana.most, left);
+      hero.mana = Math.min(mostMana(), left);
       hero.hp = Math.min(fullHp(), Math.max(1, hp));
       Object.assign(memory, known);
     },
-    hero, memory, ranks, gear, fullHp, damage, power, points, movesOf, isLearned, costOf, canImprove, fighter, xpNeeded,
+    hero, memory, ranks, gear, fullHp, damage, power, points, movesOf, isLearned, costOf, canImprove, fighter, changeGear, mostMana, xpNeeded,
     /** Learns a move, or makes a known one stronger. */
     improve: (id) => { if (canImprove(id)) ranks[id]++; },
     canImproveAny: () => Object.keys(ranks).some(canImprove),
-    mostMana: mana.most,
     friendShare: () => config.friends.damageShare,
     monster, battleWords, remember, win, walk,
     rest,
