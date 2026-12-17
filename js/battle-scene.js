@@ -1,5 +1,6 @@
-// One battle on the screen. The rules are in battle.js, the buttons in battle-panel.js.
+// One battle on the screen. The rules are in battle.js, the buttons in battle-panel.js, the look of the moves in spell-show.js.
 import { createBattle } from "./battle.js";
+import { createSpellShow } from "./spell-show.js";
 import { strings } from "./strings.js";
 
 const GROUND = 540; // where the feet are
@@ -14,7 +15,7 @@ const toColor = (hex) => parseInt(hex.slice(1), 16);
 export class BattleScene extends Phaser.Scene {
   constructor() { super("battle"); }
 
-  /** data = { monster, friends: [{ id, sprite, element, attackLine }], background, adventure, config, panel, sound, heroName, onEnd } */
+  /** data = { monster, friends: [{ id, sprite, element, attackLine }], background, adventure, config, panel, spellCanvas, sound, heroName, onEnd } */
   init(data) { this.setup = data; }
 
   create() {
@@ -43,17 +44,20 @@ export class BattleScene extends Phaser.Scene {
     this.battle = createBattle({
       words,
       allWords: this.setup.allWords,
-      hero: { hp: adventure.fullHp(), currentHp: adventure.hero.hp, damage: adventure.damage() },
-      monster, matchups: config.matchups, wordArmor: armor, friendShare: config.friends.damageShare,
+      hero: adventure.fighter(), moves: config.moves, mana: config.mana,
+      monster, matchups: config.matchups, wordArmor: armor, friendShare: adventure.friendShare(),
     });
+    this.show = createSpellShow({ canvas: this.setup.spellCanvas, hero: HERO_X, foe: MONSTER_X, ground: GROUND });
+    this.events.once("shutdown", () => this.show.stop());
+    this.shield = null; // what protects him now, see protect()
     panel.open({ heroName, monster });
     this.showHp();
     this.play().catch((problem) => { this.setup.onProblem(problem); });
   }
 
   showHp() {
-    const { panel, adventure, monster } = this.setup, { state } = this.battle;
-    panel.setHero(state.heroHp, adventure.fullHp(), adventure.hero.level);
+    const { panel, adventure, monster, config } = this.setup, { state } = this.battle;
+    panel.setHero(state.heroHp, adventure.fullHp(), adventure.hero.level, { now: state.mana, most: config.mana.most });
     panel.setMonster(state.monsterHp, monster.hp, state.armorWords.length);
   }
 
@@ -63,27 +67,34 @@ export class BattleScene extends Phaser.Scene {
     let outcome = null;
     while (!outcome) outcome = (await this.heroTurn()) ?? (await this.monsterTurn());
     panel.clearChoices();
-    this.setup.adventure.hero.hp = this.battle.state.heroHp;
+    const { hero } = this.setup.adventure;
+    hero.hp = this.battle.state.heroHp;
+    hero.mana = this.battle.state.mana;
     await (outcome === "win" ? this.won(config) : this.lost());
     panel.close();
     this.setup.onEnd(outcome);
   }
 
   async heroTurn() {
-    const { panel, adventure, config, monster, sound } = this.setup;
-    const spell = await panel.chooseSpell(this.battle.offerSpells());
-    const question = this.battle.castSpell(spell);
-    const chosen = await panel.ask(question);
-    const result = this.battle.answer(chosen);
+    const { panel, adventure, config, monster, sound } = this.setup, { battle } = this;
+    const others = adventure.gear.elementsOf("staff").filter((element) => element !== battle.state.element);
+    const { move, element } = await panel.chooseMove({ moves: battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })), others });
+    if (element) return this.changeStaff(element);
+
+    const chosen = await panel.ask(battle.castMove(move));
+    const result = battle.answer(chosen), { element: spell, guard } = config.moves[move];
     adventure.remember(result.word, result.correct);
     panel.reveal(result.word, chosen);
 
     const times = config.readSeconds;
     const reading = panel.pause(times.tapAfter, result.correct ? times.right : times.missed);
     this.hero.setFrame(POSE.cast);
-    if (result.correct) await Promise.race([sound.speak(result.word.id), wait(times.voice)]); // Khang calls the word, then the spell flies
-    await this.throwSpell(spell, { hits: result.correct });
-    if (result.correct) await this.hitFoe(result);
+    this.spellLook = this.sparksOf(spell);
+    if (result.correct) {
+      await Promise.race([sound.speak(result.word.id), wait(times.voice)]); // Khang calls the word, then the spell flies
+      await this.castMove(move, result);
+      if (guard) this.protect(spell);
+    } else await this.throwSpell(spell, { hits: false });
     this.hero.setFrame(POSE.stance);
     this.showHp();
     await reading;
@@ -96,11 +107,60 @@ export class BattleScene extends Phaser.Scene {
     return result.outcome ?? (result.correct ? this.friendsTurn() : null);
   }
 
+  /** The move as it looks; its damage is shared between its hits. */
+  async castMove(id, result) {
+    const { hits = 1, element } = this.setup.config.moves[id];
+    this.setup.sound.play(`cast-${element}`);
+    if (result.healed) this.number(HERO_X, GROUND - 130, `+${result.healed}`, "#b7e08a");
+    let left = result.damage, last;
+    await this.show.play(id, (i) => {
+      const damage = Math.ceil(left / (hits - i));
+      left -= damage;
+      last = this.hitFoe({ ...result, damage, armorBroken: result.armorBroken && i === 0 });
+    });
+    await last;
+  }
+
+  /** Until the monster has struck: a light around Khang, or cold air around the monster. */
+  protect(element) {
+    this.unprotect();
+    const color = toColor(this.setup.config.elements[element].color), size = this.setup.monster.battleSize;
+    const [x, width] = element === "ice" ? [MONSTER_X, size * 1.1] : [HERO_X, 136];
+    this.shield = this.add.ellipse(x, GROUND + 12 - width / 2, width, width, color, 0.25).setStrokeStyle(4, color, 0.9).setDepth(4);
+  }
+
+  unprotect() {
+    this.shield?.destroy();
+    this.shield = null;
+  }
+
+  /** Another staff, other moves. It takes his turn. */
+  async changeStaff(element) {
+    const { adventure, config, sound, panel } = this.setup;
+    adventure.gear.change("staff", element);
+    this.battle.changeElement(element);
+    panel.clearChoices();
+    panel.say(strings.staffChanged(config.elements[element].name));
+    sound.play("move");
+    this.hero.setFrame(POSE.victory);
+    const { colors } = this.sparksOf(element);
+    this.burst(HERO_X, GROUND - 90, colors, 50, -120, 220);
+    await panel.pause(0.4, 1.2);
+    this.hero.setFrame(POSE.stance);
+    return null;
+  }
+
+  sparksOf(element) {
+    const { colors, gravity, spread } = this.setup.config.elements[element];
+    return { colors: colors.map(toColor), gravity, spread };
+  }
+
   /** Khang said the right word: his friends join in. */
   async friendsTurn() {
     for (const friend of this.friends) {
       this.setup.panel.say(friend.attackLine);
       await this.hop(friend, 24);
+      this.spellLook = this.sparksOf(friend.element);
       await this.throwSpell(friend.element, { from: friend.x + 56, height: 40, size: 0.6 });
       const result = this.battle.friendAttack(friend);
       await this.hitFoe(result);
@@ -115,15 +175,24 @@ export class BattleScene extends Phaser.Scene {
 
   async monsterTurn() {
     const { panel, monster } = this.setup;
+    const fire = this.battle.burn();
+    if (fire) {
+      this.spellLook = this.sparksOf("fire");
+      this.show.burn();
+      await this.hitFoe({ damage: fire.damage, multiplier: 1, armorBroken: false });
+      if (fire.outcome) return fire.outcome;
+    }
     panel.say(strings.monsterTurn(monster.name));
     await wait(0.35);
-    const { damage, outcome } = this.battle.monsterAttack();
+    const { damage, guarded, outcome } = this.battle.monsterAttack();
     await this.tween({ targets: this.foe, x: HERO_X + 100, duration: 230, ease: "Quad.easeIn" });
     this.hero.setFrame(POSE.hurt);
-    this.setup.sound.play("hurt");
+    this.setup.sound.play(guarded ? "guard" : "hurt");
+    if (guarded) this.burst(HERO_X + 50, GROUND - 60, [0xfcdb6f, 0xfbf7e0], 40, 300, 260);
+    if (!this.battle.state.guard.hits) this.unprotect();
     this.cameras.main.shake(160, 0.006);
     this.burst(HERO_X + 10, GROUND - 60, [0xfbf7e0, 0xd7160e], 10, 0, 160);
-    this.number(HERO_X, GROUND - 130, damage, "#ff9a8a");
+    this.number(HERO_X, GROUND - 130, `-${damage}`, "#ff9a8a");
     this.showHp();
     await Promise.all([
       this.tween({ targets: this.foe, x: MONSTER_X, duration: 320, ease: "Quad.easeOut" }),
@@ -150,7 +219,6 @@ export class BattleScene extends Phaser.Scene {
     if (!hits) this.setup.sound.play("miss");
     spell.setVisible(false);
     setTimeout(() => trail.scene && trail.destroy(), 700);
-    this.spellLook = { colors: colors.map(toColor), gravity, spread };
   }
 
   async hitFoe({ damage, multiplier, armorBroken }) {
@@ -160,7 +228,7 @@ export class BattleScene extends Phaser.Scene {
     this.burst(MONSTER_X, this.foeMiddle, colors, multiplier > 1 ? 60 : 28, gravity, spread * (multiplier > 1 ? 1.5 : 1));
     if (armorBroken) this.burst(MONSTER_X, this.foeMiddle, [0xfbf7e0, 0xfcdb6f], 40, 700, 320);
     if (multiplier > 1) this.cameras.main.shake(180, 0.008);
-    this.number(MONSTER_X, GROUND - this.setup.monster.battleSize, damage, multiplier > 1 ? "#fcdb6f" : "#fbf7e0", multiplier > 1);
+    this.number(MONSTER_X, GROUND - this.setup.monster.battleSize, `-${damage}`, multiplier > 1 ? "#fcdb6f" : "#fbf7e0", multiplier > 1);
     this.showHp();
     await this.tween({ targets: this.foe, x: MONSTER_X + 18, duration: 90, yoyo: true, repeat: 1 });
     await wait(0.25);
@@ -176,8 +244,10 @@ export class BattleScene extends Phaser.Scene {
     setTimeout(() => sparks.scene && sparks.destroy(), 900);
   }
 
-  number(x, y, amount, color, big = false) {
-    const text = this.add.text(x, y, `-${amount}`, { fontFamily: "Avenir Next, system-ui, sans-serif", fontStyle: "bold", fontSize: big ? 52 : 36, color, stroke: "#262426", strokeThickness: 8 }).setOrigin(0.5).setDepth(8);
+  label(x, y, text) { this.number(x, y, text, "#fcdb6f"); }
+
+  number(x, y, what, color, big = false) {
+    const text = this.add.text(x, y, what, { fontFamily: "Avenir Next, system-ui, sans-serif", fontStyle: "bold", fontSize: big ? 52 : 36, color, stroke: "#262426", strokeThickness: 8 }).setOrigin(0.5).setDepth(8);
     this.tweens.add({ targets: text, y: y - 44, alpha: { from: 1, to: 0, delay: 500 }, duration: 900, onComplete: () => text.destroy() });
   }
 
@@ -195,14 +265,26 @@ export class BattleScene extends Phaser.Scene {
     this.foe.setFlipX(false);
     this.tween({ targets: this.foe, x: 1024 + monster.battleSize, duration: 900, ease: "Quad.easeIn" });
     const levels = adventure.win(monster.xp);
+    const found = adventure.gear.drop(monster);
     const lines = [{ text: strings.xp(monster.xp) }];
     if (levels) {
       sound.play("level-up");
       this.burst(HERO_X, GROUND - 60, [0xfcdb6f, 0xfbf7e0, 0xfcbf1c], 60, -200, 260);
-      panel.setHero(adventure.fullHp(), adventure.fullHp(), adventure.hero.level);
+      panel.setHero(adventure.fullHp(), adventure.fullHp(), adventure.hero.level, { now: config.mana.most, most: config.mana.most });
       lines.push({ text: strings.levelUp(adventure.hero.level), className: "level-up" }, { text: strings.levelUpGain(config.levels.hp * levels, config.levels.damage * levels) });
+      lines.push({ text: strings.pointsGained(levels * config.learning.pointsPerLevel), className: "learned" });
     }
-    await panel.finish({ title: strings.won, lines, button: strings.goOn });
+    const buttons = [{ text: strings.goOn }];
+    let find;
+    if (found) {
+      const { name, color } = config.elements[found.element];
+      find = { icon: adventure.gear.icon(found), color };
+      if (!levels) sound.play("item");
+      lines.unshift({ text: strings.foundNew(adventure.gear.name(found, name)), className: "learned" });
+      if (adventure.gear.wearing(found.slot).element !== found.element) buttons.push({ text: strings.wearNow, value: "wear" });
+    }
+    const answer = await panel.finish({ title: strings.won, lines, buttons, find });
+    if (answer === "wear") adventure.gear.wear(found.id);
   }
 
   async lost() {
@@ -211,7 +293,7 @@ export class BattleScene extends Phaser.Scene {
     this.tweens.add({ targets: this.hero, alpha: 0.5, duration: 500 });
     await wait(0.6);
     this.setup.adventure.rest();
-    await this.setup.panel.finish({ title: strings.lost, lines: [{ text: strings.lostText }], button: strings.wakeUp });
+    await this.setup.panel.finish({ title: strings.lost, lines: [{ text: strings.lostText }], buttons: [{ text: strings.wakeUp }] });
   }
 
   /** A tween as a promise. The timer is a safety net, so a battle can never get stuck. */

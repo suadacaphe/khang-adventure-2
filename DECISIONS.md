@@ -34,3 +34,6 @@
 - 2026-12-17: Bố duyệt lô 7 và 8, mở cửa Hang Nấm Sáng. Bảng màu chung đủ 64 màu (tối đa); nền trận trong hang dùng bảng màu riêng.
 - 2026-12-17: Giọng hô mạnh bị chói nên bỏ; giọng mới êm, chậm, vào tiếng nhẹ. Codex không tạo được giọng nói (đã hỏi), nên vẫn dùng giọng máy Mac.
 - 2026-12-17: Giọng hô: Ava (Premium) chỉnh thành giọng trẻ em, đọc kiểu thần chú (kéo dài và nâng giọng ở âm nhấn), tông hạ chút cho đỡ méo. Chỗ nhấn theo trọng âm từng từ, ghi trong tools/voice.mjs.
+- 2026-12-17: Bố đổi hệ phép (bỏ cách dùng sao): 5 hệ (thêm Băng), mỗi hệ 4 chiêu tốn mana, vũ khí hệ nào dùng chiêu hệ đó. Trượng đầu tiên hệ Đất; thắng trận đầu chắc chắn rơi trượng hệ khác. Trong trận không giải thích chiêu, chỉ giải thích trong Túi đồ lúc học.
+- 2026-12-17: Lúc đầu hệ nào cũng chỉ có chiêu thường. Mỗi cấp được 2 điểm: học chiêu 2, 3, 4 tốn 1, 2, 3 điểm (học theo thứ tự), nâng một chiêu tốn 1 điểm (+15%, tối đa 3 lần). Số nằm trong data/config.json.
+- 2026-12-17: Bố duyệt bản thiết kế phép, trang bị và hình mẫu. Làm theo thứ tự: phép và mana, trang bị (bộ theo quái, hệ ngẫu nhiên, 5 cấp bậc), lò rèn và cửa hàng. Lưu game version 3, bản cũ tự chuyển và được trả lại điểm.

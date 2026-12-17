@@ -75,5 +75,12 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 | tilesets/cave-objects.png | 512x128 (4 ô 128) | Nấm cao, nấm nhỏ, mạng nhện đỏ, xe mỏ | done |
 | backgrounds/battle-cave.png | 1024x768 | Nền trận trong hang | done |
 
+## Lô 9 – Chiêu và trượng (biểu tượng 64x64)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/moves/ (20 hình) | 4 chiêu cho mỗi hệ nước, lửa, băng, gió, đất; tên file là id trong data/config.json | done |
+| icons/skills/ice.png | Biểu tượng hệ Băng (dùng hình chiêu Kỷ Băng Hà) | done |
+| icons/items/staff-fox-<hệ>.png (5 hình) | Trượng Đuôi Cáo, 5 hệ | done |
+
 ## Chưa vẽ
 - Đỉnh Núi Im Lặng: rock-dragon (trùm, trận 512x256, bản đồ 256x128); bộ ô đỉnh núi; nền trận; stone-o.

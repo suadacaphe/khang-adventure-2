@@ -16,10 +16,40 @@
   "_levels_note": "Level 2 needs firstLevelXp. Each level after that needs extraXpPerLevel more than the one before. Every level adds hp and damage. With 100 XP per monster: level 2 after 2 wins, level 3 after 5, level 4 after 9.",
   "levels": { "firstLevelXp": 200, "extraXpPerLevel": 100, "hp": 10, "damage": 2 },
 
+  "_learning_note": "Every level up gives pointsPerLevel points. learn = points to learn the 2nd, 3rd and 4th move of an element, one after the other (the 1st is known from the start, for every element). raise = points to make a known move stronger: damage = extra share each time, at most mostRaises times.",
+  "learning": { "pointsPerLevel": 2, "learn": [0, 1, 2, 3], "raise": 1, "damage": 0.15, "mostRaises": 3 },
+
+  "_mana_note": "Moves cost mana; a missed word costs none. perRight = back after a right answer with a move that is free. afterWin = back after a won battle. Full at a rest point, after a level up and after losing.",
+  "mana": { "most": 10, "perRight": 2, "afterWin": 3 },
+
+  "_moves_note": "Four per element, in the order he learns them; the weapon's element says which four he has. They work only if he knows the word. mana = cost, power = damage times this, hits = shared between so many hits, heal = share of full HP back, guard = share of the monster's next guardHits hits that is stopped, burn = share of a normal hit the monster loses on each of burnTurns turns, boost = extra share of his next hit. Pictures: assets/icons/moves/<id>.png. How a move looks: js/spell-show.js.",
+  "moves": {
+    "water-ball": { "element": "water", "name": "Bóng Nước", "mana": 0, "power": 1, "text": "Ném một quả bóng nước." },
+    "healing-rain": { "element": "water", "name": "Mưa Lành", "mana": 3, "power": 1.2, "heal": 0.2, "text": "Mưa hồi máu cho Khang, rồi bóng nước bay ra." },
+    "bubble-shield": { "element": "water", "name": "Khiên Bọt", "mana": 5, "power": 1.2, "guard": 0.75, "guardHits": 1, "text": "Vừa đánh, vừa đỡ gần hết đòn tới của quái." },
+    "great-wave": { "element": "water", "name": "Sóng Thần", "mana": 8, "power": 2.6, "text": "Con sóng khổng lồ cuốn phăng quái!" },
+    "fireball": { "element": "fire", "name": "Cầu Lửa", "mana": 0, "power": 1, "text": "Ném một quả cầu lửa." },
+    "embers": { "element": "fire", "name": "Đốm Than", "mana": 3, "power": 1.2, "burn": 0.3, "burnTurns": 3, "text": "Than hồng bám vào quái, cháy thêm 3 lượt." },
+    "twin-fire": { "element": "fire", "name": "Song Hỏa", "mana": 5, "power": 2, "hits": 2, "text": "Hai quả cầu lửa bay liền nhau." },
+    "fire-dragon": { "element": "fire", "name": "Rồng Lửa", "mana": 8, "power": 3, "text": "Gọi đầu rồng lửa. Chiêu mạnh nhất!" },
+    "ice-spike": { "element": "ice", "name": "Mũi Băng", "mana": 0, "power": 1, "text": "Phóng một mũi băng." },
+    "frost-mist": { "element": "ice", "name": "Sương Giá", "mana": 3, "power": 1.2, "guard": 0.5, "guardHits": 2, "text": "Quái lạnh cóng, đánh yếu đi một nửa trong 2 lượt." },
+    "ice-cage": { "element": "ice", "name": "Nhốt Băng", "mana": 5, "power": 1.5, "guard": 0.9, "guardHits": 1, "text": "Nhốt quái trong băng, đòn tới gần như không đau." },
+    "ice-age": { "element": "ice", "name": "Kỷ Băng Hà", "mana": 8, "power": 2.6, "guard": 0.5, "guardHits": 2, "text": "Băng mọc khắp nơi! Quái còn bị yếu đi 2 lượt." },
+    "wind-blade": { "element": "wind", "name": "Lưỡi Gió", "mana": 0, "power": 1, "text": "Chém một lưỡi gió." },
+    "whirl": { "element": "wind", "name": "Gió Lốc", "mana": 2, "power": 1.5, "text": "Luồng gió xoáy, tốn ít mana." },
+    "three-blades": { "element": "wind", "name": "Ba Nhát Gió", "mana": 4, "power": 1.9, "hits": 3, "text": "Ba lưỡi gió chém liền nhau." },
+    "tornado": { "element": "wind", "name": "Vòi Rồng", "mana": 7, "power": 2.8, "hits": 3, "text": "Vòi rồng cuốn quái quay tít!" },
+    "rock-throw": { "element": "earth", "name": "Ném Đá", "mana": 0, "power": 1, "text": "Ném một tảng đá." },
+    "stone-shell": { "element": "earth", "name": "Vỏ Đá", "mana": 3, "power": 1, "guard": 0.6, "guardHits": 2, "text": "Đá che cho Khang, đỡ hơn nửa đòn trong 2 lượt." },
+    "quake": { "element": "earth", "name": "Động Đất", "mana": 5, "power": 1.8, "boost": 0.5, "text": "Đất nứt ra! Đòn sau của Khang mạnh thêm một nửa." },
+    "landslide": { "element": "earth", "name": "Núi Lở", "mana": 8, "power": 2.5, "hits": 3, "guard": 0.75, "guardHits": 1, "text": "Cả ngọn núi đổ xuống, lại còn che cho Khang." }
+  },
+
   "_monsterTiers_note": "Starting numbers by kind of monster. A monster in the act's data only needs a name, an element and a tier; it may override any number. wordArmor true = starts behind word armor. respawns true = comes back after being beaten. mapSize / battleSize = size of its pictures.",
   "monsterTiers": {
-    "normal":   { "hp": 130, "attack": 9,  "xp": 100, "wordArmor": false, "respawns": true,  "mapSize": 64,  "battleSize": 128 },
-    "miniBoss": { "hp": 150, "attack": 11, "xp": 200, "wordArmor": true,  "respawns": false, "mapSize": 96,  "battleSize": 192 },
+    "normal":   { "hp": 155, "attack": 10, "xp": 100, "wordArmor": false, "respawns": true,  "mapSize": 64,  "battleSize": 128 },
+    "miniBoss": { "hp": 140, "attack": 10, "xp": 200, "wordArmor": true,  "respawns": false, "mapSize": 96,  "battleSize": 192 },
     "boss":     { "hp": 200, "attack": 12, "xp": 300, "wordArmor": true,  "respawns": false, "mapSize": 128, "battleSize": 256 }
   },
 
@@ -48,16 +78,18 @@
   "elements": {
     "water": { "name": "Nước", "color": "#4db4f0", "colors": ["#2e8ec3", "#4ebacc", "#8fe4de", "#fbf7e0"], "gravity": 500, "spread": 170 },
     "fire":  { "name": "Lửa",  "color": "#ff9a4a", "colors": ["#d7160e", "#f87d1c", "#fcbf1c", "#fddea2"], "gravity": -320, "spread": 130 },
+    "ice":   { "name": "Băng", "color": "#8fe4de", "colors": ["#2282bd", "#8fe4de", "#e2f6e4", "#fbf7e0"], "gravity": 300, "spread": 180 },
     "wind":  { "name": "Gió",  "color": "#a5e8e4", "colors": ["#62b297", "#a8e1bb", "#e2f6e4", "#8fe4de"], "gravity": 0, "spread": 260 },
     "earth": { "name": "Đất",  "color": "#d2a679", "colors": ["#633e23", "#8e695b", "#c8a78e", "#637f39"], "gravity": 800, "spread": 200 }
   },
 
-  "_matchups_note": "Row = the hero's spell, column = the monster's element. 2 = super effective, 1 = normal, 0.5 = resisted. Water beats fire, fire beats wind, wind beats earth, earth beats water.",
+  "_matchups_note": "Row = the hero's weapon, column = the monster's element. Over 1 = super effective, under 1 = resisted. Water beats fire, fire beats ice, ice beats wind, wind beats earth, earth beats water.",
   "matchups": {
-    "water": { "water": 1,   "fire": 2,   "wind": 1,   "earth": 0.5 },
-    "fire":  { "water": 0.5, "fire": 1,   "wind": 2,   "earth": 1   },
-    "wind":  { "water": 1,   "fire": 0.5, "wind": 1,   "earth": 2   },
-    "earth": { "water": 2,   "fire": 1,   "wind": 0.5, "earth": 1   }
+    "water": { "water": 1, "fire": 1.6, "ice": 1, "wind": 1, "earth": 0.7 },
+    "fire":  { "water": 0.7, "fire": 1, "ice": 1.6, "wind": 1, "earth": 1 },
+    "ice":   { "water": 1, "fire": 0.7, "ice": 1, "wind": 1.6, "earth": 1 },
+    "wind":  { "water": 1, "fire": 1, "ice": 0.7, "wind": 1, "earth": 1.6 },
+    "earth": { "water": 1.6, "fire": 1, "ice": 1, "wind": 0.7, "earth": 1 }
   },
 
   "_weapons_note": "The only weapon types of Act 1 (a list for the story and the pictures). They have no numbers and no effect yet: weapons wait for the father's go (BACKLOG.md, ideas).",

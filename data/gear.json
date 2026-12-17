@@ -1,0 +1,14 @@
+{
+  "_note": "Gear: what Khang wears and what monsters drop. For now only staffs; hats, coats and charms come next (BACKLOG.md).",
+
+  "_sets_note": "A set gives the shape, the element gives the colour. Pictures: assets/icons/items/<slot>-<set>-<element>.png. name = said before the element, e.g. Trượng Đuôi Cáo hệ Lửa.",
+  "sets": {
+    "fox": { "staff": "Trượng Đuôi Cáo" }
+  },
+
+  "_start_note": "What he has from the start. The staff's element decides which four moves he has.",
+  "start": [{ "slot": "staff", "set": "fox", "element": "earth" }],
+
+  "_drops_note": "chance = of finding something after a win; extraPerMiss is added after every win without a find. ownElement = how often it has the element of the monster, else any of the others. While he has staffs of only one element, a win always drops one of another element.",
+  "drops": { "chance": 0.35, "extraPerMiss": 0.15, "ownElement": 0.6 }
+}

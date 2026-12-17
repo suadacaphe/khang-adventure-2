@@ -1,10 +1,11 @@
 // Development tool only (the game never runs it). Needs ffmpeg.
-//   node tools/art.mjs sheet <original.png> <out.png> <cell> <frames> [extra colours] [fill] [feet|portrait]
+//   node tools/art.mjs sheet <original.png> <out.png> <cell> <frames> [extra colours] [fill] [feet|portrait|icon]
 //     Cuts a drawing on a magenta background into a row of frames: same scale, feet on one line,
 //     hard edges, colours from assets/palette.json plus up to [extra colours] new ones.
 //     fill = how much of the cell the creature takes (1 = as big as fits, 0.75 = smaller).
 //     feet = centre every frame on the feet, so a character does not slide when the pose changes.
 //     portrait = the same, and the drawing touches the bottom of the cell.
+//     icon = in the middle of the cell, both ways.
 //   node tools/art.mjs picture <original.png> <out.png> <width> <height> [extra colours]
 //     Fills the whole output with the drawing (backgrounds, frames); a magenta border is cut off first.
 //   node tools/art.mjs terrain <texture-original.png> <out.png> <edge colour> <inner colour> [base-original.png]
@@ -79,16 +80,18 @@ function makeSheet(input, output, cell, frames, extraCount, fill, align) {
   }
   const part = width / frames;
   const boxes = Array.from({ length: frames }, (_, i) => bounds(solid, width, height, Math.floor(i * part), Math.floor((i + 1) * part)));
-  const foot = align === "portrait" ? 0 : footMargin(cell);
+  const icon = align === "icon";
+  let foot = align === "portrait" ? 0 : icon ? SIDE_MARGIN : footMargin(cell);
   const centres = boxes.map((b, i) => {
     const sole = Math.round((b.bottom - b.top) * 0.05);
-    const base = align ? bounds(solid.subarray((b.bottom - sole) * width), width, sole, Math.floor(i * part), Math.floor((i + 1) * part)) : b;
+    const base = align && !icon ? bounds(solid.subarray((b.bottom - sole) * width), width, sole, Math.floor(i * part), Math.floor((i + 1) * part)) : b;
     return (base.left + base.right + 1) / 2;
   });
   const widest = 2 * Math.max(...boxes.map((b, i) => Math.max(b.right + 1 - centres[i], centres[i] - b.left)));
   const ground = Math.max(...boxes.map((b) => b.bottom));
   const tallest = ground - Math.min(...boxes.map((b) => b.top)) + 1;
   const scale = Math.max(widest / (cell - 2 * SIDE_MARGIN), tallest / (cell - foot - SIDE_MARGIN)) / fill;
+  if (icon) foot = Math.round((cell - tallest / scale) / 2);
 
   const out = { width: cell * frames, height: cell, data: Buffer.alloc(cell * frames * cell * 4) };
   const pixels = [];

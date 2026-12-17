@@ -34,3 +34,4 @@
 | assets/icons/items/ (stone-c, stone-h, mole-glasses) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
 | assets/tilesets/ (cave-path, cave-water, cave-wall, cave-rocks, cave-objects) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
 | assets/backgrounds/battle-cave.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |
+| assets/icons/moves/ (20 hình), icons/skills/ice.png, icons/items/staff-fox-* (5 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-17 |

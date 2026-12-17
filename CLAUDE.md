@@ -48,10 +48,10 @@ Hình do Codex (OpenAI) vẽ, agent này gọi trực tiếp; agent KHÔNG tự 
 5. **"Xong" nghĩa là:** Khang chơi 10 phút và xin chơi tiếp.
 
 ## Luật chiến đấu (giữ từ bản cũ)
-- Mỗi lượt: người chơi chọn 1 trong 2 thẻ phép khác nguyên tố, rồi trả lời một từ.
+- Mỗi lượt: người chơi chọn 1 chiêu của hệ vũ khí đang cầm (tối đa 4, tốn mana), rồi trả lời một từ. Hoặc đổi vũ khí, mất lượt đó.
 - Đúng: đòn trúng. Sai: đòn trượt, vẫn hiện đáp án và câu ví dụ để học.
 - Quái LUÔN đánh mỗi lượt (trừ khi nó chết ở lượt của Khang).
-- Vòng tương khắc: nước → lửa → gió → đất → nước. Hiệu quả ×2, bị kháng ×0,5.
+- Vòng tương khắc: nước → lửa → băng → gió → đất → nước. Hiệu quả ×1,6, bị kháng ×0,7.
 - Trận 5–8 lượt; thua thì về lại với đầy máu, không bị phạt nặng.
 - Trùm có 3 lớp "Giáp Chữ": trả lời đúng thì vỡ một lớp.
 - Đáp án A/B/X/Y trên iPad. Giao diện tiếng Việt, từ học bằng tiếng Anh.

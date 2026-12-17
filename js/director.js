@@ -4,7 +4,7 @@ import { strings } from "./strings.js";
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export function createDirector({ game, config, data, words, story, adventure, controls, hud, panel, dialogue, sound, openZone, flashBox, zoneName, onProblem }) {
+export function createDirector({ game, config, data, words, bag, story, adventure, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, onProblem }) {
   let map = null; // the MapScene, once it is ready
   let zone = null, look = null; // where he is, and how it looks and sounds there ("look" in data/maps/)
   let busy = true;
@@ -53,7 +53,7 @@ export function createDirector({ game, config, data, words, story, adventure, co
     map.scene.setVisible(false); // stays paused behind the battle
     const friends = story.followers().map((id) => { const { overworld, element, attackLine } = data.characters[id]; return { id, sprite: overworld, element, attackLine }; });
     const outcome = await new Promise((onEnd) => {
-      game.scene.start("battle", { monster, friends, background: look.background, adventure, config, panel, sound, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
+      game.scene.start("battle", { monster, friends, background: look.background, adventure, config, panel, spellCanvas, sound, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
       flash(true);
     });
     await flash(false);
@@ -116,7 +116,9 @@ export function createDirector({ game, config, data, words, story, adventure, co
       setBusy(true);
       busy = false;
       await lead(() => playScene({ type: "enterZone", zone: zone.id }));
+      if (adventure.canImproveAny()) setTimeout(() => hud.toast(strings.pointsWaiting), 3600);
     },
+    openBag: () => lead(async () => { await bag.open(); save(); }),
     // What the map reports:
     onMeet: (met) => lead(() => fight(met.home, met)),
     onTouch: (spot) => lead(() => playScene({ type: "touch", spot, zone: zone.id })),

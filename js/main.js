@@ -1,11 +1,13 @@
 // Starts the game: reads the data files, offers the saved game, opens the zone. director.js leads from there.
 // Add ?fps to the address to see the speed, or ?debug to see also what blocks the way.
 import { createAdventure } from "./adventure.js";
+import { createBag } from "./bag.js";
 import { createBattlePanel } from "./battle-panel.js";
 import { BattleScene } from "./battle-scene.js";
 import { createControls } from "./controls.js";
 import { createDialogue } from "./dialogue.js";
 import { createDirector } from "./director.js";
+import { createGear } from "./gear.js";
 import { createHud } from "./hud.js";
 import { MapScene } from "./map-scene.js";
 import { loadGame } from "./save.js";
@@ -50,7 +52,7 @@ function chooseGame(saved) {
 async function start() {
   $("notice").textContent = strings.loading;
   $("rotate").firstElementChild.textContent = strings.rotate;
-  const [config, objectTypes, sounds, data] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "story/act-1.json"].map(readJson));
+  const [config, objectTypes, sounds, gearData, data] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "story/act-1.json"].map(readJson));
   const sound = createSound(sounds);
   showSoundButton(sound);
   let saved = loadGame();
@@ -61,11 +63,15 @@ async function start() {
   const words = wordFile.words.filter((w) => config.words.acts.includes(w.act));
 
   const story = createStory(data);
-  const adventure = createAdventure({ config, monsters: data.monsters, words });
+  const adventure = createAdventure({ config, monsters: data.monsters, words, gear: createGear(gearData, Object.keys(config.elements)) });
   if (saved) { story.load(saved.story); adventure.load(saved.adventure); }
   const controls = createControls({ area: $("touch"), stick: $("stick"), radius: config.walking.stickRadius, dead: config.walking.stickDead });
-  const hud = createHud({ root: $("hud"), goalBox: $("goal"), talkButton: $("talk"), toastBox: $("toast"), heroName: story.nameOf("hero"), adventure });
-  const panel = createBattlePanel({ root: $("battle"), elements: config.elements, sound });
+  const hud = createHud({ root: $("hud"), goalBox: $("goal"), talkButton: $("talk"), bagButton: $("bag-button"), toastBox: $("toast"), heroName: story.nameOf("hero"), adventure });
+  const panel = createBattlePanel({ root: $("battle"), elements: config.elements, moves: config.moves, sound });
+  const bag = createBag({
+    root: $("bag"), config, adventure, sound, heroName: story.nameOf("hero"),
+    storyItems: () => story.items.map((id) => ({ id, name: data.items[id].name })),
+  });
   const dialogue = createDialogue({ root: $("dialogue"), characters: data.characters, nameOf: story.nameOf, sound });
 
   // Canvas and camera: ART-CONTRACT.md section A.
@@ -76,9 +82,12 @@ async function start() {
     banner: false, audio: { noAudio: true }, scene: [],
   });
   const director = createDirector({
-    game, config, data, words, story, adventure, controls, hud, panel, dialogue, sound, openZone,
+    game, config, data, words, bag, story, adventure, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
     flashBox: $("flash"), zoneName: $("zone-name"), onProblem: showError,
   });
+
+  $("bag-button").addEventListener("pointerdown", (e) => { e.preventDefault(); director.openBag(); });
+  window.addEventListener("keydown", (e) => { if (e.code === "KeyI" && !e.repeat && !$("bag-button").hidden) director.openBag(); });
 
   /** Puts Khang in a zone; gives the map scene once it is drawn. place = { saved, from }, see map-scene.js. */
   async function openZone(zone, place) {

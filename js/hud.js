@@ -1,9 +1,10 @@
-// What is always on the screen on the map: name, level, HP, XP, the goal, the talk button; and short messages.
+// What is always on the screen on the map: name, level, HP, mana, XP, the goal, the talk and bag buttons; and short messages.
+import { element } from "./element.js";
 import { strings } from "./strings.js";
 
-export function createHud({ root, goalBox, talkButton, toastBox, heroName, adventure }) {
-  root.innerHTML = '<div class="title"></div><div class="bar"><i></i></div><div class="bar xp"><i></i></div>';
-  const [title, hpBar, xpBar] = root.children;
+export function createHud({ root, goalBox, talkButton, bagButton, toastBox, heroName, adventure }) {
+  root.innerHTML = '<div class="title"></div><div class="bar"><i></i></div><div class="bar mana"><i></i></div><div class="bar xp"><i></i></div>';
+  const [title, hpBar, manaBar, xpBar] = root.children;
   let shown = "", wasTired = false, talk = null;
 
   talkButton.addEventListener("pointerdown", (e) => { e.preventDefault(); talk?.go(); });
@@ -21,14 +22,16 @@ export function createHud({ root, goalBox, talkButton, toastBox, heroName, adven
 
   /** Cheap to call every frame: only draws when something changed. */
   function update() {
-    const { level, hp, xp } = adventure.hero;
-    const state = `${level} ${hp} ${xp}`;
+    const { level, hp, mana, xp } = adventure.hero;
+    const state = `${level} ${hp} ${mana} ${xp} ${adventure.fullHp()} ${adventure.points()}`;
     if (state === shown) return;
     shown = state;
     title.textContent = `${heroName} · ${strings.level(level)}`;
     hpBar.firstChild.style.width = `${(100 * hp) / adventure.fullHp()}%`;
     hpBar.firstChild.className = adventure.isTired() ? "low" : "";
+    manaBar.firstChild.style.width = `${(100 * mana) / adventure.mostMana}%`;
     xpBar.firstChild.style.width = `${(100 * xp) / adventure.xpNeeded()}%`;
+    bagButton.replaceChildren(strings.bag, ...(adventure.canImproveAny() ? [element("b", "badge", adventure.points())] : []));
     if (adventure.isTired() && !wasTired) toast(strings.tired);
     wasTired = adventure.isTired();
   }
@@ -42,6 +45,6 @@ export function createHud({ root, goalBox, talkButton, toastBox, heroName, adven
       talk = someone;
       talkButton.hidden = !someone;
     },
-    show(on) { root.hidden = goalBox.hidden = !on; if (on) update(); else toastBox.hidden = true; },
+    show(on) { root.hidden = goalBox.hidden = bagButton.hidden = !on; if (on) update(); else toastBox.hidden = true; },
   };
 }

@@ -1,7 +1,7 @@
 // Battle rules only: no screen, no storage.
-// One round = the hero's turn:    offerSpells() -> castSpell(element) -> answer(wordId)
+// One round = the hero's turn:    castMove(id) -> answer(wordId), or changeElement(element) instead
 //         then, if he was right, his friends: friendAttack(friend)
-//         then the monster's turn: monsterAttack(), unless the hero just won.
+//         then the monster's turn: burn(), monsterAttack(), unless the hero just won.
 
 export function shuffle(list) {
   const a = [...list];
@@ -16,74 +16,86 @@ export function shuffle(list) {
  * words = the ones that get asked; allWords = where wrong answers come from.
  * wordArmor = { layers, damageShare }: the first words guard the monster until each is answered right.
  * friendShare = a friend's damage as a share of the hero's.
- * hero.hp = full HP; hero.currentHp = HP at the start (HP is kept between battles), full if missing.
+ * moves = { id: { element, mana, power, hits, heal, guard, guardHits, burn, burnTurns, boost } } (data/config.json). They work only with a right answer.
+ * mana = { most, perRight }.
+ * hero = { hp, currentHp, mana, damage, element, power: { move id: times } }: HP and mana are kept between battles; only moves in power are known.
  */
-export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0 }) {
-  const state = { heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, question: null, missed: [], caught: [], armorWords: words.slice(0, wordArmor.layers) };
+export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, mana }) {
+  const state = {
+    heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, mana: Math.min(mana.most, hero.mana ?? mana.most), element: hero.element,
+    guard: { share: 0, hits: 0 }, burn: { damage: 0, turns: 0 }, boost: 0,
+    question: null, missed: [], caught: [], armorWords: words.slice(0, wordArmor.layers),
+  };
   const power = (element) => matchups[element][monster.element];
-  const elements = [...new Set(words.map((w) => w.element))];
-  const pairs = elements.flatMap((a, i) => elements.slice(i + 1).map((b) => [a, b]));
-  // Only offer pairs where one spell is better, so the choice always matters.
-  const choices = pairs.filter(([a, b]) => power(a) !== power(b));
-  const decks = {};
+  const hurt = (damage) => { state.monsterHp = Math.max(0, state.monsterHp - damage); return state.monsterHp === 0 ? "win" : null; };
+  const armorShare = () => (state.armorWords.length ? wordArmor.damageShare : 1);
+  let deck = [];
 
-  function offerSpells() {
-    if (monster.spells?.length === 2) return shuffle(monster.spells); // a fixed pair, e.g. for the first lesson
-    const options = choices.length ? choices : pairs;
-    return shuffle(options[Math.floor(Math.random() * options.length)]);
-  }
-
-  // Every word of an element comes up once before any repeats.
-  // Later phases can pick words by how well the boy remembers them here.
-  function pickWord(element) {
-    if (!decks[element]?.length) {
-      decks[element] = shuffle(words.filter((w) => w.element === element));
-      const deck = decks[element];
-      if (deck.length > 1 && deck[deck.length - 1] === state.question?.word) deck.reverse();
+  // Every word comes up once before any repeats.
+  function pickWord() {
+    if (!deck.length) {
+      deck = shuffle(words);
+      if (deck.length > 1 && deck.at(-1) === state.question?.word) deck.reverse();
     }
-    return decks[element].pop();
+    return deck.pop();
   }
 
-  function castSpell(element) {
-    const word = state.armorWords[0] || pickWord(element); // a missed armor word is asked again
+  const knownMoves = () => Object.keys(moves).filter((id) => moves[id].element === state.element && hero.power[id]);
+  const canUse = (id) => state.mana >= moves[id].mana;
+
+  function castMove(id) {
+    const word = state.armorWords[0] || pickWord(); // a missed armor word is asked again
     const distractors = shuffle(allWords.filter((w) => w !== word)).slice(0, 3);
-    state.question = {
-      word,
-      element,
-      promptType: Math.random() < 0.5 ? "vi" : "hint_en",
-      options: shuffle([word, ...distractors]),
-    };
+    state.question = { word, move: id, promptType: Math.random() < 0.5 ? "vi" : "hint_en", options: shuffle([word, ...distractors]) };
     return state.question;
   }
 
-  /** A right answer hits the monster. A wrong one misses. */
+  /** A right answer: the move does all it can and is paid for. A wrong one misses and costs nothing. */
   function answer(wordId) {
-    const { word, element } = state.question;
-    const correct = wordId === word.id;
-    const multiplier = power(element);
-    const armored = state.armorWords.length > 0;
-    const damage = correct ? Math.round(hero.damage * multiplier * (armored ? wordArmor.damageShare : 1)) : 0;
-    const armorBroken = armored && correct;
-    if (armorBroken) state.armorWords.shift();
-    state.monsterHp = Math.max(0, state.monsterHp - damage);
-    const list = correct ? state.caught : state.missed;
+    const { word, move: id } = state.question, move = moves[id];
+    const correct = wordId === word.id, multiplier = power(move.element), list = correct ? state.caught : state.missed;
     if (!list.includes(word)) list.push(word);
-    return { correct, damage, multiplier, armorBroken, word, outcome: state.monsterHp === 0 ? "win" : null };
+    const result = { correct, word, multiplier, damage: 0, healed: 0, armorBroken: false, outcome: null };
+    if (!correct) return result;
+
+    const normal = hero.damage * hero.power[id] * multiplier * armorShare();
+    result.damage = Math.round(normal * move.power * (1 + state.boost));
+    result.armorBroken = state.armorWords.length > 0;
+    state.armorWords.shift();
+    state.mana = move.mana ? state.mana - move.mana : Math.min(mana.most, state.mana + mana.perRight);
+    state.boost = move.boost ?? 0;
+    if (move.heal) result.healed = Math.min(hero.hp - state.heroHp, Math.round(hero.hp * move.heal));
+    state.heroHp += result.healed;
+    if (move.guard) state.guard = { share: move.guard, hits: move.guardHits };
+    if (move.burn) state.burn = { damage: Math.max(1, Math.round(normal * move.burn)), turns: move.burnTurns };
+    result.outcome = hurt(result.damage);
+    return result;
   }
 
   /** A friend ({ element }) helps after a right answer. It never breaks armor: only words do. */
   function friendAttack({ element }) {
     const multiplier = power(element);
-    const armored = state.armorWords.length > 0;
-    const damage = Math.max(1, Math.round(hero.damage * friendShare * multiplier * (armored ? wordArmor.damageShare : 1)));
-    state.monsterHp = Math.max(0, state.monsterHp - damage);
-    return { damage, multiplier, outcome: state.monsterHp === 0 ? "win" : null };
+    const damage = Math.max(1, Math.round(hero.damage * friendShare * multiplier * armorShare()));
+    return { damage, multiplier, outcome: hurt(damage) };
+  }
+
+  /** The fire still on the monster, before it attacks; null when there is none. */
+  function burn() {
+    if (!state.burn.turns) return null;
+    state.burn.turns--;
+    return { damage: state.burn.damage, outcome: hurt(state.burn.damage) };
   }
 
   function monsterAttack() {
-    state.heroHp = Math.max(0, state.heroHp - monster.attack);
-    return { damage: monster.attack, outcome: state.heroHp === 0 ? "lose" : null };
+    const guarded = state.guard.hits > 0;
+    const damage = Math.max(1, Math.round(monster.attack * (guarded ? 1 - state.guard.share : 1)));
+    if (guarded) state.guard.hits--;
+    state.heroHp = Math.max(0, state.heroHp - damage);
+    return { damage, guarded, outcome: state.heroHp === 0 ? "lose" : null };
   }
 
-  return { state, offerSpells, castSpell, answer, friendAttack, monsterAttack };
+  /** Another weapon: other moves. It takes his whole turn. */
+  function changeElement(element) { state.element = element; }
+
+  return { state, knownMoves, canUse, castMove, answer, friendAttack, burn, monsterAttack, changeElement };
 }
