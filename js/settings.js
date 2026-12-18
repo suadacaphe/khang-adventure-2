@@ -77,7 +77,7 @@ export function createSettings({ button, root, sound }) {
   /** Bố's notebook: how many words Khang learned, each day's answers, and every word he met. */
   function showNotebook() {
     if (!wordReport) return;
-    const { battle, badges, words, days } = wordReport(), book = strings.book;
+    const { battle, badges, openLevel, words, days } = wordReport(), book = strings.book;
     const mastered = words.filter((w) => w.mastered).length, seen = words.filter((w) => w.seen).length;
     const back = element("button", "panel wood", strings.back);
     press(back, open);
@@ -93,12 +93,12 @@ export function createSettings({ button, root, sound }) {
     const order = (w) => (w.mastered ? 1 : 0);
     for (const w of words.filter((one) => one.seen).sort((a, b) => order(a) - order(b) || sum(b.wrong) - sum(a.wrong))) {
       const row = element("tr", w.mastered ? "done" : "");
-      row.append(element("td", "", `${w.word.en} · ${w.word.vi}`), element("td", "", w.mastered ? book.learned : book.stage(w.stage)),
+      row.append(element("td", "", `${w.word.en} · ${w.word.vi}`), element("td", "", String(w.level)), element("td", "", w.mastered ? book.learned : book.stage(w.stage)),
         element("td", "", w.right.join(" / ")), element("td", "", w.wrong.join(" / ")));
       table.append(row);
     }
     const list = element("div", "notebook");
-    list.append(element("p", "", book.summary(battle, mastered, seen - mastered, words.length - seen, badges)), element("p", "small", book.stages),
+    list.append(element("p", "", book.summary(battle, mastered, seen - mastered, words.length - seen, badges, openLevel)), element("p", "small", book.stages),
       element("div", "name", book.days), ...(lastDays.length ? lastDays : [element("p", "", book.noDays)]), element("div", "name", book.words), table);
     root.classList.add("wide");
     root.replaceChildren(element("div", "title", strings.notebook), list, back);

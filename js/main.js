@@ -65,7 +65,7 @@ async function start() {
 
   const zone = data.zones.find((z) => z.id === (saved?.zone ?? data.startZone));
   const wordFile = await readJson(config.words.file);
-  const words = wordFile.words.filter((w) => config.words.acts.includes(w.act));
+  const { words } = wordFile;
 
   const story = createStory(data);
   const elements = Object.keys(config.elements), gear = createGear(gearData, elements);
