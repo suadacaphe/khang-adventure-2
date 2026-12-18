@@ -43,3 +43,4 @@
 | assets/monsters/ (rock-dragon), icons/items/stone-o.png, tilesets/ (peak-path, peak-cliff, peak-rocks, peak-plants), backgrounds/battle-peak.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-18 |
 | assets/monsters/ (salamander-fire), portraits/ember-*, tilesets/town-*, backgrounds/battle-town.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | assets/characters/npc/ (tinker, engraver, potion-maker, lamp-keeper, gear-lady, postboy, baker, miner) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
+| assets/portraits/ (tinker, engraver, potion-maker, lamp-keeper, gear-lady, postboy, baker, miner: 21 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |

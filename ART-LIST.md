@@ -168,8 +168,8 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 21 – Chân dung người dân (`portraits/`, 192x192)
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tinker-, lamp-keeper-, gear-lady-, postboy-, baker- (neutral, worried, happy) | 15 hình | todo |
-| engraver-, potion-maker- (neutral, happy); miner- (neutral, worried) | 6 hình | todo |
+| tinker-, lamp-keeper-, gear-lady-, postboy-, baker- (neutral, worried, happy) | 15 hình | done |
+| engraver-, potion-maker- (neutral, happy); miner- (neutral, worried) | 6 hình | done |
 
 ## Lô 22 – Quái thị trấn (trận 256x128, bản đồ 128x64)
 | File | Mô tả | Trạng thái |
