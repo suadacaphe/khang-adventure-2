@@ -156,14 +156,14 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 20 – Người dân thị trấn (`characters/npc/`, 64x64, đứng nhìn xuống)
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tinker.png | Cô Bễ: thợ rèn trẻ, tóc đỏ buộc cao, tạp dề da, cầm cái bễ | todo |
-| engraver.png | Ông Khắc: ông già kính lúp, râu trắng, cầm dùi khắc | todo |
-| potion-maker.png | Chị Lọ: áo choàng xanh lá, đeo nhiều lọ thuốc ở thắt lưng | todo |
-| lamp-keeper.png | Ông Bấc: ông già cao gầy, mũ chóp, cầm sào thắp đèn | todo |
-| gear-lady.png | Cô Ốc: thợ máy, kính bảo hộ trên trán, cờ lê to | todo |
-| postboy.png | Bé Tem: cậu bé đưa thư, mũ lưỡi trai, túi thư | todo |
-| baker.png | Chú Bột: thợ bánh tròn trịa, mũ trắng, má dính bột | todo |
-| miner.png | Bác Cuốc: thợ mỏ, mũ có đèn, cầm cuốc (ở Mỏ Sắt Đỏ) | todo |
+| tinker.png | Cô Bễ: thợ rèn trẻ, tóc đỏ buộc cao, tạp dề da, cầm cái bễ | done |
+| engraver.png | Ông Khắc: ông già kính lúp, râu trắng, cầm dùi khắc | done |
+| potion-maker.png | Chị Lọ: áo choàng xanh lá, đeo nhiều lọ thuốc ở thắt lưng | done |
+| lamp-keeper.png | Ông Bấc: ông già cao gầy, mũ chóp, cầm sào thắp đèn | done |
+| gear-lady.png | Cô Ốc: thợ máy, kính bảo hộ trên trán, cờ lê to | done |
+| postboy.png | Bé Tem: cậu bé đưa thư, mũ lưỡi trai, túi thư | done |
+| baker.png | Chú Bột: thợ bánh tròn trịa, mũ trắng, má dính bột | done |
+| miner.png | Bác Cuốc: thợ mỏ, mũ có đèn, cầm cuốc (ở Mỏ Sắt Đỏ) | done |
 
 ## Lô 21 – Chân dung người dân (`portraits/`, 192x192)
 | File | Mô tả | Trạng thái |
