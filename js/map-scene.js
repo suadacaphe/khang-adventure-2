@@ -16,7 +16,7 @@ export class MapScene extends Phaser.Scene {
   init(data) { this.setup = data; }
 
   preload() {
-    const { zone, objectTypes, map, adventure, characters, config } = this.setup;
+    const { zone, objectTypes, map, adventure, characters, config, story } = this.setup;
     const picture = (key, file) => { if (!this.textures.exists(key)) this.load.image(key, `assets/${file}.png`); };
     const sheet = (key, file, size) => { if (!this.textures.exists(key)) this.load.spritesheet(key, `assets/${file}.png`, { frameWidth: size, frameHeight: size }); };
     for (const kind of ["map", "battle"]) loadOutfit(this, kind, adventure.gear);
@@ -25,9 +25,9 @@ export class MapScene extends Phaser.Scene {
     for (const name of Object.values(map.look.grounds)) picture(name, `tilesets/${name}`);
     picture(`background-${map.look.background}`, `backgrounds/${map.look.background}`);
     for (const element of Object.keys(config.elements)) picture(`spell-${element}`, `icons/skills/${element}`);
-    const friends = Object.keys(characters).filter((id) => characters[id].follows);
-    const kinds = new Set([...Object.keys(map.monsters), ...zone.guards.map((g) => g.monster), ...friends]);
-    for (const { sprite, mapSize, battleSize } of [...kinds].map(adventure.monster)) {
+    const kinds = new Set([...Object.keys(map.monsters), ...zone.guards.map((g) => g.monster)]);
+    const friends = story.followers().map((id) => adventure.looksLike(characters[id].overworld)); // a friend who joins here was a guard of this zone
+    for (const { sprite, mapSize, battleSize } of [...[...kinds].map(adventure.monster), ...friends]) {
       sheet(`map-${sprite}`, `monsters/overworld/${sprite}`, mapSize);
       sheet(`battle-${sprite}`, `monsters/battle/${sprite}`, battleSize);
     }
@@ -255,8 +255,7 @@ export class MapScene extends Phaser.Scene {
     }
     for (const id of story.followers()) {
       if (this.followers.has(id)) continue;
-      const { mapSize } = adventure.monster(id);
-      this.followers.set(id, { body: addMonster(this, { sprite: characters[id].overworld, mapSize }, this.heroAt.x, this.heroAt.y), trail: [{ ...this.heroAt }] });
+      this.followers.set(id, { body: addMonster(this, adventure.looksLike(characters[id].overworld), this.heroAt.x, this.heroAt.y), trail: [{ ...this.heroAt }] });
     }
   }
 

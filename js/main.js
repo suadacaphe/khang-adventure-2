@@ -12,6 +12,7 @@ import { createGearView } from "./gear-view.js";
 import { createHud } from "./hud.js";
 import { MapScene } from "./map-scene.js";
 import { loadGame } from "./save.js";
+import { joinActs } from "./acts.js";
 import { createSettings } from "./settings.js";
 import { createStory } from "./story.js";
 import { createTravel } from "./travel.js";
@@ -57,7 +58,8 @@ function chooseGame(saved) {
 async function start() {
   $("notice").textContent = strings.loading;
   $("rotate").firstElementChild.textContent = strings.rotate;
-  const [config, objectTypes, sounds, gearData, tradeData, data] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json", "story/act-1.json"].map(readJson));
+  const [config, objectTypes, sounds, gearData, tradeData] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json"].map(readJson));
+  const data = joinActs(await Promise.all(config.acts.map(readJson)));
   const sound = createSound(sounds);
   const settings = createSettings({ button: $("settings-button"), root: $("settings"), sound });
   let saved = loadGame();

@@ -49,6 +49,13 @@ export function createAdventure({ config, monsters, words, lookAlike, gear, trad
     return { ...monsterTiers[own.tier], ...own, id, sprite: own.sprite ?? id };
   }
 
+  /** How a friend looks (its overworld picture): sizes of the monster drawn the same way, or of a normal monster. */
+  function looksLike(sprite) {
+    const id = Object.keys(monsters).find((one) => (monsters[one].sprite ?? one) === sprite);
+    const { mapSize, battleSize } = id ? monster(id) : monsterTiers.normal;
+    return { sprite, mapSize, battleSize };
+  }
+
   /** Words for one battle (word armor takes the first ones); counts the battle. */
   const battleWords = () => memory.battleWords();
 
@@ -90,7 +97,7 @@ export function createAdventure({ config, monsters, words, lookAlike, gear, trad
     improve: (id) => { if (canImprove(id)) ranks[id]++; },
     canImproveAny: () => Object.keys(ranks).some(canImprove),
     friendShare: () => config.friends.damageShare,
-    monster, battleWords, remember, win, walk,
+    monster, looksLike, battleWords, remember, win, walk,
     rest,
     /** A potion on the map (in battle: drink in battle.js). */
     drink(id) {

@@ -1,5 +1,5 @@
 {
-  "_note": "Map of the zone brook-forest. ground = one letter per tile CORNER (49 x 27 for 48 x 26 tiles): . grass, # path, ~ water. Path and water must be at least two corners apart. Everything else is in pixels (64 = one tile): objects = [x, y of the ground line], walls and bridges = [left, top, width, height] (walls are invisible, bridges let Khang cross water), monsters = homes of the normal monsters, gates = the box that is closed while the story has a scene for that spot, spots = the places named in story/act-1.json, plus where each person stands.",
+  "_note": "Map of the zone brook-forest. ground = one letter per tile CORNER (49 x 27 for 48 x 26 tiles): . grass, # path, ~ water. Path and water must be at least two corners apart. Everything else is in pixels (64 = one tile): objects = [x, y of the ground line], walls and bridges = [left, top, width, height] (walls are invisible, bridges let Khang cross water), monsters = homes of the normal monsters, gates = the box that is closed while the story has a scene for that spot, spots = the places named in story/act-1.json (to-town: the road to act 2), plus where each person stands.",
   "look": { "grounds": { "#": "forest-path", "~": "forest-water" }, "background": "battle-forest", "music": "forest" },
   "ground": [
     "..........................................~~.....",
@@ -16,8 +16,8 @@
     ".....##....##.............##.............~~......",
     ".....##....##.............##.............~~......",
     ".....##....##.............##.............~~......",
-    "...#####################################.~~.#####",
-    "...#####################################.~~.#####",
+    "########################################.~~.#####",
+    "########################################.~~.#####",
     ".............##.................##.......~~......",
     ".............##.................##.......~~......",
     ".............##.................##.......~~......",
@@ -35,7 +35,7 @@
     "house": [[352, 748], [544, 1388]],
     "forge": [[736, 748]],
     "lantern": [[560, 850], [2400, 850]],
-    "sign": [[1010, 850], [2480, 1030]],
+    "sign": [[1010, 850], [2480, 1030], [150, 1030]],
     "fence": [[110, 850], [180, 850], [300, 1060], [376, 1060], [640, 1060], [716, 1060]],
     "rock": [[2433, 253], [2595, 324], [2386, 338], [2549, 433], [1969, 670], [1903, 773], [1416, 817], [2992, 856], [2202, 1174], [2223, 1276], [2756, 1467]],
     "bush": [[2923, 293], [1766, 323], [473, 341], [2861, 392], [2379, 460], [1572, 518], [2880, 525], [1820, 546], [2329, 657], [2145, 698], [1596, 731], [2077, 828], [1579, 1119], [2952, 1168], [2791, 1185], [756, 1206], [269, 1318], [2278, 1428], [617, 1660], [1481, 1660], [1586, 1660], [1770, 1660], [2049, 1660], [2727, 1660]],
@@ -60,6 +60,7 @@
     "forest-gate": [1216, 930],
     "old-bridge": [2612, 940],
     "to-cave": [3030, 930],
+    "to-town": [56, 928],
     "clearing-north": [2240, 470],
     "clearing-south": [1536, 1330]
   }

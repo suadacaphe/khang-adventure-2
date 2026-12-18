@@ -9,7 +9,7 @@
   "startZone": "brook-forest",
   "heroWeapon": "staff",
 
-  "_characters_note": "portraits = the moods that have a picture (file <id>-<mood>.png). follows = walks behind Khang and fights beside him once this flag is set (needs element and attackLine; overworld = picture name on the map and in battle). unknownName = shown instead of name until the flag nameFlag is set. No portraits = the box shows only the name.",
+  "_characters_note": "portraits = the moods that have a picture (file <id>-<mood>.png). laterName = { flag, name }: the name once that flag is set. follows = walks behind Khang and fights beside him once this flag is set (needs element and attackLine; overworld = picture name on the map and in battle). unknownName = shown instead of name until the flag nameFlag is set. No portraits = the box shows only the name.",
   "characters": {
     "hero": { "name": "Khang", "portraits": ["neutral", "happy", "worried", "determined"] },
     "bubble": { "name": "Bọt", "overworld": "slime-water", "portraits": ["neutral", "happy", "worried"], "follows": "bubble-joined", "element": "water", "attackLine": "Bọt phồng má… Ợ! Một quả bóng nước bay ra!" },
@@ -17,7 +17,7 @@
     "smith": { "name": "Chú Đe", "portraits": ["neutral", "worried"] },
     "girl": { "name": "Bé Na", "unknownName": "Cô bé ???", "nameFlag": "girl-name-found", "portraits": ["happy", "worried"] },
     "mole": { "name": "Bác Chũi", "portraits": ["neutral", "happy"] },
-    "rock-dragon": { "name": "Rồng Đá", "unknownName": "???", "nameFlag": "dragon-met", "portraits": [] }
+    "rock-dragon": { "name": "Rồng Đá", "unknownName": "???", "nameFlag": "dragon-met", "laterName": { "flag": "dragon-named", "name": "Rồng Echo" }, "portraits": [] }
   },
 
   "_monsters_note": "tier = a row of monsterTiers in data/config.json; any number written here replaces the one from the tier. sprite = picture name when it is not the id. intro / win = shown at the start and end of the battle.",
@@ -103,7 +103,10 @@
       "monsters": ["slime-water", "fox-fire", "squirrel-wind"],
       "guards": [{ "monster": "bubble", "spot": "forest-gate" }, { "monster": "hedgehog-earth", "spot": "old-bridge" }],
       "restSpots": ["village-lantern", "forest-lantern"],
-      "exits": [{ "spot": "to-cave", "to": "glow-cave", "needs": ["cave-open"], "locked": "Mình nên về làng gặp Bà Lá trước đã." }]
+      "exits": [
+        { "spot": "to-cave", "to": "glow-cave", "needs": ["cave-open"], "locked": "Mình nên về làng gặp Bà Lá trước đã." },
+        { "spot": "to-town", "to": "chimney-town", "needs": ["act-1-done"], "locked": "Đường này dẫn lên Thị Trấn Ống Khói. Nhưng làng mình còn đang cần mình!" }
+      ]
     },
     {
       "id": "glow-cave", "ready": true, "name": "Hang Nấm Sáng", "look": "A dark blue cave lit by glowing mushrooms, with threads of ember-red web near the end.",
@@ -141,7 +144,7 @@
     { "flags": ["has-stone-c", "spider-beaten"], "text": "Leo lên Đỉnh Núi Im Lặng" },
     { "flags": ["peak-reached"], "text": "Tìm kẻ đang gầm trên đỉnh núi" },
     { "flags": ["dragon-named"], "text": "Về làng Suối Reo" },
-    { "flags": ["act-1-done"], "text": "Hết Hồi 1. Hẹn gặp ở Lò Rèn Cũ!" }
+    { "flags": ["act-1-done"], "text": "Hết Hồi 1!" }
   ],
 
   "_scenes_note": "On a trigger, play the first scene in this list that matches. trigger: enterZone (zone), talk (who, zone), touch (spot, zone), battleWon (monster). flags = must be set, notFlags = must not be set. A scene plays once, unless repeat is true. Lines: no speaker = the storyteller. Afterwards: setFlags, giveItems, takeItems, battle (starts at once), opens (\"workshop\" = Chú Đe's forge and shop), goToZone.",
@@ -164,7 +167,7 @@
         { "speaker": "smith", "portraitMood": "worried", "text": "Giáp sắt? Cháu có thấy… dấu búa hình ngôi sao trên giáp không?" },
         { "speaker": "hero", "portraitMood": "worried", "text": "Rồng có kể. Sao chú biết ạ?" },
         { "speaker": "smith", "portraitMood": "worried", "text": "Vì đó là búa của chú. Chính tay chú đã rèn bộ giáp ấy." },
-        { "text": "Phía xa, ống khói của Lò Rèn Cũ bỏ hoang bỗng bốc khói." },
+        { "text": "Phía xa, trên đường lên Thị Trấn Ống Khói, ống khói của Lò Rèn Cũ bỏ hoang bỗng bốc khói." },
         { "speaker": "hero", "portraitMood": "determined", "text": "Bọt ơi, ăn kẹo nhanh lên. Mình lại sắp lên đường rồi!" },
         { "text": "HẾT HỒI 1. Hiệp Sĩ Không Tên đang chờ ở Lò Rèn Cũ…" }
       ],
@@ -411,12 +414,13 @@
         { "speaker": "hero", "portraitMood": "determined", "text": "E… C… H… O… ECHO! Tên của bác là ECHO! Nghĩa là Tiếng Vọng!" },
         { "text": "ECHO! Echo! Echo… Cả ngọn núi cùng gọi theo. Sương Quên tan như khói." },
         { "speaker": "rock-dragon", "text": "Echo… Phải rồi. Ta là Echo, người giữ tiếng vọng của núi. Cảm ơn cháu!" },
+        { "text": "Bốn viên đá chữ bay khỏi tay Khang, về nằm giữa vòng đá cổ. Từ nay núi sẽ không quên tên nữa." },
         { "speaker": "rock-dragon", "text": "Tên ta không tự vỡ. Một hiệp sĩ giáp sắt đã đập nát nó. Trên giáp có ngôi sao." },
         { "speaker": "rock-dragon", "text": "Hắn không có tên, nên muốn lấy tên của tất cả. Hãy cẩn thận, Khang." },
         { "speaker": "hero", "portraitMood": "determined", "text": "Cháu nhớ rồi. Bọt, mình về làng báo cho mọi người thôi!" },
         { "text": "Rồng Echo cúi đầu xuống. Đi bộ làm gì, khi có thể cưỡi rồng về nhà?" }
       ],
-      "setFlags": ["dragon-beaten", "dragon-named"], "giveItems": ["stone-o"], "goToZone": "brook-forest"
+      "setFlags": ["dragon-beaten", "dragon-named"], "takeItems": ["stone-e", "stone-c", "stone-h", "stone-o"], "goToZone": "brook-forest"
     }
   ]
 }
