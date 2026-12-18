@@ -42,3 +42,4 @@
 - 2026-12-17: Lò rèn và cửa hàng ở chỗ Chú Đe (số trong data/trade.json): tỉ lệ thành công 90/75/60/45%, mỗi lần hỏng thêm 15% cho món đó, đúng một từ thêm 10%; hỏng chỉ mất món phụ và tiền công. Bốn món mới sau mỗi 5 trận thắng. Đá đổi hệ dùng ngay tại chỗ Chú Đe, không mang theo. Lưu game version 5.
 - 2026-12-17: Khang muốn thấy đồ đang mặc khi đi trên bản đồ và thấy mũ trong trận. Bỏ phương án A (2026-12-12): áo, mũ là lớp mặc chồng, áo nào cũng đi được với mũ nào (js/outfit.js, vị trí trong data/gear.json). Trượng và bùa chưa hiện trên người.
 - 2026-12-17: Trượng và bùa cũng là lớp chồng lên Khang: trong trận gắn đầu trượng lên ngọn gậy gỗ có sẵn (khỏi vẽ lại 36 hình Khang), bùa đeo trước ngực; nhìn từ sau thì không thấy bùa.
+- 2026-12-18: Nút ♪ đổi thành nút bánh xe mở bảng Cài đặt (âm thanh, Lưu ra file, Mở file lưu), để màn hình không thêm nút. Game vẫn tự lưu; file là bản sao bài lưu gần nhất, mở file thì tải lại trang (js/settings.js).

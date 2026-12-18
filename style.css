@@ -136,9 +136,12 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 .screen .pips { display: block; color: #fcdb6f; font-size: 15px; letter-spacing: 2px; margin-top: 4px; }
 .screen .row .can::after { content: "+"; position: absolute; right: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: #d7160e; font-size: 22px; line-height: 27px; text-align: center; }
 
-#sound { position: absolute; left: 328px; top: 20px; width: 64px; height: 64px; padding: 0; justify-content: center; font-size: 32px; line-height: 1; pointer-events: auto; }
-#sound.off { opacity: 0.65; }
-#sound.off::after { content: ""; position: absolute; width: 5px; height: 44px; background: #d7160e; transform: rotate(45deg); }
+#settings-button { position: absolute; left: 328px; top: 20px; width: 64px; height: 64px; padding: 0; justify-content: center; font-size: 34px; line-height: 1; pointer-events: auto; }
+#settings { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 460px; text-align: center; padding: 14px 24px 20px; z-index: 20; pointer-events: auto; }
+#settings .title { font-size: 32px; margin-bottom: 10px; }
+#settings button { width: 100%; min-height: 70px; justify-content: center; margin-top: 8px; font-size: 24px; }
+#settings .note { margin: 8px 0 0; font-size: 20px; line-height: 1.25; }
+#settings .note:empty { display: none; }
 
 #dialogue { position: absolute; inset: 0; pointer-events: auto; }
 #dialogue img { position: absolute; bottom: 206px; width: 192px; height: 192px; image-rendering: pixelated; }

@@ -12,6 +12,7 @@ import { createGearView } from "./gear-view.js";
 import { createHud } from "./hud.js";
 import { MapScene } from "./map-scene.js";
 import { loadGame } from "./save.js";
+import { createSettings } from "./settings.js";
 import { createStory } from "./story.js";
 import { createSound } from "./sound.js";
 import { strings } from "./strings.js";
@@ -57,7 +58,7 @@ async function start() {
   $("rotate").firstElementChild.textContent = strings.rotate;
   const [config, objectTypes, sounds, gearData, tradeData, data] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json", "story/act-1.json"].map(readJson));
   const sound = createSound(sounds);
-  showSoundButton(sound);
+  const settings = createSettings({ button: $("settings-button"), root: $("settings"), sound });
   let saved = loadGame();
   if (saved) { $("notice").textContent = ""; saved = await chooseGame(saved); $("notice").textContent = strings.loading; }
 
@@ -105,6 +106,7 @@ async function start() {
     return scene;
   }
 
+  settings.setGame(game);
   game.scene.add("battle", BattleScene, false);
   game.scene.add("map", MapScene, false);
   await new Promise((done) => (game.isBooted ? done() : game.events.once(Phaser.Core.Events.READY, done)));
@@ -117,14 +119,6 @@ async function start() {
   $("game").className = "ready";
   if (showSpeed) showDebug(game);
   director.start(scene);
-}
-
-function showSoundButton(sound) {
-  const button = $("sound");
-  const show = () => { button.className = `panel wood ${sound.isOn() ? "" : "off"}`; button.ariaLabel = sound.isOn() ? strings.soundOff : strings.soundOn; };
-  button.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); sound.toggle(); show(); });
-  show();
-  button.hidden = false;
 }
 
 /** Lays the HTML stage exactly over the game picture. */
