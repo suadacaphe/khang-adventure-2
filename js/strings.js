@@ -51,7 +51,7 @@ export const strings = {
     charm: (value) => `Chiêu cùng hệ mạnh hơn ${Math.round(value * 100)}%`,
   },
   attackNote: (strong, weak) => `Đánh mạnh hệ ${strong}, đánh yếu hệ ${weak}`,
-  armorNote: (strong, weak) => `Đỡ đau từ hệ ${strong}, đau hơn từ hệ ${weak}`,
+  armorNote: (strong, weak) => `Đỡ nhiều đòn hệ ${strong}, không đỡ được đòn hệ ${weak}`,
   sameElement: (name, share) => `Cùng hệ ${name}: chiêu ${name} mạnh thêm ${Math.round(share * 100)}%`,
   previous: "‹",
   next: "›",

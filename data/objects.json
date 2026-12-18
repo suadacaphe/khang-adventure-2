@@ -17,5 +17,13 @@
   "glow-mushroom":   { "sheet": "cave-objects", "cell": 128, "frame": 0, "base": 120, "block": [40, 20], "glow": [0, -76, 320, "120,235,225"] },
   "small-mushrooms": { "sheet": "cave-objects", "cell": 128, "frame": 1, "base": 120, "block": [54, 16], "low": true, "glow": [0, -26, 190, "190,240,150"] },
   "web":             { "sheet": "cave-objects", "cell": 128, "frame": 2, "base": 120, "block": [106, 16], "low": true, "glow": [0, -36, 220, "255,90,50"] },
-  "mine-cart":       { "sheet": "cave-objects", "cell": 128, "frame": 3, "base": 120, "block": [78, 26], "low": true }
+  "mine-cart":       { "sheet": "cave-objects", "cell": 128, "frame": 3, "base": 120, "block": [78, 26], "low": true },
+  "standing-stone": { "sheet": "peak-rocks", "cell": 128, "frame": 0, "base": 120, "block": [44, 22] },
+  "peak-spire": { "sheet": "peak-rocks", "cell": 128, "frame": 1, "base": 120, "block": [60, 24] },
+  "frost-boulders": { "sheet": "peak-rocks", "cell": 128, "frame": 2, "base": 120, "block": [96, 28], "low": true },
+  "ice-crystal": { "sheet": "peak-rocks", "cell": 128, "frame": 3, "base": 120, "block": [60, 18], "low": true, "glow": [0, -34, 180, "150,220,255"] },
+  "snowy-pine": { "sheet": "peak-plants", "cell": 128, "frame": 0, "base": 120, "block": [36, 22] },
+  "snowy-shrub": { "sheet": "peak-plants", "cell": 128, "frame": 1, "base": 120, "block": [60, 22], "low": true },
+  "cairn": { "sheet": "peak-plants", "cell": 128, "frame": 2, "base": 120, "block": [44, 20], "low": true },
+  "broken-pillar": { "sheet": "peak-plants", "cell": 128, "frame": 3, "base": 120, "block": [52, 22] }
 }

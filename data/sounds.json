@@ -45,6 +45,11 @@
         { "volume": 0.12, "drums": "h.h.h.hh" }
       ]
     },
+    "peak": { "bpm": 80, "chords": ["D", "A", "Bm", "G", "D", "A", "G", "A", "Bm", "G", "D", "A"], "tracks": [
+      { "wave": "sine", "volume": 0.5, "melody": ["F#5:2 A5:2 F#5:4", "E5:2 A4:2 -:4", "D5:2 F#5:2 B4:4", "D5:6 -:2", "F#5:2 A5:2 B5:4", "A5:4 E5:4", "D5:2 B4:2 G4:4", "A4:6 -:2", "B4:2 D5:2 F#5:4", "G5:2 F#5:2 D5:4", "F#5:2 E5:2 D5:4", "E5:6 -:2"] },
+      { "wave": "triangle", "volume": 0.16, "octave": 5, "pattern": "- - 0 - - - 2 -" },
+      { "wave": "triangle", "volume": 0.4, "octave": 2, "pattern": "0 - - - - - 2 -" }
+    ] },
     "cave": {
       "bpm": 76,
       "chords": ["Am", "Am", "F", "G", "Am", "Am", "F", "E", "C", "G", "F", "E"],

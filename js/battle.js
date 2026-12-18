@@ -24,7 +24,7 @@ export function askAbout(word, allWords) {
  * friendShare = a friend's damage as a share of the hero's.
  * moves = { id: { element, mana, power, hits, heal, guard, guardHits, burn, burnTurns, boost } } (data/config.json). They work only with a right answer.
  * perRight = mana back after a right answer with a free move.
- * armorRules = { less, more }: what each thing in hero.armor does to a hit (data/gear.json).
+ * armorRules = { strong, plain, weak }: share of a hit each thing in hero.armor stops (data/gear.json).
  * hero = { hp, currentHp, mana, mostMana, damage, element, armor: [elements], power: { move id: times } }: HP and mana are kept between battles; only moves in power are known.
  */
 export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, perRight, armorRules }) {
@@ -93,8 +93,13 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
   }
 
   /** What his hat, coat and charm do to the monster's hits. */
-  const armorTimes = () => hero.armor.reduce((times, element) => times
-    - (matchups[element][monster.element] > 1 ? armorRules.less : 0) + (matchups[monster.element][element] > 1 ? armorRules.more : 0), 1);
+  const armorShareOf = (element) => {
+    if (matchups[element][monster.element] > 1) return armorRules.strong;
+    if (matchups[monster.element][element] > 1) return armorRules.weak;
+    return armorRules.plain;
+  };
+  /** Each thing stops its share of what is left after the one before (never makes a hit bigger). */
+  const armorTimes = () => hero.armor.reduce((times, element) => times * (1 - armorShareOf(element)), 1);
 
   function monsterAttack() {
     const guarded = state.guard.hits > 0;

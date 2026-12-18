@@ -36,9 +36,9 @@
     "battleCharm": [[50, 44, null], [52, 45, null], [48, 41, [[40, 30], [71, 30], [67, 60], [40, 60]]], [52, 45, null]], "battleStaff": [[85, 28], [40, 32], [75, 21], [40, 32]],
     "mapStaff": [[-17, 0], [17, 0], [17, 0]] },
 
-  "_wearing_note": "sameElement = extra share of damage for the moves of an element when he wears 0, 1, 2, 3, 4 things of it. Hat, coat and charm each: less = share of a hit stopped when its element beats the monster's, more = extra share when the monster's element beats it.",
+  "_wearing_note": "sameElement = extra share of damage for the moves of an element when he wears 0, 1, 2, 3, 4 things of it. Hat, coat and charm each stop a share of what is left of a hit: strong = its element beats the monster's, plain = no link, weak = the monster's element beats it.",
   "sameElement": [0, 0, 0.1, 0.15, 0.25],
-  "armor": { "less": 0.1, "more": 0.05 },
+  "armor": { "strong": 0.15, "plain": 0.05, "weak": 0 },
 
   "_start_note": "What he has from the start.",
   "start": [{ "slot": "staff", "set": "fox", "element": "earth", "grade": 0 }],

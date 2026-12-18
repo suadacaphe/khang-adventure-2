@@ -18,10 +18,12 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 - [ ] **Lò rèn và cửa hàng.** Nói chuyện với Chú Đe để vào: ghép 2 món cùng loại cùng bậc, mua, bán, đổi hệ; quái rơi vàng; bình máu, bình mana uống trong Túi đồ. Làm xong và chạy đúng trên máy (2026-12-17), hình Bố đã duyệt; chờ Khang chơi trên iPad.
 - [ ] **Khang báo (2026-12-17): không thấy đồ đang mặc.** Hiện áo, mũ khi đi trên bản đồ và mũ trong trận, áo mũ khác hệ vẫn hiện đủ. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
 - [ ] **Trượng và bùa hiện trên người Khang (Bố xin 2026-12-17).** Trượng cầm tay đúng hình đang dùng, bùa đeo trước ngực, cả trên bản đồ và trong trận. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-17); chờ Khang chơi trên iPad.
-- [ ] **Chiêu kết hợp các hệ.** Làm sau.
+- [ ] **Chiêu kết hợp các hệ.** Để sang Hồi 2 (Bố chốt 2026-12-18).
 
 ## Ý tưởng chờ xếp lịch (Bố quyết thứ tự)
 Rương, kiếm và cung, kỹ năng quái, Hồi 2, các vùng thêm, Khang tự vẽ nhân vật.
 - [x] **Lưu ra file (Bố xin 2026-12-18).** Nút bánh xe thay nút ♪, mở bảng Cài đặt: bật tắt âm thanh, Lưu ra file, Mở file lưu. Vẫn tự lưu như cũ. Làm xong và chạy đúng trên máy (2026-12-18); Bố thử trên iPad: lưu và mở file được (2026-12-18).
 - [ ] **Khang báo (2026-12-18): chưa gặp quái hệ Băng.** Bố chọn: quái thường Ếch Sương Giá ở hồ nước ngầm Hang Nấm Sáng, kèm cả bộ đồ Ếch (trượng, mũ, áo, bùa, 5 hệ) như 7 bộ kia. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-18); chờ Khang chơi trên iPad.
 - [ ] **Đi nhanh giữa các Đèn Nhớ (Bố xin 2026-12-18).** Đứng cạnh Đèn Nhớ, bấm nút để bay tới đèn khác đã ghé, cả sang vùng khác (về làng gặp Chú Đe). Hồi sau mỗi làng mới có thợ rèn hoặc người có việc mới. Làm xong và chạy đúng trên máy (2026-12-18); chờ Khang chơi trên iPad.
+- [x] **Giáp theo 3 mức (Bố chốt 2026-12-18).** Mũ, áo, bùa khắc hệ quái đỡ 15%, không liên quan đỡ 5%, bị khắc thì không đỡ (không còn bị đau hơn); các món nhân nối tiếp. Xong trên máy.
+- [ ] **Đỉnh Núi Im Lặng, xong Hồi 1 (Bố xin 2026-12-18).** Bản đồ, quái, 2 Đèn Nhớ, trùm Rồng Đá 3 lớp Giáp Chữ, cưỡi rồng về làng, cảnh kết Hồi 1. Làm xong, hình Bố đã duyệt, chơi hết Hồi 1 trên máy (2026-12-18); chờ Khang chơi trên iPad.

@@ -114,5 +114,17 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 | icons/items/<staff, hat, body, charm>-frog-<hệ>.png | 20 biểu tượng 64x64 | done |
 | characters/hero/battle/hero-frog-<hệ>.png, hat-, staff-, charm-frog-… ; overworld/body-, hat-, staff-, charm-frog-… | Khang mặc đồ Ếch (40 hình) | done |
 
-## Chưa vẽ
-- Đỉnh Núi Im Lặng: rock-dragon (trùm, trận 512x256, bản đồ 256x128); bộ ô đỉnh núi; nền trận; stone-o.
+## Lô 16 – Rồng Đá (trùm Hồi 1)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| monsters/battle/rock-dragon.png | 640x320 (2 khung 320, to hơn trùm thường vì đuôi dài): đứng, bị đánh; nhìn ngang quay phải | done |
+| monsters/overworld/rock-dragon.png | 256x128 (2 khung 128): ngồi cuộn, thở | done |
+| icons/items/stone-o.png | 64x64: đá tên chữ O | done |
+
+## Lô 17 – Cảnh Đỉnh Núi Im Lặng
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/peak-path.png, peak-cliff.png | 256x256: 16 ô chuyển từ cỏ núi sang đường, vách đá | done |
+| tilesets/peak-rocks.png | 512x128 (4 ô 128): đá cổ đứng, mỏm đá, đống đá phủ sương, pha lê băng | done |
+| tilesets/peak-plants.png | 512x128 (4 ô 128): thông tuyết, bụi tuyết, ụ đá xếp, cột đá gãy | done |
+| backgrounds/battle-peak.png | 1024x768: nền trận trên đỉnh núi | done |

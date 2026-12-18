@@ -45,3 +45,5 @@
 - 2026-12-18: Nút ♪ đổi thành nút bánh xe mở bảng Cài đặt (âm thanh, Lưu ra file, Mở file lưu), để màn hình không thêm nút. Game vẫn tự lưu; file là bản sao bài lưu gần nhất, mở file thì tải lại trang (js/settings.js).
 - 2026-12-18: Quái Băng đầu tiên: Ếch Sương Giá (quái thường) ở các hồ Hang Nấm Sáng, rơi bộ đồ Ếch (bộ thứ 8). Ếch bè ngang nên hình to hơn quái thường: bản đồ ô 80, trận ô 160 (mapSize, battleSize ghi trong story/act-1.json).
 - 2026-12-18: Đi nhanh: đứng cạnh Đèn Nhớ, bấm "Đèn Nhớ: bay đi", chọn đèn đã từng đứng cạnh (cả vùng khác). Tên đèn trong story/act-1.json "lanterns". Bài lưu cũ được nhớ mọi đèn của vùng đang ở và các vùng trước. Không có lò rèn thứ hai ở Hồi 1; hồi sau làng mới có thợ rèn hoặc người có việc mới.
+- 2026-12-18: Giáp mỗi món đỡ 15% (khắc hệ quái) / 5% (không liên quan) / 0% (bị khắc), nhân nối tiếp; bỏ phạt đau hơn khi mặc trái hệ.
+- 2026-12-18: Đỉnh Núi Im Lặng: 2 Đèn Nhớ (đèn thứ hai ngay trước vòng đá để thua thì đánh lại liền); Rồng Đá trùm máu 260, đòn 14, hình trận 320; thắng thì goToZone cưỡi rồng về làng. Chiêu kết hợp các hệ để sang Hồi 2.

@@ -69,7 +69,7 @@
       "win": "Mạng nhện cháy rụi. Những cái tên bị nhốt bay vút ra ngoài!"
     },
     "rock-dragon": {
-      "name": "Rồng Đá", "element": "earth", "tier": "boss",
+      "name": "Rồng Đá", "element": "earth", "tier": "boss", "hp": 260, "attack": 14, "xp": 400, "battleSize": 320,
       "intro": "“TA LÀ… TA LÀ AI?” Cả ngọn núi rung lên!",
       "win": "Lớp sương cuối cùng tan đi. Rồng Đá từ từ nằm xuống."
     }
@@ -91,7 +91,8 @@
     "cave-lantern": "Cửa hang, chỗ Bác Chũi",
     "north-lantern": "Hang phía bắc",
     "web-lantern": "Trước lưới nhện",
-    "peak-lantern": "Đỉnh núi"
+    "peak-lantern": "Đỉnh núi, lối lên từ hang",
+    "ring-lantern": "Trước vòng đá cổ"
   },
 
   "_zones_note": "In order. ready = its map and pictures are there; if not, Khang is told to come back later. monsters = normal monsters that walk around. guards = story monsters standing at a spot, gone once beaten. needs = flags that open an exit; locked = what Khang says before that. Rest points are memory lanterns (Đèn Nhớ): full HP, and where he wakes up after losing. Maps come later and must have every spot named here.",
@@ -116,11 +117,11 @@
       ]
     },
     {
-      "id": "echo-peak", "ready": false, "name": "Đỉnh Núi Im Lặng", "look": "A bare rocky mountain top above the clouds, golden evening light, a ring of old standing stones.",
+      "id": "echo-peak", "ready": true, "name": "Đỉnh Núi Im Lặng", "look": "A bare rocky mountain top above the clouds, golden evening light, a ring of old standing stones.",
       "people": [],
-      "monsters": ["fox-fire", "squirrel-wind", "bat-wind"],
+      "monsters": ["frog-ice", "bat-wind", "mushroom-earth", "fox-fire"],
       "guards": [{ "monster": "rock-dragon", "spot": "stone-ring" }],
-      "restSpots": ["peak-lantern"],
+      "restSpots": ["peak-lantern", "ring-lantern"],
       "exits": [{ "spot": "to-cave", "to": "glow-cave", "needs": [] }]
     }
   ],
