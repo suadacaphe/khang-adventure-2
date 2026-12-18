@@ -25,7 +25,7 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
   2. **Mỏ Sắt Đỏ** (Lửa, Đất): quái là đồ vật mất tên (búa biết đi, xe goòng giận dữ); trùm nhỏ giữ mảnh khiên khắc chữ.
   3. **Lâu Đài Gỉ Sét** (Băng, Gió): trùm Hiệp Sĩ Không Tên, học trò cũ của Chú Đe bị mất tên, đập tên người khác để tìm tên mình; ghép mảnh khiên thì tên thật hiện ra.
   Thưởng cuối hồi: Rồng Echo dạy chiêu kết hợp hai hệ "Tiếng Vọng".
-  2026-12-18: đã viết `story/act-2.json` (36 cảnh), chờ Bố duyệt tóm tắt. Bố duyệt truyện 2026-12-18. Máy chuyển hồi xong trên máy (2026-12-18): đường ở rìa làng mở sau Hồi 1, vùng chưa có hình thì báo "hẹn lần sau". Còn: quầy Huy Hiệu ("badge-shop"), tiệm thuốc ("potion-shop"), chiêu kết hợp ("echo-taught"), `ART-LIST.md`, bản đồ.
+  2026-12-18: đã viết `story/act-2.json` (36 cảnh), chờ Bố duyệt tóm tắt. Bố duyệt truyện 2026-12-18. Máy chuyển hồi xong trên máy (2026-12-18): đường ở rìa làng mở sau Hồi 1, vùng chưa có hình thì báo "hẹn lần sau". 2026-12-19: `ART-LIST.md` Hồi 2 (Lô 18–25); Bố duyệt Lô 18 (Đốm) và Lô 19 (thị trấn "nhà máy cổ tích" ban ngày); góc phố đầu `data/maps/chimney-town.json`. Còn: hình Lô 20–25, bản đồ đủ thị trấn/mỏ/lâu đài, quầy Huy Hiệu ("badge-shop"), tiệm thuốc ("potion-shop"), chiêu kết hợp ("echo-taught").
 
 ## Ý tưởng chờ xếp lịch (Bố quyết thứ tự)
 Rương, kiếm và cung, kỹ năng quái, Hồi 2, các vùng thêm, Khang tự vẽ nhân vật.

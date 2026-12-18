@@ -1,4 +1,4 @@
-# ART-LIST – hình cần vẽ cho Hồi 1
+# ART-LIST – hình cần vẽ (Hồi 1, Hồi 2)
 
 Luật hình: `ART-CONTRACT.md`. Mỗi dòng một file. Trạng thái: `todo` → `review` (chờ Bố xem) → `done` (đã vào `assets/`).
 Quái: `normal` và `hurt` nằm cạnh nhau trong một file, quay PHẢI. NPC Hồi 1 chỉ đứng yên nên cần 1 khung nhìn xuống.
@@ -128,3 +128,77 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 | tilesets/peak-rocks.png | 512x128 (4 ô 128): đá cổ đứng, mỏm đá, đống đá phủ sương, pha lê băng | done |
 | tilesets/peak-plants.png | 512x128 (4 ô 128): thông tuyết, bụi tuyết, ụ đá xếp, cột đá gãy | done |
 | backgrounds/battle-peak.png | 1024x768: nền trận trên đỉnh núi | done |
+
+# Hồi 2 – Hiệp Sĩ Không Tên (truyện: `story/act-2.json`)
+Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống khói, bánh răng, đường ray, kênh nước, hơi nước. Vẫn đúng phong cách 3 hình mẫu.
+
+## Lô 18 – Đốm, bạn đồng hành hệ Lửa
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| monsters/battle/salamander-fire.png | 256x128 (2 khung 128): kỳ nhông lửa nhỏ, đuôi là ngọn lửa; đứng, bị đánh; quay phải | done |
+| monsters/overworld/salamander-fire.png | 128x64 (2 khung 64): bản chibi đi theo Khang | done |
+| portraits/ember-neutral, -happy, -worried, -determined.png | 192x192 mỗi file | done |
+
+## Lô 19 – Cảnh Thị Trấn Ống Khói (hướng E "nhà máy cổ tích", BAN NGÀY, ít đèn; mẫu `assets/incoming/batch-19-concepts/concept-f-daytime.png`)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/town-road.png | 256x256: 16 ô chuyển từ nền đá tấm ấm sang đường lát đá lớn | done |
+| tilesets/town-canal.png | 256x256: 16 ô chuyển sang kênh nước (giữ bản đã duyệt) | done |
+| tilesets/town-wall.png | 256x256: 16 ô mái/tường thép tối (giữ bản đã duyệt) | done |
+| tilesets/town-houses.png | 1024x256 (4 ô 256, rộng hết ô để ghép sát vách): nhà ở mái tròn, xưởng cửa cuốn có mái hiên sọc, nhà cửa sổ tròn có bậu hoa và mèo ngủ, cửa hàng mái hiên hồng đào | done |
+| tilesets/town-forge.png | 256x256: Lò Rèn Cũ kiểu cổ tích (dấu ngôi sao trên cửa) | done |
+| tilesets/town-machines.png | 512x128: cột dầm thép, xe goòng, ống hơi nước, đống bánh răng (giữ bản đã duyệt) | done |
+| tilesets/town-street.png | 512x128 (4 ô 128): cột đèn tắt có giỏ hoa, thùng gỗ và phuy, ghế sắt, lan can kênh | done |
+| tilesets/town-garden.png | 512x128 (4 ô 128): cây tròn trong chậu sắt, thùng gỗ trồng hoa, cột thép có thường xuân, cọc sắt nối xích | done |
+| tilesets/town-fountain.png | 256x256: đài phun nước bể hình bánh răng | done |
+| backgrounds/battle-town.png | 1024x768: nền trận ban ngày ở sân nhà máy cổ tích, cầu tàu điện phía sau | done |
+
+## Lô 20 – Người dân thị trấn (`characters/npc/`, 64x64, đứng nhìn xuống)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tinker.png | Cô Bễ: thợ rèn trẻ, tóc đỏ buộc cao, tạp dề da, cầm cái bễ | todo |
+| engraver.png | Ông Khắc: ông già kính lúp, râu trắng, cầm dùi khắc | todo |
+| potion-maker.png | Chị Lọ: áo choàng xanh lá, đeo nhiều lọ thuốc ở thắt lưng | todo |
+| lamp-keeper.png | Ông Bấc: ông già cao gầy, mũ chóp, cầm sào thắp đèn | todo |
+| gear-lady.png | Cô Ốc: thợ máy, kính bảo hộ trên trán, cờ lê to | todo |
+| postboy.png | Bé Tem: cậu bé đưa thư, mũ lưỡi trai, túi thư | todo |
+| baker.png | Chú Bột: thợ bánh tròn trịa, mũ trắng, má dính bột | todo |
+| miner.png | Bác Cuốc: thợ mỏ, mũ có đèn, cầm cuốc (ở Mỏ Sắt Đỏ) | todo |
+
+## Lô 21 – Chân dung người dân (`portraits/`, 192x192)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tinker-, lamp-keeper-, gear-lady-, postboy-, baker- (neutral, worried, happy) | 15 hình | todo |
+| engraver-, potion-maker- (neutral, happy); miner- (neutral, worried) | 6 hình | todo |
+
+## Lô 22 – Quái thị trấn (trận 256x128, bản đồ 128x64)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| steam-puff | Mây Hơi Nước, hệ Nước: đám hơi nước có mắt, phì phì | todo |
+| gear-beetle | Bọ Bánh Răng, hệ Đất: bọ cánh cứng mai là bánh răng đồng | todo |
+| kettle-imp | Ấm Sôi Cáu Kỉnh, hệ Lửa: ấm đồng có chân, sôi sùng sục | todo |
+
+## Lô 23 – Mỏ Sắt Đỏ
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/mine-path.png, mine-rails.png, mine-wall.png | 256x256 mỗi file: nền đá đỏ, đường ray, vách mỏ | todo |
+| tilesets/mine-objects.png | 512x128: cột gỗ chống, quặng đỏ phát sáng, xe goòng đầy than, đèn thợ mỏ | todo |
+| walking-hammer, angry-cart | Quái thường hệ Đất, hệ Lửa (trận 256x128, bản đồ 128x64) | todo |
+| furnace-golem | Trùm nhỏ hệ Lửa: lò nung có tay chân (trận 384x192, bản đồ 192x96) | todo |
+| backgrounds/battle-mine.png | 1024x768 | todo |
+
+## Lô 24 – Lâu Đài Gỉ Sét và Hiệp Sĩ Không Tên
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/castle-floor.png, castle-snow.png, castle-wall.png | 256x256 mỗi file | todo |
+| tilesets/castle-objects.png | 512x128: cờ đóng băng, tượng giáp, cột gỉ, ngai sắt | todo |
+| empty-armor, wind-banner | Quái thường hệ Băng, hệ Gió | todo |
+| frost-gargoyle | Trùm nhỏ hệ Băng (trận 384x192, bản đồ 192x96) | todo |
+| knight-iron | Trùm Hiệp Sĩ Không Tên, hệ Băng: giáp sắt, dấu búa ngôi sao trên ngực (trận 512x256, bản đồ 256x128) | todo |
+| portraits/knight-neutral, -worried, -happy.png | Mũ giáp che mặt ở neutral, lộ mặt chàng trai trẻ ở happy | todo |
+| backgrounds/battle-castle.png | 1024x768 | todo |
+
+## Lô 25 – Đồ trong truyện Hồi 2 (`icons/items/`, 64x64)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| big-gear, letter-bag, old-letter, shield-piece-1, shield-piece-2, shield-piece-3 | Bánh răng lớn, túi thư, lá thư cũ, ba mảnh khiên có dấu ngôi sao | todo |
