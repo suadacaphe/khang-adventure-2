@@ -174,9 +174,9 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 22 – Quái thị trấn (trận 256x128, bản đồ 128x64)
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| steam-puff | Mây Hơi Nước, hệ Nước: đám hơi nước có mắt, phì phì | todo |
-| gear-beetle | Bọ Bánh Răng, hệ Đất: bọ cánh cứng mai là bánh răng đồng | todo |
-| kettle-imp | Ấm Sôi Cáu Kỉnh, hệ Lửa: ấm đồng có chân, sôi sùng sục | todo |
+| steam-puff | Mây Hơi Nước, hệ Nước: đám hơi nước có mắt, phì phì | done |
+| gear-beetle | Bọ Bánh Răng, hệ Đất: bọ cánh cứng mai là bánh răng đồng | done |
+| kettle-imp | Ấm Sôi Cáu Kỉnh, hệ Lửa: ấm đồng có chân, sôi sùng sục | done |
 
 ## Lô 23 – Mỏ Sắt Đỏ
 | File | Mô tả | Trạng thái |
