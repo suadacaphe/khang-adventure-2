@@ -107,5 +107,12 @@ Khang trong trận ở Hồi 1 là một hình liền (chưa có trang bị); c�
 | characters/hero/battle/charm-<bộ>-<hệ>.png (35 hình) | 24x24: bùa thu nhỏ từ hình vật phẩm | done |
 | characters/hero/overworld/charm-<bộ>-<hệ>.png (35 hình) | 128x64: nhìn trước, bên phải | done |
 
+## Lô 15 – Ếch Sương Giá và bộ đồ Ếch
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| monsters/battle/frog-ice.png, monsters/overworld/frog-ice.png | Ếch Sương Giá hệ Băng: trận 320x160 (ô 160), bản đồ 160x80 (ô 80) vì ếch bè ngang | done |
+| icons/items/<staff, hat, body, charm>-frog-<hệ>.png | 20 biểu tượng 64x64 | done |
+| characters/hero/battle/hero-frog-<hệ>.png, hat-, staff-, charm-frog-… ; overworld/body-, hat-, staff-, charm-frog-… | Khang mặc đồ Ếch (40 hình) | done |
+
 ## Chưa vẽ
 - Đỉnh Núi Im Lặng: rock-dragon (trùm, trận 512x256, bản đồ 256x128); bộ ô đỉnh núi; nền trận; stone-o.

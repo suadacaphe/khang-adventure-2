@@ -58,6 +58,11 @@
       "intro": "Một cây nấm đứng dậy. Trông nó không vui chút nào!",
       "win": "Nấm Lầm Lì tỉnh sương, ngồi xuống làm nấm."
     },
+    "frog-ice": {
+      "name": "Ếch Sương Giá", "element": "ice", "tier": "normal", "hp": 200, "attack": 11, "xp": 140, "mapSize": 80, "battleSize": 160,
+      "intro": "Ếch Sương Giá phồng má. Hơi lạnh phả ra buốt cả mũi!",
+      "win": "Ếch Sương Giá tỉnh sương, nhảy tõm xuống hồ."
+    },
     "spider-fire": {
       "name": "Nhện Than Hồng", "element": "fire", "tier": "miniBoss", "hp": 240, "attack": 15,
       "intro": "Nhện Than Hồng giăng ba lớp Giáp Chữ đỏ rực!",
@@ -92,7 +97,7 @@
     {
       "id": "glow-cave", "ready": true, "name": "Hang Nấm Sáng", "look": "A dark blue cave lit by glowing mushrooms, with threads of ember-red web near the end.",
       "people": ["mole"],
-      "monsters": ["slime-water", "bat-wind", "mushroom-earth"],
+      "monsters": ["slime-water", "bat-wind", "mushroom-earth", "frog-ice"],
       "guards": [{ "monster": "spider-fire", "spot": "web-gate" }],
       "restSpots": ["cave-lantern", "north-lantern", "web-lantern"],
       "exits": [
