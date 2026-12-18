@@ -24,3 +24,4 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 Rương, kiếm và cung, kỹ năng quái, Hồi 2, các vùng thêm, Khang tự vẽ nhân vật.
 - [x] **Lưu ra file (Bố xin 2026-12-18).** Nút bánh xe thay nút ♪, mở bảng Cài đặt: bật tắt âm thanh, Lưu ra file, Mở file lưu. Vẫn tự lưu như cũ. Làm xong và chạy đúng trên máy (2026-12-18); Bố thử trên iPad: lưu và mở file được (2026-12-18).
 - [ ] **Khang báo (2026-12-18): chưa gặp quái hệ Băng.** Bố chọn: quái thường Ếch Sương Giá ở hồ nước ngầm Hang Nấm Sáng, kèm cả bộ đồ Ếch (trượng, mũ, áo, bùa, 5 hệ) như 7 bộ kia. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-18); chờ Khang chơi trên iPad.
+- [ ] **Đi nhanh giữa các Đèn Nhớ (Bố xin 2026-12-18).** Đứng cạnh Đèn Nhớ, bấm nút để bay tới đèn khác đã ghé, cả sang vùng khác (về làng gặp Chú Đe). Hồi sau mỗi làng mới có thợ rèn hoặc người có việc mới. Làm xong và chạy đúng trên máy (2026-12-18); chờ Khang chơi trên iPad.

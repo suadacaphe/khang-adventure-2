@@ -210,10 +210,10 @@ export class MapScene extends Phaser.Scene {
   /** What is near him: a lantern, a person, a gate, the way out, a monster. Tells the director. */
   lookAround(seconds) {
     const { director, zone, map } = this.setup, { x, y } = this.heroAt;
-    this.restByLantern();
+    const lantern = this.restByLantern();
     const far = (p) => Math.hypot(p.x - x, p.y - y);
     const nearest = this.people.reduce((a, b) => (a && far(a) <= far(b) ? a : b), null);
-    director.onNear(nearest && far(nearest) < this.walking.talkReach ? nearest.id : null);
+    director.onNear(nearest && far(nearest) < this.walking.talkReach ? nearest.id : null, lantern?.spot ?? null);
 
     const edge = this.walking.gateReach;
     const gate = Object.entries(this.world.gates).find(([, b]) => x > b.left - edge && x < b.right + edge && y > b.top - edge && y < b.bottom + edge);
@@ -260,17 +260,30 @@ export class MapScene extends Phaser.Scene {
     }
   }
 
-  /** Standing by a memory lantern: full HP, and the place to wake up after losing. */
+  /** Standing by a memory lantern: full HP, and the place to wake up after losing. Gives the lantern, or nothing. */
   restByLantern() {
     const { adventure, config, hud, sound } = this.setup;
     const reach = config.healing.restRadius * config.world.tileSize;
     const near = this.restPlaces.find((p) => Math.hypot(p.x - this.heroAt.x, p.y - this.heroAt.y) < reach);
-    if (!near) return;
-    if (this.lastRest !== near) { this.lastRest = near; this.setup.director.onRest(); }
-    if (adventure.hero.hp === adventure.fullHp()) return;
+    if (!near) return null;
+    if (this.lastRest !== near) { this.lastRest = near; this.setup.director.onRest(near.spot); }
+    if (adventure.hero.hp === adventure.fullHp()) return near;
     adventure.rest();
     sound.play("rest");
     hud.toast(strings.rested);
+    return near;
+  }
+
+  /** Puts Khang beside a lantern of this zone (flying there). */
+  jumpTo(spot) {
+    const [x, y] = this.setup.map.spots[spot], feet = this.walking.heroFeet;
+    const [dx, dy] = [[0, 48], [48, 0], [-48, 0], [0, -48], [0, 0]].find(([a, b]) => this.world.isFree(x + a, y + b, feet));
+    this.heroAt = { x: x + dx, y: y + dy };
+    this.facing = "down";
+    this.inside = null;
+    this.lastRest = this.restPlaces.find((p) => p.spot === spot) ?? this.lastRest;
+    this.cameras.main.centerOn(this.heroAt.x, this.heroAt.y);
+    this.roamers.calm();
   }
 
   /** Back from a battle. */

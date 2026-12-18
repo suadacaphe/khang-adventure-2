@@ -62,7 +62,8 @@ export function keepImported(saved) {
   try { localStorage.setItem(KEY, JSON.stringify(saved)); replaced = true; return true; } catch { return false; }
 }
 
-/** game = { zone, at, rest, adventure, story }. Returns false when the browser refuses (private window, full). */
+/** game = { zone, at, rest, lanterns, adventure, story }. Returns false when the browser refuses (private window, full).
+ *  lanterns (2026-12-18) is missing in older saves: main.js fills it in, so VERSION stays. */
 export function saveGame(game) {
   if (replaced) return false;
   try { localStorage.setItem(KEY, JSON.stringify({ version: VERSION, ...game })); return true; } catch { return false; }

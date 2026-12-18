@@ -142,6 +142,13 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 #settings button { width: 100%; min-height: 70px; justify-content: center; margin-top: 8px; font-size: 24px; }
 #settings .open-box { position: relative; }
 #settings .picker { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 0; cursor: pointer; }
+#travel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 520px; max-height: 92vh; overflow-y: auto; text-align: center; padding: 14px 24px 20px; z-index: 20; pointer-events: auto; }
+#travel .title { font-size: 30px; margin-bottom: 4px; }
+#travel .zone { margin: 12px 0 0; font-size: 21px; opacity: 0.8; }
+#travel button { width: 100%; min-height: 64px; justify-content: center; margin-top: 6px; font-size: 23px; }
+#travel button:disabled { filter: brightness(0.75) saturate(0.6); }
+#travel .hint { margin: 12px 0 0; font-size: 18px; line-height: 1.25; opacity: 0.8; }
+#travel .stay { margin-top: 12px; }
 #settings .note { margin: 8px 0 0; font-size: 20px; line-height: 1.25; }
 #settings .note:empty { display: none; }
 

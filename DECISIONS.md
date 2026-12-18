@@ -44,3 +44,4 @@
 - 2026-12-17: Trượng và bùa cũng là lớp chồng lên Khang: trong trận gắn đầu trượng lên ngọn gậy gỗ có sẵn (khỏi vẽ lại 36 hình Khang), bùa đeo trước ngực; nhìn từ sau thì không thấy bùa.
 - 2026-12-18: Nút ♪ đổi thành nút bánh xe mở bảng Cài đặt (âm thanh, Lưu ra file, Mở file lưu), để màn hình không thêm nút. Game vẫn tự lưu; file là bản sao bài lưu gần nhất, mở file thì tải lại trang (js/settings.js).
 - 2026-12-18: Quái Băng đầu tiên: Ếch Sương Giá (quái thường) ở các hồ Hang Nấm Sáng, rơi bộ đồ Ếch (bộ thứ 8). Ếch bè ngang nên hình to hơn quái thường: bản đồ ô 80, trận ô 160 (mapSize, battleSize ghi trong story/act-1.json).
+- 2026-12-18: Đi nhanh: đứng cạnh Đèn Nhớ, bấm "Đèn Nhớ: bay đi", chọn đèn đã từng đứng cạnh (cả vùng khác). Tên đèn trong story/act-1.json "lanterns". Bài lưu cũ được nhớ mọi đèn của vùng đang ở và các vùng trước. Không có lò rèn thứ hai ở Hồi 1; hồi sau làng mới có thợ rèn hoặc người có việc mới.

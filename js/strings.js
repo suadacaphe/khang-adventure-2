@@ -10,6 +10,11 @@ export const strings = {
   newGameSure: "Chắc chưa? Bấm lần nữa!",
 
   talkTo: (name) => `Nói chuyện: ${name}`,
+  flyButton: "Đèn Nhớ: bay đi",
+  flyTitle: "Bay tới Đèn Nhớ nào?",
+  flyHere: (name) => `${name} (đang ở đây)`,
+  flyStay: "Ở lại",
+  flyHint: "Đứng cạnh Đèn Nhớ nào là nhớ đèn đó, lần sau bay tới được.",
   gotItem: (name) => `Nhặt được ${name}!`,
   zoneNotReady: (name) => `Sương còn che kín ${name}. Khang đã làm rất tốt, hẹn lần sau mình vào nhé!`,
 

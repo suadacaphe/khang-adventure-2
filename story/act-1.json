@@ -84,6 +84,16 @@
     "mole-glasses": { "name": "Kính của Bác Chũi" }
   },
 
+  "_lanterns_note": "Names of the memory lanterns (restSpots of the zones), shown when Khang flies from one lantern to another. He can fly only to lanterns he has stood by.",
+  "lanterns": {
+    "village-lantern": "Làng Suối Reo, cạnh lò rèn Chú Đe",
+    "forest-lantern": "Giữa rừng",
+    "cave-lantern": "Cửa hang, chỗ Bác Chũi",
+    "north-lantern": "Hang phía bắc",
+    "web-lantern": "Trước lưới nhện",
+    "peak-lantern": "Đỉnh núi"
+  },
+
   "_zones_note": "In order. ready = its map and pictures are there; if not, Khang is told to come back later. monsters = normal monsters that walk around. guards = story monsters standing at a spot, gone once beaten. needs = flags that open an exit; locked = what Khang says before that. Rest points are memory lanterns (Đèn Nhớ): full HP, and where he wakes up after losing. Maps come later and must have every spot named here.",
   "zones": [
     {

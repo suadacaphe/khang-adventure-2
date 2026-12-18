@@ -39,9 +39,10 @@ export function createHud({ root, goalBox, talkButton, bagButton, toastBox, hero
   return {
     toast, update,
     setGoal(text) { goalBox.textContent = text; },
-    /** someone = { name, go } close enough to talk to, or null. */
+    /** someone = { name, go } close enough to talk to, or { label, go } for something else (a lantern); or null. */
     setTalk(someone) {
-      if (someone?.name !== talk?.name) talkButton.textContent = someone ? strings.talkTo(someone.name) : "";
+      const label = someone && (someone.label ?? strings.talkTo(someone.name));
+      if (label !== talkButton.textContent) talkButton.textContent = label ?? "";
       talk = someone;
       talkButton.hidden = !someone;
     },

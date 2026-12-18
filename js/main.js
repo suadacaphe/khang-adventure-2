@@ -14,6 +14,7 @@ import { MapScene } from "./map-scene.js";
 import { loadGame } from "./save.js";
 import { createSettings } from "./settings.js";
 import { createStory } from "./story.js";
+import { createTravel } from "./travel.js";
 import { createSound } from "./sound.js";
 import { strings } from "./strings.js";
 import { createTrade } from "./trade.js";
@@ -91,6 +92,7 @@ async function start() {
   const director = createDirector({
     game, config, gearData, tradeData, data, words, bag, workshop, story, adventure, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
     flashBox: $("flash"), zoneName: $("zone-name"), onProblem: showError,
+    travel: createTravel({ root: $("travel"), sound }), lanterns: knownLanterns(data, saved),
   });
 
   $("bag-button").addEventListener("pointerdown", (e) => { e.preventDefault(); director.openBag(); });
@@ -119,6 +121,14 @@ async function start() {
   $("game").className = "ready";
   if (showSpeed) showDebug(game);
   director.start(scene);
+}
+
+/** The memory lanterns he can fly to. A game saved before flying (2026-12-18): those of his zone and the zones before it. */
+function knownLanterns(data, saved) {
+  if (!saved) return [];
+  if (saved.lanterns) return saved.lanterns;
+  const reached = data.zones.findIndex((z) => z.id === saved.zone);
+  return data.zones.slice(0, reached + 1).flatMap((z) => z.restSpots);
 }
 
 /** Lays the HTML stage exactly over the game picture. */

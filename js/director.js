@@ -4,10 +4,12 @@ import { strings } from "./strings.js";
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export function createDirector({ game, config, gearData, tradeData, data, words, bag, workshop, story, adventure, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, onProblem }) {
+export function createDirector({ game, config, gearData, tradeData, data, words, bag, workshop, travel, story, adventure, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, lanterns, onProblem }) {
   let map = null; // the MapScene, once it is ready
   let zone = null, look = null; // where he is, and how it looks and sounds there ("look" in data/maps/)
   let busy = true;
+  const known = new Set(lanterns); // the memory lanterns he has stood by: he can fly to them
+  const zoneOf = (spot) => data.zones.find((z) => z.restSpots.includes(spot));
 
   function setBusy(on) {
     busy = on;
@@ -27,7 +29,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
   }
 
   function save() {
-    if (map) saveGame({ zone: zone.id, at: map.heroAt, rest: map.lastRest.spot, adventure: adventure.toSave(), story: story.toSave() });
+    if (map) saveGame({ zone: zone.id, at: map.heroAt, rest: map.lastRest.spot, lanterns: [...known], adventure: adventure.toSave(), story: story.toSave() });
   }
 
   async function playScene(trigger) {
@@ -86,14 +88,32 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     }
   }
 
-  async function goTo(next) {
+  /** To another zone, through its door; or, flying, to one of its lanterns. */
+  async function goTo(next, lantern = null) {
     await flash(false);
     hud.show(false);
     const from = zone.id;
-    arrive(await openZone(next, { from }));
+    arrive(await openZone(next, lantern ? {} : { from }));
+    if (lantern) map.jumpTo(lantern);
     save();
     await flash(true);
     await playScene({ type: "enterZone", zone: zone.id });
+  }
+
+  /** From the lantern he stands by to another one he knows. */
+  async function fly(here) {
+    const places = data.zones.filter((z) => z.restSpots.some((spot) => known.has(spot))).map((z) => ({
+      name: z.name, lanterns: z.restSpots.filter((spot) => known.has(spot)).map((spot) => ({ spot, name: data.lanterns[spot] ?? spot })),
+    }));
+    const spot = await travel.choose(places, here);
+    if (!spot || spot === here) return;
+    sound.play("rest");
+    const next = zoneOf(spot);
+    if (next.id !== zone.id) return goTo(next, spot);
+    await flash(false);
+    map.jumpTo(spot);
+    save();
+    await flash(true);
   }
 
   /** Khang stands in a zone: its music, its people, its goal. */
@@ -127,7 +147,13 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     onMeet: (met) => lead(() => fight(met.home, met)),
     onTouch: (spot) => lead(() => playScene({ type: "touch", spot, zone: zone.id })),
     onExit: (exit) => lead(() => leave(exit)),
-    onNear: (person) => { if (!busy) hud.setTalk(person && { name: story.nameOf(person), go: () => lead(() => playScene({ type: "talk", who: person, zone: zone.id })) }); },
-    onRest: save,
+    onNear: (person, lantern) => {
+      if (busy) return;
+      if (lantern && !known.has(lantern)) { known.add(lantern); save(); }
+      if (person) hud.setTalk({ name: story.nameOf(person), go: () => lead(() => playScene({ type: "talk", who: person, zone: zone.id })) });
+      else if (lantern && known.size > 1) hud.setTalk({ label: strings.flyButton, go: () => lead(() => fly(lantern)) });
+      else hud.setTalk(null);
+    },
+    onRest: (spot) => { known.add(spot); save(); },
   };
 }
