@@ -39,9 +39,9 @@ export function createControls({ area, stick, radius, dead }) {
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
     area.addEventListener(type, (e) => { if (e.pointerId === thumb?.id) rest(); });
   }
-  // Safari still zooms and scrolls on some gestures unless told not to.
+  // Safari still zooms and scrolls on some gestures unless told not to. A file field must get its touch, or it does not open.
   for (const type of ["touchstart", "touchmove", "gesturestart", "dblclick", "contextmenu"]) {
-    document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+    document.addEventListener(type, (e) => { if (e.target.type !== "file") e.preventDefault(); }, { passive: false });
   }
 
   const release = (direction) => { const i = held.indexOf(direction); if (i >= 0) held.splice(i, 1); };

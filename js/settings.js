@@ -15,14 +15,19 @@ export function createSettings({ button, root, sound }) {
   const openButton = element("button", "panel wood", strings.openFile);
   const closeButton = element("button", "panel wood", strings.close);
   const note = element("p", "note");
-  const picker = Object.assign(document.createElement("input"), { type: "file", accept: ".json,application/json", hidden: true });
-  root.replaceChildren(title, soundButton, saveButton, openButton, note, closeButton, picker);
+  // An iPad opens the file chooser only when the finger touches the file field itself (a field opened by code does
+  // nothing), so a see-through file field lies over the button until a file is chosen.
+  const picker = Object.assign(document.createElement("input"), { type: "file", accept: ".json,application/json,text/plain", className: "picker" });
+  const openBox = element("div", "open-box");
+  openBox.append(openButton, picker);
+  root.replaceChildren(title, soundButton, saveButton, openBox, note, closeButton);
 
   const showSound = () => { soundButton.textContent = sound.isOn() ? strings.soundIsOn : strings.soundIsOff; };
   const say = (text) => { note.textContent = text; };
+  const showOpen = () => { openButton.textContent = chosen ? strings.openSure(chosen.adventure.level) : strings.openFile; picker.hidden = !!chosen; };
   function open() {
     chosen = null; say(""); showSound();
-    openButton.textContent = strings.openFile;
+    showOpen();
     root.hidden = false;
     if (game && !game.isPaused) game.pause();
   }
@@ -43,7 +48,7 @@ export function createSettings({ button, root, sound }) {
   }
 
   function openFile() {
-    if (!chosen) return picker.click();
+    if (!chosen) return; // the file field over the button takes the tap
     if (!keepImported(chosen)) return say(strings.cannotKeep);
     location.reload(); // starts again with the game from the file
   }
@@ -52,9 +57,8 @@ export function createSettings({ button, root, sound }) {
     picker.value = "";
     if (!file) return;
     chosen = readImported(await file.text());
-    if (!chosen) return say(strings.notASave);
-    openButton.textContent = strings.openSure(chosen.adventure.level);
-    say(strings.openWarning);
+    showOpen();
+    say(chosen ? strings.openWarning : strings.notASave);
   });
 
   press(button, () => (root.hidden ? open() : close()));
@@ -62,6 +66,7 @@ export function createSettings({ button, root, sound }) {
   press(saveButton, saveToFile);
   press(openButton, openFile);
   press(closeButton, close);
+  picker.addEventListener("pointerdown", (e) => e.stopPropagation()); // no preventDefault: the iPad must see this tap
   root.addEventListener("pointerdown", (e) => e.stopPropagation());
   button.ariaLabel = strings.settings;
   button.hidden = false;
