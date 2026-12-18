@@ -128,6 +128,13 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 .screen .detail > img { width: 80px; height: 80px; }
 .screen .wear { flex: none; min-height: 72px; padding: 0 16px; font-size: 24px; }
 .screen .page.spells { flex-direction: column; gap: 4px; }
+.screen .page.book { flex-direction: column; gap: 8px; }
+.screen .book-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.screen .book-head .name { width: 100%; font-size: 28px; }
+.screen .book-head p { flex: 1; margin: 0; font-size: 24px; font-weight: bold; color: #744528; }
+.screen .book-head .wear:disabled { filter: brightness(0.7) saturate(0.5); }
+.screen .book-words { display: flex; flex-wrap: wrap; gap: 8px; align-content: start; overflow-y: auto; min-height: 0; flex: 1; }
+.screen .book-word { padding: 6px 12px; background: #fbf7e0; color: #262426; font-size: 20px; border-radius: 4px; outline: 3px solid #fcdb6f; }
 .screen .row { display: grid; grid-template-columns: 130px repeat(4, 1fr); gap: 10px; align-items: center; height: 82px; }
 .screen .row .element { display: flex; align-items: center; gap: 8px; font-size: 22px; }
 .screen .row .element img { width: 52px; height: 52px; }
@@ -149,6 +156,14 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 #travel button:disabled { filter: brightness(0.75) saturate(0.6); }
 #travel .hint { margin: 12px 0 0; font-size: 18px; line-height: 1.25; opacity: 0.8; }
 #travel .stay { margin-top: 12px; }
+#settings.wide { width: 920px; }
+#settings .notebook { max-height: 560px; overflow-y: auto; text-align: left; font-size: 19px; line-height: 1.3; }
+#settings .notebook p { margin: 2px 0; }
+#settings .notebook .name { margin-top: 10px; font-size: 22px; color: #744528; }
+#settings .notebook .small { font-size: 16px; opacity: 0.85; }
+#settings .words { width: 100%; border-collapse: collapse; font-size: 18px; }
+#settings .words th, #settings .words td { padding: 3px 8px; border-bottom: 1px solid #c8a78e66; text-align: left; }
+#settings .words tr.done td { color: #b7e08a; }
 #settings .note { margin: 8px 0 0; font-size: 20px; line-height: 1.25; }
 #settings .note:empty { display: none; }
 

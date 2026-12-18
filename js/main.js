@@ -69,7 +69,7 @@ async function start() {
 
   const story = createStory(data);
   const elements = Object.keys(config.elements), gear = createGear(gearData, elements);
-  const adventure = createAdventure({ config, monsters: data.monsters, words, gear, trade: createTrade(tradeData, gearData, gear, elements) });
+  const adventure = createAdventure({ config, monsters: data.monsters, words, lookAlike: wordFile.lookAlike, gear, trade: createTrade(tradeData, gearData, gear, elements) });
   if (saved) { story.load(saved.story); adventure.load(saved.adventure); }
   const controls = createControls({ area: $("touch"), stick: $("stick"), radius: config.walking.stickRadius, dead: config.walking.stickDead });
   const hud = createHud({ root: $("hud"), goalBox: $("goal"), talkButton: $("talk"), bagButton: $("bag-button"), toastBox: $("toast"), heroName: story.nameOf("hero"), adventure });
@@ -108,7 +108,7 @@ async function start() {
     return scene;
   }
 
-  settings.setGame(game);
+  settings.setGame(game, () => adventure.memory.report());
   game.scene.add("battle", BattleScene, false);
   game.scene.add("map", MapScene, false);
   await new Promise((done) => (game.isBooted ? done() : game.events.once(Phaser.Core.Events.READY, done)));

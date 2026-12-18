@@ -1,5 +1,32 @@
 {
   "_note": "Provisional element tags: they can be changed later without touching the code. Distractors for the 4-choice question are picked from the same act.",
+  "_lookAlike_note": "Groups of words easy to mix up (meaning, use or spelling). The hardest question stage takes its wrong answers from a word's groups.",
+  "lookAlike": [
+    ["wolf", "fox", "bear", "tiger", "deer"],
+    ["rabbit", "squirrel", "hedgehog", "deer", "fox"],
+    ["eagle", "owl", "butterfly", "nest", "spider"],
+    ["snake", "frog", "fish", "spider", "dragon"],
+    ["forest", "tree", "branch", "leaf", "grass"],
+    ["flower", "mushroom", "leaf", "grass", "nest"],
+    ["river", "lake", "bridge", "path", "cave"],
+    ["mountain", "rock", "cave", "path", "forest"],
+    ["wind", "shadow", "footprint", "secret"],
+    ["climb", "hide", "hunt", "look-for", "notice"],
+    ["borrow", "lend", "invite", "promise", "refuse"],
+    ["repeat", "practise", "prepare", "improve", "collect"],
+    ["decide", "arrive", "explain", "solve", "notice"],
+    ["put-on", "take-off", "hurry-up", "give-up", "look-after"],
+    ["look-for", "find-out", "look-after", "run-out-of", "pay-attention"],
+    ["be-good-at", "be-interested-in", "be-afraid-of", "pay-attention"],
+    ["excited", "nervous", "curious", "quiet", "comfortable"],
+    ["lazy", "polite", "honest", "serious", "popular"],
+    ["dangerous", "terrible", "expensive", "useful", "tiny"],
+    ["neighbour", "guest", "crowd", "uniform", "competition"],
+    ["message", "secret", "advice", "mistake", "chance"],
+    ["habit", "experience", "chance", "mistake"],
+    ["journey", "accident", "traffic", "timetable", "suitcase"],
+    ["medicine", "rubbish", "waste", "environment"]
+  ],
   "acts": [
     { "id": 1, "title": "Rừng xanh và muông thú", "elements": ["water", "fire", "wind", "earth"] },
     { "id": 2, "title": "Lò rèn và vũ khí", "elements": ["fire", "water"] }

@@ -49,6 +49,7 @@ export class BattleScene extends Phaser.Scene {
       allWords: this.setup.allWords,
       hero: adventure.fighter(), moves: config.moves, perRight: config.mana.perRight, armorRules: this.setup.gearData.armor,
       monster, matchups: config.matchups, wordArmor: armor, friendShare: adventure.friendShare(),
+      ask: (word) => adventure.memory.question(word, this.setup.allWords),
     });
     this.show = createSpellShow({ canvas: this.setup.spellCanvas, hero: HERO_X, foe: MONSTER_X, ground: GROUND });
     this.events.once("shutdown", () => this.show.stop());
@@ -85,7 +86,7 @@ export class BattleScene extends Phaser.Scene {
 
     const chosen = await panel.ask(battle.castMove(move));
     const result = battle.answer(chosen), { element: spell, guard } = config.moves[move];
-    adventure.remember(result.word, result.correct);
+    const { mastered } = adventure.remember(result.word, result.correct, result.stage);
     panel.reveal(result.word, chosen);
 
     const times = config.readSeconds;
@@ -106,7 +107,19 @@ export class BattleScene extends Phaser.Scene {
     panel.clearChoices();
     panel.say(!result.correct ? strings.missed : result.armorBroken ? strings.armorBroken : effect);
     await panel.pause(0.3, 1.3);
+    if (mastered) await this.celebrate(result.word);
     return result.outcome ?? (result.correct ? this.friendsTurn() : null);
+  }
+
+  /** A word learned for good: it goes into the spell book, with a word badge. */
+  async celebrate(word) {
+    const { panel, sound } = this.setup;
+    sound.play("item");
+    this.hero.setFrame(POSE.victory);
+    this.burst(HERO_X, GROUND - 110, [0xfcdb6f, 0xfbf7e0, 0xfcbf1c], 70, -160, 280);
+    panel.say(strings.mastered(word.en, word.vi));
+    await panel.pause(0.6, 2.5);
+    this.hero.setFrame(POSE.stance);
   }
 
   /** The move as it looks; its damage is shared between its hits. */

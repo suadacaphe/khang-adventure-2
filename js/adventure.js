@@ -1,10 +1,10 @@
 // Khang's progress: HP, mana, XP, level, the moves he learned, and which words he knows. Rules only: no screen, no storage.
-import { shuffle } from "./battle.js";
+import { createWordMemory } from "./word-memory.js";
 
-export function createAdventure({ config, monsters, words, gear, trade }) {
+export function createAdventure({ config, monsters, words, lookAlike, gear, trade }) {
   const { heroStats, levels, healing, monsterTiers, learning, moves, mana } = config;
   const hero = { level: 1, xp: 0, hp: heroStats.hp, mana: mana.most }; // xp = since the last level up
-  const memory = {}; // word id -> { seen, missed: was the last answer wrong }
+  const memory = createWordMemory({ words, rules: config.words, groups: lookAlike });
   const movesOf = (element) => Object.keys(moves).filter((id) => moves[id].element === element); // in the order he learns them
   const ranks = Object.fromEntries(Object.keys(moves).map((id) => [id, 0])); // 0 = not learned, 1 = learned, more = made stronger
   for (const element in config.elements) ranks[movesOf(element)[0]] = 1;
@@ -18,7 +18,7 @@ export function createAdventure({ config, monsters, words, gear, trade }) {
   const isLearned = (id) => ranks[id] > 0;
   /** Points he put into a move so far. */
   const spent = (id) => (isLearned(id) ? learning.learn[place(id)] + learning.raise * (ranks[id] - 1) : 0);
-  const points = () => learning.pointsPerLevel * (hero.level - 1) - Object.keys(ranks).reduce((sum, id) => sum + spent(id), 0);
+  const points = () => learning.pointsPerLevel * (hero.level - 1) + memory.state.points - Object.keys(ranks).reduce((sum, id) => sum + spent(id), 0);
   /** Points for the next step of a move, or null: as strong as it gets, or the move before it is not learned yet. */
   function costOf(id) {
     if (isLearned(id)) return ranks[id] <= learning.mostRaises ? learning.raise : null;
@@ -49,23 +49,11 @@ export function createAdventure({ config, monsters, words, gear, trade }) {
     return { ...monsterTiers[own.tier], ...own, id, sprite: own.sprite ?? id };
   }
 
-  /** Words for one battle, hardest first (word armor takes the first ones). */
-  function battleWords() {
-    const { perElement, missedFirst } = config.words;
-    const seen = (w) => memory[w.id]?.seen ?? 0;
-    const missed = (w) => Boolean(memory[w.id]?.missed);
-    const chosen = Object.keys(config.elements).flatMap((element) => {
-      const own = shuffle(words.filter((w) => w.element === element));
-      const again = own.filter(missed).slice(0, missedFirst);
-      const rest = own.filter((w) => !again.includes(w)).sort((a, b) => seen(a) - seen(b));
-      return [...again, ...rest].slice(0, perElement);
-    });
-    return shuffle(chosen).sort((a, b) => missed(b) - missed(a));
-  }
+  /** Words for one battle (word armor takes the first ones); counts the battle. */
+  const battleWords = () => memory.battleWords();
 
-  function remember(word, correct) {
-    memory[word.id] = { seen: (memory[word.id]?.seen ?? 0) + 1, missed: !correct };
-  }
+  /** After an answer: { mastered } when the word is learned for good just now. */
+  const remember = (word, correct, stage) => memory.answer(word, correct, stage);
 
   function rest() { hero.hp = fullHp(); hero.mana = mostMana(); }
 
@@ -87,15 +75,15 @@ export function createAdventure({ config, monsters, words, gear, trade }) {
   }
 
   return {
-    toSave: () => ({ ...hero, memory, ranks, gear: gear.toSave(), trade: trade.toSave() }),
-    load({ level, xp, hp, mana: left, memory: known, ranks: raised, gear: things, trade: deals }) {
+    toSave: () => ({ ...hero, words: memory.toSave(), ranks, gear: gear.toSave(), trade: trade.toSave() }),
+    load({ level, xp, hp, mana: left, words: known, ranks: raised, gear: things, trade: deals }) {
       Object.assign(hero, { level, xp });
       gear.load(things);
       trade.load(deals);
       for (const id in ranks) ranks[id] = raised[id] ?? ranks[id];
       hero.mana = Math.min(mostMana(), left);
       hero.hp = Math.min(fullHp(), Math.max(1, hp));
-      Object.assign(memory, known);
+      memory.load(known);
     },
     hero, memory, ranks, gear, trade, fullHp, damage, power, points, movesOf, isLearned, costOf, canImprove, fighter, changeGear, mostMana, xpNeeded,
     /** Learns a move, or makes a known one stronger. */

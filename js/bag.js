@@ -20,14 +20,14 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
   function draw() {
     const tabs = element("div", "tabs");
     if (inBattle) tabs.append(element("div", "panel note", strings.battleBag));
-    else for (const id of ["gear", "spells"]) {
+    else for (const id of ["gear", "spells", "book"]) {
       const choice = button(id === tab ? "chosen" : "", [strings.bagTabs[id]], act(() => { tab = id; }));
       if (id === "spells" && adventure.canImproveAny()) choice.append(element("b", "badge", adventure.points()));
       tabs.append(choice);
     }
     tabs.append(button("close", [inBattle ? strings.done : strings.close], () => { sound.play("tap"); close(); }));
     const page = element("div", `panel page ${tab}`);
-    page.append(...(tab === "gear" ? [drawHero(), drawThings()] : drawMoves()));
+    page.append(...(tab === "gear" ? [drawHero(), drawThings()] : tab === "book" ? drawBook() : drawMoves()));
     root.replaceChildren(tabs, page);
   }
 
@@ -89,6 +89,24 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
       return row;
     });
     return [element("div", "name", strings.points(adventure.points())), element("p", "small", strings.pointsHint(learning.pointsPerLevel)), ...rows, drawMoveDetail()];
+  }
+
+  /** The spell book: every word he learned for good, and his word badges. */
+  function drawBook() {
+    const { memory } = adventure, learned = memory.mastered(), { badges } = memory.state, need = config.words.badgesPerPoint;
+    const head = element("div", "book-head");
+    head.append(element("div", "name", strings.bookTitle(learned.length, memory.report().words.length)), element("p", "", strings.badges(badges)));
+    const buy = button("wear improve", [strings.buyPoint(need)], () => {
+      if (!memory.buyPoint()) return;
+      sound.play("level-up");
+      news = strings.pointBought;
+      draw();
+    });
+    buy.disabled = badges < need;
+    head.append(buy);
+    const list = element("div", "book-words");
+    list.append(...learned.map((w) => element("span", "book-word", `${w.en} · ${w.vi}`)));
+    return [head, element("p", "small", news || strings.bookHint), learned.length ? list : element("p", "", strings.bookEmpty)];
   }
 
   function drawMove(id) {

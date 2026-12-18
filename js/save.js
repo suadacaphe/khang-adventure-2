@@ -1,6 +1,7 @@
 // Keeps the game on this iPad (localStorage). Only this file knows the format.
+import { fromOldMemory } from "./word-memory.js";
 const KEY = "khang-adventure";
-const VERSION = 5;
+const VERSION = 6;
 
 // When the format changes: raise VERSION and add a step here, from the old version to the next.
 const upgrades = {
@@ -29,6 +30,11 @@ const upgrades = {
   },
   // Version 5 (2026-12-17): gold, potions and the shop.
   4: (old) => ({ ...old, version: 5, adventure: { ...old.adventure, trade: null } }),
+  // Version 6 (2026-12-18): spaced repetition. A word he got right last time starts one box up.
+  5: (old) => {
+    const { memory, ...rest } = old.adventure;
+    return { ...old, version: 6, adventure: { ...rest, words: fromOldMemory(memory) } };
+  },
 };
 
 /** A saved game from its text, brought up to this version; null when it is not one. */

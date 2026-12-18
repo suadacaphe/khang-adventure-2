@@ -12,14 +12,15 @@ export function shuffle(list) {
   return a;
 }
 
-/** A question about a word: { word, promptType, options }. */
+/** A plain question about a word: { word, stage, prompt, options } (js/word-memory.js makes the real ones, by stage). */
 export function askAbout(word, allWords) {
   const distractors = shuffle(allWords.filter((w) => w !== word)).slice(0, 3);
-  return { word, promptType: Math.random() < 0.5 ? "vi" : "hint_en", options: shuffle([word, ...distractors]) };
+  return { word, stage: 2, prompt: Math.random() < 0.5 ? "vi" : "hint_en", options: shuffle([word, ...distractors]) };
 }
 
 /**
- * words = the ones that get asked; allWords = where wrong answers come from.
+ * words = the ones that get asked, the first time in this order; allWords = where wrong answers come from.
+ * ask(word) = the question about a word (default: askAbout).
  * wordArmor = { layers, damageShare }: the first words guard the monster until each is answered right.
  * friendShare = a friend's damage as a share of the hero's.
  * moves = { id: { element, mana, power, hits, heal, guard, guardHits, burn, burnTurns, boost } } (data/config.json). They work only with a right answer.
@@ -27,7 +28,7 @@ export function askAbout(word, allWords) {
  * armorRules = { strong, plain, weak }: share of a hit each thing in hero.armor stops (data/gear.json).
  * hero = { hp, currentHp, mana, mostMana, damage, element, armor: [elements], power: { move id: times } }: HP and mana are kept between battles; only moves in power are known.
  */
-export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, perRight, armorRules }) {
+export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, perRight, armorRules, ask = (word) => askAbout(word, allWords) }) {
   const state = {
     heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, mana: Math.min(hero.mostMana, hero.mana ?? hero.mostMana),
     guard: { share: 0, hits: 0 }, burn: { damage: 0, turns: 0 }, boost: 0,
@@ -36,9 +37,9 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
   const power = (element) => matchups[element][monster.element];
   const hurt = (damage) => { state.monsterHp = Math.max(0, state.monsterHp - damage); return state.monsterHp === 0 ? "win" : null; };
   const armorShare = () => (state.armorWords.length ? wordArmor.damageShare : 1);
-  let deck = [];
+  let deck = words.slice(state.armorWords.length).reverse(); // the armor words are asked first anyway
 
-  // Every word comes up once before any repeats.
+  // Every word comes up once before any repeats: first in the order given, then shuffled.
   function pickWord() {
     if (!deck.length) {
       deck = shuffle(words);
@@ -52,7 +53,7 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
 
   function castMove(id) {
     const word = state.armorWords[0] || pickWord(); // a missed armor word is asked again
-    state.question = { ...askAbout(word, allWords), move: id };
+    state.question = { ...ask(word), move: id };
     return state.question;
   }
 
@@ -61,7 +62,7 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     const { word, move: id } = state.question, move = moves[id];
     const correct = wordId === word.id, multiplier = power(move.element), list = correct ? state.caught : state.missed;
     if (!list.includes(word)) list.push(word);
-    const result = { correct, word, multiplier, damage: 0, healed: 0, armorBroken: false, outcome: null };
+    const result = { correct, word, stage: state.question.stage, multiplier, damage: 0, healed: 0, armorBroken: false, outcome: null };
     if (!correct) return result;
 
     const normal = hero.damage * hero.power[id] * multiplier * armorShare();

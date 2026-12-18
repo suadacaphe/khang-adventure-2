@@ -1,5 +1,4 @@
 // Chú Đe's place: the forge, the shop, selling, and changing an element.
-import { askAbout } from "./battle.js";
 import { button, element, iconOf } from "./element.js";
 import { strings } from "./strings.js";
 
@@ -101,14 +100,14 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
 
   /** One word makes the fire hotter. Gives true when he knew it. */
   async function ask() {
-    const [word] = adventure.battleWords(), { promptType, options } = askAbout(word, allWords), byMeaning = promptType === "vi";
+    const word = adventure.memory.oneWord(), { prompt: shown, options, stage } = adventure.memory.question(word, allWords);
     sound.prepareWords([word.id]);
     const body = root.querySelector(".main"), prompt = element("div", "prompt"), answers = element("div", "answers"), chance = strings.hotter(forge.word);
-    prompt.append(element("p", "small", chance), element("p", "", byMeaning ? strings.callByMeaning : strings.callByHint), element("p", "big", byMeaning ? word.vi : word.hint_en));
+    prompt.append(element("p", "small", chance), element("p", "", strings.callBy[shown]), element("p", "big", word[shown]));
     const picked = await new Promise((done) => {
       keys = {};
       answers.append(...options.map((option, i) => {
-        const pick = () => done(option.id), node = button("", [element("b", `letter ${LETTERS[i]}`, LETTERS[i]), option.en], pick);
+        const pick = () => done(option.id), node = button("", [element("b", `letter ${LETTERS[i]}`, LETTERS[i]), shown === "en" ? option.vi : option.en], pick);
         node.dataset.value = option.id;
         keys[LETTERS[i]] = pick;
         return node;
@@ -117,12 +116,12 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
     });
     keys = {};
     const right = picked === word.id;
-    adventure.remember(word, right);
+    const { mastered } = adventure.remember(word, right, stage);
     for (const node of answers.children) {
       node.disabled = true;
       node.classList.add(node.dataset.value === word.id ? "right" : node.dataset.value === picked ? "wrong" : "faded");
     }
-    prompt.replaceChildren(element("p", "small", right ? strings.fireHot : strings.fireSame), element("p", "big", `${word.en} = ${word.vi}`), element("p", "", word.example));
+    prompt.replaceChildren(element("p", "small", right ? strings.fireHot : strings.fireSame), element("p", "big", `${word.en} = ${word.vi}`), element("p", "", word.example), ...(mastered ? [element("p", "small", strings.mastered(word.en, word.vi))] : []));
     if (right) sound.speak(word.id); else sound.play("miss");
     await reading(config.readSeconds.tapAfter, right ? config.readSeconds.right : config.readSeconds.missed);
     return right;

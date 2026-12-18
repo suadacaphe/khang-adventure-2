@@ -100,10 +100,9 @@ export function createBattlePanel({ root, elements, moves, sound }) {
       return picking;
     },
 
-    ask({ word, promptType, options }) {
-      const byMeaning = promptType === "vi";
-      say(element("p", "small", byMeaning ? strings.callByMeaning : strings.callByHint), element("p", byMeaning ? "big" : "hint", byMeaning ? word.vi : word.hint_en));
-      return pick(options.map((option, i) => ({ letter: LETTERS[i], value: option.id, content: [element("span", "", option.en)] })), "words");
+    ask({ word, prompt, options }) {
+      say(element("p", "small", strings.callBy[prompt]), element("p", prompt === "hint_en" ? "hint" : "big", word[prompt]));
+      return pick(options.map((option, i) => ({ letter: LETTERS[i], value: option.id, content: [element("span", "", prompt === "en" ? option.vi : option.en)] })), "words");
     },
 
     /** Marks the right word (and his, if it was another one) and shows how it is used. */
