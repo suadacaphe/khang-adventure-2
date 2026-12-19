@@ -11,8 +11,8 @@ const DEPTH = { ground: -20, flat: -10, light: 1e5, fog: 1e5 + 1, shade: 1e5 + 2
 export class MapScene extends Phaser.Scene {
   constructor() { super("map"); }
 
-  /** data = { config, gearData, objectTypes, zone, map, characters, controls, adventure, story, hud, sound, director, saved, from, debug, onReady, onError }
-   *  saved = { at, rest } in this zone; from = the zone he comes from. Starts again for every zone; pictures stay loaded. */
+  /** data = { config, gearData, objectTypes, zone, map, characters, controls, adventure, story, hud, sound, director, saved, from, foes, debug, onReady, onError }
+   *  saved = { at, rest } in this zone; from = the zone he comes from; foes = monsters made elsewhere (a tower floor), each with x, y. Starts again for every zone; pictures stay loaded. */
   init(data) { this.setup = data; }
 
   preload() {
@@ -27,7 +27,7 @@ export class MapScene extends Phaser.Scene {
     for (const element of Object.keys(config.elements)) picture(`spell-${element}`, `icons/skills/${element}`);
     const kinds = new Set([...Object.keys(map.monsters), ...zone.guards.map((g) => g.monster)]);
     const friends = story.followers().map((id) => adventure.looksLike(characters[id].overworld)); // a friend who joins here was a guard of this zone
-    for (const { sprite, mapSize, battleSize } of [...[...kinds].map(adventure.monster), ...friends]) {
+    for (const { sprite, mapSize, battleSize } of [...[...kinds].map(adventure.monster), ...friends, ...(this.setup.foes ?? [])]) {
       sheet(`map-${sprite}`, `monsters/overworld/${sprite}`, mapSize);
       sheet(`battle-${sprite}`, `monsters/battle/${sprite}`, battleSize);
     }
@@ -55,13 +55,15 @@ export class MapScene extends Phaser.Scene {
     // A door or saved place that a wall touches would hold him fast: he stands at the nearest free place instead.
     this.addHero(...this.world.freeNear(...(free ? [saved.at.x, saved.at.y] : map.spots[door ?? "hero-start"]), this.walking.heroFeet));
     const homes = Object.entries(map.monsters).flatMap(([id, places]) => places.map(([x, y]) => ({ ...adventure.monster(id), x, y })));
-    this.roamers = new Roamers(this, { homes, world: this.world, config });
+    this.roamers = new Roamers(this, { homes: [...homes, ...(this.setup.foes ?? [])], world: this.world, config });
+    for (const { home, body } of this.roamers.all) body.sprite.setScale(home.scale ?? 1);
     this.restPlaces = zone.restSpots.map((spot) => ({ spot, x: map.spots[spot][0], y: map.spots[spot][1] }));
-    this.lastRest = this.restPlaces.find((p) => p.spot === saved?.rest) ?? this.restPlaces[0];
+    this.lastRest = this.restPlaces.find((p) => p.spot === saved?.rest) ?? this.restPlaces[0] ?? null; // none in the tower
     this.drawMood({ ...config.mood, ...map.look.mood });
     this.addGuards(zone.guards, map.spots);
     this.followers = new Map(); // character id -> { body, trail }
-    this.inside = door ?? null; // the gate or exit he is standing at, so it speaks only once
+    const standing = zone.exits.find(({ spot }) => Math.hypot(map.spots[spot][0] - this.heroAt.x, map.spots[spot][1] - this.heroAt.y) < this.walking.exitReach);
+    this.inside = door ?? standing?.spot ?? null; // the gate or exit he is standing at (saved there too), so it speaks only once
     this.followStory();
 
     const camera = this.cameras.main;

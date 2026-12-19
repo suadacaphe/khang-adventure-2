@@ -1,5 +1,5 @@
 {
-  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set.",
+  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it).",
   "tree-round": {
     "sheet": "forest-trees",
     "cell": 128,
@@ -651,6 +651,73 @@
     "block": [
       88,
       40
+    ]
+  },
+  "tower-entrance": {
+    "sheet": "tower-entrance",
+    "cell": 384,
+    "frame": 0,
+    "base": 376,
+    "block": [
+      150,
+      70
+    ],
+    "glow": [
+      0,
+      -60,
+      150
+    ]
+  },
+  "tower-stairs": {
+    "sheet": "tower-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      112,
+      44
+    ],
+    "glow": [
+      0,
+      -50,
+      120
+    ]
+  },
+  "tower-down": {
+    "sheet": "tower-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "low": true,
+    "block": [
+      20,
+      14
+    ],
+    "blockShift": 28
+  },
+  "tower-chest": {
+    "sheet": "tower-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      84,
+      30
+    ],
+    "glow": [
+      0,
+      -30,
+      90
+    ]
+  },
+  "tower-board": {
+    "sheet": "tower-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      108,
+      20
     ]
   }
 }

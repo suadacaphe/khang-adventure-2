@@ -132,6 +132,7 @@
       "restSpots": ["square-lantern", "yard-lantern"],
       "exits": [
         { "spot": "to-village", "to": "brook-forest", "needs": [] },
+        { "spot": "to-tower", "to": "tower", "needs": ["act-2-done"], "locked": "Cửa tháp đồng hồ khóa chặt. Hình như cả thị trấn phải nhớ lại hết đã." },
         { "spot": "to-mine", "to": "red-mine", "needs": ["mine-open"], "locked": "Cổng mỏ khóa rồi. Xe goòng không chạy thì không vào được." }
       ]
     },
@@ -370,7 +371,8 @@
       "id": "knight-chat", "trigger": { "type": "talk", "who": "knight", "zone": "chimney-town" }, "flags": ["act-2-done"], "repeat": true,
       "lines": [
         { "speaker": "knight", "portraitMood": "happy", "text": "Anh đang tập thổi bễ lại cho Cô Bễ. Lửa lò rèn ấm hơn mọi bộ giáp!" },
-        { "speaker": "knight", "portraitMood": "neutral", "text": "Nếu gặp lại giọng nói trong sương, em gọi anh nhé. Lần này anh sẽ không quên." }
+        { "speaker": "knight", "portraitMood": "neutral", "text": "Nếu gặp lại giọng nói trong sương, em gọi anh nhé. Lần này anh sẽ không quên." },
+        { "speaker": "knight", "portraitMood": "happy", "text": "À, cái tháp đồng hồ cạnh đây là Tháp Thử Thách. Mỗi ngày tháp thức dậy thêm 10 tầng mới. Leo mệt thì cứ đi cửa xuống mà về!" }
       ]
     },
     {

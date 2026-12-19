@@ -68,6 +68,8 @@ export function createTrade({ gold: found, sell, buy, forge, stock: shop, potion
       return true;
     },
 
+    /** Gold from somewhere else (the tower). */
+    earn(amount) { state.gold += amount; },
     /** After a won battle: the gold he found. */
     win(monster) {
       const [least, highest] = found[monster.tier], amount = least + Math.floor(random() * (highest - least + 1));

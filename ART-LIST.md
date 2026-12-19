@@ -229,3 +229,9 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 | File | Mô tả | Trạng thái |
 |---|---|---|
 | knight.png | Anh Than (Hiệp Sĩ Không Tên khi đã có tên): chibi, không mũ giáp, ôm mũ dưới tay, giáp ngực dấu búa ngôi sao, tạp dề da | xong (duyệt 2026-12-19) |
+
+## Lô 30 – Tháp Thử Thách
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/tower-entrance.png (384x384) | Chân tháp ở thị trấn: tháp đá tròn, mái ngói xanh có ngôi sao, mặt đồng hồ không số, cửa vòm đôi | done |
+| tilesets/tower-objects.png (4 ô 128x128) | Cầu thang lên, lối xuống (lỗ cầu thang + biển mũi tên xanh), rương báu, bảng gỗ | done |

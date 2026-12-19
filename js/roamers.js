@@ -70,6 +70,9 @@ export class Roamers {
 
   beaten(monster) { this.show(monster, false); }
 
+  /** Every monster here is beaten and none will come back (a tower floor). */
+  allBeaten() { return this.all.every((monster) => monster.goneFor !== null); }
+
   /** Leave Khang alone for a moment after a battle. */
   calm() { this.safe = this.config.roaming.safeSeconds; }
 }

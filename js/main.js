@@ -18,6 +18,7 @@ import { createStory } from "./story.js";
 import { createTravel } from "./travel.js";
 import { createSound } from "./sound.js";
 import { strings } from "./strings.js";
+import { createTower } from "./tower.js";
 import { createTrade } from "./trade.js";
 import { createWorkshop } from "./workshop.js";
 
@@ -58,7 +59,7 @@ function chooseGame(saved) {
 async function start() {
   $("notice").textContent = strings.loading;
   $("rotate").firstElementChild.textContent = strings.rotate;
-  const [config, objectTypes, sounds, gearData, tradeData] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json"].map(readJson));
+  const [config, objectTypes, sounds, gearData, tradeData, towerRules] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json", "data/tower.json"].map(readJson));
   const data = joinActs(await Promise.all(config.acts.map(readJson)));
   const sound = createSound(sounds);
   const settings = createSettings({ button: $("settings-button"), root: $("settings"), sound });
@@ -72,7 +73,8 @@ async function start() {
   const story = createStory(data);
   const elements = Object.keys(config.elements), gear = createGear(gearData, elements);
   const adventure = createAdventure({ config, monsters: data.monsters, words, lookAlike: wordFile.lookAlike, gear, trade: createTrade(tradeData, gearData, gear, elements) });
-  if (saved) { story.load(saved.story); adventure.load(saved.adventure); }
+  const tower = createTower({ rules: towerRules, zones: data.zones, monsterOf: adventure.monster, elements });
+  if (saved) { story.load(saved.story); adventure.load(saved.adventure); tower.load(saved.tower); }
   const controls = createControls({ area: $("touch"), stick: $("stick"), radius: config.walking.stickRadius, dead: config.walking.stickDead });
   const hud = createHud({ root: $("hud"), goalBox: $("goal"), talkButton: $("talk"), bagButton: $("bag-button"), toastBox: $("toast"), heroName: story.nameOf("hero"), adventure });
   const panel = createBattlePanel({ root: $("battle"), elements: config.elements, moves: config.moves, sound });
@@ -93,7 +95,7 @@ async function start() {
     banner: false, audio: { noAudio: true }, scene: [],
   });
   const director = createDirector({
-    game, config, gearData, tradeData, data, words, bag, workshop, story, adventure, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
+    game, config, gearData, tradeData, data, words, bag, workshop, story, adventure, tower, readJson, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
     flashBox: $("flash"), zoneName: $("zone-name"), onProblem: showError,
     travel: createTravel({ root: $("travel"), sound }), lanterns: knownLanterns(data, saved),
   });
@@ -101,9 +103,10 @@ async function start() {
   $("bag-button").addEventListener("pointerdown", (e) => { e.preventDefault(); director.openBag(); });
   window.addEventListener("keydown", (e) => { if (e.code === "KeyI" && !e.repeat && !$("bag-button").hidden) director.openBag(); });
 
-  /** Puts Khang in a zone; gives the map scene once it is drawn. place = { saved, from }, see map-scene.js. */
-  async function openZone(zone, place) {
-    const map = await readJson(`data/maps/${zone.id}.json`);
+  /** Puts Khang in a zone; gives the map scene once it is drawn. place = { saved, from, foes }, see map-scene.js;
+   *  place.map = a map made in the game (a tower floor) instead of a file. */
+  async function openZone(zone, { map: made, ...place }) {
+    const map = made ?? await readJson(`data/maps/${zone.id}.json`);
     const scene = await new Promise((onReady) => game.scene.start("map", {
       config, gearData, objectTypes, zone, map, characters: data.characters, controls, adventure, story, hud, sound, director, debug, onReady, onError: showError, ...place,
     }));

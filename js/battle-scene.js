@@ -16,7 +16,7 @@ const toColor = (hex) => parseInt(hex.slice(1), 16);
 export class BattleScene extends Phaser.Scene {
   constructor() { super("battle"); }
 
-  /** data = { monster, friends: [{ id, sprite, element, attackLine }], background, adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName, onEnd } */
+  /** data = { monster, friends: [{ id, sprite, element, attackLine }], echoCharge (a tower floor may change it), background, adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName, onEnd } */
   init(data) { this.setup = data; }
 
   preload() { loadOutfit(this, "battle", this.setup.adventure.gear); }
@@ -31,24 +31,25 @@ export class BattleScene extends Phaser.Scene {
     for (const [x, width] of [[HERO_X, 70], [MONSTER_X, monster.battleSize * 0.7]]) this.add.ellipse(x, GROUND - 2, width, 18, 0x181615, 0.3);
     const size = monster.battleSize;
     this.hero = this.add.sprite(HERO_X, GROUND, paintOutfit(this, "battle", adventure.gear, this.setup.gearData.outfit), POSE.stance).setOrigin(0.5, (battleHeight - FOOT) / battleHeight);
-    this.foe = this.add.sprite(MONSTER_X, GROUND, `battle-${monster.sprite}`, 0).setOrigin(0.5, (size - FOOT) / size).setFlipX(true);
+    this.foe = this.add.sprite(MONSTER_X, GROUND, `battle-${monster.sprite}`, 0).setOrigin(0.5, (size - FOOT) / size).setFlipX(true).setScale(monster.scale ?? 1);
     this.friends = this.setup.friends.map((friend, i) => {
       const x = FRIEND_X - i * FRIEND_GAP;
       this.add.ellipse(x, GROUND - 2, 80, 16, 0x181615, 0.3);
       const body = this.add.sprite(x, GROUND, `battle-${friend.sprite}`, 0).setOrigin(0.5, (128 - FOOT) / 128);
       return { ...friend, x, body };
     });
-    this.foeMiddle = GROUND - size * 0.42;
+    this.foeMiddle = GROUND - size * 0.42 * (monster.scale ?? 1);
     this.sway = this.tweens.add({ targets: this.foe, y: GROUND - 3, duration: 700, yoyo: true, repeat: -1, ease: "Stepped", easeParams: [2] });
 
     const words = adventure.battleWords();
     this.setup.sound.prepareWords(words.map((w) => w.id));
-    const armor = monster.wordArmor ? config.wordArmor : undefined;
+    const armor = monster.wordArmor ? { ...config.wordArmor, layers: monster.armorLayers ?? config.wordArmor.layers } : undefined;
+    this.echoes = { ...config.echoes, charge: this.setup.echoCharge ?? config.echoes.charge };
     this.battle = createBattle({
       words,
       allWords: this.setup.allWords,
       hero: adventure.fighter(), moves: config.moves, perRight: config.mana.perRight, armorRules: this.setup.gearData.armor,
-      monster, matchups: config.matchups, wordArmor: armor, friendShare: adventure.friendShare(), echoes: config.echoes,
+      monster, matchups: config.matchups, wordArmor: armor, friendShare: adventure.friendShare(), echoes: this.echoes,
       ask: (word) => adventure.memory.question(word, this.setup.allWords),
     });
     this.show = createSpellShow({ canvas: this.setup.spellCanvas, hero: HERO_X, foe: MONSTER_X, ground: GROUND });
@@ -81,7 +82,7 @@ export class BattleScene extends Phaser.Scene {
 
   async heroTurn() {
     const { panel, adventure, config, monster, sound } = this.setup, { battle } = this;
-    const echoState = battle.knownEchoes().length ? { now: battle.state.echo, need: config.echoes.charge } : null;
+    const echoState = battle.knownEchoes().length ? { now: battle.state.echo, need: this.echoes.charge } : null;
     const move = await panel.chooseMove(battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })), echoState);
     if (move === "gear") return (await this.openBag()) ? null : this.heroTurn();
     let echo = null;

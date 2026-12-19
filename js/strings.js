@@ -61,6 +61,17 @@ export const strings = {
   rested: "Ánh đèn ấm áp. Khang khỏe lại rồi!",
 
   bag: "Túi đồ",
+  // Tháp Thử Thách
+  towerName: "Tháp Thử Thách",
+  towerFloor: (n) => `Tầng ${n}`,
+  towerBoard: (n, name, text) => `Tầng ${n} · ${name}. ${text}`,
+  floorCleared: (gold, best) => (best ? `Qua tầng mới! +${gold} vàng` : `Qua tầng! +${gold} vàng`),
+  towerLantern: (n) => `Giỏi lắm! Đèn tháp đã sáng. Lần sau em có thể đi thẳng lên Tầng ${n}.`,
+  towerBeatFirst: "Cầu thang còn khóa. Thắng hết quái trong phòng đã!",
+  towerOpenChest: "Cầu thang còn khóa. Mở rương báu trước đã!",
+  chestEmpty: "Rương trống rồi.",
+  towerTired: (n) => `Tháp ngủ rồi! Hôm nay em đã leo ${n} tầng mới. Mai quay lại, tháp sẽ mở thêm nhé.`,
+  towerLost: "Em ngã ở trong tháp, anh đỡ em ra đây rồi. Nghỉ chút, lúc nào khỏe thì leo tiếp!",
   bagTabs: { gear: "Trang bị", spells: "Phép và chiêu", echoes: "Tiếng Vọng", book: "Sách Phép" },
   bookTitle: (learned, all) => `Sách Phép: Khang đã thuộc ${learned} / ${all} từ`,
   badges: (count) => `Huy Hiệu Chữ: ${count}`,
