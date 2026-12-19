@@ -150,7 +150,6 @@ export const strings = {
   gearChanged: "Khang đổi đồ xong!",
   drank: (name) => `Ực ực… Khang uống ${name}!`,
   callBy: { en: "Tiếng Cổ này nghĩa là gì?", vi: "Gọi bằng Tiếng Cổ:", hint_en: "Tiếng Cổ nói về thứ gì?" },
-  packDone: (number, bonus) => `✦ Xong cả gói từ số ${number}! Thưởng thêm ${bonus} Huy Hiệu Chữ. Gói mới mở rồi!`,
   mastered: (en, vi) => `✦ Khang đã thuộc "${en}" (${vi})! Từ này được khắc vào Sách Phép: +1 Huy Hiệu Chữ.`,
   strong: (spell, monster) => `${spell} khắc ${monster}! Trúng mạnh!`,
   weak: (spell, monster) => `${monster} cản bớt ${spell}.`,

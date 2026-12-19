@@ -4,12 +4,12 @@
 // 3 English hint -> pick English, 4 like 2 or 3 but with look-alike words) and how many battles until it is due again.
 // Right when due: one box up. Wrong: one box down and due next battle. A box moves at most once per battle.
 // Right in the last box: learned for good ("mastered"): a word badge, and from then on only a surprise check now and then
-// (missed: learned again, beside the pack). Every word of the pack mastered: bonus badges and the next pack.
+// (missed: learned again, beside the pack). Every word of the pack mastered: the next pack, without a word to Khang.
 import { shuffle } from "./battle.js";
 
 /** words = [{ id, level, en, vi, hint_en }]; rules = config.words; groups = lists of look-alike word ids (data/words.json). */
 export function createWordMemory({ words, rules, groups = [] }) {
-  const { packSize, packBonus, gaps, stages, perBattle, fewestPerBattle, checkEvery, backTo, badgesPerPoint } = rules;
+  const { packSize, gaps, stages, perBattle, fewestPerBattle, checkEvery, backTo, badgesPerPoint } = rules;
   const last = gaps.length - 1;
   const byId = Object.fromEntries(words.map((w) => [w.id, w]));
   const lookAlike = Object.fromEntries(words.map((w) => [w.id, [...new Set(groups.filter((g) => g.includes(w.id)).flat())].filter((id) => id !== w.id && byId[id])]));
@@ -71,8 +71,7 @@ export function createWordMemory({ words, rules, groups = [] }) {
     return { word, stage, prompt, options: shuffle([word, ...distractors]) };
   }
 
-  /** After an answer at this stage. Returns { mastered: true } when the word is learned for good just now,
-   *  with packDone = the number of the pack he has just finished (and its bonus badges). */
+  /** After an answer at this stage. Returns { mastered: true } when the word is learned for good just now. */
   function answer(word, correct, stage = stageOf(word.id), day = new Date()) {
     const now = state.battle, own = item(word.id), today = dayOf(day);
     own[correct ? "right" : "wrong"][stage - 1]++;
@@ -92,11 +91,8 @@ export function createWordMemory({ words, rules, groups = [] }) {
     if (own.box < last) { own.box++; own.due = now + gaps[own.box]; return {}; }
     Object.assign(own, { mastered: true, checkAt: now + between(checkEvery) });
     if (!own.badged) { own.badged = true; state.badges++; }
-    if (!inPack(word.id) || !packDone()) return { mastered: true };
-    const finished = state.packNumber;
-    state.badges += packBonus;
-    nextPack();
-    return { mastered: true, packDone: finished };
+    if (inPack(word.id) && packDone()) nextPack();
+    return { mastered: true };
   }
 
   /** Badges for a skill point. Gives true when he had enough. */
