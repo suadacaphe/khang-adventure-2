@@ -223,4 +223,4 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 25 – Đồ trong truyện Hồi 2 (`icons/items/`, 64x64)
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| big-gear, letter-bag, old-letter, shield-piece-1, shield-piece-2, shield-piece-3 | Bánh răng lớn, túi thư, lá thư cũ, ba mảnh khiên có dấu ngôi sao | todo |
+| big-gear, letter-bag, old-letter, shield-piece-1, shield-piece-2, shield-piece-3 | Bánh răng lớn, túi thư, lá thư cũ, ba mảnh khiên có dấu ngôi sao | xong (duyệt 2026-12-19) |
