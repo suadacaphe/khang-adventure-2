@@ -206,6 +206,12 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 | portraits/knight-neutral, -worried, -happy.png | Mũ giáp che mặt ở neutral, lộ mặt chàng trai trẻ ở happy | todo |
 | backgrounds/battle-castle.png | 1024x768 | todo |
 
+## Lô 27 – Bộ đồ Thợ Mỏ (rơi từ quái Mỏ Sắt Đỏ)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/items/{staff,hat,body,charm}-miner-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng đầu quặng sáng trong móng sắt, mũ bảo hộ có đèn, áo gi-lê da có túi, bùa đèn lồng nhỏ; 5 hệ | done |
+| characters/hero/battle/hero-miner-*, hat-miner-*, charm-miner-*, staff-miner-*; overworld/body-miner-*, hat-miner-*, charm-miner-*, staff-miner-* | Khang mặc bộ Thợ Mỏ, 5 hệ, cỡ như bộ Bánh Răng | done |
+
 ## Lô 25 – Đồ trong truyện Hồi 2 (`icons/items/`, 64x64)
 | File | Mô tả | Trạng thái |
 |---|---|---|
