@@ -1,6 +1,7 @@
 // The wheel button: sound on or off, the saved game as a file (to keep it safe or take it to another iPad), and Bố's word notebook.
 // The game still saves itself; the file is a copy of the last save.
 import { exportGame, keepImported, readImported } from "./save.js";
+import { drawNotebook } from "./notebook-view.js";
 import { strings } from "./strings.js";
 
 const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? "" });
@@ -74,34 +75,13 @@ export function createSettings({ button, root, sound }) {
   root.addEventListener("pointerdown", (e) => e.stopPropagation());
   button.ariaLabel = strings.settings;
   button.hidden = false;
-  /** Bố's notebook: how many words Khang learned, each day's answers, and every word he met. */
+  /** Bố's notebook (notebook-view.js). */
   function showNotebook() {
     if (!wordReport) return;
-    const { battle, badges, openLevel, words, days } = wordReport(), book = strings.book;
-    const mastered = words.filter((w) => w.mastered).length, seen = words.filter((w) => w.seen).length;
     const back = element("button", "panel wood", strings.back);
     press(back, open);
-    const sum = (list) => list.reduce((a, b) => a + b, 0);
-    const lastDays = Object.keys(days).sort().reverse().slice(0, 7).map((day) => {
-      const { asked, right } = days[day];
-      return element("p", "", book.day(day, asked, Math.round((right / asked) * 100)));
-    });
-    const table = element("table", "words");
-    const head = element("tr");
-    head.append(...book.columns.map((name) => element("th", "", name)));
-    table.append(head);
-    const order = (w) => (w.mastered ? 1 : 0);
-    for (const w of words.filter((one) => one.seen).sort((a, b) => order(a) - order(b) || sum(b.wrong) - sum(a.wrong))) {
-      const row = element("tr", w.mastered ? "done" : "");
-      row.append(element("td", "", `${w.word.en} · ${w.word.vi}`), element("td", "", String(w.level)), element("td", "", w.mastered ? book.learned : book.stage(w.stage)),
-        element("td", "", w.right.join(" / ")), element("td", "", w.wrong.join(" / ")));
-      table.append(row);
-    }
-    const list = element("div", "notebook");
-    list.append(element("p", "", book.summary(battle, mastered, seen - mastered, words.length - seen, badges, openLevel)), element("p", "small", book.stages),
-      element("div", "name", book.days), ...(lastDays.length ? lastDays : [element("p", "", book.noDays)]), element("div", "name", book.words), table);
     root.classList.add("wide");
-    root.replaceChildren(element("div", "title", strings.notebook), list, back);
+    root.replaceChildren(element("div", "title", strings.notebook), drawNotebook(wordReport()), back);
   }
 
   return { setGame: (running, report) => { game = running; wordReport = report; } };

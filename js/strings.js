@@ -41,6 +41,16 @@ export const strings = {
     stage: (stage) => `Bậc ${stage}`,
     learned: "Đã thuộc",
   },
+  // notebook.html: the notebook on its own page, read from a save file.
+  notebookPage: {
+    hint: "Trên iPad của Khang: nút bánh răng → Lưu ra file, rồi AirDrop file sang máy này. Sau đó chọn file ở đây.",
+    choose: "Chọn file bản lưu",
+    loading: "Đang đọc…",
+    fromFile: (name, when, level) => `File ${name} · lưu lúc ${when} · Khang cấp ${level}`,
+    thisDevice: (level) => `Bản lưu trên máy này · Khang cấp ${level}`,
+    nothing: "Chưa có bản lưu nào. Chọn file bản lưu ở trên.",
+    cannotLoad: "Không đọc được danh sách từ. Kiểm tra mạng rồi tải lại trang.",
+  },
   openWarning: "Bài đang chơi trên máy này sẽ được thay bằng bài trong file.",
   cannotKeep: "Không mở được bài lưu trên máy này.",
 
