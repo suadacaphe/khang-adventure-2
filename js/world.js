@@ -72,6 +72,16 @@ export function createWorld({ map, objectTypes, tileSize, people = [], personBlo
     return { x, y };
   }
 
+  /** The free place nearest to (x, y), looking up to `reach` pixels around; (x, y) itself when none is free. */
+  function freeNear(x, y, feet, reach = 192) {
+    for (let r = 0; r <= reach; r += 4) for (let a = 0; a < 16; a++) {
+      const px = x + Math.round(Math.cos((a * Math.PI) / 8) * r), py = y + Math.round(Math.sin((a * Math.PI) / 8) * r);
+      if (isFree(px, py, feet)) return [px, py];
+      if (r === 0) break;
+    }
+    return [x, y];
+  }
+
   function slideSide(x, y, dx, dy, feet, slide) {
     for (let i = 1; i <= slide; i++) for (const side of [1, -1]) {
       const sx = x + Math.abs(dy) * side * i, sy = y + Math.abs(dx) * side * i;
@@ -81,5 +91,5 @@ export function createWorld({ map, objectTypes, tileSize, people = [], personBlo
     return 0;
   }
 
-  return { width, height, columns, rows, tiles, objects, blocks, gates, bridges, setGate, isFree, move, groundKinds: GROUND_KINDS };
+  return { width, height, columns, rows, tiles, objects, blocks, gates, bridges, setGate, isFree, freeNear, move, groundKinds: GROUND_KINDS };
 }

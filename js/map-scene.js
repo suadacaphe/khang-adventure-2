@@ -52,7 +52,8 @@ export class MapScene extends Phaser.Scene {
     this.tweens.add({ targets: this.people.map((p) => p.mark), y: "-=8", duration: 450, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
     const free = saved && this.world.isFree(saved.at.x, saved.at.y, this.walking.heroFeet);
     const door = zone.exits.find((exit) => exit.to === from)?.spot;
-    this.addHero(...(free ? [saved.at.x, saved.at.y] : map.spots[door ?? "hero-start"]));
+    // A door or saved place that a wall touches would hold him fast: he stands at the nearest free place instead.
+    this.addHero(...this.world.freeNear(...(free ? [saved.at.x, saved.at.y] : map.spots[door ?? "hero-start"]), this.walking.heroFeet));
     const homes = Object.entries(map.monsters).flatMap(([id, places]) => places.map(([x, y]) => ({ ...adventure.monster(id), x, y })));
     this.roamers = new Roamers(this, { homes, world: this.world, config });
     this.restPlaces = zone.restSpots.map((spot) => ({ spot, x: map.spots[spot][0], y: map.spots[spot][1] }));
