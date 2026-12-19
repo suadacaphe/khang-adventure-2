@@ -1,21 +1,21 @@
 // Which words Khang knows: spaced repetition counted in battles, not days. Rules only: no screen, no storage.
-// Words come in packs (10, easy first). Only one pack is learned at a time, so its words come back often.
+// Words are learned packSize at a time (the pack): old and new words mixed. A word learned for good leaves the pack and another takes its place. Only one pack is learned at a time, so its words come back often.
 // Each word climbs boxes 0..last. Box -> stage of the question (1 English -> pick Vietnamese, 2 Vietnamese -> pick English,
 // 3 English hint -> pick English, 4 like 2 or 3 but with look-alike words) and how many battles until it is due again.
 // Right when due: one box up. Wrong: one box down and due next battle. A box moves at most once per battle.
 // Right in the last box: learned for good ("mastered"): a word badge, and from then on only a surprise check now and then
-// (missed: learned again, beside the pack). Every word of the pack mastered: the next pack, without a word to Khang.
+// (missed: learned again, beside the pack). Khang is not told about the pack.
 import { shuffle } from "./battle.js";
 
 /** words = [{ id, level, en, vi, hint_en }]; rules = config.words; groups = lists of look-alike word ids (data/words.json). */
 export function createWordMemory({ words, rules, groups = [] }) {
-  const { packSize, newPerPack = 0, gaps, stages, perBattle, fewestPerBattle, checkEvery, backTo, badgesPerPoint } = rules;
+  const { packSize, newPerPack = 0, topicFirst, gaps, stages, perBattle, fewestPerBattle, checkEvery, backTo, badgesPerPoint } = rules;
   const last = gaps.length - 1;
   const byId = Object.fromEntries(words.map((w) => [w.id, w]));
   const lookAlike = Object.fromEntries(words.map((w) => [w.id, [...new Set(groups.filter((g) => g.includes(w.id)).flat())].filter((id) => id !== w.id && byId[id])]));
-  // points = skill points bought with badges; pack = ids of the words learned now, packNumber counts from 1
+  // points = skill points bought with badges; pack = ids of the words learned now, packNumber = how many words joined it so far
   const state = { battle: 0, badges: 0, points: 0, items: {}, days: {}, pack: [], packNumber: 0 };
-  const easyFirst = [...words].sort((a, b) => a.level - b.level);
+  const easyFirst = [...words].sort((a, b) => (b.topic === topicFirst) - (a.topic === topicFirst) || a.level - b.level); // new words in this order
   const item = (id) => (state.items[id] ??= { box: 0, due: 0, moved: -1, right: [0, 0, 0, 0], wrong: [0, 0, 0, 0] });
   const isSeen = (id) => Boolean(state.items[id]);
   const isMastered = (id) => Boolean(state.items[id]?.mastered);
@@ -25,23 +25,26 @@ export function createWordMemory({ words, rules, groups = [] }) {
   const isActive = (id) => isLearning(id) && (inPack(id) || state.items[id].badged);
   const stageOf = (id) => (isMastered(id) ? 4 : stages[Math.min(state.items[id]?.box ?? 0, last)]);
   const between = ([low, high]) => low + Math.floor(Math.random() * (high - low + 1));
-  const packDone = () => state.pack.every(isMastered);
-
-  /** The next pack: words met before and not learned yet (furthest along first) and at least newPerPack new ones, easiest first. Short of one kind, the other fills up. */
-  function nextPack() {
-    const waiting = words.filter((w) => isLearning(w.id) && !inPack(w.id)).sort((a, b) => item(b.id).box - item(a.id).box || a.level - b.level);
-    const fresh = easyFirst.filter((w) => !isSeen(w.id));
-    const old = waiting.slice(0, Math.max(packSize - newPerPack, packSize - fresh.length));
-    state.pack = [...old, ...fresh].slice(0, packSize).map((w) => w.id);
-    if (!state.pack.length) return;
-    state.packNumber++;
-    for (const id of state.pack) item(id).due = Math.min(item(id).due, state.battle + 1);
+  /** Learned words leave the pack; empty places get words met before and not learned yet (furthest along first)
+   * or new ones (easiest first): newPerPack of every packSize words that join are new. Short of one kind, the other fills up. */
+  function fillPack() {
+    state.pack = state.pack.filter((id) => byId[id] && !isMastered(id));
+    while (state.pack.length < packSize) {
+      const waiting = words.filter((w) => isLearning(w.id) && !inPack(w.id) && !item(w.id).badged).sort((a, b) => item(b.id).box - item(a.id).box || a.level - b.level);
+      const fresh = easyFirst.filter((w) => !isSeen(w.id));
+      const n = state.packNumber, wantNew = Math.floor(((n + 1) * newPerPack) / packSize) > Math.floor((n * newPerPack) / packSize);
+      const next = (wantNew ? fresh[0] ?? waiting[0] : waiting[0] ?? fresh[0]);
+      if (!next) return;
+      state.pack.push(next.id);
+      state.packNumber++;
+      item(next.id).due = Math.min(item(next.id).due, state.battle + 1);
+    }
   }
 
   /** A new battle starts: the words to ask, in order (word armor takes the first ones). */
   function battleWords() {
     state.battle++;
-    if (packDone()) nextPack();
+    fillPack();
     const now = state.battle, chosen = [];
     const add = (list) => { for (const w of list) if (chosen.length < perBattle && !chosen.includes(w)) chosen.push(w); };
     const active = words.filter((w) => isActive(w.id));
@@ -92,7 +95,7 @@ export function createWordMemory({ words, rules, groups = [] }) {
     if (own.box < last) { own.box++; own.due = now + gaps[own.box]; return {}; }
     Object.assign(own, { mastered: true, checkAt: now + between(checkEvery) });
     if (!own.badged) { own.badged = true; state.badges++; }
-    if (inPack(word.id) && packDone()) nextPack();
+    if (inPack(word.id)) fillPack();
     return { mastered: true };
   }
 
@@ -110,7 +113,7 @@ export function createWordMemory({ words, rules, groups = [] }) {
       const own = state.items[w.id];
       return { word: w, level: w.level, seen: Boolean(own), mastered: Boolean(own?.mastered), inPack: inPack(w.id), stage: stageOf(w.id), box: own?.box ?? 0, right: own?.right ?? [0, 0, 0, 0], wrong: own?.wrong ?? [0, 0, 0, 0] };
     });
-    const pack = { number: state.packNumber, size: state.pack.length, done: state.pack.filter(isMastered).length };
+    const pack = { size: state.pack.length };
     return { battle: state.battle, badges: state.badges, pack, words: list, days: state.days };
   }
 
@@ -120,11 +123,7 @@ export function createWordMemory({ words, rules, groups = [] }) {
     Object.assign(state, { pack: [], packNumber: 0 }, saved);
     delete state.recent;
     for (const own of Object.values(state.items)) own.box = Math.min(own.box, last);
-    state.pack = state.pack.filter((id) => byId[id]);
-    if (packDone()) nextPack();
-    else if (state.pack.length < packSize) { // a pack from a save with a smaller packSize: new words join it now
-      for (const w of easyFirst) if (state.pack.length < packSize && !isSeen(w.id)) { state.pack.push(w.id); item(w.id).due = state.battle + 1; }
-    }
+    fillPack();
   }
 
   return {

@@ -26,7 +26,7 @@ export function drawNotebook({ battle, badges, pack, words, days }) {
   }
   const list = element("div", "notebook");
   list.append(element("p", "", book.summary(battle, mastered, seen - mastered, words.length - seen, badges)),
-    element("p", "", pack.size ? book.pack(pack.number, pack.done, pack.size, words.filter((w) => w.inPack).map((w) => w.word.en).join(", ")) : book.noPack), element("p", "small", book.stages),
+    element("p", "", pack.size ? book.pack(pack.size, words.filter((w) => w.inPack).map((w) => w.word.en).join(", ")) : book.noPack), element("p", "small", book.stages),
     element("div", "name", book.days), ...(lastDays.length ? lastDays : [element("p", "", book.noDays)]), element("div", "name", book.words), table);
   return list;
 }

@@ -32,7 +32,7 @@ export const strings = {
   back: "Quay lại",
   book: {
     summary: (battles, learned, learning, unseen, badges) => `${battles} trận · Đã thuộc ${learned} · Đang học ${learning} · Chưa gặp ${unseen} · Huy Hiệu Chữ còn ${badges}`,
-    pack: (number, done, size, list) => `Gói ${number} (đang học): thuộc ${done}/${size}. ${list}`,
+    pack: (size, list) => `Đang học ${size} từ: ${list}`,
     noPack: "Đã thuộc hết các từ!",
     stages: "Bậc 1: Anh → Việt · Bậc 2: Việt → Anh · Bậc 3: gợi ý tiếng Anh · Bậc 4: từ dễ nhầm. Đúng / sai ghi theo bậc 1 / 2 / 3 / 4.",
     days: "Các ngày gần đây",
