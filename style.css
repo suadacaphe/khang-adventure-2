@@ -164,6 +164,7 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 #settings .words { width: 100%; border-collapse: collapse; font-size: 18px; }
 #settings .words th, #settings .words td { padding: 3px 8px; border-bottom: 1px solid #c8a78e66; text-align: left; }
 #settings .words tr.done td { color: #b7e08a; }
+#settings .words tr.pack td { font-weight: 700; }
 #settings .note { margin: 8px 0 0; font-size: 20px; line-height: 1.25; }
 #settings .note:empty { display: none; }
 

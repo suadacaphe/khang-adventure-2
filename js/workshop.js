@@ -124,12 +124,13 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
     });
     keys = {};
     const right = picked === word.id;
-    const { mastered } = adventure.remember(word, right, stage);
+    const { mastered, packDone } = adventure.remember(word, right, stage);
     for (const node of answers.children) {
       node.disabled = true;
       node.classList.add(node.dataset.value === word.id ? "right" : node.dataset.value === picked ? "wrong" : "faded");
     }
-    prompt.replaceChildren(element("p", "small", right ? strings.fireHot : strings.fireSame), element("p", "big", `${word.en} = ${word.vi}`), element("p", "", word.example), ...(mastered ? [element("p", "small", strings.mastered(word.en, word.vi))] : []));
+    prompt.replaceChildren(element("p", "small", right ? strings.fireHot : strings.fireSame), element("p", "big", `${word.en} = ${word.vi}`), element("p", "", word.example), ...(mastered ? [element("p", "small", strings.mastered(word.en, word.vi))] : []),
+      ...(packDone ? [element("p", "small", strings.packDone(packDone, config.words.packBonus))] : []));
     if (right) sound.speak(word.id); else sound.play("miss");
     await reading(config.readSeconds.tapAfter, right ? config.readSeconds.right : config.readSeconds.missed);
     return right;

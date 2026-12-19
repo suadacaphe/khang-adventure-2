@@ -86,7 +86,7 @@ export class BattleScene extends Phaser.Scene {
 
     const chosen = await panel.ask(battle.castMove(move));
     const result = battle.answer(chosen), { element: spell, guard } = config.moves[move];
-    const { mastered } = adventure.remember(result.word, result.correct, result.stage);
+    const { mastered, packDone } = adventure.remember(result.word, result.correct, result.stage);
     panel.reveal(result.word, chosen);
 
     const times = config.readSeconds;
@@ -107,18 +107,23 @@ export class BattleScene extends Phaser.Scene {
     panel.clearChoices();
     panel.say(!result.correct ? strings.missed : result.armorBroken ? strings.armorBroken : effect);
     await panel.pause(0.3, 1.3);
-    if (mastered) await this.celebrate(result.word);
+    if (mastered) await this.celebrate(result.word, packDone);
     return result.outcome ?? (result.correct ? this.friendsTurn() : null);
   }
 
-  /** A word learned for good: it goes into the spell book, with a word badge. */
-  async celebrate(word) {
+  /** A word learned for good: it goes into the spell book, with a word badge. packDone = the pack he has just finished. */
+  async celebrate(word, packDone) {
     const { panel, sound } = this.setup;
     sound.play("item");
     this.hero.setFrame(POSE.victory);
     this.burst(HERO_X, GROUND - 110, [0xfcdb6f, 0xfbf7e0, 0xfcbf1c], 70, -160, 280);
     panel.say(strings.mastered(word.en, word.vi));
     await panel.pause(0.6, 2.5);
+    if (packDone) {
+      this.burst(HERO_X, GROUND - 110, [0xfcdb6f, 0xfbf7e0, 0xfcbf1c], 110, -200, 340);
+      panel.say(strings.packDone(packDone, this.setup.config.words.packBonus));
+      await panel.pause(0.6, 3);
+    }
     this.hero.setFrame(POSE.stance);
   }
 

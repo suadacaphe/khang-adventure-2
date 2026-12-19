@@ -29,6 +29,7 @@ Thứ tự: hệ thống và truyện → danh sách hình → (Codex vẽ) → 
 
 ## Ý tưởng chờ xếp lịch (Bố quyết thứ tự)
 Rương, kiếm và cung, kỹ năng quái, Hồi 2, các vùng thêm, Khang tự vẽ nhân vật.
+- [ ] **Học theo gói 10 từ (Bố xin 2026-12-19).** Sau nhiều trận chưa từ nào lên bậc 3: quá nhiều từ học cùng lúc, khoảng ôn dài. Đổi: mỗi lần học MỘT gói 10 từ (dễ trước), 4 bậc rồi thuộc hẳn, ôn sau 0/1/1/2 trận; xong gói thì thưởng thêm Huy Hiệu và mở gói mới. Từ đã thuộc vẫn được kiểm tra bất ngờ. Làm xong, chạy đúng trên máy (2026-12-19), bản lưu cũ chuyển sang gói 1 gồm 10 từ đã gặp; chờ Khang chơi trên iPad.
 - [ ] **Trang "Sổ của Bố" riêng (Bố xin 2026-12-19).** Bố xem sổ trên máy của Bố trong lúc Khang chơi: trang `notebook.html` (cùng địa chỉ game), chọn file bản lưu (Khang bấm "Lưu ra file" rồi AirDrop sang) là hiện sổ. Không máy chủ, không tự cập nhật (Bố chọn cách A). Làm xong, chạy đúng trên máy (2026-12-19): trên iPad của Khang trang tự hiện sổ của máy đó; chờ Bố thử trên điện thoại.
 - [x] **Lưu ra file (Bố xin 2026-12-18).** Nút bánh xe thay nút ♪, mở bảng Cài đặt: bật tắt âm thanh, Lưu ra file, Mở file lưu. Vẫn tự lưu như cũ. Làm xong và chạy đúng trên máy (2026-12-18); Bố thử trên iPad: lưu và mở file được (2026-12-18).
 - [ ] **Khang báo (2026-12-18): chưa gặp quái hệ Băng.** Bố chọn: quái thường Ếch Sương Giá ở hồ nước ngầm Hang Nấm Sáng, kèm cả bộ đồ Ếch (trượng, mũ, áo, bùa, 5 hệ) như 7 bộ kia. Làm xong, hình Bố đã duyệt, chạy đúng trên máy (2026-12-18); chờ Khang chơi trên iPad.

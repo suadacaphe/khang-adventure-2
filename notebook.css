@@ -16,3 +16,4 @@ h1 { margin: 4px 0 8px; font-size: 28px; color: #744528; }
 .words th { position: sticky; top: 0; background: #fbf7e0; }
 .words tr.done td { color: #3f7a2a; }
 .words td:nth-child(n+4), .words th { white-space: nowrap; }
+.words tr.pack td { font-weight: 600; }
