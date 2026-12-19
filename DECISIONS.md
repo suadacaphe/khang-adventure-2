@@ -55,3 +55,4 @@
 - 2026-12-19: Thị Trấn Ống Khói theo hướng B "thành phố nhà máy" (Bố chọn): xám sắt thép là màu chính, dầm thép tán đinh, mái răng cưa, ống băng ngang phố, nhà sát vách; bỏ bản nhà gạch đỏ.
 - 2026-12-19: Thị Trấn Ống Khói đổi sang hướng E "nhà máy cổ tích" (Bố chọn): thép xám làm nền nhưng dáng tròn, màu phấn (kem, xanh ngọc, hồng đào), cờ giăng, hoa, mèo, đài phun nước bánh răng; BAN NGÀY, ít đèn. Giữ kênh, mái thép, máy móc đã duyệt.
 - 2026-12-19: Ông Khắc khắc đồ theo ý Khang (loại, kiểu, hệ, bậc) trả bằng Huy Hiệu Chữ: Hiếm 4, Sử Thi 10 (data/trade.json "engrave"). Chị Lọ chỉ bán thuốc, giá như Chú Đe. Ba quầy dùng chung một khung (js/workshop.js, PLACES).
+- 2026-12-19: Game lên mạng ở https://suadacaphe.github.io/khang-adventure-2/ (kho công khai, GitHub Pages từ nhánh main); sau mỗi commit thì push để bản trên mạng cập nhật. `serve.py` vẫn dùng ở nhà. Bản lưu theo từng địa chỉ; chuyển bằng "Lưu ra file".
