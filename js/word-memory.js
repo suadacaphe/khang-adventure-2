@@ -9,7 +9,7 @@ import { shuffle } from "./battle.js";
 
 /** words = [{ id, level, en, vi, hint_en }]; rules = config.words; groups = lists of look-alike word ids (data/words.json). */
 export function createWordMemory({ words, rules, groups = [] }) {
-  const { packSize, gaps, stages, perBattle, fewestPerBattle, checkEvery, backTo, badgesPerPoint } = rules;
+  const { packSize, newPerPack = 0, gaps, stages, perBattle, fewestPerBattle, checkEvery, backTo, badgesPerPoint } = rules;
   const last = gaps.length - 1;
   const byId = Object.fromEntries(words.map((w) => [w.id, w]));
   const lookAlike = Object.fromEntries(words.map((w) => [w.id, [...new Set(groups.filter((g) => g.includes(w.id)).flat())].filter((id) => id !== w.id && byId[id])]));
@@ -27,11 +27,12 @@ export function createWordMemory({ words, rules, groups = [] }) {
   const between = ([low, high]) => low + Math.floor(Math.random() * (high - low + 1));
   const packDone = () => state.pack.every(isMastered);
 
-  /** The next pack: words met before and not learned yet (furthest along first), then new ones, easiest first. */
+  /** The next pack: words met before and not learned yet (furthest along first) and at least newPerPack new ones, easiest first. Short of one kind, the other fills up. */
   function nextPack() {
     const waiting = words.filter((w) => isLearning(w.id) && !inPack(w.id)).sort((a, b) => item(b.id).box - item(a.id).box || a.level - b.level);
     const fresh = easyFirst.filter((w) => !isSeen(w.id));
-    state.pack = [...waiting, ...fresh].slice(0, packSize).map((w) => w.id);
+    const old = waiting.slice(0, Math.max(packSize - newPerPack, packSize - fresh.length));
+    state.pack = [...old, ...fresh].slice(0, packSize).map((w) => w.id);
     if (!state.pack.length) return;
     state.packNumber++;
     for (const id of state.pack) item(id).due = Math.min(item(id).due, state.battle + 1);
@@ -121,6 +122,9 @@ export function createWordMemory({ words, rules, groups = [] }) {
     for (const own of Object.values(state.items)) own.box = Math.min(own.box, last);
     state.pack = state.pack.filter((id) => byId[id]);
     if (packDone()) nextPack();
+    else if (state.pack.length < packSize) { // a pack from a save with a smaller packSize: new words join it now
+      for (const w of easyFirst) if (state.pack.length < packSize && !isSeen(w.id)) { state.pack.push(w.id); item(w.id).due = state.battle + 1; }
+    }
   }
 
   return {

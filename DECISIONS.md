@@ -60,3 +60,4 @@
 - 2026-12-19: Học từ chậm lại (Bạn chốt): khoảng nghỉ giữa các lần hỏi lại một từ là 2, 4, 8 trận (trước là 1, 1, 1: thuộc hẳn chỉ sau 3 trận liền). Không bắt lần cuối phải ở buổi khác.
 - 2026-12-19: Lâu Đài Gỉ Sét: bỏ Cờ Gió Hú (bạn chê), thay bằng 2 con vật Cú Tháp Gió (Gió) và Mèo Than Hồng (Lửa); quái lâu đài rơi bộ đồ thứ 3 "Hiệp Sĩ" (bỏ chúng khỏi bộ Bánh Răng). Cổng lâu đài là hai tháp canh tách từ hình cổng, lối giữa để trống.
 - 2026-12-19: Kho từ thêm ~200 từ đời sống (Bạn chốt), không gắn vùng; mức 2–3 để ra trước các từ mức 4–5 còn lại. Khi thiếu từ nữa thì thêm từ khó dần theo đời sống.
+- 2026-12-19: Gói từ 15 (có ít nhất 5 từ mới, còn lại là từ đã gặp chưa thuộc; gói cũ 10 từ trong file lưu được thêm từ mới ngay). Khoảng nghỉ ôn lại 3, 6, 12 trận để chậm huy hiệu (Bạn muốn chậm): mô phỏng file lưu cấp 14, đúng 93%: 23 huy hiệu / 100 trận (trước 35).
