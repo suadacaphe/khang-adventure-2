@@ -235,3 +235,45 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 |---|---|---|
 | tilesets/tower-entrance.png (384x384) | Chân tháp ở thị trấn: tháp đá tròn, mái ngói xanh có ngôi sao, mặt đồng hồ không số, cửa vòm đôi | done |
 | tilesets/tower-objects.png (4 ô 128x128) | Cầu thang lên, lối xuống (lỗ cầu thang + biển mũi tên xanh), rương báu, bảng gỗ | done |
+
+# Hồi 3 – Hải Đăng Trong Sương (story/act-3.json; vẽ sau khi Bạn duyệt truyện)
+
+## Lô 31 – Cảng Gió (vùng chính)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/harbor-sand.png, harbor-water.png (256x256) | bãi cát, nước biển xanh ngọc nối liền | todo |
+| tilesets/harbor-pier.png (256x128) | ván cầu cảng ngang, dọc | todo |
+| tilesets/harbor-houses.png (512x256) | nhà sàn gỗ mái sọc xanh trắng, sạp chợ cá | todo |
+| tilesets/harbor-objects.png (512x128) | thuyền buồm vá, đống lưới, thùng gỗ, cột phơi lưới | todo |
+| backgrounds/battle-harbor.png | 1024x768 | todo |
+
+## Lô 32 – Người Cảng Gió và Cánh
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| characters/npc/harbor-master.png, net-girl.png, salt-cook.png, lighthouse-keeper.png (64x64) | Bác Neo (râu, mũ thuyền trưởng), Bé Lưới (tóc tết, ôm lưới), Bà Muối (tạp dề, muôi to), Cô Mây (áo choàng xanh nhạt, khăn gió) | todo |
+| portraits: harbor-master-, net-girl- (neutral, worried, happy); salt-cook- (neutral, happy); lighthouse-keeper- (neutral, worried, happy, sad); gull- (neutral, happy, worried, determined) | 19 hình 192x192 | todo |
+| gull-wind | Cánh, hải âu con hệ Gió: bạn đồng hành (trận 256x128, bản đồ 128x64) | todo |
+
+## Lô 33 – Quái biển
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| sand-crab, fog-jelly, hat-gull | Cua Cát (Đất), Sứa Sương (Nước), Hải Âu Giật Mũ (Gió) | todo |
+| frost-urchin, puffer-wind, ember-shrimp, moss-turtle | Cầu Gai Băng (Băng), Cá Nóc Phồng (Gió), Tôm Lửa (Lửa), Rùa Đá Rêu (Đất) | todo |
+
+## Lô 34 – Rạn San Hô
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/reef-sand.png, reef-water.png, reef-rock.png (256x256) | cát ướt, vũng nước nông, đá đen | todo |
+| tilesets/reef-objects.png (512x128) | san hô hồng, san hô cam, vũng sao biển, rong biển | todo |
+| rusty-crab | Cua Vỏ Gỉ, trùm nhỏ hệ Đất, kẹp chìa khóa đồng (trận 512x256, bản đồ 192x96) | todo |
+| backgrounds/battle-reef.png | 1024x768 | todo |
+
+## Lô 35 – Đảo Hải Đăng
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/isle-grass.png, isle-cliff.png (256x256) | cỏ gió, vách đá | todo |
+| tilesets/isle-lighthouse.png (384x384) | hải đăng trắng đỏ, đèn tắt; nhà nhỏ người giữ đèn | todo |
+| fog-squid | Mực Mù Sương, trùm nhỏ hệ Băng (trận 512x256, bản đồ 192x96) | todo |
+| fog-whale | Cá Voi Sương, trùm hệ Nước, làm bằng sương (trận 640x320, bản đồ 256x128) | todo |
+| backgrounds/battle-isle.png | 1024x768 | todo |
+| icons/items/harbor-letter.png, ferry-key.png, fog-shell.png (64x64) | lá thư ướt, chìa khóa phà đồng, vỏ ốc xám | todo |
