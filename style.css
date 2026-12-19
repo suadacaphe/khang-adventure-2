@@ -195,6 +195,9 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 .screen .tile:disabled { filter: brightness(0.75) saturate(0.4); opacity: 0.7; }
 .screen .price { position: absolute; left: 0; right: 0; bottom: -10px; display: flex; justify-content: center; align-items: center; gap: 2px; font-size: 18px; background: #fbf7e0; color: #262426; outline: 3px solid #744528; width: max-content; margin: auto; padding: 0 6px; height: 26px; }
 #workshop .buy .things { row-gap: 24px; }
+#workshop .engrave .things { min-height: 0; }
+#workshop .engrave .options { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#workshop .engrave .options .wear { min-width: 120px; }
 .screen .pay { gap: 6px; }
 .screen .pay:disabled { filter: brightness(0.7) saturate(0.5); }
 .screen .potion { height: 56px; padding: 0 8px; gap: 6px; font-size: 18px; white-space: nowrap; }

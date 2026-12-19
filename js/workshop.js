@@ -1,14 +1,21 @@
-// Chú Đe's place: the forge, the shop, selling, and changing an element.
+// The town shops: Chú Đe's forge (forge, shop, selling, another element), Chị Lọ's potions, Ông Khắc's engraving for word badges.
 import { button, element, iconOf } from "./element.js";
 import { strings } from "./strings.js";
 
-const LETTERS = ["A", "B", "X", "Y"], TABS = ["forge", "buy", "sell", "stone"];
+const LETTERS = ["A", "B", "X", "Y"];
+/** Who keeps each shop (a scene "opens" it): its pages and the face beside them. */
+const PLACES = {
+  workshop: { tabs: ["forge", "buy", "sell", "stone"], face: "smith-neutral" },
+  "potion-shop": { tabs: ["potions"], face: "potion-maker-neutral" },
+  "badge-shop": { tabs: ["engrave"], face: "engraver-neutral" },
+};
 const wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
 
 /** allWords = where wrong answers come from. */
 export function createWorkshop({ root, config, gearData, tradeData, adventure, view, sound, allWords }) {
-  const { gear, trade } = adventure, { slots, grades } = gearData, { potions, stone, coin, forge } = tradeData;
-  let tab = "forge", slot = "staff", sheet = 0, news = "";
+  const { gear, trade } = adventure, { slots, grades } = gearData, { potions, stone, coin, forge, engrave } = tradeData;
+  let place = "workshop", tab = "forge", slot = "staff", sheet = 0, news = "";
+  let grade = 0; // engraving: which of the grades he wants
   let main = null, other = null; // the two things on the anvil
   let chosen = null, sure = false, target = null; // sell, stone, buy: what he looks at; asked twice; the new element
   let close = null, busy = false, onDeal = null, keys = {};
@@ -28,19 +35,20 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
 
   function draw() {
     const tabs = element("div", "tabs"), page = element("div", `panel page ${tab}`), body = element("div", "main"), purse = element("div", "panel purse");
-    for (const id of TABS) tabs.append(Object.assign(button(id === tab ? "chosen" : "", [strings.workshopTabs[id]], act(() => { forget(); tab = id; })), { id: `tab-${id}` }));
-    purse.append(iconOf(coin), String(trade.state.gold));
+    for (const id of PLACES[place].tabs) tabs.append(Object.assign(button(id === tab ? "chosen" : "", [strings.workshopTabs[id]], act(() => { forget(); tab = id; })), { id: `tab-${id}` }));
+    if (tab === "engrave") purse.append(strings.badgesHave(adventure.memory.state.badges));
+    else purse.append(iconOf(coin), String(trade.state.gold));
     tabs.append(purse, button("close", [strings.close], () => { if (!busy) { sound.play("tap"); close(); } }));
-    body.append(...{ forge: drawForge, buy: drawShop, sell: drawSell, stone: drawStone }[tab]());
+    body.append(...{ forge: drawForge, buy: drawShop, sell: drawSell, stone: drawStone, potions: drawPotions, engrave: drawEngrave }[tab]());
     page.append(drawSide(), body);
     root.replaceChildren(tabs, page);
   }
 
   function drawSide() {
     const side = element("div", "side"), face = element("img", "face");
-    face.src = "assets/portraits/smith-neutral.png";
+    face.src = `assets/portraits/${PLACES[place].face}.png`;
     side.append(face, element("p", "says", news || strings.smithSays[tab](trade.state.winsLeft)));
-    if (tab === "buy") return side;
+    if (tab === "buy" || tab === "potions") return side;
     for (const [id, { name }] of Object.entries(slots)) {
       const row = button(`slot ${id === slot ? "chosen" : ""}`, [name], act(() => { forget(); slot = id; }));
       row.dataset.value = id;
@@ -150,6 +158,13 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
       return node;
     };
     stock.forEach((offer) => { tile(offer, view.framed(offer), trade.buyPrice(offer), offer.sold).dataset.value = offer.slot; });
+    potionTiles(tile, has);
+    const top = element("div", "top");
+    top.append(element("div", "name", strings.shopTitle));
+    return [top, grid, ...(chosen ? [potions[chosen] ? drawPotion(chosen) : drawOffer(chosen)] : [])];
+  }
+
+  function potionTiles(tile, has) {
     for (const id in potions) {
       const picture = element("span", "item");
       picture.append(iconOf(potions[id].picture));
@@ -157,9 +172,53 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
       node.dataset.value = id;
       if (has[id]) node.append(element("b", "plus", `×${has[id]}`));
     }
-    const top = element("div", "top");
-    top.append(element("div", "name", strings.shopTitle));
-    return [top, grid, ...(chosen ? [potions[chosen] ? drawPotion(chosen) : drawOffer(chosen)] : [])];
+  }
+
+  /** Chị Lọ sells only potions. */
+  function drawPotions() {
+    const grid = element("div", "things"), top = element("div", "top");
+    potionTiles((value, picture, price) => {
+      const node = button(`tile ${chosen === value ? "chosen" : ""}`, [picture], act(() => { chosen = value; }));
+      const tag = element("b", "price");
+      tag.append(iconOf(coin), String(price));
+      node.append(tag);
+      grid.append(node);
+      return node;
+    }, trade.state.potions);
+    top.append(element("div", "name", strings.potionTitle));
+    return [top, grid, ...(chosen ? [drawPotion(chosen)] : [])];
+  }
+
+  // ---- Ông Khắc: a rare thing made to order, paid with word badges ----
+
+  function drawEngrave() {
+    const memory = adventure.memory, sets = Object.keys(gearData.sets), set = chosen ?? sets[0], own = target ?? "fire";
+    const thing = { slot, set, element: own, grade: engrave.grades[grade] }, price = engrave.badges[grade];
+    const top = element("div", "top"), grid = element("div", "things"), row = element("div", "elements"), levels = element("div", "elements");
+    top.append(element("div", "name", strings.engraveTitle));
+    for (const id of sets) {
+      const node = button(`tile ${id === set ? "chosen" : ""}`, [view.framed({ ...thing, set: id })], act(() => { chosen = id; }));
+      node.dataset.value = id;
+      grid.append(node);
+    }
+    for (const id of Object.keys(config.elements)) {
+      const node = button(`tile ${id === own ? "chosen" : ""}`, [iconOf(`skills/${id}`)], act(() => { target = id; }));
+      node.dataset.value = id;
+      node.ariaLabel = view.elementName(id);
+      row.append(node);
+    }
+    engrave.grades.forEach((g, i) => levels.append(button(`wear ${i === grade ? "chosen" : ""}`, [grades[g].name], act(() => { grade = i; }))));
+    const choices = element("div", "options"), box = element("div", "detail");
+    choices.append(row, levels);
+    const pay = button("wear pay", [strings.engrave, " · ", strings.badgesHave(price)], () => {
+      if (busy || memory.state.badges < price) return;
+      memory.state.badges -= price;
+      const item = gear.add(thing);
+      deal(strings.engraved(view.nameOf(item)), "coin");
+    });
+    pay.disabled = memory.state.badges < price;
+    box.append(view.framed(thing), view.describe(thing), pay);
+    return [top, grid, choices, box];
   }
 
   function drawOffer(offer) {
@@ -221,11 +280,13 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
 
   return {
     /** Resolves when Khang leaves. onDealt = called after everything he pays, sells or makes. */
-    open(onDealt) {
+    /** shop = a key of PLACES. */
+    open(onDealt, shop = "workshop") {
       return new Promise((done) => {
         onDeal = onDealt;
         forget();
-        tab = "forge";
+        place = shop; grade = 0;
+        tab = PLACES[place].tabs[0];
         slot = Object.keys(slots).find(trade.canForge) ?? "staff";
         close = () => { close = null; root.hidden = true; done(); };
         draw();

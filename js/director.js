@@ -42,7 +42,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     if (gained.length) sound.play("item");
     for (const id of gained) hud.toast(strings.gotItem(data.items[id].name), `assets/icons/items/${id}.png`);
     if (!scene.battle) save(); // with a battle: saved after it
-    if (scene.opens === "workshop") { await workshop.open(save); save(); }
+    if (scene.opens) { await workshop.open(save, scene.opens); save(); }
     if (scene.battle) await fight(adventure.monster(scene.battle));
     if (scene.goToZone) { const next = data.zones.find((z) => z.id === scene.goToZone); await goTo(next, next.restSpots[0]); }
   }

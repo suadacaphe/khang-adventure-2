@@ -32,7 +32,8 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
 
   /** After a win: what the monster dropped, or null. */
   function drop(monster) {
-    const set = any(Object.keys(sets).filter((id) => sets[id].from.includes(monster.id)));
+    const own = Object.keys(sets).filter((id) => sets[id].from.includes(monster.id));
+    const set = any(own.length ? own : Object.keys(sets)); // a monster no set names: any set
     const boss = monster.tier !== "normal", mine = staffElements();
     if (!helped) return add({ slot: "staff", set, element: any(elements.filter((element) => !mine.includes(element))), grade: boss ? bossGrade : 0 });
     if (!boss && random() >= drops.chance + drops.extraPerMiss * misses) { misses++; return null; }
@@ -70,7 +71,9 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     },
     /** Elements of the things that protect him. */
     armor: () => allWorn().filter((item) => item.slot !== "staff").map((item) => item.element),
-    icon: ({ slot, set, element }) => `items/${slot}-${sets[set].pictures ?? set}-${element}`, // picture in assets/icons/
+    /** Picture name: "<set>-<element>", or of the set it borrows pictures from. */
+    look: ({ set, element }) => `${sets[set].pictures ?? set}-${element}`,
+    icon: (item) => `items/${item.slot}-${(sets[item.set].pictures ?? item.set)}-${item.element}`, // picture in assets/icons/
     name: ({ slot, set }, elementName) => `${slots[slot].name} ${sets[set].name} hệ ${elementName}`,
     toSave: () => ({ owned, worn, misses, helped }),
     load(saved) {

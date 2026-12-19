@@ -178,6 +178,14 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 | gear-beetle | Bọ Bánh Răng, hệ Đất: bọ cánh cứng mai là bánh răng đồng | done |
 | kettle-imp | Ấm Sôi Cáu Kỉnh, hệ Lửa: ấm đồng có chân, sôi sùng sục | done |
 
+## Lô 26 – Quái thị trấn cho đủ 5 hệ, bộ đồ Bánh Răng
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| frost-pipe | Ống Băng, hệ Băng: khúc ống đồng đóng băng, có mắt, phả hơi lạnh (trận 256x128, bản đồ 128x64) | done |
+| fan-sprite | Chong Chóng Sắt, hệ Gió: chong chóng sắt nhỏ có chân, quay vù vù (trận 256x128, bản đồ 128x64) | done |
+| icons/items/{staff,hat,body,charm}-gear-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng, mũ, áo, bùa kiểu bánh răng đồng, 5 hệ | done |
+| characters/hero/battle/hero-gear-*, hat-gear-*, charm-gear-*, staff-gear-*; overworld/body-gear-*, hat-gear-*, charm-gear-*, staff-gear-* | Khang mặc bộ Bánh Răng, 5 hệ, cỡ như bộ Nhím | done |
+
 ## Lô 23 – Mỏ Sắt Đỏ
 | File | Mô tả | Trạng thái |
 |---|---|---|

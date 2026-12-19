@@ -45,3 +45,4 @@
 | assets/characters/npc/ (tinker, engraver, potion-maker, lamp-keeper, gear-lady, postboy, baker, miner) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | assets/portraits/ (tinker, engraver, potion-maker, lamp-keeper, gear-lady, postboy, baker, miner: 21 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | assets/monsters/ (steam-puff, gear-beetle, kettle-imp) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
+| assets/monsters/ (frost-pipe, fan-sprite), icons/items/*-gear-*, characters/hero/ (*-gear-*: 40 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |

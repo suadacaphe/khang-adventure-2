@@ -24,5 +24,8 @@
   "_stone_note": "Changes the element of one thing to the one he wants.",
   "stone": { "name": "Đá đổi hệ", "price": 120, "picture": "items/element-stone" },
 
+  "_engrave_note": "Ông Khắc (Hồi 2) khắc đồ theo ý Khang, trả bằng Huy Hiệu Chữ. grades = bậc bán (theo data/gear.json), badges = giá từng bậc.",
+  "engrave": { "grades": [2, 3], "badges": [4, 10] },
+
   "coin": "items/coin"
 }

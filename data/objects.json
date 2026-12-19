@@ -209,13 +209,13 @@
     ]
   },
   "mine-cart": {
-    "sheet": "town-machines",
+    "sheet": "cave-objects",
     "cell": 128,
-    "frame": 1,
+    "frame": 3,
     "base": 120,
     "block": [
-      80,
-      22
+      78,
+      26
     ],
     "low": true
   },
@@ -473,5 +473,37 @@
       60
     ],
     "low": false
+  },
+  "town-cart": {
+    "sheet": "town-machines",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      80,
+      22
+    ],
+    "low": true
+  },
+  "steel-pillar": {
+    "sheet": "town-machines",
+    "cell": 128,
+    "frame": 0,
+    "base": 118,
+    "block": [
+      40,
+      16
+    ]
+  },
+  "gear-pile": {
+    "sheet": "town-machines",
+    "cell": 128,
+    "frame": 3,
+    "base": 118,
+    "block": [
+      90,
+      24
+    ],
+    "low": true
   }
 }

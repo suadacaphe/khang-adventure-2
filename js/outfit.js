@@ -14,7 +14,7 @@ const KINDS = {
 };
 const FRAMES = 4;
 
-const worn = (gear, slot) => { const item = gear.wearing(slot); return item && `${item.set}-${item.element}`; };
+const worn = (gear, slot) => { const item = gear.wearing(slot); return item && gear.look(item); };
 const picturesOf = (kind, gear) => KINDS[kind].pictures(Object.fromEntries(["body", "hat", "charm", "staff"].map((slot) => [slot, worn(gear, slot)])));
 
 /** Something he wears: the game goes on without its picture. */

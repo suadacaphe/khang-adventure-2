@@ -49,6 +49,16 @@
       "intro": "Một cái ấm đồng tự nhảy lên, sôi sùng sục vì tức!",
       "win": "Ấm Sôi tỉnh sương, huýt một tiếng “tuýt” xin lỗi."
     },
+    "frost-pipe": {
+      "name": "Ống Băng", "element": "ice", "tier": "normal", "hp": 230, "attack": 12, "xp": 170,
+      "intro": "Một khúc ống đồng đóng băng trườn ra, phả hơi lạnh buốt!",
+      "win": "Ống Băng tỉnh sương, tan băng chảy róc rách về chỗ cũ."
+    },
+    "fan-sprite": {
+      "name": "Chong Chóng Sắt", "element": "wind", "tier": "normal", "hp": 230, "attack": 12, "xp": 170,
+      "intro": "Vù vù! Một cái chong chóng sắt chạy lon ton, quay tít thổi tung bụi!",
+      "win": "Chong Chóng Sắt tỉnh sương, quay chầm chậm rồi đứng yên."
+    },
     "walking-hammer": {
       "name": "Búa Biết Đi", "element": "earth", "tier": "normal", "hp": 250, "attack": 13, "xp": 190,
       "intro": "Cốc! Cốc! Một cây búa tự đi tới, gõ vào mọi thứ trên đường!",
@@ -109,10 +119,10 @@
   "_zones_note": "As in act 1. Chimney Town is a town, not a village: many houses, streets, chimneys, rails and a canal. Its streets are safe; monsters walk only in the rail yard and by the canal.",
   "zones": [
     {
-      "id": "chimney-town", "ready": false, "name": "Thị Trấn Ống Khói",
-      "look": "An industrial town of brick houses and tall smoking chimneys, cogwheels on walls, a mine-cart railway, a canal with a big water wheel, pipes that puff steam. The Old Forge at the top of the main street. Grey fog in the rail yard.",
+      "id": "chimney-town", "ready": true, "name": "Thị Trấn Ống Khói",
+      "look": "A daytime fairy-tale factory town: stone houses with rounded teal metal roofs packed wall to wall, pastel striped awnings, flower boxes, a gear-shaped fountain, a canal, and a rail yard with mine carts. The Old Forge at the east end of the main street.",
       "people": ["tinker", "engraver", "potion-maker", "lamp-keeper", "gear-lady", "postboy", "baker"],
-      "monsters": ["steam-puff", "gear-beetle", "kettle-imp"],
+      "monsters": ["steam-puff", "gear-beetle", "kettle-imp", "frost-pipe", "fan-sprite"],
       "guards": [{ "monster": "ember-lost", "spot": "old-forge" }],
       "restSpots": ["square-lantern", "yard-lantern"],
       "exits": [
