@@ -20,7 +20,7 @@ export class MapScene extends Phaser.Scene {
     const picture = (key, file) => { if (!this.textures.exists(key)) this.load.image(key, `assets/${file}.png`); };
     const sheet = (key, file, size) => { if (!this.textures.exists(key)) this.load.spritesheet(key, `assets/${file}.png`, { frameWidth: size, frameHeight: size }); };
     for (const kind of ["map", "battle"]) loadOutfit(this, kind, adventure.gear);
-    for (const id of zone.people) picture(`npc-${id}`, `characters/npc/${id}`);
+    for (const id of this.peopleHere()) picture(`npc-${id}`, `characters/npc/${id}`);
     for (const type of Object.keys(map.objects)) sheet(objectTypes[type].sheet, `tilesets/${objectTypes[type].sheet}`, objectTypes[type].cell);
     for (const name of Object.values(map.look.grounds)) picture(name, `tilesets/${name}`);
     picture(`background-${map.look.background}`, `backgrounds/${map.look.background}`);
@@ -40,7 +40,7 @@ export class MapScene extends Phaser.Scene {
     this.walking = config.walking;
     this.speed = config.world.heroSpeed;
     this.still = true; // true while he talks or fights: nobody moves
-    this.people = zone.people.map((id) => ({ id, x: map.spots[id][0], y: map.spots[id][1] }));
+    this.people = this.peopleHere().map((id) => ({ id, x: map.spots[id][0], y: map.spots[id][1] }));
     this.world = createWorld({ map, objectTypes, tileSize, people: this.people, personBlock: this.walking.personFeet });
 
     this.drawGround(tileSize);
@@ -71,6 +71,12 @@ export class MapScene extends Phaser.Scene {
     onReady(this);
   }
 
+  /** Who stands in this zone now: zone.people, and zone.laterPeople ({ id: flag }) once the story has their flag. */
+  peopleHere() {
+    const { zone, story } = this.setup;
+    return [...zone.people, ...Object.entries(zone.laterPeople ?? {}).filter(([, flag]) => story.has(flag)).map(([id]) => id)];
+  }
+
   drawGround(tileSize) {
     const map = this.make.tilemap({ data: this.world.tiles, tileWidth: tileSize, tileHeight: tileSize });
     const { grounds } = this.setup.map.look;
@@ -81,11 +87,13 @@ export class MapScene extends Phaser.Scene {
   drawObjects(types) {
     this.hiders = []; // tall things that turn see-through when Khang is behind them
     this.glows = [];
+    this.chimneys = []; // where smoke comes out, once the story allows it (map.look.smokeAfter)
     for (const { type, x, y } of this.world.objects) {
-      const { sheet, cell, frame, base, block, flat, low, glow } = types[type];
+      const { sheet, cell, frame, base, block, flat, low, glow, smoke } = types[type];
       if (!flat) this.addShadow(x, y, Math.round((block?.[0] ?? 30) * 1.15));
       const sprite = this.add.image(x, y, sheet, frame).setOrigin(0.5, (base + 1) / cell).setDepth(flat ? DEPTH.flat : y);
       if (!flat && !low && block) this.hiders.push({ sprite, reach: block[0] / 2 + 14, tall: base * 0.8 });
+      if (smoke) this.chimneys.push({ x: x + smoke[0], y: y + smoke[1] });
       if (glow) this.glows.push({ x: x + glow[0], y: y + glow[1], size: glow[2], color: glow[3] ?? "255,190,90" });
     }
   }
@@ -240,8 +248,25 @@ export class MapScene extends Phaser.Scene {
   }
 
   /** Call when something happened in the story: who stands where, which way is closed, who has news. */
+  /** Puffs rise from every chimney, slowly, one after another. */
+  startSmoke() {
+    if (this.smoking || !this.chimneys.length) return;
+    this.smoking = true;
+    this.softSpot("soft-smoke", 64, "84,80,92");
+    this.chimneys.forEach(({ x, y }, i) => {
+      for (let k = 0; k < 3; k++) {
+        const puff = this.add.image(x, y, "soft-smoke").setDepth(DEPTH.light - 1).setAlpha(0);
+        this.tweens.add({
+          targets: puff, delay: i * 170 + k * 900, duration: 2700, repeat: -1, repeatDelay: 0,
+          props: { y: { from: y, to: y - 110 }, x: { from: x, to: x + 30 }, scale: { from: 0.7, to: 2.2 }, alpha: { from: 0.95, to: 0 } },
+        });
+      }
+    });
+  }
+
   followStory() {
     const { story, zone, characters, adventure } = this.setup;
+    if (this.setup.map.look.smokeAfter && story.has(this.setup.map.look.smokeAfter)) this.startSmoke();
     this.closed = new Set();
     for (const { monster, spot, body, fog } of this.guards) {
       const scene = story.find({ type: "touch", spot, zone: zone.id });

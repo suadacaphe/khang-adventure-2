@@ -1,5 +1,5 @@
 // Battle rules only: no screen, no storage.
-// One round = the hero's turn:    castMove(id) -> answer(wordId), or changeGear(hero) or drink(potion) instead
+// One round = the hero's turn:    castMove(id) or castEcho(id) -> answer(wordId), or changeGear(hero) or drink(potion) instead
 //         then, if he was right, his friends: friendAttack(friend)
 //         then the monster's turn: burn(), monsterAttack(), unless the hero just won.
 
@@ -26,12 +26,13 @@ export function askAbout(word, allWords) {
  * moves = { id: { element, mana, power, hits, heal, guard, guardHits, burn, burnTurns, boost } } (data/config.json). They work only with a right answer.
  * perRight = mana back after a right answer with a free move.
  * armorRules = { strong, plain, weak }: share of a hit each thing in hero.armor stops (data/gear.json).
- * hero = { hp, currentHp, mana, mostMana, damage, element, armor: [elements], power: { move id: times } }: HP and mana are kept between battles; only moves in power are known.
+ * hero = { hp, currentHp, mana, mostMana, damage, element, armor: [elements], power: { move id: times }, echoes: { echo id: times } }: HP and mana are kept between battles; only moves in power are known.
+ * echoes = { charge, power, list: { id: { elements: [two] } } } (data/config.json): Tiếng Vọng, ready after `charge` right answers; only those in hero.echoes are known.
  */
-export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, perRight, armorRules, ask = (word) => askAbout(word, allWords) }) {
+export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, perRight, armorRules, echoes = null, ask = (word) => askAbout(word, allWords) }) {
   const state = {
     heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, mana: Math.min(hero.mostMana, hero.mana ?? hero.mostMana),
-    guard: { share: 0, hits: 0 }, burn: { damage: 0, turns: 0 }, boost: 0,
+    guard: { share: 0, hits: 0 }, burn: { damage: 0, turns: 0 }, boost: 0, echo: 0,
     question: null, missed: [], caught: [], armorWords: words.slice(0, wordArmor.layers),
   };
   const power = (element) => matchups[element][monster.element];
@@ -51,6 +52,17 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
   const knownMoves = () => Object.keys(moves).filter((id) => moves[id].element === hero.element && hero.power[id]);
   const canUse = (id) => state.mana >= moves[id].mana;
 
+  const knownEchoes = () => Object.keys(hero.echoes ?? {}).filter((id) => echoes?.list[id]);
+  const echoReady = () => Boolean(echoes) && state.echo >= echoes.charge;
+  /** Of its two elements, the one that hits this monster harder. */
+  const echoElement = (id) => echoes.list[id].elements.reduce((best, element) => (power(element) > power(best) ? element : best));
+
+  function castEcho(id) {
+    const word = state.armorWords[0] || pickWord();
+    state.question = { ...ask(word), echo: id };
+    return state.question;
+  }
+
   function castMove(id) {
     const word = state.armorWords[0] || pickWord(); // a missed armor word is asked again
     state.question = { ...ask(word), move: id };
@@ -59,17 +71,21 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
 
   /** A right answer: the move does all it can and is paid for. A wrong one misses and costs nothing. */
   function answer(wordId) {
-    const { word, move: id } = state.question, move = moves[id];
+    const { word, move: id, echo } = state.question, move = echo ? { element: echoElement(echo), power: echoes.power, mana: 0 } : moves[id];
     const correct = wordId === word.id, multiplier = power(move.element), list = correct ? state.caught : state.missed;
     if (!list.includes(word)) list.push(word);
-    const result = { correct, word, stage: state.question.stage, multiplier, damage: 0, healed: 0, armorBroken: false, outcome: null };
+    const result = { correct, word, stage: state.question.stage, multiplier, element: move.element, damage: 0, healed: 0, armorBroken: false, outcome: null };
     if (!correct) return result;
 
-    const normal = hero.damage * hero.power[id] * multiplier * armorShare();
+    const normal = hero.damage * (echo ? hero.echoes[echo] : hero.power[id]) * multiplier * armorShare();
     result.damage = Math.round(normal * move.power * (1 + state.boost));
     result.armorBroken = state.armorWords.length > 0;
     state.armorWords.shift();
-    state.mana = move.mana ? state.mana - move.mana : Math.min(hero.mostMana, state.mana + perRight);
+    if (echo) state.echo = 0;
+    else {
+      state.mana = move.mana ? state.mana - move.mana : Math.min(hero.mostMana, state.mana + perRight);
+      if (echoes) state.echo = Math.min(echoes.charge, state.echo + 1);
+    }
     state.boost = move.boost ?? 0;
     if (move.heal) result.healed = Math.min(hero.hp - state.heroHp, Math.round(hero.hp * move.heal));
     state.heroHp += result.healed;
@@ -125,5 +141,5 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     return healed;
   }
 
-  return { state, knownMoves, canUse, castMove, answer, friendAttack, burn, monsterAttack, armorTimes, changeGear, drink };
+  return { state, knownMoves, canUse, castMove, knownEchoes, echoReady, echoElement, castEcho, answer, friendAttack, burn, monsterAttack, armorTimes, changeGear, drink };
 }

@@ -46,6 +46,19 @@
     "landslide": { "element": "earth", "name": "Núi Lở", "mana": 8, "power": 2.5, "hits": 3, "guard": 0.75, "guardHits": 1, "text": "Cả ngọn núi đổ xuống, lại còn che cho Khang." }
   },
 
+  "_echoes_note": "Tiếng Vọng (two elements at once), shown after the story sets flag. Each is one pair of elements; with a staff he can use the ones that have its element (so 4 at most). Learned with word badges: cost each, the first one free (the dragon's gift). charge = right answers in this battle before one is ready; it is used up by a right answer, a wrong one keeps it. power = like a move's power; the stronger of its two elements counts against the monster.",
+  "echoes": { "flag": "echo-taught", "cost": 5, "charge": 3, "power": 2.6, "list": {
+      "steam": { "elements": ["water", "fire"], "name": "Hơi Nước Sôi", "text": "Nước gặp lửa, hơi nóng phụt ra mù mịt." },
+      "hail": { "elements": ["water", "ice"], "name": "Mưa Đá", "text": "Mây nước đông lại, đá rơi lộp độp." },
+      "sea-storm": { "elements": ["water", "wind"], "name": "Bão Biển", "text": "Gió cuốn nước thành cơn bão biển." },
+      "mud": { "elements": ["water", "earth"], "name": "Bùn Lầy", "text": "Đất ướt sũng, quái lún trong bùn." },
+      "frostfire": { "elements": ["fire", "ice"], "name": "Băng Hỏa", "text": "Lửa xanh lạnh buốt, vừa bỏng vừa buốt." },
+      "fire-whirl": { "elements": ["fire", "wind"], "name": "Lốc Lửa", "text": "Gió thổi lửa thành cột lốc xoáy." },
+      "volcano": { "elements": ["fire", "earth"], "name": "Núi Lửa", "text": "Đất nứt ra, dung nham phun trào." },
+      "blizzard": { "elements": ["ice", "wind"], "name": "Bão Tuyết", "text": "Gió mang tuyết quất tới trắng xóa." },
+      "glacier": { "elements": ["ice", "earth"], "name": "Băng Sơn", "text": "Một núi băng đá đè xuống." },
+      "sandstorm": { "elements": ["wind", "earth"], "name": "Bão Cát", "text": "Gió cuốn cát đá bay mù trời." }
+  } },
   "_monsterTiers_note": "Starting numbers by kind of monster. A monster in the act's data only needs a name, an element and a tier; it may override any number. wordArmor true = starts behind word armor. respawns true = comes back after being beaten. mapSize / battleSize = size of its pictures.",
   "monsterTiers": {
     "normal":   { "hp": 155, "attack": 10, "xp": 100, "wordArmor": false, "respawns": true,  "mapSize": 64,  "battleSize": 128 },

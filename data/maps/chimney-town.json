@@ -7,7 +7,8 @@
    "x": "town-wall"
   },
   "background": "battle-town",
-  "music": "forest"
+  "music": "forest",
+  "smokeAfter": "act-2-done"
  },
  "ground": [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -459,6 +460,10 @@
   "tinker": [
    2063,
    470
+  ],
+  "knight": [
+   2143,
+   500
   ],
   "engraver": [
    1110,

@@ -48,7 +48,7 @@ export class BattleScene extends Phaser.Scene {
       words,
       allWords: this.setup.allWords,
       hero: adventure.fighter(), moves: config.moves, perRight: config.mana.perRight, armorRules: this.setup.gearData.armor,
-      monster, matchups: config.matchups, wordArmor: armor, friendShare: adventure.friendShare(),
+      monster, matchups: config.matchups, wordArmor: armor, friendShare: adventure.friendShare(), echoes: config.echoes,
       ask: (word) => adventure.memory.question(word, this.setup.allWords),
     });
     this.show = createSpellShow({ canvas: this.setup.spellCanvas, hero: HERO_X, foe: MONSTER_X, ground: GROUND });
@@ -81,11 +81,17 @@ export class BattleScene extends Phaser.Scene {
 
   async heroTurn() {
     const { panel, adventure, config, monster, sound } = this.setup, { battle } = this;
-    const move = await panel.chooseMove(battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })));
+    const echoState = battle.knownEchoes().length ? { now: battle.state.echo, need: config.echoes.charge } : null;
+    const move = await panel.chooseMove(battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })), echoState);
     if (move === "gear") return (await this.openBag()) ? null : this.heroTurn();
+    let echo = null;
+    if (move === "echo") {
+      echo = await panel.chooseEcho(this.echoChoices());
+      if (echo === "back") return this.heroTurn();
+    }
 
-    const chosen = await panel.ask(battle.castMove(move));
-    const result = battle.answer(chosen), { element: spell, guard } = config.moves[move];
+    const chosen = await panel.ask(echo ? battle.castEcho(echo) : battle.castMove(move));
+    const result = battle.answer(chosen), { guard } = echo ? {} : config.moves[move], spell = result.element;
     const { mastered } = adventure.remember(result.word, result.correct, result.stage);
     panel.reveal(result.word, chosen);
 
@@ -95,7 +101,7 @@ export class BattleScene extends Phaser.Scene {
     this.spellLook = this.sparksOf(spell);
     if (result.correct) {
       await Promise.race([sound.speak(result.word.id), wait(times.voice)]); // Khang calls the word, then the spell flies
-      await this.castMove(move, result);
+      await (echo ? this.castEcho(echo, result) : this.castMove(move, result));
       if (guard) this.protect(spell);
     } else await this.throwSpell(spell, { hits: false });
     this.hero.setFrame(POSE.stance);
@@ -120,6 +126,25 @@ export class BattleScene extends Phaser.Scene {
     panel.say(strings.mastered(word.en, word.vi));
     await panel.pause(0.6, 2.5);
     this.hero.setFrame(POSE.stance);
+  }
+
+  /** The four Tiếng Vọng with the element of his staff, in the order of the elements. */
+  echoChoices() {
+    const { config, adventure } = this.setup, staff = adventure.gear.wearing("staff").element, known = this.battle.knownEchoes();
+    return Object.keys(config.elements).filter((e) => e !== staff).map((other) => {
+      const [id, echo] = Object.entries(config.echoes.list).find(([, { elements: pair }]) => pair.includes(staff) && pair.includes(other));
+      return { id, ...echo, known: known.includes(id) };
+    });
+  }
+
+  /** Two elements fly together and burst on the monster. */
+  async castEcho(id, result) {
+    const { config, sound, panel } = this.setup, pair = config.echoes.list[id].elements;
+    panel.say(strings.echoCalled(config.echoes.list[id].name));
+    for (const element of pair) sound.play(`cast-${element}`);
+    let last;
+    await this.show.echo(pair, () => { last = this.hitFoe(result); });
+    await last;
   }
 
   /** The move as it looks; its damage is shared between its hits. */

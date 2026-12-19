@@ -8,6 +8,7 @@ export function createAdventure({ config, monsters, words, lookAlike, gear, trad
   const movesOf = (element) => Object.keys(moves).filter((id) => moves[id].element === element); // in the order he learns them
   const ranks = Object.fromEntries(Object.keys(moves).map((id) => [id, 0])); // 0 = not learned, 1 = learned, more = made stronger
   for (const element in config.elements) ranks[movesOf(element)[0]] = 1;
+  const echoes = []; // Tiếng Vọng he learned (config.echoes)
   let walked = 0;
 
   const fullHp = () => heroStats.hp + levels.hp * (hero.level - 1) + gear.bonus("body");
@@ -33,6 +34,7 @@ export function createAdventure({ config, monsters, words, lookAlike, gear, trad
     return {
       hp: fullHp(), currentHp: hero.hp, mana: hero.mana, mostMana: mostMana(), damage: damage(), element: gear.wearing("staff").element, armor: gear.armor(),
       power: Object.fromEntries(Object.keys(ranks).filter(isLearned).map((id) => [id, power(id)])),
+      echoes: Object.fromEntries(echoes.filter((id) => config.echoes.list[id].elements.includes(gear.wearing("staff").element)).map((id) => [id, 1 + gear.power(gear.wearing("staff").element)])),
     };
   }
 
@@ -82,8 +84,8 @@ export function createAdventure({ config, monsters, words, lookAlike, gear, trad
   }
 
   return {
-    toSave: () => ({ ...hero, words: memory.toSave(), ranks, gear: gear.toSave(), trade: trade.toSave() }),
-    load({ level, xp, hp, mana: left, words: known, ranks: raised, gear: things, trade: deals }) {
+    toSave: () => ({ ...hero, words: memory.toSave(), ranks, echoes, gear: gear.toSave(), trade: trade.toSave() }),
+    load({ level, xp, hp, mana: left, words: known, ranks: raised, echoes: echoed = [], gear: things, trade: deals }) {
       Object.assign(hero, { level, xp });
       gear.load(things);
       trade.load(deals);
@@ -91,11 +93,23 @@ export function createAdventure({ config, monsters, words, lookAlike, gear, trad
       hero.mana = Math.min(mostMana(), left);
       hero.hp = Math.min(fullHp(), Math.max(1, hp));
       memory.load(known);
+      echoes.splice(0, echoes.length, ...echoed.filter((id) => config.echoes.list[id]));
     },
     hero, memory, ranks, gear, trade, fullHp, damage, power, points, movesOf, isLearned, costOf, canImprove, fighter, changeGear, mostMana, xpNeeded,
     /** Learns a move, or makes a known one stronger. */
     improve: (id) => { if (canImprove(id)) ranks[id]++; },
     canImproveAny: () => Object.keys(ranks).some(canImprove),
+    echoes,
+    /** Badges a Tiếng Vọng costs now: the first one is free. */
+    echoCost: () => (echoes.length ? config.echoes.cost : 0),
+    /** Learns a Tiếng Vọng with word badges. Gives true when he had enough. */
+    learnEcho(id) {
+      const cost = echoes.length ? config.echoes.cost : 0;
+      if (echoes.includes(id) || memory.state.badges < cost) return false;
+      memory.state.badges -= cost;
+      echoes.push(id);
+      return true;
+    },
     friendShare: () => config.friends.damageShare,
     monster, looksLike, battleWords, remember, win, walk,
     rest,

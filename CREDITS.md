@@ -51,3 +51,4 @@
 | assets/tilesets/castle-*, backgrounds/battle-castle.png, monsters/ (empty-armor, owl-wind, cat-fire, frost-gargoyle, knight-iron), portraits/knight-* | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | icons/items/*-knight-*, characters/hero/ (*-knight-*: 40 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | icons/items/ (big-gear, letter-bag, old-letter, shield-piece-1..3) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
+| characters/npc/knight.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |

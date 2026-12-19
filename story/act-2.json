@@ -121,12 +121,12 @@
     "hall-lantern": "Đại sảnh lâu đài"
   },
 
-  "_zones_note": "As in act 1. Chimney Town is a town, not a village: many houses, streets, chimneys, rails and a canal. Its streets are safe; monsters walk only in the rail yard and by the canal.",
+  "_zones_note": "As in act 1. Chimney Town is a town, not a village: many houses, streets, chimneys, rails and a canal. Its streets are safe; monsters walk only in the rail yard and by the canal. laterPeople = { character id: flag }: stands at its spot once the story has that flag.",
   "zones": [
     {
       "id": "chimney-town", "ready": true, "name": "Thị Trấn Ống Khói",
       "look": "A daytime fairy-tale factory town: stone houses with rounded teal metal roofs packed wall to wall, pastel striped awnings, flower boxes, a gear-shaped fountain, a canal, and a rail yard with mine carts. The Old Forge at the east end of the main street.",
-      "people": ["tinker", "engraver", "potion-maker", "lamp-keeper", "gear-lady", "postboy", "baker"],
+      "people": ["tinker", "engraver", "potion-maker", "lamp-keeper", "gear-lady", "postboy", "baker"], "laterPeople": { "knight": "knight-named" },
       "monsters": ["steam-puff", "gear-beetle", "kettle-imp", "frost-pipe", "fan-sprite"],
       "guards": [{ "monster": "ember-lost", "spot": "old-forge" }],
       "restSpots": ["square-lantern", "yard-lantern"],
@@ -361,6 +361,19 @@
       "setFlags": ["act-2-done"]
     },
     {
+      "id": "knight-waiting", "trigger": { "type": "talk", "who": "knight", "zone": "chimney-town" }, "flags": ["knight-named"], "notFlags": ["act-2-done"], "repeat": true,
+      "lines": [
+        { "speaker": "knight", "portraitMood": "worried", "text": "Anh chưa dám nói chuyện với Cô Bễ… Em nói với cô trước giúp anh nhé?" }
+      ]
+    },
+    {
+      "id": "knight-chat", "trigger": { "type": "talk", "who": "knight", "zone": "chimney-town" }, "flags": ["act-2-done"], "repeat": true,
+      "lines": [
+        { "speaker": "knight", "portraitMood": "happy", "text": "Anh đang tập thổi bễ lại cho Cô Bễ. Lửa lò rèn ấm hơn mọi bộ giáp!" },
+        { "speaker": "knight", "portraitMood": "neutral", "text": "Nếu gặp lại giọng nói trong sương, em gọi anh nhé. Lần này anh sẽ không quên." }
+      ]
+    },
+    {
       "id": "tinker-work", "trigger": { "type": "talk", "who": "tinker", "zone": "chimney-town" }, "repeat": true,
       "lines": [
         { "speaker": "tinker", "portraitMood": "neutral", "text": "Phù phù! Lò đỏ rồi, vào đây cháu!" }
@@ -492,6 +505,7 @@
         { "speaker": "knight", "portraitMood": "worried", "text": "Anh đi tìm nguồn của Sương Quên, rồi lạc trong sương, mất tên. Anh tưởng lấy tên người khác thì sẽ nhớ ra…" },
         { "text": "GRÀOOO! Ngoài cửa sổ, Rồng Echo bay tới. Tiếng gầm vang khắp lâu đài: Than! Than! Than…" },
         { "speaker": "rock-dragon", "text": "Khang, cháu đã trả tên cho hai người. Giờ ta dạy cháu Tiếng Vọng: gọi hai hệ cùng một lúc." },
+        { "speaker": "rock-dragon", "text": "Mở Túi đồ, trang Tiếng Vọng. Chiêu đầu tiên ta tặng cháu. Trả lời đúng ba câu trong trận là gọi được!" },
         { "speaker": "rock-dragon", "text": "Lên lưng ta. Thị Trấn Ống Khói đang đợi tin vui!" }
       ],
       "setFlags": ["knight-beaten", "knight-named", "echo-taught"], "takeItems": ["shield-piece-1", "shield-piece-2", "shield-piece-3", "old-letter"], "goToZone": "chimney-town"

@@ -71,6 +71,10 @@ button.faded { opacity: 0.45; }
 .choices.moves small { display: block; font-size: 17px; color: #8fe4de; margin-top: 3px; }
 .choices.moves button:disabled { filter: brightness(0.7) saturate(0.5); }
 .choices .extra { position: absolute; right: 0; bottom: 192px; min-height: 60px; font-size: 21px; padding: 0 10px; }
+.choices .extra.echo { right: auto; left: 0; }
+.choices .extra.echo.ready { color: #fcdb6f; animation: glow 0.9s ease-in-out infinite alternate; }
+@keyframes glow { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+.choices.echoes img { width: 36px; height: 36px; margin: -4px -6px -4px 0; }
 #spells { position: absolute; left: 0; top: 0; }
 button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-offset: -5px; }
 
@@ -95,7 +99,8 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 .screen img { image-rendering: pixelated; }
 .screen .name { font-size: 24px; }
 .screen .tabs { display: flex; gap: 10px; height: 72px; }
-.screen .tabs button { padding: 0 16px; font-size: 24px; }
+.screen .tabs button { padding: 0 16px; font-size: 24px; white-space: nowrap; }
+.screen .tabs:has(> :nth-child(5)) button { padding: 0 10px; font-size: 21px; }
 .screen .tabs .close { margin-left: auto; }
 .screen .page { height: 652px; display: flex; gap: 24px; padding: 6px 12px; }
 .screen .side { width: 290px; flex: none; }
@@ -128,6 +133,11 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 .screen .detail > img { width: 80px; height: 80px; }
 .screen .wear { flex: none; min-height: 72px; padding: 0 16px; font-size: 24px; }
 .screen .page.spells { flex-direction: column; gap: 4px; }
+.screen .page.echoes { flex-direction: column; gap: 6px; }
+.screen .echo-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.screen .echo-tiles .tile { height: 104px; flex-direction: column; gap: 2px; font-size: 18px; }
+.screen .echo-tiles .tile img { width: 40px; height: 40px; display: inline-block; }
+.screen .echo-tiles .tile.unknown img { filter: grayscale(1) brightness(0.75); opacity: 0.6; }
 .screen .page.book { flex-direction: column; gap: 8px; }
 .screen .book-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .screen .book-head .name { width: 100%; font-size: 28px; }

@@ -2,11 +2,11 @@
 import { button, element, iconOf } from "./element.js";
 import { strings } from "./strings.js";
 
-/** storyItems = () => [{ id, name }]. */
-export function createBag({ root, config, gearData, tradeData, adventure, view, sound, heroName, storyItems }) {
+/** storyItems = () => [{ id, name }]; knows(flag) = the story has it. */
+export function createBag({ root, config, gearData, tradeData, adventure, view, sound, heroName, storyItems, knows = () => false }) {
   const { gear, trade } = adventure, { elements, moves, learning } = config, { slots, sameElement } = gearData;
   let tab = "gear", slot = "staff", chosen = null, sheet = 0; // what he looks at: slot, thing, page
-  let move = null, news = "", close = null;
+  let move = null, echo = null, news = "", close = null; // echo = the Tiếng Vọng he looks at (instead of a move)
   let inBattle = null, potion = null; // the battle's state (HP and mana right now); the potion he drinks there
 
   window.addEventListener("keydown", (e) => {
@@ -20,14 +20,14 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
   function draw() {
     const tabs = element("div", "tabs");
     if (inBattle) tabs.append(element("div", "panel note", strings.battleBag));
-    else for (const id of ["gear", "spells", "book"]) {
+    else for (const id of ["gear", "spells", ...(knows(config.echoes.flag) ? ["echoes"] : []), "book"]) {
       const choice = button(id === tab ? "chosen" : "", [strings.bagTabs[id]], act(() => { tab = id; }));
       if (id === "spells" && adventure.canImproveAny()) choice.append(element("b", "badge", adventure.points()));
       tabs.append(choice);
     }
     tabs.append(button("close", [inBattle ? strings.done : strings.close], () => { sound.play("tap"); close(); }));
     const page = element("div", `panel page ${tab}`);
-    page.append(...(tab === "gear" ? [drawHero(), drawThings()] : tab === "book" ? drawBook() : drawMoves()));
+    page.append(...(tab === "gear" ? [drawHero(), drawThings()] : tab === "book" ? drawBook() : tab === "echoes" ? drawEchoes() : drawMoves()));
     root.replaceChildren(tabs, page);
   }
 
@@ -91,6 +91,38 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
     return [element("div", "name", strings.points(adventure.points())), element("p", "small", strings.pointsHint(learning.pointsPerLevel)), ...rows, drawMoveDetail()];
   }
 
+  /** Tiếng Vọng: one tile for each pair of elements, then the one he looks at. */
+  function drawEchoes() {
+    echo ??= Object.keys(config.echoes.list)[0];
+    const row = element("div", "echo-tiles");
+    row.append(...Object.entries(config.echoes.list).map(([id, { name, elements: pair }]) => {
+      const known = adventure.echoes.includes(id);
+      const icons = element("span", "pair");
+      icons.append(...pair.map((e) => iconOf(`skills/${e}`)));
+      const tile = button(`tile ${id === echo ? "chosen" : ""} ${known ? "" : "unknown"}`, [icons, element("span", "", name)], act(() => { echo = id; }));
+      tile.dataset.value = id;
+      return tile;
+    }));
+    return [element("div", "name", `${strings.echoTitle} · ${strings.badges(adventure.memory.state.badges)}`), element("p", "small", strings.echoHint(config.echoes.cost)), row, drawEchoDetail()];
+  }
+
+  function drawEchoDetail() {
+    const { name, text: about, elements: pair } = config.echoes.list[echo], box = element("div", "detail"), text = element("div");
+    const known = adventure.echoes.includes(echo), cost = adventure.echoCost();
+    text.append(element("div", "name", news || name), element("p", "", about), element("p", "small", pair.map(elementName).join(" + ")));
+    box.append(iconOf(`skills/${pair[0]}`), text);
+    if (known) box.append(element("b", "small", strings.echoKnown));
+    else if (adventure.memory.state.badges >= cost) {
+      box.append(button("wear improve", [strings.echoLearn(cost)], () => {
+        if (!adventure.learnEcho(echo)) return;
+        sound.play("level-up");
+        news = strings.echoLearned(name);
+        draw();
+      }));
+    } else box.append(element("b", "small", strings.echoNeed(cost)));
+    return box;
+  }
+
   /** The spell book: every word he learned for good, and his word badges. */
   function drawBook() {
     const { memory } = adventure, learned = memory.mastered(), { badges } = memory.state, need = config.words.badgesPerPoint;
@@ -144,7 +176,7 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
         close = () => { close = null; root.hidden = true; done({ changed: worn() !== before, potion }); };
         inBattle = battle; potion = null;
         tab = !inBattle && adventure.canImproveAny() ? "spells" : "gear";
-        look("staff"); move = null; news = "";
+        look("staff"); move = null; echo = null; news = "";
         draw();
         root.hidden = false;
       });

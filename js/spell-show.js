@@ -287,6 +287,18 @@ export function createSpellShow({ canvas, hero, foe, ground }) {
       return run(time, () => { draw(); while (next < hits.length && t >= hits[next]) onHit(next++); })
         .then(() => { while (next < hits.length) onHit(next++); });
     },
+    /** Tiếng Vọng: two balls of two elements twist around each other, meet on the monster and burst. onHit() once. */
+    echo(pair, onHit) {
+      let hit = false;
+      return run(1.8, () => {
+        pair.forEach((element, i) => throwBall(element, 0.35, 1.2, 26, (share) => (i ? -1 : 1) * Math.sin(share * 3 * Math.PI) * 50));
+        if (t >= 1.2 && !hit) {
+          hit = true; onHit();
+          for (const element of pair) spark(foe, middle, 40, COLORS[element], 320, 200, 0.9);
+        }
+        if (during(1.2, 1.6)) shaking = 6;
+      }).then(() => { if (!hit) onHit(); });
+    },
     /** Fire still burning on the monster. */
     burn: () => run(0.5, flames),
     stop() { cancelAnimationFrame(frame); canvas.hidden = true; },

@@ -224,3 +224,8 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 | File | Mô tả | Trạng thái |
 |---|---|---|
 | big-gear, letter-bag, old-letter, shield-piece-1, shield-piece-2, shield-piece-3 | Bánh răng lớn, túi thư, lá thư cũ, ba mảnh khiên có dấu ngôi sao | xong (duyệt 2026-12-19) |
+
+## Lô 29 – Than ở thị trấn (`characters/npc/`, 64x64)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| knight.png | Anh Than (Hiệp Sĩ Không Tên khi đã có tên): chibi, không mũ giáp, ôm mũ dưới tay, giáp ngực dấu búa ngôi sao, tạp dề da | xong (duyệt 2026-12-19) |

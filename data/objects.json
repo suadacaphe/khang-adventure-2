@@ -1,5 +1,5 @@
 {
-  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow).",
+  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set.",
   "tree-round": {
     "sheet": "forest-trees",
     "cell": 128,
@@ -322,6 +322,10 @@
       -20,
       -44,
       140
+    ],
+    "smoke": [
+      70,
+      -190
     ]
   },
   "steam-pipe": {
@@ -386,7 +390,11 @@
       176,
       84
     ],
-    "blockShift": 0
+    "blockShift": 0,
+    "smoke": [
+      -38,
+      -234
+    ]
   },
   "town-workshop": {
     "sheet": "town-houses",
@@ -397,7 +405,11 @@
       175,
       84
     ],
-    "blockShift": 0
+    "blockShift": 0,
+    "smoke": [
+      24,
+      -208
+    ]
   },
   "town-cat-house": {
     "sheet": "town-houses",
@@ -408,7 +420,11 @@
       175,
       84
     ],
-    "blockShift": 0
+    "blockShift": 0,
+    "smoke": [
+      30,
+      -234
+    ]
   },
   "town-shop": {
     "sheet": "town-houses",
@@ -419,7 +435,11 @@
       175,
       84
     ],
-    "blockShift": 0
+    "blockShift": 0,
+    "smoke": [
+      24,
+      -228
+    ]
   },
   "tree-planter": {
     "sheet": "town-garden",
