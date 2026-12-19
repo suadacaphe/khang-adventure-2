@@ -189,11 +189,11 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 23 – Mỏ Sắt Đỏ
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/mine-path.png, mine-rails.png, mine-wall.png | 256x256 mỗi file: nền đá đỏ, đường ray, vách mỏ | todo |
-| tilesets/mine-objects.png | 512x128: cột gỗ chống, quặng đỏ phát sáng, xe goòng đầy than, đèn thợ mỏ | todo |
-| walking-hammer, angry-cart | Quái thường hệ Đất, hệ Lửa (trận 256x128, bản đồ 128x64) | todo |
-| furnace-golem | Trùm nhỏ hệ Lửa: lò nung có tay chân (trận 384x192, bản đồ 192x96) | todo |
-| backgrounds/battle-mine.png | 1024x768 | todo |
+| tilesets/mine-path.png, mine-wall.png (256x256, nền đá đỏ, đường sỏi, vách mỏ); mine-rails.png (256x128: đường ray ngang, dọc, nối liền) | nền và đường ray | done |
+| tilesets/mine-objects.png | 512x128: cột gỗ chống, quặng đỏ phát sáng, xe goòng đầy than, đèn thợ mỏ | done |
+| walking-hammer, angry-cart | Quái thường hệ Đất, hệ Lửa (trận 320x160, bản đồ 128x64) | done |
+| furnace-golem | Trùm nhỏ hệ Lửa: lò nung có tay chân (trận 512x256, bản đồ 192x96) | done |
+| backgrounds/battle-mine.png | 1024x768 | done |
 
 ## Lô 24 – Lâu Đài Gỉ Sét và Hiệp Sĩ Không Tên
 | File | Mô tả | Trạng thái |

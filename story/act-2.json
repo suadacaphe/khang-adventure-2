@@ -60,17 +60,17 @@
       "win": "Chong Chóng Sắt tỉnh sương, quay chầm chậm rồi đứng yên."
     },
     "walking-hammer": {
-      "name": "Búa Biết Đi", "element": "earth", "tier": "normal", "hp": 250, "attack": 13, "xp": 190,
+      "name": "Búa Biết Đi", "element": "earth", "tier": "normal", "hp": 250, "attack": 13, "xp": 190, "battleSize": 160,
       "intro": "Cốc! Cốc! Một cây búa tự đi tới, gõ vào mọi thứ trên đường!",
       "win": "Búa Biết Đi tỉnh sương, nằm im trên giá như một cây búa ngoan."
     },
     "angry-cart": {
-      "name": "Xe Goòng Giận Dữ", "element": "fire", "tier": "normal", "hp": 250, "attack": 13, "xp": 190,
+      "name": "Xe Goòng Giận Dữ", "element": "fire", "tier": "normal", "hp": 250, "attack": 13, "xp": 190, "battleSize": 160,
       "intro": "Xe goòng chở than đỏ rực lao ầm ầm trên đường ray!",
       "win": "Xe Goòng tỉnh sương, thắng kít lại rồi đỗ ngay ngắn."
     },
     "furnace-golem": {
-      "name": "Người Lò Nung", "element": "fire", "tier": "miniBoss", "hp": 300, "attack": 16, "xp": 300,
+      "name": "Người Lò Nung", "element": "fire", "tier": "miniBoss", "hp": 300, "attack": 16, "xp": 300, "battleSize": 256,
       "intro": "Cái lò nung khổng lồ đứng dậy, ba lớp Giáp Chữ đỏ như than!",
       "win": "Lửa trong lò dịu lại, ấm áp như bếp nhà ai."
     },
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "id": "red-mine", "ready": false, "name": "Mỏ Sắt Đỏ",
+      "id": "red-mine", "ready": true, "name": "Mỏ Sắt Đỏ",
       "look": "A deep iron mine of red rock: wooden beams, rails and carts, glowing ore veins, rivers of hot coal light, a huge furnace at the bottom.",
       "people": ["miner"],
       "monsters": ["walking-hammer", "angry-cart", "kettle-imp", "bat-wind"],

@@ -505,5 +505,72 @@
       24
     ],
     "low": true
+  },
+  "mine-rail-h": {
+    "sheet": "mine-rails",
+    "cell": 128,
+    "frame": 0,
+    "base": 79,
+    "flat": true
+  },
+  "mine-rail-v": {
+    "sheet": "mine-rails",
+    "cell": 128,
+    "frame": 1,
+    "base": 79,
+    "flat": true
+  },
+  "mine-support": {
+    "sheet": "mine-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      96,
+      18
+    ]
+  },
+  "mine-ore": {
+    "sheet": "mine-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      84,
+      22
+    ],
+    "low": true,
+    "glow": [
+      0,
+      -40,
+      160,
+      "255,120,60"
+    ]
+  },
+  "mine-coal-cart": {
+    "sheet": "mine-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      80,
+      22
+    ],
+    "low": true
+  },
+  "mine-lamp": {
+    "sheet": "mine-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      24,
+      14
+    ],
+    "glow": [
+      18,
+      -66,
+      200
+    ]
   }
 }
