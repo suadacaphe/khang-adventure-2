@@ -21,6 +21,10 @@ const STRESS = {
   excited: [0.3, 0.75], expensive: [0.3, 0.7], competition: [0.4, 0.8], experience: [0.25, 0.6], environment: [0.2, 0.55],
   butterfly: [0, 0.38], dangerous: [0, 0.4], comfortable: [0, 0.38], medicine: [0, 0.4], uniform: [0, 0.4], timetable: [0, 0.4], accident: [0, 0.4],
   "put-on": [0.4, 1], "hurry-up": [0.5, 1], "give-up": [0.4, 1], "find-out": [0.45, 1], "take-off": [0.45, 1], "look-after": [0.3, 0.75],
+  tomorrow: [0.3, 0.75], forget: [0.35, 1], remember: [0.2, 0.6], delicious: [0.25, 0.65], museum: [0.3, 0.7], engineer: [0.6, 1],
+  umbrella: [0.25, 0.65], computer: [0.3, 0.7], surprised: [0.35, 1], afternoon: [0.6, 1], eraser: [0.3, 0.7], exam: [0.35, 1],
+  "police-officer": [0.1, 0.45], "turn-on": [0.4, 1], "turn-off": [0.45, 1], "wake-up": [0.45, 1], "get-dressed": [0.35, 1],
+  "go-to-bed": [0.6, 1], "have-a-shower": [0.4, 0.8], "take-a-photo": [0.45, 0.8], "get-lost": [0.4, 1],
   "be-good-at": [0.2, 0.7], "be-interested-in": [0.1, 0.42], "be-afraid-of": [0.3, 0.75], "run-out-of": [0.25, 0.7], "pay-attention": [0.4, 0.8],
 };
 const RATE = 44100, LOUDNESS = -20, HIGHEST = -3; // dB: every word equally loud, with room to spare
