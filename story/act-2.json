@@ -75,24 +75,29 @@
       "win": "Lửa trong lò dịu lại, ấm áp như bếp nhà ai."
     },
     "empty-armor": {
-      "name": "Giáp Rỗng", "element": "ice", "tier": "normal", "hp": 270, "attack": 14, "xp": 210,
+      "name": "Giáp Rỗng", "element": "ice", "tier": "normal", "hp": 270, "attack": 14, "xp": 210, "battleSize": 160,
       "intro": "Một bộ giáp không có ai bên trong tự đứng dậy, kêu loảng xoảng!",
       "win": "Giáp Rỗng tỉnh sương, ngồi phịch xuống thành một đống sắt."
     },
-    "wind-banner": {
-      "name": "Cờ Gió Hú", "element": "wind", "tier": "normal", "hp": 270, "attack": 14, "xp": 210,
-      "intro": "Lá cờ rách bay phần phật, quất gió vù vù!",
-      "win": "Cờ Gió Hú tỉnh sương, bay về treo lên cột."
+    "owl-wind": {
+      "name": "Cú Tháp Gió", "element": "wind", "tier": "normal", "hp": 270, "attack": 14, "xp": 210,
+      "intro": "Con cú trên tháp xù lông, vỗ cánh thổi gió lạnh vù vù!",
+      "win": "Cú Tháp Gió tỉnh sương, bay về tổ trên tháp, rúc đầu vào cánh."
+    },
+    "cat-fire": {
+      "name": "Mèo Than Hồng", "element": "fire", "tier": "normal", "hp": 270, "attack": 14, "xp": 210,
+      "intro": "Con mèo ngủ trong lò sưởi lạnh bị đánh thức, đuôi phụt lửa phì phì!",
+      "win": "Mèo Than Hồng tỉnh sương, cuộn tròn bên lò sưởi, kêu rừ rừ."
     },
     "frost-gargoyle": {
-      "name": "Tượng Đá Băng", "element": "ice", "tier": "miniBoss", "hp": 320, "attack": 17, "xp": 320,
+      "name": "Tượng Đá Băng", "element": "ice", "tier": "miniBoss", "hp": 320, "attack": 17, "xp": 320, "battleSize": 256,
       "intro": "Bức tượng canh cổng mở mắt. Băng phủ ba lớp Giáp Chữ!",
       "win": "Băng tan. Tượng đá lại ngồi yên, tay vẫn chỉ vào trong lâu đài."
     },
     "knight": {
-      "name": "Hiệp Sĩ Không Tên", "sprite": "knight-iron", "element": "ice", "tier": "boss", "hp": 340, "attack": 17, "xp": 550,
+      "name": "Hiệp Sĩ Không Tên", "sprite": "knight-iron", "element": "ice", "tier": "boss", "hp": 340, "attack": 17, "xp": 550, "battleSize": 320,
       "intro": "“ĐƯA TÊN CỦA NGƯƠI ĐÂY! CÓ TÊN, TA SẼ NHỚ RA TA LÀ AI!”",
-      "win": "Lưỡi kiếm sắt rơi xuống sàn. Hiệp sĩ quỳ xuống, thở dốc."
+      "win": "Cây búa sắt rơi xuống sàn. Hiệp sĩ quỳ xuống, thở dốc."
     }
   },
 
@@ -143,10 +148,10 @@
       ]
     },
     {
-      "id": "rust-castle", "ready": false, "name": "Lâu Đài Gỉ Sét",
+      "id": "rust-castle", "ready": true, "name": "Lâu Đài Gỉ Sét",
       "look": "An old castle on a cold windy cliff: rusty iron gates, frozen banners, snow in the courtyard, a cold throne hall with a star-hammer mark on the wall.",
       "people": [],
-      "monsters": ["empty-armor", "wind-banner", "frog-ice"],
+      "monsters": ["empty-armor", "owl-wind", "cat-fire", "frog-ice"],
       "guards": [{ "monster": "frost-gargoyle", "spot": "castle-gate" }, { "monster": "knight", "spot": "throne" }],
       "restSpots": ["castle-lantern", "hall-lantern"],
       "exits": [{ "spot": "to-mine", "to": "red-mine", "needs": [] }]
@@ -164,6 +169,7 @@
     { "flags": ["mine-open"], "text": "Đi theo đường ray vào Mỏ Sắt Đỏ" },
     { "flags": ["mine-entered"], "text": "Xuống tận đáy mỏ, tới lò nung" },
     { "flags": ["golem-beaten"], "text": "Đi tiếp tới Lâu Đài Gỉ Sét" },
+    { "flags": ["castle-entered"], "text": "Qua cổng lâu đài, nơi Tượng Đá Băng canh giữ" },
     { "flags": ["gargoyle-beaten"], "text": "Vào đại sảnh gặp Hiệp Sĩ Không Tên" },
     { "flags": ["knight-named"], "text": "Về Thị Trấn Ống Khói gặp Cô Bễ" },
     { "flags": ["act-2-done"], "text": "Hết Hồi 2. Ai đã thả Sương Quên?" }

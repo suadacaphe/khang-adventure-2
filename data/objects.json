@@ -572,5 +572,65 @@
       -66,
       200
     ]
+  },
+  "castle-flag": {
+    "sheet": "castle-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      20,
+      14
+    ]
+  },
+  "castle-statue": {
+    "sheet": "castle-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      56,
+      18
+    ]
+  },
+  "castle-pillar": {
+    "sheet": "castle-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      56,
+      20
+    ]
+  },
+  "castle-throne": {
+    "sheet": "castle-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      80,
+      24
+    ]
+  },
+  "castle-tower-l": {
+    "sheet": "castle-towers",
+    "cell": 192,
+    "frame": 0,
+    "base": 182,
+    "block": [
+      88,
+      40
+    ]
+  },
+  "castle-tower-r": {
+    "sheet": "castle-towers",
+    "cell": 192,
+    "frame": 1,
+    "base": 182,
+    "block": [
+      88,
+      40
+    ]
   }
 }

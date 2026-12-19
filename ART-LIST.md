@@ -198,19 +198,27 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 24 – Lâu Đài Gỉ Sét và Hiệp Sĩ Không Tên
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/castle-floor.png, castle-snow.png, castle-wall.png | 256x256 mỗi file | todo |
-| tilesets/castle-objects.png | 512x128: cờ đóng băng, tượng giáp, cột gỉ, ngai sắt | todo |
-| empty-armor, wind-banner | Quái thường hệ Băng, hệ Gió | todo |
-| frost-gargoyle | Trùm nhỏ hệ Băng (trận 384x192, bản đồ 192x96) | todo |
-| knight-iron | Trùm Hiệp Sĩ Không Tên, hệ Băng: giáp sắt, dấu búa ngôi sao trên ngực (trận 512x256, bản đồ 256x128) | todo |
-| portraits/knight-neutral, -worried, -happy.png | Mũ giáp che mặt ở neutral, lộ mặt chàng trai trẻ ở happy | todo |
-| backgrounds/battle-castle.png | 1024x768 | todo |
+| tilesets/castle-floor.png, castle-snow.png, castle-wall.png | 256x256 mỗi file | done |
+| tilesets/castle-objects.png | 512x128: cờ đóng băng, tượng giáp, cột gỉ, ngai sắt | done |
+| tilesets/castle-towers.png | 384x192: hai tháp canh hai bên cổng lâu đài | done |
+| empty-armor | Quái thường hệ Băng | done |
+| owl-wind, cat-fire | Con vật thay Cờ Gió Hú (bạn chê 2026-12-19): Cú Tháp Gió (Gió), Mèo Than Hồng (Lửa) | done |
+| frost-gargoyle | Trùm nhỏ hệ Băng (trận 384x192, bản đồ 192x96) | done |
+| knight-iron | Trùm Hiệp Sĩ Không Tên, hệ Băng: giáp sắt, dấu búa ngôi sao trên ngực (trận 512x256, bản đồ 256x128) | done |
+| portraits/knight-neutral, -worried, -happy.png | Mũ giáp che mặt ở neutral, lộ mặt chàng trai trẻ ở happy | done |
+| backgrounds/battle-castle.png | 1024x768 | done |
 
 ## Lô 27 – Bộ đồ Thợ Mỏ (rơi từ quái Mỏ Sắt Đỏ)
 | File | Mô tả | Trạng thái |
 |---|---|---|
 | icons/items/{staff,hat,body,charm}-miner-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng đầu quặng sáng trong móng sắt, mũ bảo hộ có đèn, áo gi-lê da có túi, bùa đèn lồng nhỏ; 5 hệ | done |
 | characters/hero/battle/hero-miner-*, hat-miner-*, charm-miner-*, staff-miner-*; overworld/body-miner-*, hat-miner-*, charm-miner-*, staff-miner-* | Khang mặc bộ Thợ Mỏ, 5 hệ, cỡ như bộ Bánh Răng | done |
+
+## Lô 28 – Bộ đồ Hiệp Sĩ (rơi từ quái Lâu Đài)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/items/{staff,hat,body,charm}-knight-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng đầu ngôi sao, mũ sắt hở mặt có chỏm, áo giáp ngực, bùa khiên nhỏ; 5 hệ | done |
+| characters/hero/battle/hero-knight-*, hat-, charm-, staff-; overworld/body-, hat-, charm-, staff- | Khang mặc bộ Hiệp Sĩ, 5 hệ, cỡ như bộ Thợ Mỏ | done |
 
 ## Lô 25 – Đồ trong truyện Hồi 2 (`icons/items/`, 64x64)
 | File | Mô tả | Trạng thái |

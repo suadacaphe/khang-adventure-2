@@ -48,3 +48,5 @@
 | assets/monsters/ (frost-pipe, fan-sprite), icons/items/*-gear-*, characters/hero/ (*-gear-*: 40 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | assets/tilesets/ (mine-path, mine-wall, mine-rails, mine-objects), monsters/ (walking-hammer, angry-cart, furnace-golem), backgrounds/battle-mine.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | icons/items/*-miner-*, characters/hero/ (*-miner-*: 40 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
+| assets/tilesets/castle-*, backgrounds/battle-castle.png, monsters/ (empty-armor, owl-wind, cat-fire, frost-gargoyle, knight-iron), portraits/knight-* | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
+| icons/items/*-knight-*, characters/hero/ (*-knight-*: 40 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
