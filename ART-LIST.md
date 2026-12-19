@@ -241,11 +241,11 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 31 – Cảng Gió (vùng chính)
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/harbor-sand.png, harbor-water.png (256x256) | bãi cát, nước biển xanh ngọc nối liền | todo |
-| tilesets/harbor-pier.png (256x128) | ván cầu cảng ngang, dọc | todo |
-| tilesets/harbor-houses.png (512x256) | nhà sàn gỗ mái sọc xanh trắng, sạp chợ cá | todo |
-| tilesets/harbor-objects.png (512x128) | thuyền buồm vá, đống lưới, thùng gỗ, cột phơi lưới | todo |
-| backgrounds/battle-harbor.png | 1024x768 | todo |
+| tilesets/harbor-pier.png, harbor-water.png, harbor-wall.png (256x256, nền cát) | ván cầu cảng, nước biển xanh ngọc, kè đá | done |
+| tilesets/harbor-houses.png (1024x256) | nhà sàn mái sọc, nhà hai tầng phơi lưới, sạp chợ cá, chòi Bác Neo | done |
+| tilesets/harbor-objects.png (512x128) | thuyền buồm vá, đống lưới, thùng gỗ và cuộn dây, cột phơi lưới | done |
+| tilesets/harbor-objects2.png (512x128) | phà khóa xích, cọc buộc thuyền, lồng bẫy và thùng cá, đèn hình hải đăng nhỏ | done |
+| backgrounds/battle-harbor.png | 1024x768 | done |
 
 ## Lô 32 – Người Cảng Gió và Cánh
 | File | Mô tả | Trạng thái |

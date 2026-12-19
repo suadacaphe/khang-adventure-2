@@ -53,3 +53,4 @@
 | icons/items/ (big-gear, letter-bag, old-letter, shield-piece-1..3) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | characters/npc/knight.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | assets/tilesets/ (tower-entrance, tower-objects) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-20 |
+| assets/tilesets/ (harbor-pier, harbor-water, harbor-wall, harbor-houses, harbor-objects, harbor-objects2), assets/backgrounds/battle-harbor.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-20 |
