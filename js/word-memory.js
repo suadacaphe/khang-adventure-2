@@ -8,14 +8,15 @@
 // Words Bố marks as known (Bố's notebook) are never asked again and never join the pack; he can take the mark back.
 import { shuffle } from "./battle.js";
 
-/** words = [{ id, level, en, vi, hint_en }]; rules = config.words; groups = lists of look-alike word ids (data/words.json). */
-export function createWordMemory({ words, rules, groups = [] }) {
+/** words = [{ id, level, en, vi, hint_en }]; rules = config.words; groups = lists of look-alike word ids (data/words.json);
+ *  knownByParent = ids Bố listed as known (data/words.json): each joins the known list once, so his notebook can take it back. */
+export function createWordMemory({ words, rules, groups = [], knownByParent = [] }) {
   const { packSize, newPerPack = 0, topicFirst, gaps, stages, perBattle, fewestPerBattle, checkEvery, backTo, badgesPerPoint } = rules;
   const last = gaps.length - 1;
   const byId = Object.fromEntries(words.map((w) => [w.id, w]));
   const lookAlike = Object.fromEntries(words.map((w) => [w.id, [...new Set(groups.filter((g) => g.includes(w.id)).flat())].filter((id) => id !== w.id && byId[id])]));
   // points = skill points bought with badges; pack = ids of the words learned now, packNumber = how many words joined it so far
-  const state = { battle: 0, badges: 0, points: 0, items: {}, days: {}, pack: [], packNumber: 0, known: [] };
+  const state = { battle: 0, badges: 0, points: 0, items: {}, days: {}, pack: [], packNumber: 0, known: [], listed: [] }; // listed = ids of knownByParent already added
   const isKnown = (id) => state.known.includes(id);
   const asked = () => words.filter((w) => !isKnown(w.id)); // the words a battle may ask
   const easyFirst = () => asked().sort((a, b) => (b.topic === topicFirst) - (a.topic === topicFirst) || a.level - b.level); // new words in this order
@@ -127,12 +128,22 @@ export function createWordMemory({ words, rules, groups = [] }) {
     fillPack();
   }
 
+  /** Bố's list in data/words.json: ids not added yet become known. */
+  function takeList() {
+    for (const id of knownByParent) if (byId[id] && !state.listed.includes(id)) {
+      state.listed.push(id);
+      if (!state.known.includes(id)) state.known.push(id);
+    }
+  }
+  takeList(); // a new game too
+
   /** A save from before packs (2026-12-19) has no pack and boxes up to 5: boxes past the last one become the last. */
   function load(saved) {
     if (!saved) return;
-    Object.assign(state, { pack: [], packNumber: 0, known: [] }, saved);
+    Object.assign(state, { pack: [], packNumber: 0, known: [], listed: [] }, saved);
     delete state.recent;
     for (const own of Object.values(state.items)) own.box = Math.min(own.box, last);
+    takeList();
     fillPack();
   }
 

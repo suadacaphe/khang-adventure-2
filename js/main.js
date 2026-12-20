@@ -72,7 +72,7 @@ async function start() {
 
   const story = createStory(data);
   const elements = Object.keys(config.elements), gear = createGear(gearData, elements);
-  const adventure = createAdventure({ config, monsters: data.monsters, words, lookAlike: wordFile.lookAlike, gear, trade: createTrade(tradeData, gearData, gear, elements) });
+  const adventure = createAdventure({ config, monsters: data.monsters, words, lookAlike: wordFile.lookAlike, knownByParent: wordFile.knownByParent, gear, trade: createTrade(tradeData, gearData, gear, elements) });
   const tower = createTower({ rules: towerRules, zones: data.zones, monsterOf: adventure.monster, elements });
   if (saved) { story.load(saved.story); adventure.load(saved.adventure); tower.load(saved.tower); }
   const controls = createControls({ area: $("touch"), stick: $("stick"), radius: config.walking.stickRadius, dead: config.walking.stickDead });

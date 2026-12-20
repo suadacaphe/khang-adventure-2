@@ -1,10 +1,10 @@
 // Khang's progress: HP, mana, XP, level, the moves he learned, and which words he knows. Rules only: no screen, no storage.
 import { createWordMemory } from "./word-memory.js";
 
-export function createAdventure({ config, monsters, words, lookAlike, gear, trade }) {
+export function createAdventure({ config, monsters, words, lookAlike, knownByParent, gear, trade }) {
   const { heroStats, levels, healing, monsterTiers, learning, moves, mana } = config;
   const hero = { level: 1, xp: 0, hp: heroStats.hp, mana: mana.most }; // xp = since the last level up
-  const memory = createWordMemory({ words, rules: config.words, groups: lookAlike });
+  const memory = createWordMemory({ words, rules: config.words, groups: lookAlike, knownByParent });
   const movesOf = (element) => Object.keys(moves).filter((id) => moves[id].element === element); // in the order he learns them
   const ranks = Object.fromEntries(Object.keys(moves).map((id) => [id, 0])); // 0 = not learned, 1 = learned, more = made stronger
   for (const element in config.elements) ranks[movesOf(element)[0]] = 1;

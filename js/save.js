@@ -69,10 +69,10 @@ export function keepImported(saved) {
 }
 
 /** Bố's notebook page on Khang's iPad: puts its list of words Khang knows into the game kept here, nothing else. */
-export function keepKnownWords(known) {
+export function keepKnownWords(known, listed) {
   const saved = loadGame();
   if (!saved) return false;
-  saved.adventure.words.known = [...known];
+  Object.assign(saved.adventure.words, { known: [...known], listed: [...listed] });
   try { localStorage.setItem(KEY, JSON.stringify(saved)); return true; } catch { return false; }
 }
 

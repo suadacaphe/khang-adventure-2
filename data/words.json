@@ -1,5 +1,7 @@
 {
   "_note": "Words to learn. topic = a kind of words that comes first (config.json words.topicFirst). They belong to no act and no story: js/word-memory.js picks new ones from easy to hard (level 1 to 5) as Khang learns. Every word needs a voice file: assets/audio/words/<id>.m4a.",
+  "_knownByParent_note": "Words Bố says Khang already knows (Bố's list in chat, 2026-12-20). Never asked; added once to the save's known list, so Bố can still press \"Học lại\" in his notebook. Add more ids here to skip them.",
+  "knownByParent": ["fire", "mushroom", "hedgehog", "kitchen", "bedroom", "bathroom", "sofa", "key", "clock", "phone", "computer", "lunch", "egg", "sugar", "snack", "classroom", "homework", "bicycle", "map", "morning", "afternoon", "evening", "birthday"],
   "_lookAlike_note": "Groups of words easy to mix up (meaning, use or spelling). The hardest question stage takes its wrong answers from a word's groups.",
   "lookAlike": [
     ["wolf", "fox", "bear", "tiger", "deer"],

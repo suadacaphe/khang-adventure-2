@@ -17,22 +17,22 @@ async function start() {
   $("choose-label").textContent = text.choose;
   const status = $("status"), book = $("book");
 
-  let words, rules, groups;
+  let words, rules, groups, knownByParent;
   try {
     const config = await readJson("data/config.json");
     const wordFile = await readJson(config.words.file);
-    ({ words } = wordFile); rules = config.words; groups = wordFile.lookAlike;
+    ({ words, knownByParent } = wordFile); rules = config.words; groups = wordFile.lookAlike;
   } catch { status.textContent = text.cannotLoad; return; }
 
   /** here = the save of this device: then words can be marked, and each mark is kept at once. */
   function show(saved, label, here = false) {
-    const memory = createWordMemory({ words, rules, groups });
+    const memory = createWordMemory({ words, rules, groups, knownByParent });
     memory.load(saved.adventure.words);
     status.textContent = here ? `${label} · ${text.markHere}` : `${label} · ${text.markOnIpad}`;
     const draw = () => book.replaceChildren(drawNotebook(memory.report(), here ? mark : null));
     function mark(id, yes) {
       memory.setKnown(id, yes);
-      if (!keepKnownWords(memory.state.known)) status.textContent = text.cannotMark;
+      if (!keepKnownWords(memory.state.known, memory.state.listed)) status.textContent = text.cannotMark;
       const scroll = window.scrollY;
       draw();
       window.scrollTo(0, scroll);

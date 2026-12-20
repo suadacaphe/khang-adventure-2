@@ -67,3 +67,4 @@
 - 2026-12-20: Hồi 3 ở biển (Cảng Gió, Rạn San Hô, Đảo Hải Đăng), bạn thứ ba là hải âu Cánh (Gió); Than ở lại thị trấn. Cô Mây là nạn nhân, kẻ thả sương là người áo choàng xám chưa lộ mặt; Hồi 3 chỉ tan sương ở biển (Bạn muốn chưa kết).
 - 2026-12-20: Quái Băng thường của Hồi 3 đổi từ Cầu Gai Băng sang Bạch Tuộc Băng (frost-octopus), theo ý Bạn.
 - 2026-12-20: Bố tự tay bỏ từ Khang đã biết (Sổ của Bố trong game, nút "Biết rồi" / "Học lại"); từ bị bỏ không bao giờ được hỏi, kể cả kiểm tra bất ngờ. Không tự đoán từ nào Khang biết.
+- 2026-12-20: Danh sách từ Bố duyệt (trang "Duyệt từ của Khang") nằm trong `data/words.json` ở `knownByParent`; game thêm mỗi từ vào danh sách "biết rồi" một lần, Bố vẫn bấm "Học lại" được.
