@@ -69,3 +69,4 @@
 - 2026-12-20: Bố tự tay bỏ từ Khang đã biết (Sổ của Bố trong game, nút "Biết rồi" / "Học lại"); từ bị bỏ không bao giờ được hỏi, kể cả kiểm tra bất ngờ. Không tự đoán từ nào Khang biết.
 - 2026-12-20: Danh sách từ Bố duyệt (trang "Duyệt từ của Khang") nằm trong `data/words.json` ở `knownByParent`; game thêm mỗi từ vào danh sách "biết rồi" một lần, Bố vẫn bấm "Học lại" được.
 - 2026-12-20: Trận Cá Voi Sương đánh trên cầu tàu giữa biển (nền battle-sea), không trên cỏ; quái có thể mang nền trận riêng (`background` trong story).
+- 2026-12-20: Ô chạm trên bản đồ (gates) đóng khi truyện có cảnh ở đó, kể cả không có quái canh (cửa phòng đèn hải đăng).

@@ -270,10 +270,13 @@ export class MapScene extends Phaser.Scene {
     const { story, zone, characters, adventure } = this.setup;
     if (this.setup.map.look.smokeAfter && story.has(this.setup.map.look.smokeAfter)) this.startSmoke();
     this.closed = new Set();
-    for (const { monster, spot, body, fog } of this.guards) {
+    for (const spot of Object.keys(this.world.gates)) { // a gate is closed while the story has a scene there (a guard, or a door like the lamp room)
       const scene = story.find({ type: "touch", spot, zone: zone.id });
       if (scene) this.closed.add(spot);
       this.world.setGate(spot, Boolean(scene));
+    }
+    for (const { monster, spot, body, fog } of this.guards) {
+      const scene = story.find({ type: "touch", spot, zone: zone.id });
       body.setVisible(scene?.battle === monster);
       for (const cloud of fog) cloud.setVisible(Boolean(scene) && !scene.battle);
     }

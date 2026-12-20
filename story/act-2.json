@@ -133,7 +133,8 @@
       "exits": [
         { "spot": "to-village", "to": "brook-forest", "needs": [] },
         { "spot": "to-tower", "to": "tower", "needs": ["act-2-done"], "locked": "Cửa tháp đồng hồ khóa chặt. Hình như cả thị trấn phải nhớ lại hết đã." },
-        { "spot": "to-mine", "to": "red-mine", "needs": ["mine-open"], "locked": "Cổng mỏ khóa rồi. Xe goòng không chạy thì không vào được." }
+        { "spot": "to-mine", "to": "red-mine", "needs": ["mine-open"], "locked": "Cổng mỏ khóa rồi. Xe goòng không chạy thì không vào được." },
+        { "spot": "to-harbor", "to": "wind-harbor", "needs": ["port-letter"], "locked": "Con đường này chạy ra tận biển, xa lắm. Khang chưa có việc gì ở đó." }
       ]
     },
     {
@@ -308,7 +309,7 @@
       ]
     },
     {
-      "id": "post-chat", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "repeat": true,
+      "id": "post-chat", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "notFlags": ["act-2-done"], "repeat": true,
       "lines": [
         { "speaker": "postboy", "portraitMood": "happy", "text": "Em ghi tên mọi người vào sổ rồi. Sương có tới cũng không sợ!" }
       ]

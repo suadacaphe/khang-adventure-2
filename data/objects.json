@@ -1,5 +1,5 @@
 {
-  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it).",
+  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it). Act 3 (sea): harbor-*, fishing-boat … harbor-lantern from Lô 31; coral-branch … reef-cave from Lô 34; lighthouse, keeper-cottage, spray-rocks … oil-barrels from Lô 35.",
   "tree-round": {
     "sheet": "forest-trees",
     "cell": 128,
@@ -718,6 +718,328 @@
     "block": [
       108,
       20
+    ]
+  },
+  "harbor-hut": {
+    "sheet": "harbor-houses",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      150,
+      84
+    ]
+  },
+  "harbor-house": {
+    "sheet": "harbor-houses",
+    "cell": 256,
+    "frame": 1,
+    "base": 245,
+    "block": [
+      166,
+      84
+    ]
+  },
+  "fish-stall": {
+    "sheet": "harbor-houses",
+    "cell": 256,
+    "frame": 2,
+    "base": 246,
+    "block": [
+      160,
+      70
+    ]
+  },
+  "master-hut": {
+    "sheet": "harbor-houses",
+    "cell": 256,
+    "frame": 3,
+    "base": 243,
+    "block": [
+      180,
+      84
+    ]
+  },
+  "fishing-boat": {
+    "sheet": "harbor-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 114,
+    "block": [
+      90,
+      30
+    ]
+  },
+  "net-pile": {
+    "sheet": "harbor-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 113,
+    "block": [
+      96,
+      30
+    ]
+  },
+  "barrels": {
+    "sheet": "harbor-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      76,
+      26
+    ]
+  },
+  "net-rack": {
+    "sheet": "harbor-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 111,
+    "block": [
+      90,
+      18
+    ]
+  },
+  "ferry": {
+    "sheet": "harbor-objects2",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      100,
+      40
+    ]
+  },
+  "mooring-post": {
+    "sheet": "harbor-objects2",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      24,
+      14
+    ]
+  },
+  "lobster-cages": {
+    "sheet": "harbor-objects2",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      88,
+      26
+    ]
+  },
+  "harbor-lantern": {
+    "sheet": "harbor-objects2",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      28,
+      16
+    ],
+    "glow": [
+      0,
+      -92,
+      220
+    ]
+  },
+  "coral-branch": {
+    "sheet": "reef-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      70,
+      22
+    ]
+  },
+  "brain-coral": {
+    "sheet": "reef-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      80,
+      26
+    ]
+  },
+  "tide-pool": {
+    "sheet": "reef-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      96,
+      30
+    ]
+  },
+  "kelp": {
+    "sheet": "reef-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      44,
+      18
+    ]
+  },
+  "big-shell": {
+    "sheet": "reef-objects2",
+    "cell": 128,
+    "frame": 0,
+    "base": 119,
+    "block": [
+      90,
+      28
+    ]
+  },
+  "barnacle-rocks": {
+    "sheet": "reef-objects2",
+    "cell": 128,
+    "frame": 1,
+    "base": 119,
+    "block": [
+      100,
+      30
+    ]
+  },
+  "wreck-boat": {
+    "sheet": "reef-objects2",
+    "cell": 128,
+    "frame": 2,
+    "base": 119,
+    "block": [
+      104,
+      30
+    ]
+  },
+  "reef-lantern": {
+    "sheet": "reef-objects2",
+    "cell": 128,
+    "frame": 3,
+    "base": 119,
+    "block": [
+      28,
+      16
+    ],
+    "blockShift": -14,
+    "glow": [
+      24,
+      -72,
+      220
+    ]
+  },
+  "fan-coral": {
+    "sheet": "reef-objects3",
+    "cell": 128,
+    "frame": 0,
+    "base": 119,
+    "block": [
+      80,
+      22
+    ]
+  },
+  "table-coral": {
+    "sheet": "reef-objects3",
+    "cell": 128,
+    "frame": 1,
+    "base": 119,
+    "block": [
+      90,
+      26
+    ]
+  },
+  "staghorn-coral": {
+    "sheet": "reef-objects3",
+    "cell": 128,
+    "frame": 2,
+    "base": 119,
+    "block": [
+      90,
+      24
+    ]
+  },
+  "bubble-coral": {
+    "sheet": "reef-objects3",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      90,
+      26
+    ]
+  },
+  "reef-cave": {
+    "sheet": "reef-cave",
+    "cell": 384,
+    "frame": 0,
+    "base": 376,
+    "block": [
+      330,
+      140
+    ]
+  },
+  "lighthouse": {
+    "sheet": "isle-lighthouse",
+    "cell": 384,
+    "frame": 0,
+    "base": 376,
+    "block": [
+      118,
+      64
+    ]
+  },
+  "keeper-cottage": {
+    "sheet": "isle-cottage",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      220,
+      84
+    ]
+  },
+  "spray-rocks": {
+    "sheet": "isle-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 117,
+    "block": [
+      100,
+      30
+    ]
+  },
+  "wind-pine": {
+    "sheet": "isle-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 118,
+    "block": [
+      40,
+      20
+    ]
+  },
+  "isle-bench": {
+    "sheet": "isle-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 118,
+    "block": [
+      88,
+      18
+    ],
+    "low": true
+  },
+  "oil-barrels": {
+    "sheet": "isle-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 120,
+    "block": [
+      96,
+      28
     ]
   }
 }

@@ -97,7 +97,7 @@
   "_zones_note": "As in acts 1 and 2. Wind Harbor is the hub (people, a shop, the ferry); its piers are safe, monsters walk on the beach. ready stays false until the zone's map and pictures exist.",
   "zones": [
     {
-      "id": "wind-harbor", "ready": false, "name": "Cảng Gió",
+      "id": "wind-harbor", "ready": true, "name": "Cảng Gió",
       "look": "A sunny fairy-tale fishing harbor: wooden houses on stilts with blue-and-white striped roofs, piers and moored boats with patched sails, fishing nets drying on poles, barrels and crates, a fish market with awnings, a sandy beach, seagulls. Far out at sea, a small island with a dark lighthouse under grey fog.",
       "people": ["harbor-master", "net-girl", "salt-cook"],
       "monsters": ["sand-crab", "fog-jelly", "hat-gull"],
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "id": "coral-reef", "ready": false, "name": "Rạn San Hô",
+      "id": "coral-reef", "ready": true, "name": "Rạn San Hô",
       "look": "A rocky reef at low tide: pink and orange coral, tide pools with starfish, wet black rocks, kelp, shells, shallow turquoise water between paths of sand, a sea cave at the far end where a giant crab lives.",
       "people": [],
       "monsters": ["fog-jelly", "frost-octopus", "puffer-wind", "ember-shrimp"],
@@ -119,7 +119,7 @@
       "exits": [{ "spot": "to-harbor", "to": "wind-harbor", "needs": [] }]
     },
     {
-      "id": "lighthouse-isle", "ready": false, "name": "Đảo Hải Đăng",
+      "id": "lighthouse-isle", "ready": true, "name": "Đảo Hải Đăng",
       "look": "A small windy island in a stormy grey sea: cliffs, tufts of grass bent by the wind, a winding stone path, a tall white-and-red lighthouse with a dark lamp at the top, a little keeper's cottage, rocks with crashing waves.",
       "people": [],
       "laterPeople": { "lighthouse-keeper": "keeper-met" },

@@ -1,5 +1,5 @@
 {
- "_note": "Map of the zone chimney-town; see brook-forest.json for the format. ground: . pavement, # road, ~ canal, x town wall (nobody can stand there). Main street west-east with the Old Forge at its east end; a lane goes south past the end of the canal to the rail yard and the mine gate (to-mine).",
+ "_note": "Map of the zone chimney-town; see brook-forest.json for the format. ground: . pavement, # road, ~ canal, x town wall (nobody can stand there). Main street west-east with the Old Forge at its east end; a lane goes south past the end of the canal to the rail yard and the mine gate (to-mine). The east end of the main street is the road to the sea (to-harbor, act 3).",
  "look": {
   "grounds": {
    "#": "town-road",
@@ -462,6 +462,10 @@
   "to-mine": [
    2496,
    1344
+  ],
+  "to-harbor": [
+   2496,
+   544
   ],
   "tinker": [
    2063,
