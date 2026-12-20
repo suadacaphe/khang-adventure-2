@@ -250,9 +250,9 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 32 – Người Cảng Gió và Cánh
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| characters/npc/harbor-master.png, net-girl.png, salt-cook.png, lighthouse-keeper.png (64x64) | Bác Neo (râu, mũ thuyền trưởng), Bé Lưới (tóc tết, ôm lưới), Bà Muối (tạp dề, muôi to), Cô Mây (áo choàng xanh nhạt, khăn gió) | todo |
-| portraits: harbor-master-, net-girl- (neutral, worried, happy); salt-cook- (neutral, happy); lighthouse-keeper- (neutral, worried, happy, sad); gull- (neutral, happy, worried, determined) | 19 hình 192x192 | todo |
-| gull-wind | Cánh, hải âu con hệ Gió: bạn đồng hành (trận 256x128, bản đồ 128x64) | todo |
+| characters/npc/harbor-master.png, net-girl.png, salt-cook.png, lighthouse-keeper.png (64x64) | Bác Neo (râu, mũ thuyền trưởng), Bé Lưới (tóc tết, ôm lưới), Bà Muối (tạp dề, muôi to), Cô Mây (áo choàng xanh nhạt, khăn gió) | done |
+| portraits: harbor-master-, net-girl- (neutral, worried, happy); salt-cook- (neutral, happy); lighthouse-keeper- (neutral, worried, happy, sad); gull- (neutral, happy, worried, determined) | 16 hình 192x192 | done |
+| gull-wind | Cánh, hải âu con hệ Gió: bạn đồng hành (trận 256x128, bản đồ 128x64) | done |
 
 ## Lô 33 – Quái biển
 | File | Mô tả | Trạng thái |

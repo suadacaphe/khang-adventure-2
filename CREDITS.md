@@ -54,3 +54,4 @@
 | characters/npc/knight.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-19 |
 | assets/tilesets/ (tower-entrance, tower-objects) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-20 |
 | assets/tilesets/ (harbor-pier, harbor-water, harbor-wall, harbor-houses, harbor-objects, harbor-objects2), assets/backgrounds/battle-harbor.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-20 |
+| assets/characters/npc/ (harbor-master, net-girl, salt-cook, lighthouse-keeper), assets/portraits/ (harbor-master-, net-girl-, salt-cook-, lighthouse-keeper-, gull-*), assets/monsters/ (gull-wind) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-20 |
