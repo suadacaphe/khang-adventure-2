@@ -1,5 +1,5 @@
 {
-  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it). Act 3 (sea): harbor-*, fishing-boat … harbor-lantern from Lô 31; coral-branch … reef-cave from Lô 34; lighthouse, keeper-cottage, spray-rocks … oil-barrels from Lô 35.",
+  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it). Act 3 (sea): harbor-*, fishing-boat … lobster-cages from Lô 31 (its little lighthouse lamp is not used: the lighthouse on the isle stays the only one; memory lanterns are the usual lantern); coral-branch … reef-cave from Lô 34; lighthouse, keeper-cottage, spray-rocks … oil-barrels from Lô 35.",
   "tree-round": {
     "sheet": "forest-trees",
     "cell": 128,
@@ -828,21 +828,6 @@
     "block": [
       88,
       26
-    ]
-  },
-  "harbor-lantern": {
-    "sheet": "harbor-objects2",
-    "cell": 128,
-    "frame": 3,
-    "base": 120,
-    "block": [
-      28,
-      16
-    ],
-    "glow": [
-      0,
-      -92,
-      220
     ]
   },
   "coral-branch": {
