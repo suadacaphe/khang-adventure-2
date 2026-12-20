@@ -263,10 +263,13 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 34 – Rạn San Hô
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/reef-sand.png, reef-water.png, reef-rock.png (256x256) | cát ướt, vũng nước nông, đá đen | todo |
-| tilesets/reef-objects.png (512x128) | san hô hồng, san hô cam, vũng sao biển, rong biển | todo |
-| rusty-crab | Cua Vỏ Gỉ, trùm nhỏ hệ Đất, kẹp chìa khóa đồng (trận 512x256, bản đồ 192x96) | todo |
-| backgrounds/battle-reef.png | 1024x768 | todo |
+| tilesets/reef-water.png, reef-rock.png (256x256, trên nền cát Cảng Gió) | vũng nước nông, đá đen | done |
+| tilesets/reef-objects.png (512x128) | san hô đỏ hồng, san hô não cam, vũng sao biển, rong biển | done |
+| tilesets/reef-objects2.png (512x128) | vỏ ốc to, đống đá hà, thuyền mục, đèn gỗ trôi dạt | done |
+| tilesets/reef-objects3.png (512x128) | san hô quạt, san hô bàn, san hô sừng hươu, cụm san hô bong bóng (Bạn xin thêm 2026-12-20) | done |
+| tilesets/reef-cave.png (384x384) | cửa hang cua, có vết càng cào | done |
+| rusty-crab | Cua Vỏ Gỉ, trùm nhỏ hệ Đất, kẹp chìa khóa đồng (trận 512x256, bản đồ 192x96) | done |
+| backgrounds/battle-reef.png | 1024x768 | done |
 
 ## Lô 35 – Đảo Hải Đăng
 | File | Mô tả | Trạng thái |
