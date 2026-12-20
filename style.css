@@ -175,6 +175,10 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 #settings .words th, #settings .words td { padding: 3px 8px; border-bottom: 1px solid #c8a78e66; text-align: left; }
 #settings .words tr.done td { color: #b7e08a; }
 #settings .words tr.pack td { font-weight: 700; }
+#settings .words tr.known td { opacity: 0.55; }
+#settings .words td:nth-child(n+4) { white-space: nowrap; font-size: 15px; }
+#settings .words .mark { white-space: nowrap;  font: inherit; font-size: 17px; padding: 4px 10px; border-radius: 8px; border: 2px solid #744528; background: #fbf7e0; color: #4a2c18; }
+#settings .words tr.known .mark { background: #c8a78e; }
 #settings .note { margin: 8px 0 0; font-size: 20px; line-height: 1.25; }
 #settings .note:empty { display: none; }
 

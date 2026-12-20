@@ -215,6 +215,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
   window.addEventListener("pagehide", save);
 
   return {
+    save, // Bố's notebook saves a word he marks known
     async start(mapScene) {
       arrive(mapScene);
       setBusy(true);

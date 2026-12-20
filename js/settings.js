@@ -7,9 +7,9 @@ import { strings } from "./strings.js";
 const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? "" });
 const press = (button, act) => button.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); act(); });
 
-/** button = the wheel; root = the box it opens; sound from sound.js. setGame(game, wordReport) once the game runs: it waits while the box is open. */
+/** button = the wheel; root = the box it opens; sound from sound.js. setGame(game, wordReport, markKnown) once the game runs: it waits while the box is open. */
 export function createSettings({ button, root, sound }) {
-  let game = null, wordReport = null, chosen = null; // chosen = the game from a file, waiting for the second tap
+  let game = null, wordReport = null, markKnown = null, chosen = null; // chosen = the game from a file, waiting for the second tap
   const title = element("div", "title", strings.settings);
   const soundButton = element("button", "panel wood");
   const saveButton = element("button", "panel wood", strings.saveToFile);
@@ -75,14 +75,20 @@ export function createSettings({ button, root, sound }) {
   root.addEventListener("pointerdown", (e) => e.stopPropagation());
   button.ariaLabel = strings.settings;
   button.hidden = false;
-  /** Bố's notebook (notebook-view.js). */
+  /** Bố's notebook (notebook-view.js): a word marked known is saved at once, and the list keeps its place. */
   function showNotebook() {
     if (!wordReport) return;
+    const onKnown = (id, yes) => {
+      const scroll = root.querySelector(".notebook")?.scrollTop ?? 0;
+      markKnown?.(id, yes);
+      showNotebook();
+      root.querySelector(".notebook").scrollTop = scroll;
+    };
     const back = element("button", "panel wood", strings.back);
     press(back, open);
     root.classList.add("wide");
-    root.replaceChildren(element("div", "title", strings.notebook), drawNotebook(wordReport()), back);
+    root.replaceChildren(element("div", "title", strings.notebook), drawNotebook(wordReport(), markKnown ? onKnown : null), back);
   }
 
-  return { setGame: (running, report) => { game = running; wordReport = report; } };
+  return { setGame: (running, report, mark) => { game = running; wordReport = report; markKnown = mark; } };
 }

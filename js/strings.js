@@ -42,6 +42,13 @@ export const strings = {
     columns: ["Từ", "Độ khó", "Bậc", "Đúng", "Sai"],
     stage: (stage) => `Bậc ${stage}`,
     learned: "Đã thuộc",
+    unseen: "Chưa gặp",
+    allWords: "Tất cả các từ",
+    markHint: "Từ nào Khang biết rồi thì bấm “Biết rồi”: từ đó không bao giờ được hỏi nữa, để Khang học từ mới. Bấm “Học lại” để hỏi lại.",
+    knownColumn: "Bỏ qua",
+    mark: "Biết rồi",
+    unmark: "Học lại",
+    knownState: "Bố bỏ qua",
   },
   // notebook.html: the notebook on its own page, read from a save file.
   notebookPage: {

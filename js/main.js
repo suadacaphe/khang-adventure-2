@@ -114,7 +114,7 @@ async function start() {
     return scene;
   }
 
-  settings.setGame(game, () => adventure.memory.report());
+  settings.setGame(game, () => adventure.memory.report(), (id, yes) => { adventure.memory.setKnown(id, yes); director.save(); });
   game.scene.add("battle", BattleScene, false);
   game.scene.add("map", MapScene, false);
   await new Promise((done) => (game.isBooted ? done() : game.events.once(Phaser.Core.Events.READY, done)));
