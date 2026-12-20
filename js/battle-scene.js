@@ -5,8 +5,8 @@ import { createSpellShow } from "./spell-show.js";
 import { strings } from "./strings.js";
 
 const GROUND = 540; // where the feet are
-const HERO_X = 294, MONSTER_X = 752;
-const FRIEND_X = 200, FRIEND_GAP = 76, FRIEND_BACK = 40; // friends stand in a row behind Khang, a little further back (higher), so three fit on screen
+const HERO_X = 330, MONSTER_X = 752;
+const FRIEND_X = 236, FRIEND_GAP = 88, FRIEND_BACK = 40; // friends stand in a row behind Khang, a little further back (higher), so three fit on screen
 const POSE = { stance: 0, cast: 1, hurt: 2, victory: 3 };
 const FOOT = 7; // empty rows under the feet in a battle picture (ART-CONTRACT.md section E)
 

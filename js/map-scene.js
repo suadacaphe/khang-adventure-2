@@ -27,6 +27,7 @@ export class MapScene extends Phaser.Scene {
     for (const element of Object.keys(config.elements)) picture(`spell-${element}`, `icons/skills/${element}`);
     const kinds = new Set([...Object.keys(map.monsters), ...zone.guards.map((g) => g.monster)]);
     const friends = story.followers().map((id) => adventure.looksLike(characters[id].overworld)); // a friend who joins here was a guard of this zone
+    for (const { walk } of Object.values(characters)) if (walk) sheet(`friend-${walk}`, `characters/friends/${walk}`, PERSON.cell); // friends who walk in four directions
     for (const { sprite, mapSize, battleSize } of [...[...kinds].map(adventure.monster), ...friends, ...(this.setup.foes ?? [])]) {
       sheet(`map-${sprite}`, `monsters/overworld/${sprite}`, mapSize);
       sheet(`battle-${sprite}`, `monsters/battle/${sprite}`, battleSize);
@@ -108,6 +109,28 @@ export class MapScene extends Phaser.Scene {
   addPerson(key, x, y) {
     this.addShadow(x, y, 34);
     return this.add.sprite(x, y, key).setOrigin(0.5, (PERSON.base + 1) / PERSON.cell).setDepth(y);
+  }
+
+  /** A friend with a walking sheet (characters/friends/<walk>.png, rows as Khang's): looks where it goes, stands still when he does. */
+  addFriend(walk, x, y) {
+    const key = `friend-${walk}`;
+    if (!this.anims.exists(`${key}-down`)) DIRECTIONS.forEach((direction, row) => this.anims.create({
+      key: `${key}-${direction}`, frameRate: this.walking.walkFps, repeat: -1,
+      frames: this.anims.generateFrameNumbers(key, { start: row * 4, end: row * 4 + 3 }),
+    }));
+    const shadow = this.addShadow(x, y, 30);
+    const sprite = this.add.sprite(x, y, key, 0).setOrigin(0.5, (PERSON.base + 1) / PERSON.cell).setDepth(y);
+    let facing = "down";
+    return {
+      shadow, sprite,
+      place(px, py) { sprite.setPosition(Math.round(px), Math.round(py)).setDepth(Math.round(py)); shadow.setPosition(Math.round(px), Math.round(py) - 2); },
+      setVisible(on) { sprite.setVisible(on); shadow.setVisible(on); },
+      face(dx, dy) {
+        if (Math.abs(dx) < 0.3 && Math.abs(dy) < 0.3) { sprite.anims.stop(); sprite.setFrame(DIRECTIONS.indexOf(facing) * 4); return; }
+        facing = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "up" : "down");
+        sprite.anims.play(`${key}-${facing}`, true);
+      },
+    };
   }
 
   addHero(x, y) {
@@ -225,7 +248,8 @@ export class MapScene extends Phaser.Scene {
     trail.splice(0, Math.max(0, j - 1)); // older steps are not needed
     bodies.forEach((body, k) => {
       const at = spots[k];
-      if (Math.abs(at.x - body.sprite.x) > 0.6) body.sprite.setFlipX(at.x < body.sprite.x);
+      if (body.face) body.face(at.x - body.sprite.x, at.y - 1 - body.sprite.y);
+      else if (Math.abs(at.x - body.sprite.x) > 0.6) body.sprite.setFlipX(at.x < body.sprite.x);
       body.place(at.x, at.y - 1);
     });
   }
@@ -298,7 +322,8 @@ export class MapScene extends Phaser.Scene {
     }
     for (const id of story.followers()) {
       if (this.followers.has(id)) continue;
-      this.followers.set(id, { body: addMonster(this, adventure.looksLike(characters[id].overworld), this.heroAt.x, this.heroAt.y) });
+      const { walk, overworld } = characters[id];
+      this.followers.set(id, { body: walk && this.textures.exists(`friend-${walk}`) ? this.addFriend(walk, this.heroAt.x, this.heroAt.y) : addMonster(this, adventure.looksLike(overworld), this.heroAt.x, this.heroAt.y) });
     }
   }
 

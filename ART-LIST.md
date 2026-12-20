@@ -281,3 +281,8 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 | fog-whale | Cá Voi Sương, trùm hệ Nước, làm bằng sương (trận 768x384, bản đồ 256x128) | done |
 | backgrounds/battle-isle.png, battle-sea.png | 1024x768; battle-sea = cầu tàu giữa biển, chỉ cho trận cá voi (Bạn xin 2026-12-20) | done |
 | icons/items/harbor-letter.png, ferry-key.png, fog-shell.png (64x64) | lá thư ướt, chìa khóa phà đồng, vỏ ốc xám | done |
+
+## Lô 36 – Bạn đồng hành đi 4 hướng (Bạn xin 2026-12-21)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| characters/friends/bubble.png, ember.png, gull.png (256x256, 4 hàng xuống/trái/phải/lên × 4 khung) | Bọt, Đốm, Cánh đi trên bản đồ, nhìn đủ 4 hướng | todo |
