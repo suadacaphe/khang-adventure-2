@@ -285,4 +285,4 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 36 – Bạn đồng hành đi 4 hướng (Bạn xin 2026-12-21)
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| characters/friends/bubble.png, ember.png, gull.png (256x256, 4 hàng xuống/trái/phải/lên × 4 khung) | Bọt, Đốm, Cánh đi trên bản đồ, nhìn đủ 4 hướng | todo |
+| characters/friends/bubble.png, ember.png, gull.png (256x256, 4 hàng xuống/trái/phải/lên × 4 khung) | Bọt, Đốm, Cánh đi trên bản đồ, nhìn đủ 4 hướng | done |

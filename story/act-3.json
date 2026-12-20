@@ -12,7 +12,7 @@
 
   "_characters_note": "As in acts 1 and 2. Cánh, a gull chick, is the third friend (wind). Than stays in town (the tower); Echo the dragon only speaks, far away.",
   "characters": {
-    "gull": { "name": "Cánh", "unknownName": "Hải âu con ???", "nameFlag": "gull-joined", "overworld": "gull-wind", "portraits": ["neutral", "happy", "worried", "determined"], "follows": "gull-joined", "element": "wind", "attackLine": "Cánh vỗ cánh phành phạch… Vù! Một luồng gió xoáy bay ra!" },
+    "gull": { "walk": "gull", "name": "Cánh", "unknownName": "Hải âu con ???", "nameFlag": "gull-joined", "overworld": "gull-wind", "portraits": ["neutral", "happy", "worried", "determined"], "follows": "gull-joined", "element": "wind", "attackLine": "Cánh vỗ cánh phành phạch… Vù! Một luồng gió xoáy bay ra!" },
     "harbor-master": { "name": "Bác Neo", "portraits": ["neutral", "worried", "happy"] },
     "net-girl": { "name": "Bé Lưới", "portraits": ["neutral", "worried", "happy"] },
     "salt-cook": { "name": "Bà Muối", "portraits": ["neutral", "happy"] },

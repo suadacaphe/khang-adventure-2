@@ -14,7 +14,7 @@
   "characters": {
     "hero": { "name": "Khang", "portraits": ["neutral", "happy", "worried", "determined"] },
     "bubble": { "name": "Bọt", "overworld": "slime-water", "portraits": ["neutral", "happy", "worried"], "follows": "bubble-joined", "element": "water", "attackLine": "Bọt phồng má… Ợ! Một quả bóng nước bay ra!" },
-    "ember": { "name": "Đốm", "unknownName": "Kỳ nhông ???", "nameFlag": "ember-joined", "overworld": "salamander-fire", "portraits": ["neutral", "happy", "worried", "determined"], "follows": "ember-joined", "element": "fire", "attackLine": "Đốm hắt xì… Phụt! Một tàn lửa bay vèo ra!" },
+    "ember": { "walk": "ember", "name": "Đốm", "unknownName": "Kỳ nhông ???", "nameFlag": "ember-joined", "overworld": "salamander-fire", "portraits": ["neutral", "happy", "worried", "determined"], "follows": "ember-joined", "element": "fire", "attackLine": "Đốm hắt xì… Phụt! Một tàn lửa bay vèo ra!" },
     "tinker": { "name": "Cô Bễ", "portraits": ["neutral", "happy", "worried"] },
     "engraver": { "name": "Ông Khắc", "portraits": ["neutral", "happy"] },
     "potion-maker": { "name": "Chị Lọ", "portraits": ["neutral", "happy"] },
