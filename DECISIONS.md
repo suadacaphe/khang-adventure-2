@@ -73,3 +73,4 @@
 - 2026-12-21: Máu quái = máu gốc × (1 + 0,2 × (cấp Khang − 1)), trừ trong Tháp; để trận đủ dài cho Tiếng Vọng và học từ (Khang xin).
 - 2026-12-21: Đèn nhớ ở Cảng Gió và bến phà dùng cây đèn nhớ quen thuộc, không dùng đèn hình hải đăng nhỏ: hải đăng trên đảo là ngọn duy nhất (Bạn góp ý).
 - 2026-12-21: Trong trận, đội của Khang đứng so le trước sau (FRIEND_SPOTS trong js/battle-scene.js), như trận đánh nhìn ngang cổ điển (Bạn gửi ảnh mẫu).
+- 2026-12-21: Mỗi Tiếng Vọng có màn hạt riêng theo lời mô tả (khóa theo id trong `js/spell-show.js`; chỉ là hình nên nằm trong code như các chiêu thường).

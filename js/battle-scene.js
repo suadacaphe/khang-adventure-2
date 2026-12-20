@@ -146,13 +146,13 @@ export class BattleScene extends Phaser.Scene {
     });
   }
 
-  /** Two elements fly together and burst on the monster. */
+  /** Tiếng Vọng: two elements at once, each pair with its own show (js/spell-show.js). */
   async castEcho(id, result) {
     const { config, sound, panel } = this.setup, pair = config.echoes.list[id].elements;
     panel.say(strings.echoCalled(config.echoes.list[id].name));
     for (const element of pair) sound.play(`cast-${element}`);
     let last;
-    await this.show.echo(pair, () => { last = this.hitFoe(result); });
+    await this.show.echo(id, () => { last = this.hitFoe(result); });
     await last;
   }
 
