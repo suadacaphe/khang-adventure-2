@@ -257,8 +257,8 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 33 – Quái biển
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| sand-crab, fog-jelly, hat-gull | Cua Cát (Đất), Sứa Sương (Nước), Hải Âu Giật Mũ (Gió) | todo |
-| frost-urchin, puffer-wind, ember-shrimp, moss-turtle | Cầu Gai Băng (Băng), Cá Nóc Phồng (Gió), Tôm Lửa (Lửa), Rùa Đá Rêu (Đất) | todo |
+| sand-crab, fog-jelly, hat-gull | Cua Cát (Đất), Sứa Sương (Nước), Hải Âu Giật Mũ (Gió) | done |
+| frost-octopus, puffer-wind, ember-shrimp, moss-turtle | Bạch Tuộc Băng (Băng, thay Cầu Gai theo ý Bạn 2026-12-20), Cá Nóc Phồng (Gió), Tôm Lửa (Lửa), Rùa Đá Rêu (Đất) | done |
 
 ## Lô 34 – Rạn San Hô
 | File | Mô tả | Trạng thái |

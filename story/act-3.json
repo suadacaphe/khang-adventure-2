@@ -42,10 +42,10 @@
       "intro": "Vút! Một con hải âu sà xuống, nhắm thẳng vào mũ của Khang!",
       "win": "Hải Âu tỉnh sương, thả lại một cái mũ… của ai đó khác."
     },
-    "frost-urchin": {
-      "name": "Cầu Gai Băng", "element": "ice", "tier": "normal", "hp": 310, "attack": 16, "xp": 220,
-      "intro": "Một quả cầu gai phủ băng lăn lốc cốc trên đá!",
-      "win": "Băng tan, Cầu Gai lăn về hốc đá ngủ tiếp."
+    "frost-octopus": {
+      "name": "Bạch Tuộc Băng", "element": "ice", "tier": "normal", "hp": 310, "attack": 16, "xp": 220,
+      "intro": "Tám cái xúc tu phủ băng thò ra từ hốc đá… Một con bạch tuộc lạnh cóng!",
+      "win": "Băng tan, Bạch Tuộc thổi bong bóng rồi chui về hốc đá ngủ tiếp."
     },
     "puffer-wind": {
       "name": "Cá Nóc Phồng", "element": "wind", "tier": "normal", "hp": 310, "attack": 16, "xp": 220,
@@ -113,7 +113,7 @@
       "id": "coral-reef", "ready": false, "name": "Rạn San Hô",
       "look": "A rocky reef at low tide: pink and orange coral, tide pools with starfish, wet black rocks, kelp, shells, shallow turquoise water between paths of sand, a sea cave at the far end where a giant crab lives.",
       "people": [],
-      "monsters": ["fog-jelly", "frost-urchin", "puffer-wind", "ember-shrimp"],
+      "monsters": ["fog-jelly", "frost-octopus", "puffer-wind", "ember-shrimp"],
       "guards": [{ "monster": "rusty-crab", "spot": "crab-cave" }],
       "restSpots": ["reef-lantern"],
       "exits": [{ "spot": "to-harbor", "to": "wind-harbor", "needs": [] }]
@@ -123,7 +123,7 @@
       "look": "A small windy island in a stormy grey sea: cliffs, tufts of grass bent by the wind, a winding stone path, a tall white-and-red lighthouse with a dark lamp at the top, a little keeper's cottage, rocks with crashing waves.",
       "people": [],
       "laterPeople": { "lighthouse-keeper": "keeper-met" },
-      "monsters": ["hat-gull", "frost-urchin", "ember-shrimp", "moss-turtle"],
+      "monsters": ["hat-gull", "frost-octopus", "ember-shrimp", "moss-turtle"],
       "guards": [{ "monster": "fog-squid", "spot": "lighthouse-stairs" }],
       "restSpots": ["isle-lantern"],
       "exits": [{ "spot": "to-harbor", "to": "wind-harbor", "needs": [] }]
