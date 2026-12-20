@@ -16,7 +16,7 @@ export function drawNotebook({ battle, badges, pack, words, days }, onKnown = nu
   });
   const table = element("table", "words");
   const head = element("tr");
-  head.append(...[...book.columns, ...(onKnown ? [book.knownColumn] : [])].map((name) => element("th", "", name)));
+  head.append(...[...(onKnown ? [book.knownColumn] : []), ...book.columns].map((name) => element("th", "", name)));
   table.append(head);
   // the pack first, then words met, words not met yet, learned words, and words Bố marked known last
   const order = (w) => (w.known ? 4 : w.inPack ? 0 : w.mastered ? 3 : w.seen ? 1 : 2);
@@ -31,7 +31,7 @@ export function drawNotebook({ battle, badges, pack, words, days }, onKnown = nu
       mark.addEventListener("pointerdown", (e) => { e.preventDefault(); onKnown(w.word.id, !w.known); });
       const cell = element("td");
       cell.append(mark);
-      row.append(cell);
+      row.prepend(cell); // first, so a phone shows it without scrolling sideways
     }
     table.append(row);
   }

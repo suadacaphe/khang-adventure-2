@@ -68,6 +68,14 @@ export function keepImported(saved) {
   try { localStorage.setItem(KEY, JSON.stringify(saved)); replaced = true; return true; } catch { return false; }
 }
 
+/** Bố's notebook page on Khang's iPad: puts its list of words Khang knows into the game kept here, nothing else. */
+export function keepKnownWords(known) {
+  const saved = loadGame();
+  if (!saved) return false;
+  saved.adventure.words.known = [...known];
+  try { localStorage.setItem(KEY, JSON.stringify(saved)); return true; } catch { return false; }
+}
+
 /** game = { zone, at, rest, lanterns, adventure, story }. Returns false when the browser refuses (private window, full).
  *  lanterns (2026-12-18) is missing in older saves: main.js fills it in, so VERSION stays. */
 export function saveGame(game) {

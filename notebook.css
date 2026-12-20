@@ -17,3 +17,6 @@ h1 { margin: 4px 0 8px; font-size: 28px; color: #744528; }
 .words tr.done td { color: #3f7a2a; }
 .words td:nth-child(n+4), .words th { white-space: nowrap; }
 .words tr.pack td { font-weight: 600; }
+.words tr.known td { opacity: 0.55; }
+.words .mark { font: inherit; font-size: 15px; padding: 6px 10px; border-radius: 8px; border: 2px solid #744528; background: #fbf7e0; color: #4a2c18; white-space: nowrap; }
+.words tr.known .mark { background: #c8a78e; }

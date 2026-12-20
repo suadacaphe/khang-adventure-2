@@ -1,7 +1,8 @@
 // notebook.html: Bố reads the notebook on his own phone while Khang plays. No server: the words come from a save file
-// (Khang's iPad: wheel button -> "Lưu ra file", sent over by AirDrop). On Khang's own iPad it shows the save kept there.
+// (Khang's iPad: wheel button -> "Lưu ra file", sent over by AirDrop). On Khang's own iPad it shows the save kept there,
+// and there Bố can mark words Khang knows (kept in that save). A file is only read: marks made from it could not reach the iPad.
 import { drawNotebook } from "./notebook-view.js";
-import { loadGame, readImported } from "./save.js";
+import { keepKnownWords, loadGame, readImported } from "./save.js";
 import { strings } from "./strings.js";
 import { createWordMemory } from "./word-memory.js";
 
@@ -23,15 +24,24 @@ async function start() {
     ({ words } = wordFile); rules = config.words; groups = wordFile.lookAlike;
   } catch { status.textContent = text.cannotLoad; return; }
 
-  function show(saved, label) {
+  /** here = the save of this device: then words can be marked, and each mark is kept at once. */
+  function show(saved, label, here = false) {
     const memory = createWordMemory({ words, rules, groups });
     memory.load(saved.adventure.words);
-    status.textContent = label;
-    book.replaceChildren(drawNotebook(memory.report()));
+    status.textContent = here ? `${label} · ${text.markHere}` : `${label} · ${text.markOnIpad}`;
+    const draw = () => book.replaceChildren(drawNotebook(memory.report(), here ? mark : null));
+    function mark(id, yes) {
+      memory.setKnown(id, yes);
+      if (!keepKnownWords(memory.state.known)) status.textContent = text.cannotMark;
+      const scroll = window.scrollY;
+      draw();
+      window.scrollTo(0, scroll);
+    }
+    draw();
   }
 
   const here = loadGame();
-  if (here) show(here, text.thisDevice(here.adventure.level));
+  if (here) show(here, text.thisDevice(here.adventure.level), true);
   else status.textContent = text.nothing;
 
   $("choose").addEventListener("change", async (e) => {
