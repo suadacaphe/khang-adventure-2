@@ -70,3 +70,4 @@
 - 2026-12-20: Danh sách từ Bố duyệt (trang "Duyệt từ của Khang") nằm trong `data/words.json` ở `knownByParent`; game thêm mỗi từ vào danh sách "biết rồi" một lần, Bố vẫn bấm "Học lại" được.
 - 2026-12-20: Trận Cá Voi Sương đánh trên cầu tàu giữa biển (nền battle-sea), không trên cỏ; quái có thể mang nền trận riêng (`background` trong story).
 - 2026-12-20: Ô chạm trên bản đồ (gates) đóng khi truyện có cảnh ở đó, kể cả không có quái canh (cửa phòng đèn hải đăng).
+- 2026-12-21: Máu quái = máu gốc × (1 + 0,2 × (cấp Khang − 1)), trừ trong Tháp; để trận đủ dài cho Tiếng Vọng và học từ (Khang xin).

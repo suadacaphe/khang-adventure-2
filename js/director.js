@@ -52,7 +52,8 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
   }
 
   /** met = the roaming monster on the map; none for a story monster. */
-  async function fight(monster, met = null) {
+  async function fight(found, met = null) {
+    const monster = floor ? found : adventure.toughen(found); // the tower has its own growth, floor by floor
     const twist = floor?.info.twist ?? {};
     const couldForge = adventure.trade.canForgeAny();
     map.scene.pause();

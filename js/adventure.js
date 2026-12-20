@@ -51,6 +51,9 @@ export function createAdventure({ config, monsters, words, lookAlike, knownByPar
     return { ...monsterTiers[own.tier], ...own, id, sprite: own.sprite ?? id };
   }
 
+  /** The monster as he meets it in a battle: more HP the higher his level, so a battle stays long enough to learn words and charge Tiếng Vọng. */
+  const toughen = (foe) => ({ ...foe, hp: Math.round(foe.hp * (1 + config.monsterGrowth.hpPerLevel * (hero.level - 1))) });
+
   /** How a friend looks (its overworld picture): sizes of the monster drawn the same way, or of a normal monster. */
   function looksLike(sprite) {
     const id = Object.keys(monsters).find((one) => (monsters[one].sprite ?? one) === sprite);
@@ -95,7 +98,7 @@ export function createAdventure({ config, monsters, words, lookAlike, knownByPar
       memory.load(known);
       echoes.splice(0, echoes.length, ...echoed.filter((id) => config.echoes.list[id]));
     },
-    hero, memory, ranks, gear, trade, fullHp, damage, power, points, movesOf, isLearned, costOf, canImprove, fighter, changeGear, mostMana, xpNeeded,
+    hero, memory, ranks, gear, trade, fullHp, damage, power, points, movesOf, isLearned, costOf, canImprove, fighter, changeGear, mostMana, xpNeeded, toughen,
     /** Learns a move, or makes a known one stronger. */
     improve: (id) => { if (canImprove(id)) ranks[id]++; },
     canImproveAny: () => Object.keys(ranks).some(canImprove),

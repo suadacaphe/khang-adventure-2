@@ -61,7 +61,8 @@ export class MapScene extends Phaser.Scene {
     this.lastRest = this.restPlaces.find((p) => p.spot === saved?.rest) ?? this.restPlaces[0] ?? null; // none in the tower
     this.drawMood({ ...config.mood, ...map.look.mood });
     this.addGuards(zone.guards, map.spots);
-    this.followers = new Map(); // character id -> { body, trail }
+    this.followers = new Map(); // character id -> { body }
+    this.trail = []; // Khang's last steps, for his friends to follow
     const standing = zone.exits.find(({ spot }) => Math.hypot(map.spots[spot][0] - this.heroAt.x, map.spots[spot][1] - this.heroAt.y) < this.walking.exitReach);
     this.inside = door ?? standing?.spot ?? null; // the gate or exit he is standing at (saved there too), so it speaks only once
     this.followStory();
@@ -201,21 +202,32 @@ export class MapScene extends Phaser.Scene {
     const x = Math.round(this.heroAt.x), y = Math.round(this.heroAt.y);
     this.hero.setPosition(x, y).setDepth(y);
     this.heroShadow.setPosition(x, y - 2);
-    for (const { body, trail } of this.followers.values()) this.follow(body, trail);
+    this.followAll();
   }
 
-  /** Friends step where Khang stepped, a little later. */
-  follow(body, trail) {
-    const last = trail[trail.length - 1], { x, y } = this.heroAt;
-    const step = Math.abs(x - last.x) + Math.abs(y - last.y);
-    if (step > 200) trail.length = 0; // he woke up somewhere else
-    if (step) trail.push({ x, y });
-    let behind = 0, i = trail.length - 1;
-    while (i > 0 && behind < this.walking.followGap) { behind += Math.abs(trail[i].x - trail[i - 1].x) + Math.abs(trail[i].y - trail[i - 1].y); i--; }
-    trail.splice(0, i);
-    const at = trail[0];
-    if (Math.abs(at.x - body.sprite.x) > 0.6) body.sprite.setFlipX(at.x < body.sprite.x);
-    body.place(at.x, at.y - 1);
+  /** Friends step where Khang stepped, one after the other in a line (each followGap further back), never on top of each other. */
+  followAll() {
+    const trail = this.trail, { x, y } = this.heroAt, last = trail[trail.length - 1];
+    const step = last ? Math.abs(x - last.x) + Math.abs(y - last.y) : 0;
+    if (!last || step > 200) { // he arrived or woke up somewhere: his friends line up below him, where there is room
+      trail.length = 0;
+      for (let d = 8; d <= this.walking.followGap * (this.followers.size + 1) && this.world.isFree(x, y + d, this.walking.heroFeet); d += 8) trail.unshift({ x, y: y + d });
+      trail.push({ x, y });
+    }
+    else if (step) trail.push({ x, y });
+    const gap = this.walking.followGap, bodies = [...this.followers.values()].map((f) => f.body);
+    const spots = []; // where each friend stands: friend k is gap × k back along his steps
+    let behind = 0, j = trail.length - 1;
+    for (let k = 1; k <= bodies.length; k++) {
+      while (j > 0 && behind < gap * k) { behind += Math.abs(trail[j].x - trail[j - 1].x) + Math.abs(trail[j].y - trail[j - 1].y); j--; }
+      spots.push(trail[j]);
+    }
+    trail.splice(0, Math.max(0, j - 1)); // older steps are not needed
+    bodies.forEach((body, k) => {
+      const at = spots[k];
+      if (Math.abs(at.x - body.sprite.x) > 0.6) body.sprite.setFlipX(at.x < body.sprite.x);
+      body.place(at.x, at.y - 1);
+    });
   }
 
   /** What is near him: a lantern, a person, a gate, the way out, a monster. Tells the director. */
@@ -286,7 +298,7 @@ export class MapScene extends Phaser.Scene {
     }
     for (const id of story.followers()) {
       if (this.followers.has(id)) continue;
-      this.followers.set(id, { body: addMonster(this, adventure.looksLike(characters[id].overworld), this.heroAt.x, this.heroAt.y), trail: [{ ...this.heroAt }] });
+      this.followers.set(id, { body: addMonster(this, adventure.looksLike(characters[id].overworld), this.heroAt.x, this.heroAt.y) });
     }
   }
 

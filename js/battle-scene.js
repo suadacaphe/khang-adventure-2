@@ -6,7 +6,7 @@ import { strings } from "./strings.js";
 
 const GROUND = 540; // where the feet are
 const HERO_X = 294, MONSTER_X = 752;
-const FRIEND_X = 168, FRIEND_GAP = 96; // friends stand behind Khang, one after the other
+const FRIEND_X = 200, FRIEND_GAP = 76, FRIEND_BACK = 40; // friends stand in a row behind Khang, a little further back (higher), so three fit on screen
 const POSE = { stance: 0, cast: 1, hurt: 2, victory: 3 };
 const FOOT = 7; // empty rows under the feet in a battle picture (ART-CONTRACT.md section E)
 
@@ -36,13 +36,13 @@ export class BattleScene extends Phaser.Scene {
     }
     for (const [x, width] of [[HERO_X, 70], [MONSTER_X, monster.battleSize * 0.7]]) this.add.ellipse(x, GROUND - 2, width, 18, 0x181615, 0.3);
     const size = monster.battleSize;
-    this.hero = this.add.sprite(HERO_X, GROUND, paintOutfit(this, "battle", adventure.gear, this.setup.gearData.outfit), POSE.stance).setOrigin(0.5, (battleHeight - FOOT) / battleHeight);
-    this.foe = this.add.sprite(MONSTER_X, GROUND, `battle-${monster.sprite}`, 0).setOrigin(0.5, (size - FOOT) / size).setFlipX(true).setScale(monster.scale ?? 1);
+    this.hero = this.add.sprite(HERO_X, GROUND, paintOutfit(this, "battle", adventure.gear, this.setup.gearData.outfit), POSE.stance).setOrigin(0.5, (battleHeight - FOOT) / battleHeight).setDepth(2); // in front of his friends
+    this.foe = this.add.sprite(MONSTER_X, GROUND, `battle-${monster.sprite}`, 0).setOrigin(0.5, (size - FOOT) / size).setFlipX(true).setScale(monster.scale ?? 1).setDepth(2);
     this.friends = this.setup.friends.map((friend, i) => {
-      const x = FRIEND_X - i * FRIEND_GAP;
-      this.add.ellipse(x, GROUND - 2, 80, 16, 0x181615, 0.3);
-      const body = this.add.sprite(x, GROUND, `battle-${friend.sprite}`, 0).setOrigin(0.5, (128 - FOOT) / 128);
-      return { ...friend, x, body };
+      const x = FRIEND_X - i * FRIEND_GAP, ground = GROUND - FRIEND_BACK;
+      this.add.ellipse(x, ground - 2, 80, 16, 0x181615, 0.3);
+      const body = this.add.sprite(x, ground, `battle-${friend.sprite}`, 0).setOrigin(0.5, (128 - FOOT) / 128).setDepth(1);
+      return { ...friend, x, ground, body };
     });
     this.foeMiddle = GROUND - size * 0.42 * (monster.scale ?? 1);
     this.sway = this.tweens.add({ targets: this.foe, y: GROUND - 3, duration: 700, yoyo: true, repeat: -1, ease: "Stepped", easeParams: [2] });
@@ -218,7 +218,7 @@ export class BattleScene extends Phaser.Scene {
       this.setup.panel.say(friend.attackLine);
       await this.hop(friend, 24);
       this.spellLook = this.sparksOf(friend.element);
-      await this.throwSpell(friend.element, { from: friend.x + 56, height: 40, size: 0.6 });
+      await this.throwSpell(friend.element, { from: friend.x + 56, height: 40 + FRIEND_BACK, size: 0.6 });
       const result = this.battle.friendAttack(friend);
       await this.hitFoe(result);
       if (result.outcome) return result.outcome;
@@ -226,8 +226,8 @@ export class BattleScene extends Phaser.Scene {
     return null;
   }
 
-  hop({ body }, height, repeat = 0) {
-    return this.tween({ targets: body, y: GROUND - height, duration: 130, yoyo: true, repeat, ease: "Quad.easeOut" });
+  hop({ body, ground = GROUND }, height, repeat = 0) {
+    return this.tween({ targets: body, y: ground - height, duration: 130, yoyo: true, repeat, ease: "Quad.easeOut" });
   }
 
   async monsterTurn() {

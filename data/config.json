@@ -60,6 +60,8 @@
       "sandstorm": { "elements": ["wind", "earth"], "name": "Bão Cát", "text": "Gió cuốn cát đá bay mù trời." }
   } },
   "_monsterTiers_note": "Starting numbers by kind of monster. A monster in the act's data only needs a name, an element and a tier; it may override any number. wordArmor true = starts behind word armor. respawns true = comes back after being beaten. mapSize / battleSize = size of its pictures.",
+  "_monsterGrowth_note": "A monster in a battle has hp × (1 + hpPerLevel × (Khang's level − 1)): at a high level a battle still lasts 5–8 turns, long enough for Tiếng Vọng (Khang asked 2026-12-21).",
+  "monsterGrowth": { "hpPerLevel": 0.2 },
   "monsterTiers": {
     "normal":   { "hp": 155, "attack": 10, "xp": 100, "wordArmor": false, "respawns": true,  "mapSize": 64,  "battleSize": 128 },
     "miniBoss": { "hp": 140, "attack": 10, "xp": 200, "wordArmor": true,  "respawns": false, "mapSize": 96,  "battleSize": 192 },
