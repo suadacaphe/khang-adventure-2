@@ -96,9 +96,9 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
   }
 
   /** A friend ({ element }) helps after a right answer. It never breaks armor: only words do. */
-  function friendAttack({ element }) {
+  function friendAttack({ element, share = friendShare }) {
     const multiplier = power(element);
-    const damage = Math.max(1, Math.round(hero.damage * friendShare * multiplier * armorShare()));
+    const damage = Math.max(1, Math.round(hero.damage * share * multiplier * armorShare()));
     return { damage, multiplier, outcome: hurt(damage) };
   }
 

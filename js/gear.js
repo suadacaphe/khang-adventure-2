@@ -4,6 +4,7 @@
 export function createGear({ slots, sets, grades, bossGrade, sameElement, start, drops }, elements, random = Math.random) {
   let owned = []; // every thing he has: { id, slot, set, element, grade }
   const worn = {}; // slot -> id
+  const lent = {}; // friend id -> id of the staff that friend holds
   let misses = 0; // wins since the last find
   let helped = false; // he has had staffs of two elements: no more sure finds
 
@@ -14,7 +15,9 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
   const effect = ({ slot, grade }) => slots[slot].effect[grade];
   const staffElements = () => elements.filter((element) => owned.some((item) => item.slot === "staff" && item.element === element));
 
-  function wear(id) { worn[find(id).slot] = id; }
+  const shown = (item) => (worn[item.slot] === item.id ? 2 : lentTo(item) ? 1 : 0); // which of equal things a stack shows
+  const lentTo = (item) => Object.keys(lent).find((friend) => lent[friend] === item.id) ?? null;
+  function wear(id) { const friend = lentTo(find(id)); if (friend) delete lent[friend]; worn[find(id).slot] = id; }
 
   /** Puts a thing in the bag; worn at once if he wears nothing there. */
   function add({ slot, set, element, grade }) {
@@ -47,8 +50,13 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
   return {
     all: (slot) => owned.filter((item) => item.slot === slot),
     /** Things of a slot that he does not wear. */
-    spare: (slot) => owned.filter((item) => item.slot === slot && worn[slot] !== item.id),
+    spare: (slot) => owned.filter((item) => item.slot === slot && worn[slot] !== item.id && !lentTo(item)),
     remove(id) { owned = owned.filter((item) => item.id !== id); },
+    /** Staffs held by friends: friendStaff(friend) = the thing or null; lend(friend, id) gives a staff he does not hold; takeBack(friend). */
+    friendStaff: (friend) => (lent[friend] ? find(lent[friend]) ?? null : null),
+    lend(friend, id) { if (find(id)?.slot === "staff" && worn.staff !== id) lent[friend] = id; },
+    takeBack(friend) { delete lent[friend]; },
+    lentTo,
     wearing, allWorn, staffElements, effect, wear, add, drop,
     takeOff(slot) { if (slot !== "staff") delete worn[slot]; }, // never without a weapon
     isWorn: (item) => worn[item.slot] === item.id,
@@ -58,7 +66,7 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
       for (const item of owned.filter((one) => one.slot === slot && test(one))) {
         const same = list.find((stack) => ["set", "element", "grade", "luck"].every((key) => stack.item[key] === item[key]));
         if (!same) list.push({ item, count: 1 });
-        else { same.count++; if (worn[slot] === item.id) same.item = item; }
+        else { same.count++; if (shown(item) > shown(same.item)) same.item = item; }
       }
       return list.sort((a, b) => b.item.grade - a.item.grade || elements.indexOf(a.item.element) - elements.indexOf(b.item.element));
     },
@@ -75,11 +83,13 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     look: ({ set, element }) => `${sets[set].pictures ?? set}-${element}`,
     icon: (item) => `items/${item.slot}-${(sets[item.set].pictures ?? item.set)}-${item.element}`, // picture in assets/icons/
     name: ({ slot, set }, elementName) => `${slots[slot].name} ${sets[set].name} hệ ${elementName}`,
-    toSave: () => ({ owned, worn, misses, helped }),
+    toSave: () => ({ owned, worn, misses, helped, lent }),
     load(saved) {
       owned = saved.owned.filter((item) => slots[item.slot] && sets[item.set] && grades[item.grade] && elements.includes(item.element));
       for (const slot in worn) delete worn[slot];
       for (const id of Object.values(saved.worn)) if (find(id)) wear(id);
+      for (const friend in lent) delete lent[friend];
+      for (const [friend, id] of Object.entries(saved.lent ?? {})) if (find(id)?.slot === "staff" && worn.staff !== id) lent[friend] = id; // lent (2026-12-21) is missing in older saves: nobody holds a staff
       ({ misses } = saved);
       helped = Boolean(saved.helped) || staffElements().length > 1;
       if (!wearing("staff")) { const staff = owned.find((item) => item.slot === "staff"); if (staff) wear(staff.id); else start.forEach(add); }

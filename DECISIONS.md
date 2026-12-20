@@ -74,3 +74,4 @@
 - 2026-12-21: Đèn nhớ ở Cảng Gió và bến phà dùng cây đèn nhớ quen thuộc, không dùng đèn hình hải đăng nhỏ: hải đăng trên đảo là ngọn duy nhất (Bạn góp ý).
 - 2026-12-21: Trong trận, đội của Khang đứng so le trước sau (FRIEND_SPOTS trong js/battle-scene.js), như trận đánh nhìn ngang cổ điển (Bạn gửi ảnh mẫu).
 - 2026-12-21: Mỗi Tiếng Vọng có màn hạt riêng theo lời mô tả (khóa theo id trong `js/spell-show.js`; chỉ là hình nên nằm trong code như các chiêu thường).
+- 2026-12-21: Bạn đồng hành cầm trượng đúng hệ của mình (Túi đồ > Trang bị, hàng mặt các bạn). Sức đánh của bạn = 0,4 × (1 + `staffBoost` theo bậc: 25%, 50%, 80%, 110%, 150%). Trượng đang đưa cho bạn không bán, không ghép được; Khang cầm lên thì bạn trả lại. Lưu thêm `lent` trong save, không đổi version (save cũ: chưa bạn nào cầm).

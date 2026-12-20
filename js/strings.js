@@ -96,6 +96,13 @@ export const strings = {
   wear: "Mặc vào",
   hold: "Cầm lên",
   takeOff: "Cất đi",
+  friendsTitle: "Trượng cho bạn đồng hành",
+  friendStaffTitle: (name, element) => `Trượng cho ${name} (chỉ nhận hệ ${element})`,
+  noFriendStaff: (element) => `Chưa có trượng hệ ${element} nào rảnh. Đánh quái để tìm nhé!`,
+  friendBoost: (name, value) => `Đòn của ${name} mạnh thêm ${value}%`,
+  giveTo: (name) => `Đưa cho ${name}`,
+  friendTakeBack: "Lấy lại",
+  heldBy: (name) => `${name} đang cầm. Khang cầm lên thì ${name} trả lại.`,
   effect: {
     staff: (value) => (value ? `Mọi chiêu mạnh hơn ${Math.round(value * 100)}%` : "Chọn hệ của chiêu"),
     hat: (value) => `Mana +${value}`,

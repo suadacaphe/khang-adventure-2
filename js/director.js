@@ -62,7 +62,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     await flash(false);
     hud.show(false); zoneName.hidden = true;
     map.scene.setVisible(false); // stays paused behind the battle
-    const friends = twist.alone ? [] : story.followers().map((id) => { const { overworld, element, attackLine } = data.characters[id]; return { id, sprite: overworld, element, attackLine }; });
+    const friends = twist.alone ? [] : story.followers().map((id) => { const { overworld, element, attackLine } = data.characters[id]; return { id, sprite: overworld, element, attackLine, share: adventure.friendShare(id, element) }; });
     const outcome = await new Promise((onEnd) => {
       game.scene.start("battle", { monster, friends, echoCharge: twist.echoCharge, background: monster.background ?? look.background, adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
       flash(true);

@@ -57,7 +57,7 @@ export class BattleScene extends Phaser.Scene {
       words,
       allWords: this.setup.allWords,
       hero: adventure.fighter(), moves: config.moves, perRight: config.mana.perRight, armorRules: this.setup.gearData.armor,
-      monster, matchups: config.matchups, wordArmor: armor, friendShare: adventure.friendShare(), echoes: this.echoes,
+      monster, matchups: config.matchups, wordArmor: armor, friendShare: config.friends.damageShare, echoes: this.echoes,
       ask: (word) => adventure.memory.question(word, this.setup.allWords),
     });
     this.show = createSpellShow({ canvas: this.setup.spellCanvas, hero: HERO_X, foe: MONSTER_X, ground: GROUND });

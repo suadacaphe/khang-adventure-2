@@ -8,6 +8,13 @@ export function createGearView({ config: { elements, matchups }, gearData: { slo
   const elementName = (id) => elements[id].name;
   const nameOf = (item) => gear.name(item, elementName(item.element));
 
+  /** A friend's face (its portrait). */
+  function faceOf(friend, look) {
+    const face = element("img", look);
+    face.src = `assets/portraits/${friend}-happy.png`;
+    return face;
+  }
+
   /** A picture in a frame with the colour of its grade. */
   function framed(item) {
     const picture = element("span", `item grade-${item.grade}`);
@@ -17,12 +24,13 @@ export function createGearView({ config: { elements, matchups }, gearData: { slo
   }
 
   /** Name, grade, what it gives, and what its element is good for. */
-  function describe(item) {
+  /** effect = the line about what it gives (default: what it gives Khang). */
+  function describe(item, effect = strings.effect[item.slot](gear.effect(item))) {
     const text = element("div"), grade = grades[item.grade], own = item.element, title = element("div", "name", nameOf(item));
     const names = (test) => Object.keys(elements).filter(test).map(elementName).join(", ");
     const strong = names((id) => matchups[own][id] > 1), weak = names((id) => matchups[id][own] > 1);
     title.style.color = grade.color;
-    text.append(title, element("p", "", `${grade.name} · ${strings.effect[item.slot](gear.effect(item))}`), element("p", "small", (item.slot === "staff" ? strings.attackNote : strings.armorNote)(strong, weak)));
+    text.append(title, element("p", "", `${grade.name} · ${effect}`), element("p", "small", (item.slot === "staff" ? strings.attackNote : strings.armorNote)(strong, weak)));
     return text;
   }
 
@@ -43,6 +51,7 @@ export function createGearView({ config: { elements, matchups }, gearData: { slo
       tile.disabled = off(item);
       if (count > 1) tile.append(element("b", "plus", `×${count}`));
       if (gear.isWorn(item)) tile.append(element("b", "worn", "✓"));
+      else if (gear.lentTo(item)) tile.append(faceOf(gear.lentTo(item), "lent"));
       if (note) tile.append(element("b", "price", note(item)));
       grid.append(tile);
     }
@@ -50,5 +59,5 @@ export function createGearView({ config: { elements, matchups }, gearData: { slo
     return [top, grid];
   }
 
-  return { framed, describe, things, nameOf, elementName, pageOf: (place) => Math.max(0, Math.floor(place / PER_PAGE)) };
+  return { framed, faceOf, describe, things, nameOf, elementName, pageOf: (place) => Math.max(0, Math.floor(place / PER_PAGE)) };
 }

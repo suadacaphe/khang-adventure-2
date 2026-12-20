@@ -3,9 +3,11 @@ import { button, element, iconOf } from "./element.js";
 import { strings } from "./strings.js";
 
 /** storyItems = () => [{ id, name }]; knows(flag) = the story has it. */
-export function createBag({ root, config, gearData, tradeData, adventure, view, sound, heroName, storyItems, knows = () => false }) {
+/** friends = () => [{ id, name, element }]: who follows him now. */
+export function createBag({ root, config, gearData, tradeData, adventure, view, sound, heroName, storyItems, friends = () => [], knows = () => false }) {
   const { gear, trade } = adventure, { elements, moves, learning } = config, { slots, sameElement } = gearData;
   let tab = "gear", slot = "staff", chosen = null, sheet = 0; // what he looks at: slot, thing, page
+  let friend = null; // the friend whose staff he looks at (instead of a slot of his own)
   let move = null, echo = null, news = "", close = null; // echo = the Tiếng Vọng he looks at (instead of a move)
   let inBattle = null, potion = null; // the battle's state (HP and mana right now); the potion he drinks there
 
@@ -15,7 +17,7 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
 
   const act = (change) => () => { sound.play("tap"); news = ""; change(); draw(); };
   const { framed, elementName } = view;
-  const look = (next) => { slot = next; chosen = gear.wearing(slot) ?? null; sheet = view.pageOf(gear.stacks(slot).findIndex(({ item }) => gear.isWorn(item))); };
+  const look = (next) => { friend = null; slot = next; chosen = gear.wearing(slot) ?? null; sheet = view.pageOf(gear.stacks(slot).findIndex(({ item }) => gear.isWorn(item))); };
 
   function draw() {
     const tabs = element("div", "tabs");
@@ -38,9 +40,20 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
     for (const [id, { name }] of Object.entries(slots)) {
       const item = gear.wearing(id), text = element("span");
       text.append(element("small", "", name), item ? `${gearData.sets[item.set].name} · ${elementName(item.element)}` : strings.emptySlot);
-      const row = button(`slot ${id === slot ? "chosen" : ""}`, [item ? framed(item) : element("span", "item"), text], act(() => look(id)));
+      const row = button(`slot ${id === slot && !friend ? "chosen" : ""}`, [item ? framed(item) : element("span", "item"), text], act(() => look(id)));
       row.dataset.value = id;
       side.append(row);
+    }
+    const helpers = friends().filter((one) => one.element);
+    if (helpers.length && !inBattle) {
+      const row = element("div", "friends");
+      for (const one of helpers) {
+        const staff = gear.friendStaff(one.id), choice = button(`friend ${one.id === friend?.id ? "chosen" : ""}`, [view.faceOf(one.id, "face-small"), staff ? framed(staff) : element("span", "item")], act(() => lookFriend(one)));
+        choice.dataset.value = one.id;
+        choice.ariaLabel = one.name;
+        row.append(choice);
+      }
+      side.append(element("small", "", strings.friendsTitle), row);
     }
     for (const id of Object.keys(elements)) {
       const share = sameElement[gear.allWorn().filter((item) => item.element === id).length];
@@ -49,7 +62,32 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
     return side;
   }
 
+  /** He looks at the staffs a friend can hold: of its element, not the one in his own hand. */
+  function lookFriend(one) {
+    friend = one; slot = "staff";
+    chosen = gear.friendStaff(one.id);
+    sheet = view.pageOf(friendStaffs().findIndex(({ item }) => item.id === chosen?.id));
+  }
+  const friendStaffs = () => gear.stacks("staff", (item) => item.element === friend.element && !gear.isWorn(item));
+
+  function drawFriend() {
+    const main = element("div", "main"), elementOf = elementName(friend.element);
+    main.append(...view.things({
+      title: strings.friendStaffTitle(friend.name, elementOf), stacks: friendStaffs(), sheet, chosen, empty: strings.noFriendStaff(elementOf),
+      turn: (page) => act(() => { sheet = page; })(), choose: (item) => act(() => { chosen = item; })(),
+    }));
+    if (chosen) {
+      const detail = element("div", "detail"), holds = gear.lentTo(chosen) === friend.id, text = view.describe(chosen, strings.friendBoost(friend.name, Math.round(config.friends.staffBoost[chosen.grade] * 100)));
+      detail.append(text, holds
+        ? button("wear", [strings.friendTakeBack], act(() => gear.takeBack(friend.id)))
+        : button("wear", [strings.giveTo(friend.name)], act(() => gear.lend(friend.id, chosen.id))));
+      main.append(detail);
+    }
+    return main;
+  }
+
   function drawThings() {
+    if (friend) return drawFriend();
     const main = element("div", "main");
     main.append(...view.things({
       title: slots[slot].name, stacks: gear.stacks(slot), sheet, chosen, empty: strings.nothingHere,
@@ -75,6 +113,8 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
   function drawThing(item) {
     const detail = element("div", "detail"), isStaff = item.slot === "staff", on = gear.isWorn(item);
     detail.append(view.describe(item));
+    const holder = gear.lentTo(item) && friends().find((one) => one.id === gear.lentTo(item));
+    if (holder) detail.firstChild.append(element("p", "small", strings.heldBy(holder.name)));
     if (!on) detail.append(button("wear", [isStaff ? strings.hold : strings.wear], act(() => adventure.changeGear(() => gear.wear(item.id)))));
     else if (!isStaff) detail.append(button("wear", [strings.takeOff], act(() => adventure.changeGear(() => gear.takeOff(item.slot)))));
     return detail;

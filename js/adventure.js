@@ -113,7 +113,11 @@ export function createAdventure({ config, monsters, words, lookAlike, knownByPar
       echoes.push(id);
       return true;
     },
-    friendShare: () => config.friends.damageShare,
+    /** A friend's damage as a share of his: more when it holds a staff of its own element (gear.lend). */
+    friendShare(friend, element) {
+      const staff = gear.friendStaff(friend), { damageShare, staffBoost } = config.friends;
+      return damageShare * (staff?.element === element ? 1 + staffBoost[staff.grade] : 1);
+    },
     monster, looksLike, battleWords, remember, win, walk,
     rest,
     /** A potion on the map (in battle: drink in battle.js). */

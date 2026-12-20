@@ -108,6 +108,13 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 .screen .stats { font-size: 17px; margin-bottom: 4px; }
 .screen .slot { width: 100%; height: 88px; gap: 10px; font-size: 19px; line-height: 1.15; }
 .screen .slot small { display: block; font-size: 15px; color: #fddea2; }
+.screen .side:has(.friends) .slot { height: 76px; }
+.screen .side > small { display: block; margin-top: 4px; font-size: 15px; color: #744528; }
+.screen .friends { display: flex; gap: 8px; }
+.screen .friend { flex: 1; height: 64px; padding: 0 4px; gap: 2px; justify-content: center; }
+.screen .friend .item { width: 40px; height: 40px; }
+.screen .face-small { width: 48px; height: 48px; }
+.screen .lent { position: absolute; left: -6px; top: -8px; width: 36px; height: 36px; border-radius: 50%; background: #4e6f36; }
 .screen .item { position: relative; overflow: hidden; flex: none; width: 60px; height: 60px; background: #fbf7e0; outline: 4px solid var(--color, #744528); }
 .screen .item img { position: relative; display: block; width: 100%; height: 100%; }
 .screen .item:empty { background: #74452888; }

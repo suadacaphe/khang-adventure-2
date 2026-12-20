@@ -72,7 +72,7 @@
   "wordArmor": { "layers": 3, "damageShare": 0.5, "wordPool": 8 },
 
   "_friends_note": "Friends who walk with Khang attack too, after each right answer. damageShare = their damage as a share of Khang's (their own element counts; they do not break word armor).",
-  "friends": { "damageShare": 0.4 },
+  "friends": { "damageShare": 0.4, "_staffBoost_note": "A friend holding a staff of its own element (from the bag) hits harder: damageShare x (1 + this), one number per grade of the staff.", "staffBoost": [0.25, 0.5, 0.8, 1.1, 1.5] },
 
   "_respawn_note": "A beaten normal monster comes back after this many seconds, once the hero is this many tiles away.",
   "respawn": { "seconds": 90, "heroTilesAway": 6 },

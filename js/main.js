@@ -83,6 +83,7 @@ async function start() {
   const bag = createBag({
     root: $("bag"), config, gearData, tradeData, adventure, view, sound, heroName: story.nameOf("hero"),
     storyItems: () => story.items.map((id) => ({ id, name: data.items[id].name })),
+    friends: () => story.followers().map((id) => ({ id, name: story.nameOf(id), element: data.characters[id].element })),
     knows: story.has,
   });
   const dialogue = createDialogue({ root: $("dialogue"), characters: data.characters, nameOf: story.nameOf, sound });
