@@ -274,9 +274,10 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 35 – Đảo Hải Đăng
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/isle-grass.png, isle-cliff.png (256x256) | cỏ gió, vách đá | todo |
-| tilesets/isle-lighthouse.png (384x384) | hải đăng trắng đỏ, đèn tắt; nhà nhỏ người giữ đèn | todo |
-| fog-squid | Mực Mù Sương, trùm nhỏ hệ Băng (trận 512x256, bản đồ 192x96) | todo |
-| fog-whale | Cá Voi Sương, trùm hệ Nước, làm bằng sương (trận 640x320, bản đồ 256x128) | todo |
-| backgrounds/battle-isle.png | 1024x768 | todo |
-| icons/items/harbor-letter.png, ferry-key.png, fog-shell.png (64x64) | lá thư ướt, chìa khóa phà đồng, vỏ ốc xám | todo |
+| tilesets/isle-path.png, isle-cliff.png, isle-water.png (256x256, trên nền cỏ grass.png) | đường đá, vách đá, biển | done |
+| tilesets/isle-lighthouse.png (384x384), isle-cottage.png (256x256) | hải đăng trắng đỏ, đèn tắt; nhà nhỏ Cô Mây | done |
+| tilesets/isle-objects.png (512x128) | đá sóng vỗ, thông gió uốn, ghế gỗ, thùng dầu | done |
+| fog-squid | Mực Mù Sương, trùm nhỏ hệ Băng (trận 512x256, bản đồ 192x96) | done |
+| fog-whale | Cá Voi Sương, trùm hệ Nước, làm bằng sương (trận 768x384, bản đồ 256x128) | done |
+| backgrounds/battle-isle.png, battle-sea.png | 1024x768; battle-sea = cầu tàu giữa biển, chỉ cho trận cá voi (Bạn xin 2026-12-20) | done |
+| icons/items/harbor-letter.png, ferry-key.png, fog-shell.png (64x64) | lá thư ướt, chìa khóa phà đồng, vỏ ốc xám | done |

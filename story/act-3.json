@@ -19,7 +19,7 @@
     "lighthouse-keeper": { "name": "Cô Mây", "unknownName": "Giọng nói trong sương", "nameFlag": "keeper-met", "portraits": ["neutral", "worried", "happy", "sad"] }
   },
 
-  "_monsters_note": "As in acts 1 and 2. Act 3 monsters are a bit stronger than act 2's. Sea animals and things that forgot their names; all five elements, so every staff has a good day somewhere.",
+  "_monsters_note": "As in acts 1 and 2. Act 3 monsters are a bit stronger than act 2's. Sea animals and things that forgot their names; all five elements, so every staff has a good day somewhere. background = a battle place of its own (assets/backgrounds), instead of the zone's: the whale is fought from the jetty, at sea.",
   "monsters": {
     "gull-lost": {
       "name": "Hải Âu Con Mắc Lưới", "sprite": "gull-wind", "element": "wind", "tier": "normal",
@@ -73,7 +73,7 @@
       "win": "Mực Mù Sương thả cầu thang ra, chui tọt xuống nước."
     },
     "fog-whale": {
-      "name": "Cá Voi Sương", "element": "water", "tier": "boss", "hp": 420, "attack": 20, "xp": 700, "battleSize": 320,
+      "name": "Cá Voi Sương", "element": "water", "tier": "boss", "hp": 420, "attack": 20, "xp": 700, "battleSize": 384, "background": "battle-sea",
       "intro": "Biển dậy sóng. Một con cá voi làm bằng sương nhô lên, hát một bài buồn: “Quên đi… quên hết đi…”",
       "win": "Sương trên lưng cá voi tan dần. Bên dưới là một con cá voi xanh thật, đôi mắt hiền khô."
     }
@@ -321,7 +321,8 @@
         { "speaker": "hero", "portraitMood": "worried", "text": "Cô buồn chuyện gì ạ?" },
         { "speaker": "lighthouse-keeper", "portraitMood": "sad", "text": "Bông. Bạn thân nhất của cô, một con cá voi. Nó bơi lạc trong cơn bão, rồi không về nữa." },
         { "text": "Ngoài biển, sóng bỗng dựng đứng. Một con cá voi làm bằng sương nhô lên, cất tiếng hát buồn." },
-        { "speaker": "lighthouse-keeper", "portraitMood": "worried", "text": "Bông?! Không… Sương của cô đã bọc lấy nó rồi!" }
+        { "speaker": "lighthouse-keeper", "portraitMood": "worried", "text": "Bông?! Không… Sương của cô đã bọc lấy nó rồi!" },
+        { "text": "Khang lao xuống cầu tàu dưới chân hải đăng. Cá voi đã ở ngay trước mặt, giữa những con sóng!" }
       ],
       "setFlags": ["keeper-met"], "battle": "fog-whale"
     },

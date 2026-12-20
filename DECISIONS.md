@@ -68,3 +68,4 @@
 - 2026-12-20: Quái Băng thường của Hồi 3 đổi từ Cầu Gai Băng sang Bạch Tuộc Băng (frost-octopus), theo ý Bạn.
 - 2026-12-20: Bố tự tay bỏ từ Khang đã biết (Sổ của Bố trong game, nút "Biết rồi" / "Học lại"); từ bị bỏ không bao giờ được hỏi, kể cả kiểm tra bất ngờ. Không tự đoán từ nào Khang biết.
 - 2026-12-20: Danh sách từ Bố duyệt (trang "Duyệt từ của Khang") nằm trong `data/words.json` ở `knownByParent`; game thêm mỗi từ vào danh sách "biết rồi" một lần, Bố vẫn bấm "Học lại" được.
+- 2026-12-20: Trận Cá Voi Sương đánh trên cầu tàu giữa biển (nền battle-sea), không trên cỏ; quái có thể mang nền trận riêng (`background` trong story).

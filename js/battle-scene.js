@@ -16,10 +16,16 @@ const toColor = (hex) => parseInt(hex.slice(1), 16);
 export class BattleScene extends Phaser.Scene {
   constructor() { super("battle"); }
 
-  /** data = { monster, friends: [{ id, sprite, element, attackLine }], echoCharge (a tower floor may change it), background, adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName, onEnd } */
+  /** data = { monster, friends: [{ id, sprite, element, attackLine }], echoCharge (a tower floor may change it), background (the zone's, or the monster's own), adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName, onEnd } */
   init(data) { this.setup = data; }
 
-  preload() { loadOutfit(this, "battle", this.setup.adventure.gear); }
+  preload() {
+    loadOutfit(this, "battle", this.setup.adventure.gear);
+    // A story battle may bring a monster or a place the map did not load (a whale met at sea).
+    const { monster, background } = this.setup;
+    if (!this.textures.exists(`battle-${monster.sprite}`)) this.load.spritesheet(`battle-${monster.sprite}`, `assets/monsters/battle/${monster.sprite}.png`, { frameWidth: monster.battleSize, frameHeight: monster.battleSize });
+    if (!this.textures.exists(`background-${background}`)) this.load.image(`background-${background}`, `assets/backgrounds/${background}.png`);
+  }
 
   create() {
     const { monster, adventure, config, panel, heroName } = this.setup;
