@@ -1,9 +1,11 @@
 // The talking box: picture, name, and a line that writes itself. A tap goes on.
+// A line may bring a still picture ("still": a file in assets/scenes/, 1024x768) that fills the screen behind the box until another one comes or the lines end.
 const LETTERS_PER_SECOND = 45, LETTERS_PER_SOUND = 4;
 
 export function createDialogue({ root, characters, nameOf, sound }) {
-  root.innerHTML = '<img alt=""><div class="panel speech"><div class="who"></div><p><span></span><span class="unread"></span></p><i class="more"></i></div>';
-  const [picture, box] = root.children;
+  root.innerHTML = '<img class="still" alt="" hidden><img class="face" alt=""><div class="panel speech"><div class="who"></div><p><span></span><span class="unread"></span></p><i class="more"></i></div>';
+  const [still, picture, box] = root.children;
+  still.addEventListener("error", () => { still.hidden = true; }); // not drawn yet: just the words
   const [who, line, more] = box.children;
   const [read, unread] = line.children;
   let tap = null;
@@ -14,7 +16,8 @@ export function createDialogue({ root, characters, nameOf, sound }) {
     e.preventDefault(); tap?.();
   });
 
-  function show({ speaker, portraitMood, text }) {
+  function show({ speaker, portraitMood, text, still: scene }) {
+    if (scene) { still.hidden = false; still.src = `assets/scenes/${scene}.png`; }
     const hasPicture = speaker && characters[speaker].portraits.includes(portraitMood);
     root.className = [speaker ? "" : "teller", speaker === "hero" ? "left" : "right", hasPicture ? "" : "no-picture"].join(" ");
     if (hasPicture) picture.src = `assets/portraits/${speaker}-${portraitMood}.png`;
@@ -41,10 +44,14 @@ export function createDialogue({ root, characters, nameOf, sound }) {
   return {
     /** Shows the lines one by one; done when the last one was tapped away. */
     async play(lines) {
-      for (const { speaker, portraitMood } of lines) if (portraitMood) new Image().src = `assets/portraits/${speaker}-${portraitMood}.png`;
+      for (const { speaker, portraitMood, still: scene } of lines) {
+        if (portraitMood) new Image().src = `assets/portraits/${speaker}-${portraitMood}.png`;
+        if (scene) new Image().src = `assets/scenes/${scene}.png`;
+      }
       root.hidden = false;
       for (const item of lines) await show(item);
       root.hidden = true;
+      still.hidden = true; still.removeAttribute("src");
     },
   };
 }

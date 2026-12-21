@@ -146,7 +146,7 @@
     { "flags": ["act-3-done"], "text": "Hết Hồi 3. Chiếc vỏ ốc là của ai?" }
   ],
 
-  "_scenes_note": "As in acts 1 and 2. potion-shop at Bà Muối: the harbor has its own shop, so Khang need not walk back to town.",
+  "_scenes_note": "As in acts 1 and 2. A line may have \"still\": a picture in assets/scenes/ (1024x768) shown full screen behind the words until the next still or the end of the scene; every act ends with a few (ART-LIST.md). potion-shop at Bà Muối: the harbor has its own shop, so Khang need not walk back to town.",
   "scenes": [
     {
       "id": "harbor-letter", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "flags": ["act-2-done"], "notFlags": ["port-letter"],
@@ -356,9 +356,13 @@
       "id": "act-3-ending", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["whale-named"], "notFlags": ["act-3-done"],
       "lines": [
         { "speaker": "harbor-master", "portraitMood": "happy", "text": "Hải đăng sáng rồi! Đêm qua thuyền về đủ cả, không chiếc nào lạc!" },
-        { "speaker": "hero", "portraitMood": "neutral", "text": "Nhưng sương mới chỉ tan ở biển thôi ạ. Có một người áo choàng xám đi khắp nơi, cho mọi người những món đồ thì thầm." },
+        { "still": "act-3-end-1", "text": "Đêm ấy, ngọn hải đăng trên đảo sáng trở lại. Sương xám tan dần, từng chiếc thuyền lần theo ánh đèn vàng về cảng." },
+        { "still": "act-3-end-2", "text": "Dưới chân hải đăng, Bông trồi lên phun một vòi nước thật cao. Cô Mây vẫy tay, và cá voi bơi một vòng chào rồi lặn về phía biển xa." },
+        { "still": "act-3-end-3", "text": "Sáng hôm sau, Khang ngồi ở đầu cầu tàu với các bạn. Trong tay là chiếc vỏ ốc và nửa tấm bản đồ cũ." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Sương mới chỉ tan ở biển thôi. Có một người áo choàng xám đi khắp nơi, cho mọi người những món đồ thì thầm." },
         { "speaker": "harbor-master", "portraitMood": "worried", "text": "Ngọn núi lộn ngược… Hồi trẻ bác nghe thủy thủ già kể, nó ở tận cuối bản đồ. Nhưng chưa ai tìm thấy nửa còn lại." },
         { "speaker": "bubble", "portraitMood": "happy", "text": "Thì mình đi tìm! Đội mình có nước, lửa, gió, và một cái tên chẳng ai lấy được!" },
+        { "text": "Xa xa trên một mỏm đá, có bóng ai trùm áo xám đứng nhìn theo… rồi biến mất trong sương." },
         { "text": "HẾT HỒI 3. Chiếc vỏ ốc là của ai?" }
       ],
       "setFlags": ["act-3-done"]
