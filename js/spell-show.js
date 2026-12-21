@@ -278,7 +278,6 @@ export function createSpellShow({ canvas, hero, foe, ground }) {
   const MUD = ["#2a1c12", "#4b3523", "#633e23", "#8e695b", "#c8a78e"];
   const SAND = ["#8e695b", "#c8a78e", "#e0c5ac", "#fddea2", "#fbf7e0"];
   const DUST = ["#633e23", "#8e695b", "#4b3523", "#fbf7e0"];
-  const BLUE_FIRE = ["#19547d", "#2282bd", "#4ebacc", "#8fe4de", "#fbf7e0"];
 
   const echoes = {
     // Hơi Nước Sôi: a water ball and a fire ball meet in the air and burst into hot steam that rolls onto the monster.
@@ -329,17 +328,25 @@ export function createSpellShow({ canvas, hero, foe, ground }) {
       if (during(1.1, 1.5)) shaking = 4;
     } },
     // Băng Hỏa: a blue flame that leaves frost behind, then blue fire and ice burst up around the monster.
-    frostfire: { time: 2.1, hit: 1.1, draw() {
+    frostfire: { time: 2.2, hit: 1.1, draw() {
+      // A fire ball and an ice ball twist around each other on the way: fire trails up, frost falls down.
       if (during(0.2, 1.1)) {
-        const u = part(0.2, 1.1, 1.2), x = path(u), y = middle - Math.sin(u * Math.PI) * 40;
-        ball(x, y, 36, BLUE_FIRE);
-        spark(x, y, 8, BLUE_FIRE, 160, -260, 0.6, Math.PI + between(-0.7, 0.7));
-        if (Math.random() < 0.5) crystal(x - 50, ground + 12, 18, 30 + Math.random() * 20, 0);
+        const u = part(0.2, 1.1, 1.2), x = path(u), turn = u * 4 * Math.PI, y = middle - Math.sin(u * Math.PI) * 30;
+        ball(x, y + Math.sin(turn) * 34, 26, COLORS.fire);
+        ball(x, y - Math.sin(turn) * 34, 26, COLORS.ice);
+        spark(x, y + Math.sin(turn) * 34, 6, COLORS.fire.slice(1), 140, -320, 0.5, Math.PI + between(-0.6, 0.6));
+        spark(x, y - Math.sin(turn) * 34, 4, COLORS.ice.slice(2), 100, 260, 0.6, Math.PI + between(-0.6, 0.6));
       }
-      if (during(1.1, 1.9)) {
-        const fade = limit((1.9 - t) * 4);
-        for (let i = 0; i < 6; i++) crystal(foe - 110 + i * 44, ground + 12, 36, (80 + (i % 2) * 60) * limit((t - 1.1) / 0.2) * fade, (i - 2) * 6);
-        spark(foe + between(-70, 70), ground - between(0, 120), 5, BLUE_FIRE, 120, -320, 0.7);
+      // They burst on the monster: ice spikes shoot up, and fire burns between them.
+      if (during(1.1, 1.15)) { spark(foe, middle, 40, COLORS.fire.slice(1), 340, 200, 0.8); spark(foe, middle, 40, COLORS.ice.slice(2), 340, 200, 0.8); }
+      if (during(1.1, 2)) {
+        const fade = limit((2 - t) * 4), grow = limit((t - 1.1) / 0.2) * fade;
+        for (let i = 0; i < 6; i++) crystal(foe - 110 + i * 44, ground + 12, 36, (80 + (i % 2) * 60) * grow, (i - 2) * 6);
+        for (let i = 0; i < 5; i++) {
+          const x = foe - 88 + i * 44, high = (100 + ((i * 37) % 50)) * grow * (0.85 + 0.15 * Math.sin(t * 20 + i));
+          for (let k = 0; k < 3; k++) ball(x + Math.sin(t * 16 + i + k) * 4, ground - 14 - k * high / 3, Math.max(6, 20 - k * 5), COLORS.fire);
+          spark(x, ground - high, 4, COLORS.fire.slice(1), 90, -380, 0.6);
+        }
         shaking = 3;
       }
     } },
