@@ -146,7 +146,7 @@
     { "flags": ["act-3-done"], "text": "Hết Hồi 3. Chiếc vỏ ốc là của ai?" }
   ],
 
-  "_scenes_note": "As in acts 1 and 2. A line may have \"still\": a picture in assets/scenes/ (1024x768) shown full screen behind the words until the next still or the end of the scene; every act ends with a few (ART-LIST.md). potion-shop at Bà Muối: the harbor has its own shop, so Khang need not walk back to town.",
+  "_scenes_note": "As in acts 1 and 2. A line may have \"still\": a picture in assets/scenes/ (1024x768) shown full screen behind the words until the next still or the end of the scene; every act ends with a few (ART-LIST.md). Only for big moments such as the end of an act, never for everyday quest talk. potion-shop at Bà Muối: the harbor has its own shop, so Khang need not walk back to town.",
   "scenes": [
     {
       "id": "harbor-letter", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "flags": ["act-2-done"], "notFlags": ["port-letter"],
