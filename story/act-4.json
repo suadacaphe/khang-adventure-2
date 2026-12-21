@@ -1,0 +1,569 @@
+{
+  "_note": "Story of Act 4, joined with acts 1 to 3 into one world (js/acts.js). Only story here: numbers are in data/config.json (a monster may override its tier's numbers), words to learn in data/words.json. Ids are English, everything the boy reads is Vietnamese. NOT in config.acts yet: it joins once its maps and pictures exist (ART-LIST.md, Hồi 4).",
+  "id": "act-4",
+  "name": "Hồi 4",
+  "title": "Ngọn Núi Lộn Ngược",
+
+  "_idea_note": "The half map in the fog shell leads to the Singing Sands, a desert whose dunes used to sing the old names of every road. The fog reached it: the sands only whisper, and a caravan camped at an oasis forgot every road home. Khang helps three people of the camp, each holding a piece of the other half of the map (lesson of act 3: several small jobs in different corners, not one guarded door). The whole map opens the road to a city buried in sand, a maze of streets with two levers and dead ends; there the fourth friend joins, Sỏi, an armadillo (earth), so the team has four elements. A bronze scarab guards the star key of the city. The key wakes the stone steps that float up to the Upside-Down Mountain hanging in the sky; two hard fights on the way (a sand hawk, a mirror of ice), then the boss, a great sand serpent wrapped in fog. The grey hood shows up for the first time, says a few words and flees up the mountain, leaving a torn ribbon with half a name: the hook for act 5. The act ends with still pictures (lesson of act 3, Bạn 2026-12-21).",
+
+  "_after_note": "Act 4 starts once act 3 is done: Bác Neo has read the half map and tells Khang the road south along the beach leads to the desert. When this act joins config.acts: act-3.json's wind-harbor gets a new exit to-desert (needs desert-road, with a locked line) and a spot on its map; act-3's master-chat (repeat, flags act-3-done) must get flags [\"desert-road\"] so the start scene here is reached first.",
+  "after": "act-3-done",
+  "heroWeapon": "staff",
+
+  "_characters_note": "As in acts 1 to 3. Sỏi, an armadillo pup, is the fourth friend (earth): it rolls into a ball to attack. Than stays in town; Echo the dragon only speaks, far away. The grey hood never shows a face: no portrait, its lines have no picture (speaker grey-hood, portraits empty).",
+  "characters": {
+    "pebble": { "walk": "pebble", "name": "Sỏi", "unknownName": "Tatu con ???", "nameFlag": "pebble-joined", "overworld": "armadillo-earth", "portraits": ["neutral", "happy", "worried", "determined"], "follows": "pebble-joined", "element": "earth", "attackLine": "Sỏi cuộn tròn như hòn bi… Lăn ầm ầm! Một tảng đá con lao tới!" },
+    "caravan-leader": { "name": "Bà Đà", "portraits": ["neutral", "worried", "happy"] },
+    "water-seller": { "name": "Chú Gáo", "portraits": ["neutral", "worried", "happy"] },
+    "map-maker": { "name": "Ông La Bàn", "portraits": ["neutral", "worried", "happy"] },
+    "grey-hood": { "name": "Người áo xám", "portraits": [] }
+  },
+
+  "_monsters_note": "As in acts 1 to 3. A bit stronger than act 3 (and all grow with Khang's level, config monsterGrowth). Desert animals and old city things that forgot their names; all five elements in every zone so every staff has a good day. Guards reuse a normal monster's picture (sprite) when they can, to keep the list of pictures short.",
+  "monsters": {
+    "sand-scorpion": {
+      "name": "Bọ Cạp Cát", "element": "earth", "tier": "normal", "hp": 340, "attack": 17, "xp": 240,
+      "intro": "Cát nhô lên thành một cái gò… rồi thò ra hai cái càng và một cái đuôi cong vút!",
+      "win": "Bọ Cạp tỉnh sương, chui tọt xuống cát như chưa từng có mặt."
+    },
+    "cactus-hopper": {
+      "name": "Xương Rồng Nhảy", "element": "water", "tier": "normal", "hp": 340, "attack": 17, "xp": 240,
+      "intro": "Một cây xương rồng bỗng nhảy tưng tưng, bên trong óc ách đầy nước!",
+      "win": "Xương Rồng tỉnh sương, đứng im, nở ra một bông hoa hồng nhỏ."
+    },
+    "dust-devil": {
+      "name": "Lốc Cát Con", "element": "wind", "tier": "normal", "hp": 340, "attack": 17, "xp": 240,
+      "intro": "Một cột cát xoay tít chạy vòng quanh Khang, cười khúc khích!",
+      "win": "Lốc Cát xoay chậm dần, chậm dần… rồi rơi xuống thành một đống cát hiền lành."
+    },
+    "spiky-lizard": {
+      "name": "Thằn Lằn Gai Lửa", "element": "fire", "tier": "normal", "hp": 360, "attack": 18, "xp": 250,
+      "intro": "Một con thằn lằn gai nằm phơi nắng, lưng nóng đỏ như than. Nó phì ra một luồng khói!",
+      "win": "Thằn Lằn tỉnh sương, bò lên đá nằm phơi nắng tiếp."
+    },
+    "frost-firefly": {
+      "name": "Đom Đóm Băng", "element": "ice", "tier": "normal", "hp": 360, "attack": 18, "xp": 250,
+      "intro": "Trong góc phố tối, một đàn đốm sáng xanh lạnh buốt bay tới, phả ra hơi giá!",
+      "win": "Sương tan, đàn Đom Đóm sáng ấm lên rồi bay vút lên trời."
+    },
+    "walking-jar": {
+      "name": "Chum Gốm Biết Đi", "element": "water", "tier": "normal", "hp": 360, "attack": 18, "xp": 250,
+      "intro": "Một cái chum gốm cổ lạch bạch đi tới, nước trong bụng sóng sánh. Nó phun nước phì phì!",
+      "win": "Chum Gốm tỉnh sương, ngồi xuống, im lặng như mọi cái chum khác."
+    },
+    "floating-rock": {
+      "name": "Đá Bay", "element": "earth", "tier": "normal", "hp": 380, "attack": 19, "xp": 260,
+      "intro": "Một tảng đá lơ lửng giữa trời, mọc ra hai con mắt cau có!",
+      "win": "Đá Bay tỉnh sương, lơ lửng tránh đường cho Khang đi."
+    },
+    "cloud-bird": {
+      "name": "Chim Mây", "element": "wind", "tier": "normal", "hp": 380, "attack": 19, "xp": 260,
+      "intro": "Một con chim làm bằng mây sà xuống, đôi cánh xám xịt toàn sương!",
+      "win": "Sương rơi khỏi Chim Mây. Nó trắng tinh trở lại, bay lên đỉnh núi."
+    },
+    "camel-lost": {
+      "name": "Lạc Đà Con Lạc Sương", "sprite": "camel-calf", "element": "earth", "tier": "normal",
+      "hp": 320, "attack": 16, "respawns": false,
+      "intro": "“Bò… bò! Đừng lại gần! Tớ không nhớ mẹ tớ ở đâu!” Chú lạc đà con giậm chân, cát bay mù mịt.",
+      "win": "Sương bay khỏi bộ lông. Chú lạc đà con chớp chớp mắt, kêu “bò…” thật khẽ."
+    },
+    "well-jar": {
+      "name": "Chum Gốm Kẹt Giếng", "sprite": "walking-jar", "element": "water", "tier": "normal",
+      "hp": 340, "attack": 17, "respawns": false,
+      "intro": "Một cái chum gốm chui tọt xuống miệng giếng, nút kín nguồn nước. Nó ực ực uống hết nước của cả trại!",
+      "win": "Chum Gốm lăn ra khỏi giếng. Nước trong vắt lại trào lên, mát lạnh."
+    },
+    "stone-scorpion": {
+      "name": "Bọ Cạp Canh Đá", "sprite": "sand-scorpion", "element": "earth", "tier": "normal",
+      "hp": 360, "attack": 18, "respawns": false,
+      "intro": "Một con bọ cạp to gấp đôi nằm cuộn quanh hòn đá biết hát, giơ đuôi lên dọa!",
+      "win": "Bọ Cạp tỉnh sương, bò đi chỗ khác. Hòn đá khẽ ngân lên một tiếng."
+    },
+    "pebble-lost": {
+      "name": "Tatu Con Cuộn Tròn", "sprite": "armadillo-earth", "element": "earth", "tier": "normal",
+      "hp": 360, "attack": 17, "respawns": false,
+      "intro": "Một hòn đá tròn lăn ra chắn đường… Không phải đá! Là một chú tatu con cuộn tròn, phủ đầy sương xám!",
+      "win": "Chú tatu con duỗi người ra, ngáp một cái thật dài. Sương tan hết."
+    },
+    "bronze-scarab": {
+      "name": "Bọ Hung Đồng", "element": "fire", "tier": "miniBoss", "hp": 400, "attack": 20, "xp": 400, "battleSize": 256,
+      "intro": "Một con bọ hung bằng đồng to như chiếc xe, đẩy một quả cầu lửa lăn quanh cổng thành. Ba lớp Giáp Chữ xám như sương!",
+      "win": "Bọ Hung Đồng dừng lại. Quả cầu lửa nguội dần, bên trong lộ ra một chiếc chìa khóa hình ngôi sao."
+    },
+    "sand-hawk": {
+      "name": "Diều Hâu Cát", "element": "wind", "tier": "miniBoss", "hp": 420, "attack": 21, "xp": 420, "battleSize": 256,
+      "intro": "Một con diều hâu khổng lồ đậu trên bậc đá bay, sải cánh che kín mặt trời. Mỗi cái vỗ cánh là một trận bão cát!",
+      "win": "Diều Hâu Cát tỉnh sương, nghiêng đầu nhìn Khang rồi bay vòng lên, như chỉ đường."
+    },
+    "ice-mirror": {
+      "name": "Gương Băng", "element": "ice", "tier": "miniBoss", "hp": 440, "attack": 22, "xp": 440, "battleSize": 256,
+      "intro": "Trên bậc đá cao, một tấm gương băng sừng sững. Trong gương là… Khang, nhưng không có tên!",
+      "win": "Gương Băng nứt ra, rồi tan thành nước. Trong vũng nước, Khang thấy lại chính mình, đủ cả tên."
+    },
+    "fog-serpent": {
+      "name": "Rắn Cát Sương", "element": "earth", "tier": "boss", "hp": 480, "attack": 23, "xp": 800, "battleSize": 384,
+      "intro": "Cả sườn núi rung lên. Một con rắn khổng lồ làm bằng cát và sương trườn ra, rít lên: “Quên đi… cả con đường về cũng quên đi…”",
+      "win": "Cát chảy khỏi thân rắn như nước. Sương tan, chỉ còn lại một con rắn cát nhỏ xíu, ngơ ngác nhìn quanh."
+    }
+  },
+
+  "_items_note": "Story items only. Three map pieces from the camp make the desert map (taken back when Bà Đà puts it together); the singing stone is the map maker's; the star key opens the stone steps; the torn ribbon is the clue for act 5.",
+  "items": {
+    "map-piece-calf": { "name": "Mảnh bản đồ của Bà Đà" },
+    "map-piece-well": { "name": "Mảnh bản đồ của Chú Gáo" },
+    "map-piece-stone": { "name": "Mảnh bản đồ của Ông La Bàn" },
+    "desert-map": { "name": "Tấm bản đồ Sa Mạc Cát Hát" },
+    "singing-stone": { "name": "Hòn đá biết hát" },
+    "star-key": { "name": "Chìa khóa ngôi sao" },
+    "torn-ribbon": { "name": "Mảnh khăn có nửa cái tên" }
+  },
+
+  "_lanterns_note": "As in acts 1 to 3: names of the memory lanterns, shown when Khang flies. Two in every zone: the zones are bigger now.",
+  "lanterns": {
+    "oasis-lantern": "Ốc Đảo Lạc Đà",
+    "dune-lantern": "Đồi cát phía tây",
+    "city-lantern": "Cổng Thành Cổ",
+    "plaza-lantern": "Quảng trường Thành Cổ",
+    "steps-lantern": "Chân bậc đá bay",
+    "cloud-lantern": "Bậc đá trên mây"
+  },
+
+  "_zones_note": "As in acts 1 to 3. Lesson of act 3 (BACKLOG): every zone at least as big as the mine (about 60x40 tiles), roads that fork, dead ends with something in them, the goal not seen from the way in. Oasis: the camp is the hub (people, a shop at Chú Gáo), the dunes around it hold the three jobs (calf to the west, well in the middle, singing stone in a ruin to the east). City: two levers in two corners open the inner gate; Sỏi lies in a side street; the scarab guards the gate to the steps. Mountain: stone steps floating up in turns, the hawk halfway, the mirror higher, the serpent at the foot of the upside-down peak. ready stays false until the zone's map and pictures exist.",
+  "zones": [
+    {
+      "id": "sand-oasis", "ready": false, "name": "Ốc Đảo Lạc Đà",
+      "look": "A sunny desert oasis: a pool of green water ringed with palm trees, a caravan camp of striped cloth tents, camels lying in the shade, rugs and clay jars, a stone well, and around it golden dunes with wind ripples, a few dry bushes and cactus, and the broken pillars of a small ruin to the east. Grey fog lies low over the far dunes.",
+      "people": ["caravan-leader", "water-seller", "map-maker"],
+      "monsters": ["sand-scorpion", "cactus-hopper", "dust-devil", "spiky-lizard"],
+      "guards": [
+        { "monster": "camel-lost", "spot": "west-dune" },
+        { "monster": "well-jar", "spot": "old-well" },
+        { "monster": "stone-scorpion", "spot": "singing-ruin" }
+      ],
+      "restSpots": ["oasis-lantern", "dune-lantern"],
+      "exits": [
+        { "spot": "to-harbor", "to": "wind-harbor", "needs": [] },
+        { "spot": "to-city", "to": "buried-city", "needs": ["map-whole"], "locked": "Bốn phía chỉ toàn cát là cát. Không có bản đồ thì đi đâu cũng lạc." }
+      ]
+    },
+    {
+      "id": "buried-city", "ready": false, "name": "Thành Cổ Vùi Cát",
+      "look": "An ancient sandstone city half buried in sand: narrow streets between tall walls with carved suns and stars, broken arches, stairs going down into sand, clay jars, faded blue tiles, a dry fountain in a plaza, two old bronze levers in two far corners, a heavy inner gate, and at the back a great gate with a star-shaped lock. Cool blue shade in the alleys.",
+      "people": [],
+      "monsters": ["spiky-lizard", "frost-firefly", "walking-jar", "sand-scorpion"],
+      "guards": [
+        { "monster": "pebble-lost", "spot": "side-street" },
+        { "monster": "bronze-scarab", "spot": "star-gate" }
+      ],
+      "restSpots": ["city-lantern", "plaza-lantern"],
+      "exits": [
+        { "spot": "to-oasis", "to": "sand-oasis", "needs": [] },
+        { "spot": "to-steps", "to": "sky-steps", "needs": ["has-star-key"], "locked": "Cổng có một ổ khóa hình ngôi sao. Chìa ở đâu nhỉ?" }
+      ]
+    },
+    {
+      "id": "sky-steps", "ready": false, "name": "Bậc Đá Lên Núi Lộn Ngược",
+      "look": "High above the desert: huge flat stones floating in the sky like steps, joined by old rope bridges, turning up and up through white and grey clouds; far below, the golden desert; above, a mountain hanging upside down from the sky, its peak pointing at the ground, with fog pouring from it like a waterfall.",
+      "people": [],
+      "monsters": ["floating-rock", "cloud-bird", "frost-firefly", "spiky-lizard"],
+      "guards": [
+        { "monster": "sand-hawk", "spot": "hawk-step" },
+        { "monster": "ice-mirror", "spot": "mirror-step" },
+        { "monster": "fog-serpent", "spot": "peak-foot" }
+      ],
+      "restSpots": ["steps-lantern", "cloud-lantern"],
+      "exits": [{ "spot": "to-city", "to": "buried-city", "needs": [] }]
+    }
+  ],
+
+  "_goals_note": "As in acts 1 to 3: the last one whose flags are all set is shown. The three camp jobs can be done in any order, so they share one goal until all three are done.",
+  "goals": [
+    { "flags": [], "text": "Hỏi Bác Neo về nửa tấm bản đồ trong vỏ ốc" },
+    { "flags": ["desert-road"], "text": "Theo bờ biển về phía nam, tới sa mạc" },
+    { "flags": ["oasis-reached"], "text": "Tìm người đứng đầu đoàn lạc đà" },
+    { "flags": ["camp-asked"], "text": "Giúp ba người trong trại: Bà Đà, Chú Gáo, Ông La Bàn. Mỗi người giữ một mảnh bản đồ" },
+    { "flags": ["piece-calf", "piece-well", "piece-stone"], "text": "Đủ ba mảnh rồi! Mang về cho Bà Đà ghép lại" },
+    { "flags": ["map-whole"], "text": "Theo bản đồ, tìm đường vào Thành Cổ Vùi Cát" },
+    { "flags": ["city-reached"], "text": "Cổng trong khóa chặt. Tìm hai cần gạt bằng đồng trong thành" },
+    { "flags": ["inner-open"], "text": "Tới cổng ngôi sao ở cuối thành" },
+    { "flags": ["has-star-key"], "text": "Mở cổng ngôi sao, leo bậc đá lên trời" },
+    { "flags": ["steps-reached"], "text": "Leo lên, lên nữa, tới chân Núi Lộn Ngược" },
+    { "flags": ["serpent-named"], "text": "Về Ốc Đảo kể cho Bà Đà nghe" },
+    { "flags": ["act-4-done"], "text": "Hết Hồi 4. Nửa cái tên kia là của ai?" }
+  ],
+
+  "_scenes_note": "As in acts 1 to 3. Doors and levers are gates with touch scenes: a gate stays closed while a scene is there, so the open variant (needs the flags) is listed before the locked one. Still pictures (\"still\", assets/scenes/, 1024x768) only at the end of the act. potion-shop at Chú Gáo: the oasis has its own shop.",
+  "scenes": [
+    {
+      "id": "desert-road", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["act-3-done"], "notFlags": ["desert-road"],
+      "lines": [
+        { "speaker": "harbor-master", "portraitMood": "neutral", "text": "Cháu cho bác xem lại nửa tấm bản đồ trong vỏ ốc nào." },
+        { "speaker": "harbor-master", "portraitMood": "worried", "text": "Chỗ này vẽ những đồi cát gợn sóng. Là Sa Mạc Cát Hát, phía nam, đi dọc bờ biển là tới." },
+        { "speaker": "harbor-master", "portraitMood": "neutral", "text": "Ngày xưa cát ở đó biết hát tên mọi con đường. Lạc đà cứ nghe theo mà đi, chẳng bao giờ lạc." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Nửa còn lại của bản đồ chắc ở đó! Đi thôi các bạn!" },
+        { "speaker": "ember", "portraitMood": "happy", "text": "Sa mạc! Nóng! Cuối cùng cũng có chỗ cho Đốm!" }
+      ],
+      "setFlags": ["desert-road"]
+    },
+    {
+      "id": "oasis-arrive", "trigger": { "type": "enterZone", "zone": "sand-oasis" },
+      "lines": [
+        { "text": "Cát vàng trải dài tới tận chân trời. Gió thổi qua những đồi cát… nhưng không có tiếng hát nào, chỉ có tiếng thì thầm." },
+        { "text": "Giữa sa mạc, một ốc đảo xanh mát. Quanh hồ nước là những chiếc lều sọc màu, và một đoàn lạc đà nằm im." },
+        { "speaker": "gull", "portraitMood": "worried", "text": "Cánh bay lên cao nhìn rồi. Đồi cát nào cũng giống đồi cát nào. Dễ lạc lắm!" },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Có hồ nước kìa! Bọt xin nhảy xuống một tí thôi…" }
+      ],
+      "setFlags": ["oasis-reached"]
+    },
+    {
+      "id": "leader-first", "trigger": { "type": "talk", "who": "caravan-leader", "zone": "sand-oasis" }, "notFlags": ["camp-asked"],
+      "lines": [
+        { "speaker": "caravan-leader", "portraitMood": "worried", "text": "Cả đoàn mắc kẹt ở đây nửa tháng rồi. Cát không hát nữa, nên chẳng ai nhớ đường." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Bà ơi, cháu có nửa tấm bản đồ. Ngọn núi lộn ngược ở đâu ạ?" },
+        { "speaker": "caravan-leader", "portraitMood": "neutral", "text": "Núi Lộn Ngược! Đường tới đó đi qua Thành Cổ Vùi Cát. Bản đồ của đoàn có vẽ cả." },
+        { "speaker": "caravan-leader", "portraitMood": "worried", "text": "Nhưng hôm bão cát, bản đồ rách làm ba. Bà giữ một mảnh, Chú Gáo bán nước giữ một mảnh, Ông La Bàn giữ một mảnh." },
+        { "speaker": "caravan-leader", "portraitMood": "worried", "text": "Mà ai cũng đang có chuyện buồn. Cháu giúp được ai thì giúp nhé." }
+      ],
+      "setFlags": ["camp-asked"]
+    },
+    {
+      "id": "leader-calf", "trigger": { "type": "talk", "who": "caravan-leader", "zone": "sand-oasis" }, "flags": ["camp-asked"], "notFlags": ["calf-asked"],
+      "lines": [
+        { "speaker": "caravan-leader", "portraitMood": "worried", "text": "Chuyện của bà là con lạc đà con. Hôm bão, nó chạy mất về phía đồi cát phía tây." },
+        { "speaker": "caravan-leader", "portraitMood": "worried", "text": "Đêm nào bà cũng nghe nó kêu “bò… bò…”, mà gọi thế nào nó cũng không về." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Cháu đi tìm nó ngay!" }
+      ],
+      "setFlags": ["calf-asked"]
+    },
+    {
+      "id": "calf-home", "trigger": { "type": "talk", "who": "caravan-leader", "zone": "sand-oasis" }, "flags": ["calf-found"], "notFlags": ["piece-calf"],
+      "lines": [
+        { "speaker": "caravan-leader", "portraitMood": "happy", "text": "Bé Bướu! Con về rồi! Bà lo muốn chết!" },
+        { "text": "Chú lạc đà con dụi đầu vào tay bà, kêu “bò… bò…” mãi không thôi." },
+        { "speaker": "caravan-leader", "portraitMood": "happy", "text": "Đây, mảnh bản đồ của bà. Giữ cho cẩn thận nhé." }
+      ],
+      "giveItems": ["map-piece-calf"], "setFlags": ["piece-calf"]
+    },
+    {
+      "id": "leader-wait", "trigger": { "type": "talk", "who": "caravan-leader", "zone": "sand-oasis" }, "flags": ["calf-asked"], "notFlags": ["piece-calf"], "repeat": true,
+      "lines": [
+        { "speaker": "caravan-leader", "portraitMood": "worried", "text": "Đồi cát phía tây, cháu nhé. Đi qua mấy cây xương rồng là thấy." }
+      ]
+    },
+    {
+      "id": "map-whole", "trigger": { "type": "talk", "who": "caravan-leader", "zone": "sand-oasis" }, "flags": ["piece-calf", "piece-well", "piece-stone"], "notFlags": ["map-whole"],
+      "lines": [
+        { "speaker": "caravan-leader", "portraitMood": "happy", "text": "Đủ ba mảnh rồi! Đưa đây bà ghép lại." },
+        { "text": "Bà Đà đặt ba mảnh giấy cạnh nhau, rồi đặt cả nửa bản đồ trong vỏ ốc lên trên. Các đường vẽ khớp nhau từng li." },
+        { "text": "Đi về phía đông, qua ba cột đá, là Thành Cổ Vùi Cát. Sau thành là những bậc đá bay lên trời… và ngọn núi lộn ngược." },
+        { "speaker": "map-maker", "portraitMood": "happy", "text": "Nghe kìa! Cát lại hát rồi!" },
+        { "text": "Gió thổi qua đồi cát. Lần này, cát khẽ ngân một giai điệu, như gọi tên những con đường." },
+        { "speaker": "caravan-leader", "portraitMood": "neutral", "text": "Cháu cầm bản đồ mà đi. Đoàn của bà sẽ chờ cháu về rồi mới lên đường." }
+      ],
+      "takeItems": ["map-piece-calf", "map-piece-well", "map-piece-stone"], "giveItems": ["desert-map"], "setFlags": ["map-whole"]
+    },
+    {
+      "id": "leader-pieces", "trigger": { "type": "talk", "who": "caravan-leader", "zone": "sand-oasis" }, "flags": ["piece-calf"], "notFlags": ["map-whole"], "repeat": true,
+      "lines": [
+        { "speaker": "caravan-leader", "portraitMood": "neutral", "text": "Còn Chú Gáo và Ông La Bàn nữa. Đủ ba mảnh thì mang về đây cho bà." }
+      ]
+    },
+    {
+      "id": "leader-chat", "trigger": { "type": "talk", "who": "caravan-leader", "zone": "sand-oasis" }, "flags": ["map-whole"], "notFlags": ["serpent-named"], "repeat": true,
+      "lines": [
+        { "speaker": "caravan-leader", "portraitMood": "neutral", "text": "Đi về phía đông, qua ba cột đá. Cát hát thì cứ nghe theo mà đi." }
+      ]
+    },
+    {
+      "id": "west-dune", "trigger": { "type": "touch", "spot": "west-dune", "zone": "sand-oasis" }, "flags": ["calf-asked"], "notFlags": ["calf-found"], "repeat": true,
+      "lines": [
+        { "text": "Sau đồi cát, một chú lạc đà con đứng run run, bộ lông phủ đầy sương xám. Nó giậm chân, cát bay tung tóe." },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Nhẹ tay thôi Khang. Nó chỉ đang sợ thôi mà." }
+      ],
+      "battle": "camel-lost"
+    },
+    {
+      "id": "west-dune-closed", "trigger": { "type": "touch", "spot": "west-dune", "zone": "sand-oasis" }, "notFlags": ["calf-asked"], "repeat": true,
+      "lines": [
+        { "text": "Sau đồi cát có tiếng “bò… bò…” rất khẽ. Ai đang trốn ở đây nhỉ?" }
+      ]
+    },
+    {
+      "id": "calf-found", "trigger": { "type": "battleWon", "monster": "camel-lost" },
+      "lines": [
+        { "text": "Chú lạc đà con ngửi ngửi tay Khang, rồi ngoan ngoãn đi theo." },
+        { "speaker": "ember", "portraitMood": "happy", "text": "Đưa nó về với Bà Đà thôi!" }
+      ],
+      "setFlags": ["calf-found"]
+    },
+    {
+      "id": "gao-first", "trigger": { "type": "talk", "who": "water-seller", "zone": "sand-oasis" }, "notFlags": ["well-asked"],
+      "lines": [
+        { "speaker": "water-seller", "portraitMood": "worried", "text": "Nước ơi là nước! Cái giếng cổ giữa trại cạn khô từ hôm qua. Cả trại chỉ còn mấy chum nước cuối." },
+        { "speaker": "water-seller", "portraitMood": "worried", "text": "Chú nghe dưới giếng có tiếng ực… ực… Như có ai đang uống trộm!" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Để cháu xem!" }
+      ],
+      "setFlags": ["well-asked"]
+    },
+    {
+      "id": "well-fixed", "trigger": { "type": "talk", "who": "water-seller", "zone": "sand-oasis" }, "flags": ["well-open"], "notFlags": ["piece-well"],
+      "lines": [
+        { "speaker": "water-seller", "portraitMood": "happy", "text": "Nước lên rồi! Mát quá, ngọt quá! Cháu là cứu tinh của cả trại!" },
+        { "speaker": "water-seller", "portraitMood": "happy", "text": "Mảnh bản đồ của chú đây. Chú còn bán thuốc nữa, cần gì cứ ghé." }
+      ],
+      "giveItems": ["map-piece-well"], "setFlags": ["piece-well"], "opens": "potion-shop"
+    },
+    {
+      "id": "gao-shop", "trigger": { "type": "talk", "who": "water-seller", "zone": "sand-oasis" }, "flags": ["piece-well"], "repeat": true,
+      "lines": [
+        { "speaker": "water-seller", "portraitMood": "happy", "text": "Đi sa mạc phải mang nước, mang thuốc. Lấy gì nào cháu?" }
+      ],
+      "opens": "potion-shop"
+    },
+    {
+      "id": "gao-wait", "trigger": { "type": "talk", "who": "water-seller", "zone": "sand-oasis" }, "flags": ["well-asked"], "repeat": true,
+      "lines": [
+        { "speaker": "water-seller", "portraitMood": "worried", "text": "Cái giếng đá ở giữa trại ấy. Cháu nghe xem, ực… ực…" }
+      ]
+    },
+    {
+      "id": "old-well", "trigger": { "type": "touch", "spot": "old-well", "zone": "sand-oasis" }, "flags": ["well-asked"], "notFlags": ["well-open"], "repeat": true,
+      "lines": [
+        { "text": "Khang nhìn xuống giếng. Một cái chum gốm cổ đang nút kín miệng giếng, ực ực uống hết nước!" }
+      ],
+      "battle": "well-jar"
+    },
+    {
+      "id": "old-well-closed", "trigger": { "type": "touch", "spot": "old-well", "zone": "sand-oasis" }, "notFlags": ["well-asked"], "repeat": true,
+      "lines": [
+        { "text": "Một cái giếng đá cổ, khô khốc. Từ sâu bên dưới vọng lên tiếng ực… ực…" }
+      ]
+    },
+    {
+      "id": "well-open", "trigger": { "type": "battleWon", "monster": "well-jar" },
+      "lines": [
+        { "text": "Nước trào lên miệng giếng, trong vắt. Bọt nhảy ùm xuống tắm, cười khanh khách." },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Nước ngon nhất sa mạc! Mau báo cho Chú Gáo!" }
+      ],
+      "setFlags": ["well-open"]
+    },
+    {
+      "id": "compass-first", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "notFlags": ["stone-asked"],
+      "lines": [
+        { "speaker": "map-maker", "portraitMood": "worried", "text": "Ông vẽ bản đồ cả đời nhờ nghe cát hát. Giờ cát câm rồi, ông chẳng vẽ được nét nào." },
+        { "speaker": "map-maker", "portraitMood": "neutral", "text": "Ở khu đổ nát phía đông có một hòn đá biết hát. Cát học hát từ nó. Cháu mang nó về đây được không?" }
+      ],
+      "setFlags": ["stone-asked"]
+    },
+    {
+      "id": "stone-home", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["has-singing-stone"], "notFlags": ["piece-stone"],
+      "lines": [
+        { "text": "Ông La Bàn áp hòn đá vào tai. Hòn đá ngân lên, trong veo như tiếng chuông." },
+        { "speaker": "map-maker", "portraitMood": "happy", "text": "Nó nhớ hết! Tên từng ngọn đồi, tên từng con đường! Ông vẽ lại được rồi!" },
+        { "speaker": "map-maker", "portraitMood": "happy", "text": "Mảnh bản đồ của ông đây. Ông vừa vẽ thêm mấy con đường cho chắc." }
+      ],
+      "takeItems": ["singing-stone"], "giveItems": ["map-piece-stone"], "setFlags": ["piece-stone"]
+    },
+    {
+      "id": "compass-wait", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["stone-asked"], "notFlags": ["piece-stone"], "repeat": true,
+      "lines": [
+        { "speaker": "map-maker", "portraitMood": "neutral", "text": "Khu đổ nát phía đông, chỗ mấy cột đá gãy. Hòn đá nằm giữa đó." }
+      ]
+    },
+    {
+      "id": "compass-chat", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["piece-stone"], "repeat": true,
+      "lines": [
+        { "speaker": "map-maker", "portraitMood": "happy", "text": "Nghe cát hát mà xem. Đồi nào cũng có tên cả đấy." }
+      ]
+    },
+    {
+      "id": "singing-ruin", "trigger": { "type": "touch", "spot": "singing-ruin", "zone": "sand-oasis" }, "flags": ["stone-asked"], "notFlags": ["has-singing-stone"], "repeat": true,
+      "lines": [
+        { "text": "Giữa những cột đá gãy, một hòn đá tròn nhẵn nằm im. Quanh nó, một con bọ cạp to tướng cuộn mình canh giữ." }
+      ],
+      "battle": "stone-scorpion"
+    },
+    {
+      "id": "singing-ruin-closed", "trigger": { "type": "touch", "spot": "singing-ruin", "zone": "sand-oasis" }, "notFlags": ["stone-asked"], "repeat": true,
+      "lines": [
+        { "text": "Sương xám phủ kín đám cột đá gãy. Bên trong có tiếng ngân rất khẽ, như ai đang hát một mình." }
+      ]
+    },
+    {
+      "id": "stone-taken", "trigger": { "type": "battleWon", "monster": "stone-scorpion" },
+      "lines": [
+        { "text": "Khang nhặt hòn đá lên. Nó ấm và khẽ rung, như đang ngân nga một mình." },
+        { "speaker": "gull", "portraitMood": "happy", "text": "Nó hát kìa! Nhỏ thôi, nhưng hát thật!" }
+      ],
+      "giveItems": ["singing-stone"], "setFlags": ["has-singing-stone"]
+    },
+    {
+      "id": "city-arrive", "trigger": { "type": "enterZone", "zone": "buried-city" },
+      "lines": [
+        { "text": "Từ trong cát nhô lên những bức tường đá cao, khắc đầy mặt trời và ngôi sao. Những con phố hẹp ngoằn ngoèo, chỗ sáng chỗ tối." },
+        { "text": "Giữa thành, một cánh cổng to đóng chặt. Hai bên cổng có hai sợi xích, chạy mãi về hai góc thành xa tít." },
+        { "speaker": "ember", "portraitMood": "neutral", "text": "Xích nối vào đâu nhỉ? Chắc phải đi theo xích mới mở được cổng." }
+      ],
+      "setFlags": ["city-reached"]
+    },
+    {
+      "id": "lever-north", "trigger": { "type": "touch", "spot": "north-lever", "zone": "buried-city" }, "notFlags": ["lever-north"],
+      "lines": [
+        { "text": "Một cái cần gạt bằng đồng, xanh rỉ. Khang dồn hết sức kéo xuống. Kẹt… kẹt… CẠCH!" },
+        { "text": "Xa xa vọng lại tiếng xích rung. Một bên cổng trong vừa nhích lên." }
+      ],
+      "setFlags": ["lever-north"]
+    },
+    {
+      "id": "lever-south", "trigger": { "type": "touch", "spot": "south-lever", "zone": "buried-city" }, "notFlags": ["lever-south"],
+      "lines": [
+        { "text": "Cần gạt thứ hai bị cát lấp tới nửa. Đốm bới cát, Khang kéo. CẠCH!" },
+        { "text": "Tiếng xích rung lên lần nữa, từ phía cổng trong." }
+      ],
+      "setFlags": ["lever-south"]
+    },
+    {
+      "id": "inner-open", "trigger": { "type": "touch", "spot": "inner-gate", "zone": "buried-city" }, "flags": ["lever-north", "lever-south"], "notFlags": ["inner-open"],
+      "lines": [
+        { "text": "Cả hai sợi xích căng lên. Cổng trong từ từ nâng lên, cát rơi lả tả." },
+        { "speaker": "gull", "portraitMood": "happy", "text": "Mở rồi! Phía sau có một cánh cổng nữa, to hơn, có hình ngôi sao!" }
+      ],
+      "setFlags": ["inner-open"]
+    },
+    {
+      "id": "inner-locked", "trigger": { "type": "touch", "spot": "inner-gate", "zone": "buried-city" }, "notFlags": ["inner-open"], "repeat": true,
+      "lines": [
+        { "text": "Cổng trong đóng chặt. Hai sợi xích chạy về hai góc thành: một về phía bắc, một về phía nam." }
+      ]
+    },
+    {
+      "id": "side-street", "trigger": { "type": "touch", "spot": "side-street", "zone": "buried-city" }, "notFlags": ["pebble-joined"], "repeat": true,
+      "lines": [
+        { "text": "Cuối con hẻm cụt, một hòn đá tròn lăn tới lăn lui, chắn kín lối đi. Nó phủ đầy sương xám." },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Đá gì mà… biết thở?" }
+      ],
+      "battle": "pebble-lost"
+    },
+    {
+      "id": "pebble-joins", "trigger": { "type": "battleWon", "monster": "pebble-lost" },
+      "lines": [
+        { "speaker": "pebble", "portraitMood": "worried", "text": "Ơ… tớ lăn vào cậu à? Xin lỗi nhé. Tớ cuộn tròn lâu quá, quên mất cách duỗi ra." },
+        { "speaker": "pebble", "portraitMood": "neutral", "text": "Tớ trốn bão cát trong thành, rồi sương tới. Tớ quên cả tên mình rồi." },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Cậu tròn và cứng như một viên sỏi. Gọi là Sỏi nhé!" },
+        { "speaker": "pebble", "portraitMood": "happy", "text": "SỎI! Nghe chắc nịch! Sỏi thuộc từng con hẻm trong thành này đấy. Cho Sỏi đi với!" },
+        { "speaker": "ember", "portraitMood": "happy", "text": "Nước, lửa, gió, đất! Đội mình sắp đủ cả rồi!" },
+        { "speaker": "gull", "portraitMood": "neutral", "text": "Còn thiếu băng thôi. Mà băng ở sa mạc thì… khó tìm lắm." }
+      ],
+      "setFlags": ["pebble-joined"]
+    },
+    {
+      "id": "star-gate", "trigger": { "type": "touch", "spot": "star-gate", "zone": "buried-city" }, "flags": ["inner-open"], "notFlags": ["has-star-key"], "repeat": true,
+      "lines": [
+        { "text": "Trước cổng ngôi sao, một con bọ hung bằng đồng to như chiếc xe đang đẩy một quả cầu lửa lăn vòng vòng." },
+        { "speaker": "pebble", "portraitMood": "worried", "text": "Đó là Bọ Hung Đồng, người gác thành. Trước đây nó hiền lắm, giờ thì… nhìn mắt nó kìa." }
+      ],
+      "battle": "bronze-scarab"
+    },
+    {
+      "id": "scarab-beaten", "trigger": { "type": "battleWon", "monster": "bronze-scarab" },
+      "lines": [
+        { "text": "Bọ Hung Đồng gỡ chiếc chìa khóa ngôi sao từ quả cầu, đặt vào tay Khang." },
+        { "text": "“Người áo xám đi qua đây… Họ bảo ta giữ chặt chìa khóa, đừng cho ai lên núi. Họ nói trên đó có… nỗi buồn của họ.”" },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Nỗi buồn của người áo xám… Vậy họ cũng có chuyện buồn sao?" }
+      ],
+      "giveItems": ["star-key"], "setFlags": ["has-star-key"]
+    },
+    {
+      "id": "steps-arrive", "trigger": { "type": "enterZone", "zone": "sky-steps" },
+      "lines": [
+        { "text": "Cổng ngôi sao mở ra… giữa trời. Những phiến đá phẳng lơ lửng nối nhau, xoắn lên cao mãi, xuyên qua mây." },
+        { "text": "Trên cao, một ngọn núi treo ngược từ bầu trời, đỉnh chĩa xuống đất. Sương xám đổ từ núi xuống như thác." },
+        { "speaker": "pebble", "portraitMood": "worried", "text": "Sỏi… Sỏi không thích chỗ cao lắm đâu." },
+        { "speaker": "gull", "portraitMood": "happy", "text": "Còn Cánh thì thích nhất! Đừng nhìn xuống là được!" }
+      ],
+      "setFlags": ["steps-reached"]
+    },
+    {
+      "id": "hawk-step", "trigger": { "type": "touch", "spot": "hawk-step", "zone": "sky-steps" }, "notFlags": ["hawk-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Một con diều hâu khổng lồ đậu trên phiến đá giữa đường, cát bay quanh đôi cánh như bão." }
+      ],
+      "battle": "sand-hawk"
+    },
+    {
+      "id": "hawk-beaten", "trigger": { "type": "battleWon", "monster": "sand-hawk" },
+      "lines": [
+        { "speaker": "gull", "portraitMood": "happy", "text": "Nó bay lên trước rồi, như đang chỉ đường. Theo nó thôi!" }
+      ],
+      "setFlags": ["hawk-beaten"]
+    },
+    {
+      "id": "mirror-step", "trigger": { "type": "touch", "spot": "mirror-step", "zone": "sky-steps" }, "notFlags": ["mirror-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Một tấm gương băng chắn ngang bậc đá. Trong gương, một cậu bé y hệt Khang nhìn ra, nhưng mắt trống rỗng." },
+        { "text": "“Ngươi là ai?” cái bóng trong gương hỏi. “Không có tên thì ngươi chẳng là ai cả.”" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Tớ là Khang. Và tớ không quên đâu!" }
+      ],
+      "battle": "ice-mirror"
+    },
+    {
+      "id": "mirror-beaten", "trigger": { "type": "battleWon", "monster": "ice-mirror" },
+      "lines": [
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Gương vỡ rồi! Khang vẫn là Khang!" },
+        { "speaker": "pebble", "portraitMood": "determined", "text": "Chân núi ở ngay phía trên. Sỏi nghe thấy cát đang rít lên…" }
+      ],
+      "setFlags": ["mirror-beaten"]
+    },
+    {
+      "id": "peak-foot", "trigger": { "type": "touch", "spot": "peak-foot", "zone": "sky-steps" }, "flags": ["mirror-beaten"], "notFlags": ["serpent-named"], "repeat": true,
+      "lines": [
+        { "text": "Dưới chân Núi Lộn Ngược, cát từ trên trời đổ xuống, xoáy lại thành một con rắn khổng lồ." },
+        { "text": "Sau lưng con rắn, trên một bậc đá cao hơn, có một bóng người trùm áo xám đứng nhìn." },
+        { "speaker": "grey-hood", "text": "Về đi, cậu bé. Quên đi thì sẽ không còn buồn nữa." }
+      ],
+      "battle": "fog-serpent"
+    },
+    {
+      "id": "peak-foot-closed", "trigger": { "type": "touch", "spot": "peak-foot", "zone": "sky-steps" }, "notFlags": ["mirror-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Một tấm gương băng chắn ở bậc đá phía dưới. Phải qua được nó trước đã." }
+      ]
+    },
+    {
+      "id": "serpent-named", "trigger": { "type": "battleWon", "monster": "fog-serpent" },
+      "lines": [
+        { "text": "Con rắn cát tan dần, chỉ còn một chú rắn nhỏ xíu cuộn tròn trên đá." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Mọi người, Tiếng Vọng! Gọi tên cho cát nhớ lại: ĐƯỜNG VỀ ĐÂY!" },
+        { "text": "Tiếng gọi lăn xuống sa mạc. Từ khắp các đồi cát, tiếng hát dâng lên, to dần, to dần, gọi tên từng con đường." },
+        { "speaker": "grey-hood", "text": "Cậu bé thật bướng… giống một người ta từng biết." },
+        { "speaker": "hero", "portraitMood": "worried", "text": "Tại sao cô… chú… tại sao người lại gieo sương khắp nơi?" },
+        { "speaker": "grey-hood", "text": "Vì ta muốn mọi người hết buồn. Như ta. Ta đã quên được rồi… gần hết." },
+        { "text": "Một cơn gió thổi tới. Người áo xám quay lưng, bay vút lên đỉnh núi lộn ngược, mất hút trong sương." },
+        { "text": "Trên bậc đá còn rơi lại một mảnh khăn xám. Trên đó thêu nửa cái tên, nửa kia đã sờn mất." },
+        { "speaker": "pebble", "portraitMood": "worried", "text": "Nửa cái tên… Người ấy cũng đang quên tên của chính mình sao?" }
+      ],
+      "giveItems": ["torn-ribbon"], "setFlags": ["serpent-named"]
+    },
+    {
+      "id": "act-4-ending", "trigger": { "type": "talk", "who": "caravan-leader", "zone": "sand-oasis" }, "flags": ["serpent-named"], "notFlags": ["act-4-done"],
+      "lines": [
+        { "speaker": "caravan-leader", "portraitMood": "happy", "text": "Cháu về rồi! Cả đêm qua cát hát không ngừng. Bà nhớ hết đường rồi!" },
+        { "still": "act-4-end-1", "text": "Chiều hôm ấy, đoàn lạc đà lên đường. Bé Bướu đi đầu, cát dưới chân ngân nga tên từng con đường." },
+        { "still": "act-4-end-2", "text": "Xa xa, những bậc đá bay sáng lên dưới ánh hoàng hôn, nối từ sa mạc tới tận ngọn núi lộn ngược." },
+        { "still": "act-4-end-3", "text": "Đêm đó, cả đội ngồi quanh đống lửa ở ốc đảo. Lần đầu tiên, đủ bốn bạn: Bọt, Đốm, Cánh và Sỏi." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Người áo xám không phải người xấu. Họ chỉ buồn quá, rồi muốn quên." },
+        { "speaker": "map-maker", "portraitMood": "neutral", "text": "Mảnh khăn này… Ông nhớ có một ngôi làng trên núi, người ta hay thêu tên lên khăn như thế." },
+        { "speaker": "pebble", "portraitMood": "happy", "text": "Thì mình đi tìm nửa cái tên còn lại! Sỏi lăn trước!" },
+        { "still": "act-4-end-4", "text": "Trên đỉnh núi lộn ngược, một bóng áo xám ngồi một mình, nhìn xuống những ngọn lửa nhỏ dưới sa mạc." },
+        { "text": "HẾT HỒI 4. Nửa cái tên kia là của ai?" }
+      ],
+      "setFlags": ["act-4-done"]
+    },
+    {
+      "id": "leader-after", "trigger": { "type": "talk", "who": "caravan-leader", "zone": "sand-oasis" }, "flags": ["act-4-done"], "repeat": true,
+      "lines": [
+        { "speaker": "caravan-leader", "portraitMood": "happy", "text": "Cát hát rồi, đoàn đi đâu cũng không lạc. Cháu nghe thử mà xem!" }
+      ]
+    }
+  ]
+}

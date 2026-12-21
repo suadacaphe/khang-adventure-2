@@ -293,3 +293,45 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 | scenes/act-3-end-1.png (1024x768) | đêm, hải đăng sáng lại, tia đèn vàng quét qua biển, thuyền về cảng | done |
 | scenes/act-3-end-2.png (1024x768) | hoàng hôn, cá voi Bông (hết sương) phun nước cạnh vách đảo, Cô Mây vẫy tay | done |
 | scenes/act-3-end-3.png (1024x768) | sáng, Khang và 3 bạn ngồi đầu cầu tàu nhìn xa, cầm vỏ ốc và nửa bản đồ; xa xa núi lộn ngược, bóng áo xám nhỏ trên mỏm đá | done |
+
+# Hồi 4 – Ngọn Núi Lộn Ngược (truyện: `story/act-4.json`)
+Quy ước như Hồi 3. Khu to hơn (cỡ Mỏ), nên mỗi khu cần nhiều đồ vật hơn để ngõ cụt và đường rẽ không trống.
+
+## Lô 38 – Ốc Đảo Lạc Đà
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/desert-sand.png, desert-dune.png, oasis-water.png (256x256) | cát vàng gợn gió, sườn đồi cát, hồ nước xanh có bờ cỏ | chưa |
+| tilesets/oasis-objects.png, oasis-objects2.png (512x128) | lều vải sọc, cây cọ, lạc đà nằm nghỉ, chum gốm, thảm, xương rồng khô, bụi khô, cột đá gãy | chưa |
+| tilesets/oasis-well.png (256x256) | giếng đá cổ | chưa |
+| caravan-leader, water-seller, map-maker | Bà Đà, Chú Gáo, Ông La Bàn: hình đi bản đồ + chân dung neutral/worried/happy | chưa |
+| sand-scorpion, cactus-hopper, dust-devil, spiky-lizard, camel-calf | Bọ Cạp Cát (Đất), Xương Rồng Nhảy (Nước), Lốc Cát Con (Gió), Thằn Lằn Gai Lửa (Lửa), Lạc Đà Con (Đất) | chưa |
+| backgrounds/battle-desert.png | 1024x768 | chưa |
+| icons/items/map-piece-calf.png, map-piece-well.png, map-piece-stone.png, desert-map.png, singing-stone.png (64x64) | ba mảnh bản đồ rách, bản đồ ghép đủ, hòn đá tròn biết hát | chưa |
+
+## Lô 39 – Thành Cổ Vùi Cát
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/city-wall.png, city-floor.png (256x256) | tường đá cát khắc mặt trời và ngôi sao, nền gạch xanh phai lấp cát | chưa |
+| tilesets/city-objects.png (512x128) | vòm gãy, đài phun khô, chum gốm, bậc thang lún cát, cần gạt đồng | chưa |
+| tilesets/city-gates.png (512x256) | cổng trong có xích, cổng ngôi sao có ổ khóa hình sao | chưa |
+| armadillo-earth + characters/friends/pebble.png + chân dung pebble | Sỏi, tatu con (Đất): bản đồ, trận, đi 4 hướng, 4 biểu cảm | chưa |
+| frost-firefly, walking-jar | Đom Đóm Băng (Băng), Chum Gốm Biết Đi (Nước) | chưa |
+| bronze-scarab | Bọ Hung Đồng, trùm nhỏ hệ Lửa, đẩy quả cầu lửa (trận 512x256, bản đồ 192x96) | chưa |
+| backgrounds/battle-city.png | 1024x768 | chưa |
+| icons/items/star-key.png (64x64) | chìa khóa hình ngôi sao | chưa |
+
+## Lô 40 – Bậc Đá Lên Núi Lộn Ngược
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/sky-stone.png, sky-cloud.png (256x256) | phiến đá bay trên trời, mây trắng và xám làm nền | chưa |
+| tilesets/sky-objects.png (512x128) | cầu dây cũ, cột đá treo, đèn nhớ trên đá | chưa |
+| floating-rock, cloud-bird | Đá Bay (Đất), Chim Mây (Gió) | chưa |
+| sand-hawk, ice-mirror | Diều Hâu Cát (Gió), Gương Băng (Băng): trùm nhỏ (trận 512x256, bản đồ 192x96) | chưa |
+| fog-serpent | Rắn Cát Sương, trùm hệ Đất (trận 768x384, bản đồ 256x128) | chưa |
+| backgrounds/battle-sky.png | 1024x768, bậc đá giữa trời, núi lộn ngược phía trên | chưa |
+| icons/items/torn-ribbon.png (64x64) | mảnh khăn xám thêu nửa cái tên | chưa |
+
+## Lô 41 – Cảnh kết Hồi 4
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| scenes/act-4-end-1.png … act-4-end-4.png (1024x768) | đoàn lạc đà lên đường lúc chiều; bậc đá bay sáng lúc hoàng hôn; cả đội 4 bạn quanh đống lửa ở ốc đảo; bóng áo xám ngồi một mình trên đỉnh núi lộn ngược | chưa |
