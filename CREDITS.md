@@ -59,3 +59,4 @@
 | assets/tilesets/ (reef-water, reef-rock, reef-objects, reef-objects2, reef-objects3, reef-cave), assets/backgrounds/battle-reef.png, assets/monsters/ (rusty-crab) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-20 |
 | assets/tilesets/ (isle-path, isle-cliff, isle-water, isle-lighthouse, isle-cottage, isle-objects), assets/backgrounds/ (battle-isle, battle-sea), assets/monsters/ (fog-squid, fog-whale), assets/icons/items/ (harbor-letter, ferry-key, fog-shell) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-20 |
 | assets/characters/friends/ (bubble, ember, gull) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt bằng tools/art.mjs | 2026-12-21 |
+| assets/scenes/ (act-3-end-1, act-3-end-2, act-3-end-3) | Codex (OpenAI), công cụ vẽ hình có sẵn; thu nhỏ về 1024x768 bằng ffmpeg | 2026-12-21 |

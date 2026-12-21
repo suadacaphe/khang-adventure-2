@@ -290,6 +290,6 @@ Thị Trấn Ống Khói là thị trấn công nghiệp: gạch đỏ, ống kh
 ## Lô 37 – Cảnh kết Hồi 3 (Bạn xin 2026-12-21)
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| scenes/act-3-end-1.png (1024x768) | đêm, hải đăng sáng lại, tia đèn vàng quét qua biển, thuyền về cảng | đang vẽ |
-| scenes/act-3-end-2.png (1024x768) | hoàng hôn, cá voi Bông (hết sương) phun nước cạnh vách đảo, Cô Mây vẫy tay | đang vẽ |
-| scenes/act-3-end-3.png (1024x768) | sáng, Khang và 3 bạn ngồi đầu cầu tàu nhìn xa, cầm vỏ ốc và nửa bản đồ; xa xa núi lộn ngược, bóng áo xám nhỏ trên mỏm đá | đang vẽ |
+| scenes/act-3-end-1.png (1024x768) | đêm, hải đăng sáng lại, tia đèn vàng quét qua biển, thuyền về cảng | done |
+| scenes/act-3-end-2.png (1024x768) | hoàng hôn, cá voi Bông (hết sương) phun nước cạnh vách đảo, Cô Mây vẫy tay | done |
+| scenes/act-3-end-3.png (1024x768) | sáng, Khang và 3 bạn ngồi đầu cầu tàu nhìn xa, cầm vỏ ốc và nửa bản đồ; xa xa núi lộn ngược, bóng áo xám nhỏ trên mỏm đá | done |
