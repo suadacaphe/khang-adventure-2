@@ -323,13 +323,13 @@ Quy ước như Hồi 3. Khu to hơn (cỡ Mỏ), nên mỗi khu cần nhiều �
 ## Lô 40 – Bậc Đá Lên Núi Lộn Ngược
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/sky-stone.png, sky-cloud.png (256x256) | phiến đá bay trên trời, mây trắng và xám làm nền | chưa |
-| tilesets/sky-objects.png (512x128) | cầu dây cũ, cột đá treo, đèn nhớ trên đá | chưa |
-| floating-rock, cloud-bird | Đá Bay (Đất), Chim Mây (Gió) | chưa |
-| sand-hawk, ice-mirror | Diều Hâu Cát (Gió), Gương Băng (Băng): trùm nhỏ (trận 512x256, bản đồ 192x96) | chưa |
-| fog-serpent | Rắn Cát Sương, trùm hệ Đất (trận 768x384, bản đồ 256x128) | chưa |
-| backgrounds/battle-sky.png | 1024x768, bậc đá giữa trời, núi lộn ngược phía trên | chưa |
-| icons/items/torn-ribbon.png (64x64) | mảnh khăn xám thêu nửa cái tên | chưa |
+| tilesets/sky-stone.png, sky-cloud.png (256x256) | phiến đá bay trên trời, mây trắng và xám làm nền | done |
+| tilesets/sky-objects.png (512x128) | cầu dây cũ, cột đá treo, đèn nhớ trên đá | done |
+| floating-rock, cloud-bird | Đá Bay (Đất), Chim Mây (Gió) | done |
+| sand-hawk, ice-mirror | Diều Hâu Cát (Gió), Gương Băng (Băng): trùm nhỏ (trận 512x256, bản đồ 192x96) | done |
+| fog-serpent | Rắn Cát Sương, trùm hệ Đất (trận 768x384, bản đồ 256x128) | done |
+| backgrounds/battle-sky.png | 1024x768, bậc đá giữa trời, núi lộn ngược phía trên | done |
+| icons/items/torn-ribbon.png (64x64) | mảnh khăn xám thêu nửa cái tên | done |
 
 ## Lô 41 – Cảnh kết Hồi 4
 | File | Mô tả | Trạng thái |
