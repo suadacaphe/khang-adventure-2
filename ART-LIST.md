@@ -311,14 +311,14 @@ Quy ước như Hồi 3. Khu to hơn (cỡ Mỏ), nên mỗi khu cần nhiều �
 ## Lô 39 – Thành Cổ Vùi Cát
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/city-wall.png, city-floor.png (256x256) | tường đá cát khắc mặt trời và ngôi sao, nền gạch xanh phai lấp cát | chưa |
-| tilesets/city-objects.png (512x128) | vòm gãy, đài phun khô, chum gốm, bậc thang lún cát, cần gạt đồng | chưa |
-| tilesets/city-gates.png (512x256) | cổng trong có xích, cổng ngôi sao có ổ khóa hình sao | chưa |
-| armadillo-earth + characters/friends/pebble.png + chân dung pebble | Sỏi, tatu con (Đất): bản đồ, trận, đi 4 hướng, 4 biểu cảm | chưa |
-| frost-firefly, walking-jar | Đom Đóm Băng (Băng), Chum Gốm Biết Đi (Nước) | chưa |
-| bronze-scarab | Bọ Hung Đồng, trùm nhỏ hệ Lửa, đẩy quả cầu lửa (trận 512x256, bản đồ 192x96) | chưa |
-| backgrounds/battle-city.png | 1024x768 | chưa |
-| icons/items/star-key.png (64x64) | chìa khóa hình ngôi sao | chưa |
+| tilesets/city-wall.png, city-floor.png (256x256) | tường đá cát khắc mặt trời và ngôi sao, nền gạch xanh phai lấp cát | done |
+| tilesets/city-objects.png, city-objects2.png (512x128) | vòm gãy, đài phun khô, chum gốm, bậc thang lún cát; cần gạt đồng lên, cần gạt xuống, đầu tượng sư tử, đống đá vỡ | done |
+| tilesets/city-gates.png (512x256) | cổng trong có xích, cổng ngôi sao có ổ khóa hình sao | done |
+| armadillo-earth + characters/friends/pebble.png + chân dung pebble | Sỏi, tatu con (Đất): bản đồ, trận, đi 4 hướng, 4 biểu cảm | done |
+| frost-firefly, walking-jar | Đom Đóm Băng (Băng), Chum Gốm Biết Đi (Nước) | done |
+| bronze-scarab | Bọ Hung Đồng, trùm nhỏ hệ Lửa, đẩy quả cầu lửa (trận 512x256, bản đồ 192x96) | done |
+| backgrounds/battle-city.png | 1024x768 | done |
+| icons/items/star-key.png (64x64) | chìa khóa hình ngôi sao | done |
 
 ## Lô 40 – Bậc Đá Lên Núi Lộn Ngược
 | File | Mô tả | Trạng thái |
