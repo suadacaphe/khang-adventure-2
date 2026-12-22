@@ -334,7 +334,7 @@ Quy ước như Hồi 3. Khu to hơn (cỡ Mỏ), nên mỗi khu cần nhiều �
 ## Lô 41 – Cảnh kết Hồi 4
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| scenes/act-4-end-1.png … act-4-end-4.png (1024x768) | đoàn lạc đà lên đường lúc chiều; bậc đá bay sáng lúc hoàng hôn; cả đội 4 bạn quanh đống lửa ở ốc đảo; bóng áo xám ngồi một mình trên đỉnh núi lộn ngược | chưa |
+| scenes/act-4-end-1.png … act-4-end-4.png (1024x768) | đoàn lạc đà lên đường lúc chiều; bậc đá bay sáng lúc hoàng hôn; cả đội 4 bạn quanh đống lửa ở ốc đảo; bóng áo xám ngồi một mình trên đỉnh núi lộn ngược | done |
 
 ## Lô 42 – Bộ đồ Lữ Hành Sa Mạc (rơi từ quái Ốc Đảo)
 | File | Mô tả | Trạng thái |

@@ -65,3 +65,4 @@
 | assets/tilesets/city-*, assets/backgrounds/battle-city.png, assets/monsters/ (armadillo-earth, frost-firefly, walking-jar, bronze-scarab), assets/characters/friends/pebble.png, assets/portraits/pebble-*, assets/icons/items/star-key.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-23 |
 | assets/characters/npc/camp-smith.png, assets/portraits/camp-smith-*, assets/tilesets/camp-forge.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-23 |
 | assets/tilesets/sky-*, assets/backgrounds/battle-sky.png, assets/monsters/ (floating-rock, cloud-bird, sand-hawk, ice-mirror, fog-serpent), assets/icons/items/torn-ribbon.png | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-23 |
+| assets/scenes/ (act-4-end-1 đến act-4-end-4) | Codex (OpenAI), công cụ vẽ hình có sẵn; thu nhỏ về 1024x768 bằng ffmpeg | 2026-12-23 |
