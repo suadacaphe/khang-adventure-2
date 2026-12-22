@@ -38,11 +38,12 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     const own = Object.keys(sets).filter((id) => sets[id].from.includes(monster.id));
     const set = any(own.length ? own : Object.keys(sets)); // a monster no set names: any set
     const boss = monster.tier !== "normal", mine = staffElements();
-    if (!helped) return add({ slot: "staff", set, element: any(elements.filter((element) => !mine.includes(element))), grade: boss ? bossGrade : 0 });
+    const sure = monster.dropGrade ?? bossGrade; // the grade a mini boss or boss drops
+    if (!helped) return add({ slot: "staff", set, element: any(elements.filter((element) => !mine.includes(element))), grade: boss ? sure : 0 });
     if (!boss && random() >= drops.chance + drops.extraPerMiss * misses) { misses++; return null; }
     misses = 0;
     const element = random() < drops.ownElement ? monster.element : any(elements.filter((other) => other !== monster.element));
-    return add({ slot: any(Object.keys(slots)), set, element, grade: boss ? bossGrade : anyGrade() });
+    return add({ slot: any(Object.keys(slots)), set, element, grade: boss ? sure : anyGrade() });
   }
 
   start.forEach(add);

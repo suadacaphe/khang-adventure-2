@@ -19,7 +19,7 @@
     "grey-hood": { "name": "Người áo xám", "portraits": [] }
   },
 
-  "_monsters_note": "As in acts 1 to 3. A bit stronger than act 3 (and all grow with Khang's level, config monsterGrowth). Desert animals and old city things that forgot their names; all five elements in every zone so every staff has a good day. Guards reuse a normal monster's picture (sprite) when they can, to keep the list of pictures short.",
+  "_monsters_note": "As in acts 1 to 3. A bit stronger than act 3 (and all grow with Khang's level, config monsterGrowth). Desert animals and old city things that forgot their names; all five elements in every zone so every staff has a good day. Guards reuse a normal monster's picture (sprite) when they can, to keep the list of pictures short. dropGrade = the grade of the gear a mini boss or boss drops (2 = Hiếm).",
   "monsters": {
     "sand-scorpion": {
       "name": "Bọ Cạp Cát", "element": "earth", "tier": "normal", "hp": 340, "attack": 17, "xp": 240,
@@ -86,22 +86,22 @@
       "win": "Chú tatu con duỗi người ra, ngáp một cái thật dài. Sương tan hết."
     },
     "bronze-scarab": {
-      "name": "Bọ Hung Đồng", "element": "fire", "tier": "miniBoss", "hp": 400, "attack": 20, "xp": 400, "battleSize": 256,
+      "name": "Bọ Hung Đồng", "element": "fire", "tier": "miniBoss", "dropGrade": 2, "hp": 400, "attack": 20, "xp": 400, "battleSize": 256,
       "intro": "Một con bọ hung bằng đồng to như chiếc xe, đẩy một quả cầu lửa lăn quanh cổng thành. Ba lớp Giáp Chữ xám như sương!",
       "win": "Bọ Hung Đồng dừng lại. Quả cầu lửa nguội dần, bên trong lộ ra một chiếc chìa khóa hình ngôi sao."
     },
     "sand-hawk": {
-      "name": "Diều Hâu Cát", "element": "wind", "tier": "miniBoss", "hp": 420, "attack": 21, "xp": 420, "battleSize": 256,
+      "name": "Diều Hâu Cát", "element": "wind", "tier": "miniBoss", "dropGrade": 2, "hp": 420, "attack": 21, "xp": 420, "battleSize": 256,
       "intro": "Một con diều hâu khổng lồ đậu trên bậc đá bay, sải cánh che kín mặt trời. Mỗi cái vỗ cánh là một trận bão cát!",
       "win": "Diều Hâu Cát tỉnh sương, nghiêng đầu nhìn Khang rồi bay vòng lên, như chỉ đường."
     },
     "ice-mirror": {
-      "name": "Gương Băng", "element": "ice", "tier": "miniBoss", "hp": 440, "attack": 22, "xp": 440, "battleSize": 256,
+      "name": "Gương Băng", "element": "ice", "tier": "miniBoss", "dropGrade": 2, "hp": 440, "attack": 22, "xp": 440, "battleSize": 256,
       "intro": "Trên bậc đá cao, một tấm gương băng sừng sững. Trong gương là… Khang, nhưng không có tên!",
       "win": "Gương Băng nứt ra, rồi tan thành nước. Trong vũng nước, Khang thấy lại chính mình, đủ cả tên."
     },
     "fog-serpent": {
-      "name": "Rắn Cát Sương", "element": "earth", "tier": "boss", "hp": 480, "attack": 23, "xp": 800, "battleSize": 384,
+      "name": "Rắn Cát Sương", "element": "earth", "tier": "boss", "dropGrade": 2, "hp": 480, "attack": 23, "xp": 800, "battleSize": 384,
       "intro": "Cả sườn núi rung lên. Một con rắn khổng lồ làm bằng cát và sương trườn ra, rít lên: “Quên đi… cả con đường về cũng quên đi…”",
       "win": "Cát chảy khỏi thân rắn như nước. Sương tan, chỉ còn lại một con rắn cát nhỏ xíu, ngơ ngác nhìn quanh."
     }

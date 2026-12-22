@@ -9,7 +9,7 @@
     "charm": { "name": "Bùa",    "effect": [0.05, 0.1, 0.15, 0.22, 0.3] }
   },
 
-  "_grades_note": "From weak to strong. chance = how often a normal monster's thing has this grade; a mini boss or boss always drops one of bossGrade (0 = the first).",
+  "_grades_note": "From weak to strong. chance = how often a normal monster's thing has this grade; a mini boss or boss always drops one of bossGrade (0 = the first), or of its own dropGrade in story/act-*.json.",
   "grades": [
     { "name": "Thường",      "color": "#8e695b", "chance": 0.76 },
     { "name": "Tốt",         "color": "#527337", "chance": 0.2 },

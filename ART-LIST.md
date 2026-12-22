@@ -335,3 +335,15 @@ Quy ước như Hồi 3. Khu to hơn (cỡ Mỏ), nên mỗi khu cần nhiều �
 | File | Mô tả | Trạng thái |
 |---|---|---|
 | scenes/act-4-end-1.png … act-4-end-4.png (1024x768) | đoàn lạc đà lên đường lúc chiều; bậc đá bay sáng lúc hoàng hôn; cả đội 4 bạn quanh đống lửa ở ốc đảo; bóng áo xám ngồi một mình trên đỉnh núi lộn ngược | chưa |
+
+## Lô 42 – Bộ đồ Lữ Hành Sa Mạc (rơi từ quái Ốc Đảo)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/items/{staff,hat,body,charm}-nomad-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng cong treo chuông lạc đà, khăn quấn đầu, áo choàng cát ngắn, bùa la bàn; 5 hệ | chưa |
+| characters/hero/battle/hero-nomad-*, hat-, charm-, staff-; overworld/body-, hat-, charm-, staff- | Khang mặc bộ này, 5 hệ, cỡ như bộ Hiệp Sĩ | chưa |
+
+## Lô 43 – Bộ đồ Vua Mặt Trời (rơi từ quái Thành Cổ và Bậc Đá)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/items/{staff,hat,body,charm}-sun-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng đĩa mặt trời, mũ vàng hình mặt trời, áo giáp đồng, bùa bọ hung; 5 hệ | chưa |
+| characters/hero/battle/hero-sun-*, hat-, charm-, staff-; overworld/body-, hat-, charm-, staff- | Khang mặc bộ này, 5 hệ, cỡ như bộ Hiệp Sĩ | chưa |
