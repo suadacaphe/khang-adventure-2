@@ -82,3 +82,4 @@
 - 2026-12-23: Đồ hai hệ (Chú Nung, Hồi 4): giá 2/3/5/8/12 Huy Hiệu Chữ theo bậc (Thường → Huyền Thoại). Mỗi món nhiều nhất hai hệ; món hai hệ không làm món phụ để nâng bậc được, tránh mất nhầm. Không đổi version file lưu (thêm `second`, đồ cũ không có).
 - 2026-12-23: Trượng hai hệ trong trận: chọn hệ trước rồi chọn chiêu, cùng một khung (Bạn góp ý); trượng một hệ vẫn vào thẳng bốn chiêu.
 - 2026-12-23: Ghép hệ như nâng cấp đồ (Bạn chốt): hai món cùng loại, cùng bậc; tỷ lệ 90/75/60/45/35% theo bậc, đúng từ +10%, mỗi lần hỏng +15%. Hỏng thì mất món phụ nhưng KHÔNG mất huy hiệu, vì huy hiệu khó kiếm (khoảng 23 huy hiệu / 100 trận).
+- 2026-12-23: Câu hỏi ở lò rèn (nâng cấp và ghép hệ) chọn từ đã có huy hiệu để ôn, xoay vòng hết lượt mới lặp (Bạn xin); dưới 10 từ có huy hiệu thì thêm từ đang học. Trả lời sai thì từ đó quay lại học trong trận, không mất huy hiệu.

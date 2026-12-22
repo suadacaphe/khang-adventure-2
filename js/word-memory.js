@@ -11,12 +11,12 @@ import { shuffle } from "./battle.js";
 /** words = [{ id, level, en, vi, hint_en }]; rules = config.words; groups = lists of look-alike word ids (data/words.json);
  *  knownByParent = ids Bố listed as known (data/words.json): each joins the known list once, so his notebook can take it back. */
 export function createWordMemory({ words, rules, groups = [], knownByParent = [] }) {
-  const { packSize, newPerPack = 0, topicFirst, gaps, stages, perBattle, fewestPerBattle, checkEvery, backTo, badgesPerPoint } = rules;
+  const { packSize, newPerPack = 0, topicFirst, gaps, stages, perBattle, fewestPerBattle, fewestAtForge, checkEvery, backTo, badgesPerPoint } = rules;
   const last = gaps.length - 1;
   const byId = Object.fromEntries(words.map((w) => [w.id, w]));
   const lookAlike = Object.fromEntries(words.map((w) => [w.id, [...new Set(groups.filter((g) => g.includes(w.id)).flat())].filter((id) => id !== w.id && byId[id])]));
   // points = skill points bought with badges; pack = ids of the words learned now, packNumber = how many words joined it so far
-  const state = { battle: 0, badges: 0, points: 0, items: {}, days: {}, pack: [], packNumber: 0, known: [], listed: [] }; // listed = ids of knownByParent already added
+  const state = { battle: 0, badges: 0, points: 0, items: {}, days: {}, pack: [], packNumber: 0, known: [], listed: [], forgeTurns: 0 }; // listed = ids of knownByParent already added; forgeTurns = words the forge asked so far
   const isKnown = (id) => state.known.includes(id);
   const asked = () => words.filter((w) => !isKnown(w.id)); // the words a battle may ask
   const easyFirst = () => asked().sort((a, b) => (b.topic === topicFirst) - (a.topic === topicFirst) || a.level - b.level); // new words in this order
@@ -61,10 +61,16 @@ export function createWordMemory({ words, rules, groups = [], knownByParent = []
     return chosen;
   }
 
-  /** One word outside a battle (the forge): the most urgent one, without starting a battle. */
+  /** One word outside a battle (the forge), to review: one with a badge, the one the forge asked longest ago, so none
+   * comes back before all the others had a turn. Fewer than fewestAtForge badges: words he is learning take turns too. */
   function oneWord() {
-    const active = words.filter((w) => isActive(w.id)).sort((a, b) => item(a.id).due - item(b.id).due);
-    return active[0] ?? shuffle(asked().filter((w) => isMastered(w.id)))[0] ?? shuffle(asked())[0] ?? shuffle(words)[0];
+    const pool = asked().filter((w) => state.items[w.id]?.badged || isMastered(w.id));
+    if (pool.length < fewestAtForge) pool.push(...asked().filter((w) => isActive(w.id) && !pool.includes(w)));
+    const turn = (w) => state.items[w.id]?.forgeTurn ?? 0;
+    const word = shuffle(pool).sort((a, b) => turn(a) - turn(b))[0];
+    if (!word) return shuffle(asked())[0] ?? shuffle(words)[0];
+    item(word.id).forgeTurn = ++state.forgeTurns;
+    return word;
   }
 
   /** A question for this word at its stage: { word, stage, prompt: "en" | "vi" | "hint_en", options }. Options show Vietnamese when prompt is "en". */
@@ -140,7 +146,7 @@ export function createWordMemory({ words, rules, groups = [], knownByParent = []
   /** A save from before packs (2026-12-19) has no pack and boxes up to 5: boxes past the last one become the last. */
   function load(saved) {
     if (!saved) return;
-    Object.assign(state, { pack: [], packNumber: 0, known: [], listed: [] }, saved);
+    Object.assign(state, { pack: [], packNumber: 0, known: [], listed: [], forgeTurns: 0 }, saved);
     delete state.recent;
     for (const own of Object.values(state.items)) own.box = Math.min(own.box, last);
     takeList();
