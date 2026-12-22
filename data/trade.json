@@ -27,5 +27,8 @@
   "_engrave_note": "Ông Khắc (Hồi 2) khắc đồ theo ý Khang, trả bằng Huy Hiệu Chữ. grades = bậc bán (theo data/gear.json), badges = giá từng bậc.",
   "engrave": { "grades": [2, 3], "badges": [4, 10] },
 
+  "_fuse_note": "Chú Nung (Hồi 4) puts a second element into a thing; another thing of the same slot is used up. badges = word badges, by the grade of the first thing. It never fails.",
+  "fuse": { "badges": [2, 3, 5, 8, 12] },
+
   "coin": "items/coin"
 }

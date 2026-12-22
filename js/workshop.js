@@ -1,4 +1,5 @@
-// The town shops: Chú Đe's forge (forge, shop, selling, another element), Chị Lọ's potions, Ông Khắc's engraving for word badges.
+// The town shops: Chú Đe's forge (forge, shop, selling, another element), Chị Lọ's potions, Ông Khắc's engraving
+// and Chú Nung's second element, both for word badges.
 import { button, element, iconOf } from "./element.js";
 import { strings } from "./strings.js";
 
@@ -7,6 +8,7 @@ const LETTERS = ["A", "B", "X", "Y"];
 const PLACES = {
   workshop: { tabs: ["forge", "buy", "sell", "stone"], face: "smith-neutral" },
   "potion-shop": { tabs: ["potions"], face: "potion-maker-neutral" },
+  "camp-forge": { tabs: ["fuse", "forge", "buy", "sell", "stone"], face: "camp-smith-neutral" },
   "badge-shop": { tabs: ["engrave"], face: "engraver-neutral" },
 };
 const wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
@@ -34,12 +36,12 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
   const payButton = (text, price, action) => { const node = button("wear pay", priced(text, price), () => { if (!busy) action(); }); node.disabled = price > trade.state.gold; return node; };
 
   function draw() {
-    const tabs = element("div", "tabs"), page = element("div", `panel page ${tab}`), body = element("div", "main"), purse = element("div", "panel purse");
+    const tabs = element("div", "tabs"), page = element("div", `panel page ${tab === "fuse" ? "forge fuse" : tab}`), body = element("div", "main"), purse = element("div", "panel purse");
     for (const id of PLACES[place].tabs) tabs.append(Object.assign(button(id === tab ? "chosen" : "", [strings.workshopTabs[id]], act(() => { forget(); tab = id; })), { id: `tab-${id}` }));
-    if (tab === "engrave") purse.append(strings.badgesHave(adventure.memory.state.badges));
+    if (tab === "engrave" || tab === "fuse") purse.append(strings.badgesHave(adventure.memory.state.badges));
     else purse.append(iconOf(coin), String(trade.state.gold));
     tabs.append(purse, button("close", [strings.close], () => { if (!busy) { sound.play("tap"); close(); } }));
-    body.append(...{ forge: drawForge, buy: drawShop, sell: drawSell, stone: drawStone, potions: drawPotions, engrave: drawEngrave }[tab]());
+    body.append(...{ forge: drawForge, buy: drawShop, sell: drawSell, stone: drawStone, potions: drawPotions, engrave: drawEngrave, fuse: drawFuse }[tab]());
     page.append(drawSide(), body);
     root.replaceChildren(tabs, page);
   }
@@ -65,26 +67,36 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
 
   function drawForge() {
     const partners = main && trade.partners(main);
-    const list = view.things({
-      title: main ? strings.forgeSecond : strings.forgeFirst,
+    return [...pickTwo(partners, { first: strings.forgeFirst, second: strings.forgeSecond, none: strings.noPartner, ready: (item) => trade.partners(item).length }), drawAnvil()];
+  }
+
+  /** The list for the anvil: first the thing to work on, then one of its partners. */
+  function pickTwo(partners, { first, second, none, ready }) {
+    return view.things({
+      title: main ? second : first,
       stacks: main ? gear.stacks(slot, (item) => partners.includes(item)) : gear.stacks(slot),
-      sheet, turn, empty: main ? strings.noPartner : strings.nothingHere, chosen: other,
-      off: main ? undefined : (item) => !trade.partners(item).length,
+      sheet, turn, empty: main ? none : strings.nothingHere, chosen: other,
+      off: main ? undefined : (item) => !ready(item),
       choose: (item) => act(() => { if (main) other = item; else { main = item; sheet = 0; } })(),
     });
-    return [...list, drawAnvil()];
+  }
+
+  /** The two things and what they become. */
+  function blend(made) {
+    const row = element("div", "blend");
+    const place = (item, back) => (item ? Object.assign(button("tile", [view.framed(item)], act(back)), { ariaLabel: strings.takeBack }) : element("span", "item"));
+    row.append(place(main, () => { main = other = null; }), element("b", "", "+"), place(other, () => { other = null; }), element("b", "", "→"), made ? view.framed(made) : element("span", "item"));
+    return row;
   }
 
   function drawAnvil() {
-    const box = element("div", "detail anvil"), row = element("div", "blend");
-    const place = (item, back) => (item ? Object.assign(button("tile", [view.framed(item)], act(back)), { ariaLabel: strings.takeBack }) : element("span", "item"));
+    const box = element("div", "detail anvil");
     const better = main && main.grade < grades.length - 1 ? { ...main, grade: main.grade + 1 } : null;
-    row.append(place(main, () => { main = other = null; }), element("b", "", "+"), place(other, () => { other = null; }), element("b", "", "→"), better ? view.framed(better) : element("span", "item"));
     const text = element("div");
     if (better) {
       text.append(element("div", "name", grades[better.grade].name), element("p", "", strings.effect[better.slot](gear.effect(better))), element("p", "small", strings.chance(trade.chance(main))));
     } else text.append(element("p", "", main ? strings.bestGrade : strings.forgeHelp));
-    box.append(row, text);
+    box.append(blend(better), text);
     if (main && other) box.append(payButton(strings.strike, trade.fee(main), strike));
     return box;
   }
@@ -94,8 +106,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
     sound.play("tap");
     const right = await ask();
     draw();
-    root.querySelector(".blend").classList.add("struck");
-    for (let blow = 0; blow < 3; blow++) { sound.play("hammer"); await wait(0.4); }
+    await hammer();
     const done = trade.strike(main, other, right);
     busy = false;
     const made = main;
@@ -104,6 +115,38 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
     sheet = 0;
     deal(done ? strings.forged(view.nameOf(made), grades[made.grade].name) : strings.forgeFailed(view.nameOf(made), forge.perFailure), done ? "level-up" : "forge-fail");
     if (done) root.querySelector(`.tile[data-value="${made.id}"]`)?.classList.add("new");
+  }
+
+  async function hammer() {
+    root.querySelector(".blend").classList.add("struck");
+    for (let blow = 0; blow < 3; blow++) { sound.play("hammer"); await wait(0.4); }
+  }
+
+  // ---- Chú Nung: a second element, paid with word badges ----
+
+  function drawFuse() {
+    const box = element("div", "detail anvil"), text = element("div"), made = main && other ? { ...main, second: other.element } : null;
+    if (made) text.append(element("div", "name", view.nameOf(made)), element("p", "", strings.fuseKeeps));
+    else text.append(element("p", "", main ? strings.fuseKeeps : strings.fuseHelp));
+    box.append(blend(made), text);
+    if (made) {
+      const price = adventure.fuseCost(main), pay = button("wear pay", [strings.fuse, " · ", strings.badgesHave(price)], () => { if (!busy) fuse(); });
+      pay.disabled = adventure.memory.state.badges < price;
+      box.append(pay);
+    }
+    return [...pickTwo(main && trade.fusePartners(main), { first: strings.fuseFirst, second: strings.fuseSecond, none: strings.noFusePartner, ready: (item) => trade.fusePartners(item).length }), box];
+  }
+
+  async function fuse() {
+    busy = true;
+    await hammer();
+    const made = main, done = adventure.fuse(main, other);
+    busy = false;
+    if (!done) return;
+    main = other = null;
+    sheet = 0;
+    deal(strings.fused(view.nameOf(made)), "level-up");
+    root.querySelector(`.tile[data-value="${made.id}"]`)?.classList.add("new");
   }
 
   /** One word makes the fire hotter. Gives true when he knew it. */
@@ -249,7 +292,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
     if (!chosen) return list;
     const box = element("div", "detail"), item = chosen;
     box.append(view.describe(item), button("wear pay", priced(sure ? strings.sellSure : strings.sell, `+${trade.sellPrice(item)}`), () => {
-      if (item.grade > 1 && !sure) { sound.play("tap"); sure = true; draw(); return; } // rare things: asked twice
+      if ((item.grade > 1 || item.second) && !sure) { sound.play("tap"); sure = true; draw(); return; } // rare things: asked twice
       if (trade.sell(item)) { chosen = null; deal(strings.soldNow(view.nameOf(item)), "coin"); }
     }));
     return [...list, box];
@@ -265,6 +308,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
     for (const id of Object.keys(config.elements)) {
       const node = button(`tile ${id === now.element ? "chosen" : ""}`, [iconOf(`skills/${id}`)], act(() => { target = id === chosen.element ? null : id; }));
       node.dataset.value = id;
+      node.disabled = id === chosen.second;
       node.ariaLabel = view.elementName(id);
       row.append(node);
     }

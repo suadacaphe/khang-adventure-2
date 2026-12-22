@@ -6,7 +6,8 @@ const PER_PAGE = 12; // things on one page
 
 export function createGearView({ config: { elements, matchups }, gearData: { slots, grades }, gear }) {
   const elementName = (id) => elements[id].name;
-  const nameOf = (item) => gear.name(item, elementName(item.element));
+  const elementsName = (item) => gear.elementsOf(item).map(elementName).join(" + ");
+  const nameOf = (item) => gear.name(item, elementsName(item));
 
   /** A friend's face (its portrait). */
   function faceOf(friend, look) {
@@ -15,20 +16,21 @@ export function createGearView({ config: { elements, matchups }, gearData: { slo
     return face;
   }
 
-  /** A picture in a frame with the colour of its grade. */
+  /** A picture in a frame with the colour of its grade; a second element in the corner. */
   function framed(item) {
     const picture = element("span", `item grade-${item.grade}`);
     picture.style.setProperty("--color", grades[item.grade].color);
     picture.append(iconOf(gear.icon(item)));
+    if (item.second) { const corner = iconOf(`skills/${item.second}`); corner.classList.add("second"); picture.append(corner); }
     return picture;
   }
 
   /** Name, grade, what it gives, and what its element is good for. */
   /** effect = the line about what it gives (default: what it gives Khang). */
   function describe(item, effect = strings.effect[item.slot](gear.effect(item))) {
-    const text = element("div"), grade = grades[item.grade], own = item.element, title = element("div", "name", nameOf(item));
+    const text = element("div"), grade = grades[item.grade], own = gear.elementsOf(item), title = element("div", "name", nameOf(item));
     const names = (test) => Object.keys(elements).filter(test).map(elementName).join(", ");
-    const strong = names((id) => matchups[own][id] > 1), weak = names((id) => matchups[id][own] > 1);
+    const strong = names((id) => own.some((one) => matchups[one][id] > 1)), weak = names((id) => own.every((one) => matchups[id][one] > 1));
     title.style.color = grade.color;
     text.append(title, element("p", "", `${grade.name} · ${effect}`), element("p", "small", (item.slot === "staff" ? strings.attackNote : strings.armorNote)(strong, weak)));
     return text;
@@ -59,5 +61,5 @@ export function createGearView({ config: { elements, matchups }, gearData: { slo
     return [top, grid];
   }
 
-  return { framed, faceOf, describe, things, nameOf, elementName, pageOf: (place) => Math.max(0, Math.floor(place / PER_PAGE)) };
+  return { framed, faceOf, describe, things, nameOf, elementName, elementsName, pageOf: (place) => Math.max(0, Math.floor(place / PER_PAGE)) };
 }

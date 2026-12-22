@@ -16,6 +16,7 @@
     "caravan-leader": { "name": "Bà Đà", "portraits": ["neutral", "worried", "happy"] },
     "water-seller": { "name": "Chú Gáo", "portraits": ["neutral", "worried", "happy"] },
     "map-maker": { "name": "Ông La Bàn", "portraits": ["neutral", "worried", "happy"] },
+    "camp-smith": { "name": "Chú Nung", "portraits": ["neutral", "happy"] },
     "grey-hood": { "name": "Người áo xám", "portraits": [] }
   },
 
@@ -128,12 +129,12 @@
     "cloud-lantern": "Bậc đá trên mây"
   },
 
-  "_zones_note": "As in acts 1 to 3. Lesson of act 3 (BACKLOG): every zone at least as big as the mine (about 60x40 tiles), roads that fork, dead ends with something in them, the goal not seen from the way in. Oasis: the camp is the hub (people, a shop at Chú Gáo), the dunes around it hold the three jobs (calf to the west, well in the middle, singing stone in a ruin to the east). City: two levers in two corners open the inner gate; Sỏi lies in a side street; the scarab guards the gate to the steps. Mountain: stone steps floating up in turns, the hawk halfway, the mirror higher, the serpent at the foot of the upside-down peak. ready stays false until the zone's map and pictures exist.",
+  "_zones_note": "As in acts 1 to 3. Lesson of act 3 (BACKLOG): every zone at least as big as the mine (about 60x40 tiles), roads that fork, dead ends with something in them, the goal not seen from the way in. Oasis: the camp is the hub (people, a shop at Chú Gáo, the travelling forge of Chú Nung), the dunes around it hold the three jobs (calf to the west, well in the middle, singing stone in a ruin to the east). City: two levers in two corners open the inner gate; Sỏi lies in a side street; the scarab guards the gate to the steps. Mountain: stone steps floating up in turns, the hawk halfway, the mirror higher, the serpent at the foot of the upside-down peak. ready stays false until the zone's map and pictures exist.",
   "zones": [
     {
       "id": "sand-oasis", "ready": false, "name": "Ốc Đảo Lạc Đà",
       "look": "A sunny desert oasis: a pool of green water ringed with palm trees, a caravan camp of striped cloth tents, camels lying in the shade, rugs and clay jars, a stone well, and around it golden dunes with wind ripples, a few dry bushes and cactus, and the broken pillars of a small ruin to the east. Grey fog lies low over the far dunes.",
-      "people": ["caravan-leader", "water-seller", "map-maker"],
+      "people": ["caravan-leader", "water-seller", "map-maker", "camp-smith"],
       "monsters": ["sand-scorpion", "cactus-hopper", "dust-devil", "spiky-lizard"],
       "guards": [
         { "monster": "camel-lost", "spot": "west-dune" },
@@ -375,6 +376,23 @@
       "lines": [
         { "speaker": "map-maker", "portraitMood": "happy", "text": "Nghe cát hát mà xem. Đồi nào cũng có tên cả đấy." }
       ]
+    },
+    {
+      "id": "camp-smith-first", "trigger": { "type": "talk", "who": "camp-smith", "zone": "sand-oasis" }, "notFlags": ["camp-smith-met"],
+      "lines": [
+        { "speaker": "camp-smith", "portraitMood": "happy", "text": "Chào cháu! Chú là Nung. Lò của chú có bánh xe, đoàn đi đâu lò theo đó." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Sao lò của chú có hai ngọn lửa, một xanh một cam?" },
+        { "speaker": "camp-smith", "portraitMood": "happy", "text": "Bí quyết sa mạc đấy! Hai ngọn lửa xoắn vào nhau thì một món đồ giữ được hai hệ." },
+        { "speaker": "camp-smith", "portraitMood": "neutral", "text": "Nhưng lửa này không ăn củi. Nó cháy bằng Huy Hiệu Chữ, bằng những từ cháu đã thuộc!" }
+      ],
+      "setFlags": ["camp-smith-met"], "opens": "camp-forge"
+    },
+    {
+      "id": "camp-smith-work", "trigger": { "type": "talk", "who": "camp-smith", "zone": "sand-oasis" }, "repeat": true,
+      "lines": [
+        { "speaker": "camp-smith", "portraitMood": "happy", "text": "Lửa đang đẹp! Ghép món nào nào?" }
+      ],
+      "opens": "camp-forge"
     },
     {
       "id": "singing-ruin", "trigger": { "type": "touch", "spot": "singing-ruin", "zone": "sand-oasis" }, "flags": ["stone-asked"], "notFlags": ["has-singing-stone"], "repeat": true,

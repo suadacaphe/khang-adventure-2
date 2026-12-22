@@ -26,13 +26,14 @@ export function askAbout(word, allWords) {
  * moves = { id: { element, mana, power, hits, heal, guard, guardHits, burn, burnTurns, boost } } (data/config.json). They work only with a right answer.
  * perRight = mana back after a right answer with a free move.
  * armorRules = { strong, plain, weak }: share of a hit each thing in hero.armor stops (data/gear.json).
- * hero = { hp, currentHp, mana, mostMana, damage, element, armor: [elements], power: { move id: times }, echoes: { echo id: times } }: HP and mana are kept between battles; only moves in power are known.
+ * hero = { hp, currentHp, mana, mostMana, damage, elements, armor: [[elements]], power: { move id: times }, echoes: { echo id: times } }: HP and mana are kept between battles; only moves in power are known.
+ * hero.elements = those of his staff, one or two; armor = the elements of each thing he wears. state.element = the one whose moves he uses now (turnStaff).
  * echoes = { charge, power, list: { id: { elements: [two] } } } (data/config.json): Tiếng Vọng, ready after `charge` right answers; only those in hero.echoes are known.
  */
 export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, perRight, armorRules, echoes = null, ask = (word) => askAbout(word, allWords) }) {
   const state = {
     heroHp: Math.min(hero.hp, hero.currentHp ?? hero.hp), monsterHp: monster.hp, mana: Math.min(hero.mostMana, hero.mana ?? hero.mostMana),
-    guard: { share: 0, hits: 0 }, burn: { damage: 0, turns: 0 }, boost: 0, echo: 0,
+    guard: { share: 0, hits: 0 }, burn: { damage: 0, turns: 0 }, boost: 0, echo: 0, element: hero.elements[0],
     question: null, missed: [], caught: [], armorWords: words.slice(0, wordArmor.layers),
   };
   const power = (element) => matchups[element][monster.element];
@@ -49,7 +50,11 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     return deck.pop();
   }
 
-  const knownMoves = () => Object.keys(moves).filter((id) => moves[id].element === hero.element && hero.power[id]);
+  const knownMoves = () => Object.keys(moves).filter((id) => moves[id].element === state.element && hero.power[id]);
+  /** The other element of a staff with two, or null. */
+  const otherElement = () => hero.elements.find((element) => element !== state.element) ?? null;
+  /** Uses the moves of the other element. It costs nothing. */
+  function turnStaff() { state.element = otherElement() ?? state.element; }
   const canUse = (id) => state.mana >= moves[id].mana;
 
   const knownEchoes = () => Object.keys(hero.echoes ?? {}).filter((id) => echoes?.list[id]);
@@ -115,8 +120,8 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     if (matchups[monster.element][element] > 1) return armorRules.weak;
     return armorRules.plain;
   };
-  /** Each thing stops its share of what is left after the one before (never makes a hit bigger). */
-  const armorTimes = () => hero.armor.reduce((times, element) => times * (1 - armorShareOf(element)), 1);
+  /** Each thing stops, with the better of its elements, its share of what is left after the one before (never makes a hit bigger). */
+  const armorTimes = () => hero.armor.reduce((times, own) => times * (1 - Math.max(...own.map(armorShareOf))), 1);
 
   function monsterAttack() {
     const guarded = state.guard.hits > 0;
@@ -129,6 +134,7 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
   /** Other gear (a new hero, as above). It takes his whole turn. */
   function changeGear(changed) {
     hero = changed;
+    if (!hero.elements.includes(state.element)) state.element = hero.elements[0];
     state.heroHp = Math.min(state.heroHp, hero.hp);
     state.mana = Math.min(state.mana, hero.mostMana);
   }
@@ -141,5 +147,5 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     return healed;
   }
 
-  return { state, knownMoves, canUse, castMove, knownEchoes, echoReady, echoElement, castEcho, answer, friendAttack, burn, monsterAttack, armorTimes, changeGear, drink };
+  return { state, knownMoves, otherElement, turnStaff, canUse, castMove, knownEchoes, echoReady, echoElement, castEcho, answer, friendAttack, burn, monsterAttack, armorTimes, changeGear, drink };
 }

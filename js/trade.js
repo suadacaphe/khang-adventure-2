@@ -1,6 +1,6 @@
 // Gold, the forge, the shop and potions (data/trade.json). Rules only: no screen, no storage.
 
-export function createTrade({ gold: found, sell, buy, forge, stock: shop, potions, most, stone }, { slots, sets, grades }, gear, elements, random = Math.random) {
+export function createTrade({ gold: found, sell, buy, forge, fuse, stock: shop, potions, most, stone }, { slots, sets, grades }, gear, elements, random = Math.random) {
   const state = { gold: 0, potions: Object.fromEntries(Object.keys(potions).map((id) => [id, 0])), stock: [], winsLeft: 0 };
   const any = (list) => list[Math.floor(random() * list.length)];
 
@@ -19,14 +19,16 @@ export function createTrade({ gold: found, sell, buy, forge, stock: shop, potion
   }
 
   /** Things that can be used up to make this one better: never the ones he wears. */
-  const partners = (item) => (item.grade < grades.length - 1 ? gear.spare(item.slot).filter((other) => other.id !== item.id && other.grade === item.grade) : []);
+  const partners = (item) => (item.grade < grades.length - 1 ? gear.spare(item.slot).filter((other) => other.id !== item.id && other.grade === item.grade && !other.second) : []);
   const chance = (item, right = false) => Math.min(1, forge.chance[item.grade] + (item.luck ?? 0) + (right ? forge.word : 0));
+  /** Things that can give their element to this one: another element, not better than it, and only one element each. */
+  const fusePartners = (item) => (item.second ? [] : gear.spare(item.slot).filter((other) => other.id !== item.id && !other.second && other.element !== item.element && other.grade <= item.grade));
   const fee = (item) => forge.fee[item.grade];
 
   newStock();
 
   return {
-    state, partners, chance, fee,
+    state, partners, chance, fee, fusePartners,
     canForge: (slot) => gear.all(slot).some((item) => partners(item).length),
     canForgeAny: () => Object.keys(slots).some((slot) => gear.all(slot).some((item) => partners(item).length && fee(item) <= state.gold)),
     /** One blow of the hammer. right = he knew the word. Gives true when the first thing is better now, null when it cannot be done. */
@@ -36,6 +38,15 @@ export function createTrade({ gold: found, sell, buy, forge, stock: shop, potion
       gear.remove(other.id);
       if (done) { item.grade++; delete item.luck; } else item.luck = (item.luck ?? 0) + forge.perFailure;
       return done;
+    },
+
+    fuseCost: (item) => fuse.badges[item.grade],
+    /** Two elements in one thing: the first keeps its shape and grade, the other is used up. The badges are paid in adventure.js. */
+    fuse(item, other) {
+      if (!fusePartners(item).includes(other)) return false;
+      item.second = other.element;
+      gear.remove(other.id);
+      return true;
     },
 
     sellPrice: (item) => sell[item.grade],
@@ -63,7 +74,7 @@ export function createTrade({ gold: found, sell, buy, forge, stock: shop, potion
       return potions[id];
     },
     changeElement(item, element) {
-      if (item.element === element || !pay(stone.price)) return false;
+      if (gear.has(item, element) || !pay(stone.price)) return false;
       item.element = element;
       return true;
     },

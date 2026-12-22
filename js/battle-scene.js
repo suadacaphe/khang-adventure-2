@@ -91,8 +91,9 @@ export class BattleScene extends Phaser.Scene {
   async heroTurn() {
     const { panel, adventure, config, monster, sound } = this.setup, { battle } = this;
     const echoState = battle.knownEchoes().length ? { now: battle.state.echo, need: this.echoes.charge } : null;
-    const move = await panel.chooseMove(battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })), echoState);
+    const move = await panel.chooseMove(battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })), echoState, battle.otherElement());
     if (move === "gear") return (await this.openBag()) ? null : this.heroTurn();
+    if (move === "turn") { sound.play("tap"); battle.turnStaff(); return this.heroTurn(); }
     let echo = null;
     if (move === "echo") {
       echo = await panel.chooseEcho(this.echoChoices());
@@ -137,9 +138,9 @@ export class BattleScene extends Phaser.Scene {
     this.hero.setFrame(POSE.stance);
   }
 
-  /** The four Tiếng Vọng with the element of his staff, in the order of the elements. */
+  /** The four Tiếng Vọng with the element he uses now, in the order of the elements. */
   echoChoices() {
-    const { config, adventure } = this.setup, staff = adventure.gear.wearing("staff").element, known = this.battle.knownEchoes();
+    const { config } = this.setup, staff = this.battle.state.element, known = this.battle.knownEchoes();
     return Object.keys(config.elements).filter((e) => e !== staff).map((other) => {
       const [id, echo] = Object.entries(config.echoes.list).find(([, { elements: pair }]) => pair.includes(staff) && pair.includes(other));
       return { id, ...echo, known: known.includes(id) };
@@ -198,7 +199,7 @@ export class BattleScene extends Phaser.Scene {
     sound.play(potion ? "rest" : "move");
     this.showHp();
     this.hero.setFrame(POSE.victory);
-    this.burst(HERO_X, GROUND - 90, this.sparksOf(adventure.gear.wearing("staff").element).colors, 50, -120, 220);
+    this.burst(HERO_X, GROUND - 90, this.sparksOf(this.battle.state.element).colors, 50, -120, 220);
     await panel.pause(0.4, 1.2);
     this.hero.setFrame(POSE.stance);
     return true;

@@ -87,8 +87,9 @@ export function createBattlePanel({ root, elements, moves, sound }) {
     clearChoices: () => choices.replaceChildren(),
 
     /** Waits for a move, "gear" when he wants to change his gear, or "echo" for a Tiếng Vọng. moves = [{ id, name, mana, usable }] of the staff in his hand.
-     *  echo = { now, need } when he knows a Tiếng Vọng for this staff, else null. */
-    chooseMove(moves, echo = null) {
+     *  echo = { now, need } when he knows a Tiếng Vọng for this staff, else null.
+     *  other = the second element of his staff: "turn" when he wants its moves. */
+    chooseMove(moves, echo = null, other = null) {
       say(strings.chooseMove);
       const picking = pick(moves.map(({ id, name, mana, usable }, i) => ({
         letter: LETTERS[i], value: id, off: !usable,
@@ -98,6 +99,13 @@ export function createBattlePanel({ root, elements, moves, sound }) {
       gear.dataset.value = "gear";
       choices.append(gear);
       keys.C = () => choose("gear");
+      if (other) {
+        const turn = woodButton("extra turn", [strings.turnStaff, icon(`skills/${other}`)], () => choose("turn"));
+        turn.dataset.value = "turn";
+        turn.ariaLabel = `${strings.turnStaff} ${elements[other].name}`;
+        choices.append(turn);
+        keys.Z = () => choose("turn");
+      }
       if (echo) {
         const ready = echo.now >= echo.need, call = woodButton(`extra echo ${ready ? "ready" : ""}`, [strings.echoButton(echo.now, echo.need)], () => choose("echo"));
         call.dataset.value = "echo";

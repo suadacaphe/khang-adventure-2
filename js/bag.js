@@ -39,7 +39,7 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
     side.append(face, element("div", "name", `${heroName} · ${strings.level(adventure.hero.level)}`), element("p", "stats", strings.heroStats(adventure.fullHp(), adventure.mostMana(), trade.state.gold)));
     for (const [id, { name }] of Object.entries(slots)) {
       const item = gear.wearing(id), text = element("span");
-      text.append(element("small", "", name), item ? `${gearData.sets[item.set].name} · ${elementName(item.element)}` : strings.emptySlot);
+      text.append(element("small", "", name), item ? `${gearData.sets[item.set].name} · ${view.elementsName(item)}` : strings.emptySlot);
       const row = button(`slot ${id === slot && !friend ? "chosen" : ""}`, [item ? framed(item) : element("span", "item"), text], act(() => look(id)));
       row.dataset.value = id;
       side.append(row);
@@ -56,7 +56,7 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
       side.append(element("small", "", strings.friendsTitle), row);
     }
     for (const id of Object.keys(elements)) {
-      const share = sameElement[gear.allWorn().filter((item) => item.element === id).length];
+      const share = sameElement[gear.allWorn().filter((item) => gear.has(item, id)).length];
       if (share) side.append(element("p", "small", strings.sameElement(elementName(id), share)));
     }
     return side;
@@ -68,7 +68,7 @@ export function createBag({ root, config, gearData, tradeData, adventure, view, 
     chosen = gear.friendStaff(one.id);
     sheet = view.pageOf(friendStaffs().findIndex(({ item }) => item.id === chosen?.id));
   }
-  const friendStaffs = () => gear.stacks("staff", (item) => item.element === friend.element && !gear.isWorn(item));
+  const friendStaffs = () => gear.stacks("staff", (item) => gear.has(item, friend.element) && !gear.isWorn(item));
 
   function drawFriend() {
     const main = element("div", "main"), elementOf = elementName(friend.element);

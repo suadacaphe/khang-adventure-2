@@ -31,10 +31,11 @@ export function createAdventure({ config, monsters, words, lookAlike, knownByPar
 
   /** Khang as a battle needs him (see battle.js). */
   function fighter() {
+    const staff = gear.elementsOf(gear.wearing("staff"));
     return {
-      hp: fullHp(), currentHp: hero.hp, mana: hero.mana, mostMana: mostMana(), damage: damage(), element: gear.wearing("staff").element, armor: gear.armor(),
+      hp: fullHp(), currentHp: hero.hp, mana: hero.mana, mostMana: mostMana(), damage: damage(), elements: staff, armor: gear.armor(),
       power: Object.fromEntries(Object.keys(ranks).filter(isLearned).map((id) => [id, power(id)])),
-      echoes: Object.fromEntries(echoes.filter((id) => config.echoes.list[id].elements.includes(gear.wearing("staff").element)).map((id) => [id, 1 + gear.power(gear.wearing("staff").element)])),
+      echoes: Object.fromEntries(echoes.map((id) => [id, staff.filter((element) => config.echoes.list[id].elements.includes(element))]).filter(([, own]) => own.length).map(([id, own]) => [id, 1 + Math.max(...own.map(gear.power))])),
     };
   }
 
@@ -113,10 +114,19 @@ export function createAdventure({ config, monsters, words, lookAlike, knownByPar
       echoes.push(id);
       return true;
     },
+    /** Word badges to add a second element to a thing (Chú Nung). */
+    fuseCost: (item) => trade.fuseCost(item),
+    /** Adds the element of another thing, which is used up. Gives true when he had enough badges. */
+    fuse(item, other) {
+      const cost = trade.fuseCost(item);
+      if (memory.state.badges < cost || !trade.fuse(item, other)) return false;
+      memory.state.badges -= cost;
+      return true;
+    },
     /** A friend's damage as a share of his: more when it holds a staff of its own element (gear.lend). */
     friendShare(friend, element) {
       const staff = gear.friendStaff(friend), { damageShare, staffBoost } = config.friends;
-      return damageShare * (staff?.element === element ? 1 + staffBoost[staff.grade] : 1);
+      return damageShare * (staff && gear.has(staff, element) ? 1 + staffBoost[staff.grade] : 1);
     },
     monster, looksLike, battleWords, remember, win, walk,
     rest,

@@ -16,7 +16,9 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
   const allWorn = () => Object.keys(slots).map(wearing).filter(Boolean);
   const any = (list) => list[Math.floor(random() * list.length)];
   const effect = ({ slot, grade }) => slots[slot].effect[grade];
-  const staffElements = () => elements.filter((element) => owned.some((item) => item.slot === "staff" && item.element === element));
+  const elementsOf = ({ element, second }) => (second ? [element, second] : [element]); // second = added at the forge of act 4 (trade.js, fuse)
+  const has = (item, element) => elementsOf(item).includes(element);
+  const staffElements = () => elements.filter((element) => owned.some((item) => item.slot === "staff" && has(item, element)));
 
   const shown = (item) => (worn[item.slot] === item.id ? 2 : lentTo(item) ? 1 : 0); // which of equal things a stack shows
   const lentTo = (item) => Object.keys(lent).find((friend) => lent[friend] === item.id) ?? null;
@@ -68,7 +70,7 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     stacks(slot, test = () => true) {
       const list = [];
       for (const item of owned.filter((one) => one.slot === slot && test(one))) {
-        const same = list.find((stack) => ["set", "element", "grade", "luck"].every((key) => stack.item[key] === item[key]));
+        const same = list.find((stack) => ["set", "element", "second", "grade", "luck"].every((key) => stack.item[key] === item[key]));
         if (!same) list.push({ item, count: 1 });
         else { same.count++; if (shown(item) > shown(same.item)) same.item = item; }
       }
@@ -79,10 +81,11 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     /** Extra share of damage for the moves of an element. */
     power(element) {
       const charm = wearing("charm");
-      return effect(wearing("staff")) + (charm?.element === element ? effect(charm) : 0) + sameElement[allWorn().filter((item) => item.element === element).length];
+      return effect(wearing("staff")) + (charm && has(charm, element) ? effect(charm) : 0) + sameElement[allWorn().filter((item) => has(item, element)).length];
     },
-    /** Elements of the things that protect him. */
-    armor: () => allWorn().filter((item) => item.slot !== "staff").map((item) => item.element),
+    elementsOf, has,
+    /** Elements of the things that protect him: a list for each thing. */
+    armor: () => allWorn().filter((item) => item.slot !== "staff").map(elementsOf),
     /** Picture name: "<set>-<element>", or of the set it borrows pictures from. */
     look: ({ set, element }) => `${sets[set].pictures ?? set}-${element}`,
     icon: (item) => `items/${item.slot}-${(sets[item.set].pictures ?? item.set)}-${item.element}`, // picture in assets/icons/
@@ -90,6 +93,7 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     toSave: () => ({ owned, worn, misses, helped, lent }),
     load(saved) {
       owned = saved.owned.filter((item) => slots[item.slot] && sets[item.set] && grades[item.grade] && elements.includes(item.element));
+      for (const item of owned) if (item.second && (item.second === item.element || !elements.includes(item.second))) delete item.second;
       for (const slot in worn) delete worn[slot];
       for (const id of Object.values(saved.worn)) if (find(id)) wear(id);
       for (const friend in lent) delete lent[friend];
