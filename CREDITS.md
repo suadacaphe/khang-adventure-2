@@ -61,3 +61,4 @@
 | assets/characters/friends/ (bubble, ember, gull) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt bằng tools/art.mjs | 2026-12-21 |
 | assets/scenes/ (act-3-end-1, act-3-end-2, act-3-end-3) | Codex (OpenAI), công cụ vẽ hình có sẵn; thu nhỏ về 1024x768 bằng ffmpeg | 2026-12-21 |
 | assets/tilesets/ (desert-track, desert-dune, oasis-water, oasis-objects, oasis-objects2, oasis-well), assets/backgrounds/battle-desert.png, assets/monsters/ (sand-scorpion, cactus-hopper, dust-devil, spiky-lizard, camel-calf), assets/characters/npc/ và assets/portraits/ (caravan-leader, water-seller, map-maker), assets/icons/items/ (map-piece-calf, map-piece-well, map-piece-stone, desert-map, singing-stone) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-22 |
+| icons/items/ và characters/hero/ (*-nomad-*, *-sun-*: 120 hình) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-23 |

@@ -7,7 +7,7 @@ import { BattleScene } from "./battle-scene.js";
 import { createControls } from "./controls.js";
 import { createDialogue } from "./dialogue.js";
 import { createDirector } from "./director.js";
-import { createGear } from "./gear.js";
+import { createGear, setsInGame } from "./gear.js";
 import { createGearView } from "./gear-view.js";
 import { createHud } from "./hud.js";
 import { MapScene } from "./map-scene.js";
@@ -61,6 +61,7 @@ async function start() {
   $("rotate").firstElementChild.textContent = strings.rotate;
   const [config, objectTypes, sounds, gearData, tradeData, towerRules] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json", "data/tower.json"].map(readJson));
   const data = joinActs(await Promise.all(config.acts.map(readJson)));
+  gearData.sets = setsInGame(gearData.sets, data.monsters);
   const sound = createSound(sounds);
   const settings = createSettings({ button: $("settings-button"), root: $("settings"), sound });
   let saved = loadGame();

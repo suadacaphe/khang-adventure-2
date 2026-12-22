@@ -19,7 +19,7 @@
   ],
   "bossGrade": 1,
 
-  "_sets_note": "from = the monsters that drop it (ids in story/act-*.json; a monster no set names drops any set). pictures (optional) = borrows the pictures (icons and what Khang wears) of that set.",
+  "_sets_note": "from = the monsters that drop it (ids in story/act-*.json; a monster no set names drops any set). A set is in the game (drops, shop, forge) only when one of its monsters is: an act must be in config.acts. pictures (optional) = borrows the pictures (icons and what Khang wears) of that set.",
   "sets": {
     "fox":      { "name": "Cáo",   "from": ["fox-fire"] },
     "slime":    { "name": "Slime", "from": ["bubble", "slime-water"] },
@@ -31,7 +31,9 @@
     "frog":     { "name": "Ếch",   "from": ["frog-ice"] },
     "gear":     { "name": "Bánh Răng", "from": ["steam-puff", "gear-beetle", "kettle-imp", "frost-pipe", "fan-sprite"] },
     "miner":    { "name": "Thợ Mỏ", "from": ["walking-hammer", "angry-cart", "furnace-golem"] },
-    "knight":   { "name": "Hiệp Sĩ", "from": ["empty-armor", "owl-wind", "cat-fire", "frost-gargoyle", "knight"] }
+    "knight":   { "name": "Hiệp Sĩ", "from": ["empty-armor", "owl-wind", "cat-fire", "frost-gargoyle", "knight"] },
+    "nomad":    { "name": "Lữ Hành", "from": ["sand-scorpion", "cactus-hopper", "dust-devil", "spiky-lizard", "camel-lost", "well-jar", "stone-scorpion"] },
+    "sun":      { "name": "Mặt Trời", "from": ["frost-firefly", "walking-jar", "floating-rock", "cloud-bird", "pebble-lost", "bronze-scarab", "sand-hawk", "ice-mirror", "fog-serpent"] }
   },
 
   "_outfit_note": "Khang in what he wears: assets/characters/hero/battle/hero-<set>-<element>.png (coat) and hat-…; on the map overworld/body-… and hat-… (from the front, the right, the back). battleHat = [x, y, hair] in his four poses (guard, casting, hit, cheering): where the 64 x 64 hat picture goes, and how far to the right hair is hidden. battleHair = [left, top, bottom] and mapHair = [left, top, right, bottom] in the hat picture: hair here that sticks out around the hat is hidden. charm-… hangs on his chest (battle: 24 x 24, battleCharm = [x, y, outline of the part that can be seen or null] in his poses), staff-… is the whole staff on the map, mapStaff = [x, y] of its 64 x 64 picture seen from the front, the right, the back; in battle only its head (48 x 48), battleStaff = where the bottom middle of that picture goes: 6 empty pixels, then the tip of the wooden stick.",

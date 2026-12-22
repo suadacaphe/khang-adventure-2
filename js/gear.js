@@ -1,5 +1,8 @@
 // What Khang owns and wears, and what monsters drop (data/gear.json). Rules only: no screen, no storage.
 
+/** The sets that have a monster in the acts of the game: the others wait for their act. */
+export const setsInGame = (sets, monsters) => Object.fromEntries(Object.entries(sets).filter(([, { from }]) => from.some((id) => monsters[id])));
+
 /** elements = the ids of all elements. */
 export function createGear({ slots, sets, grades, bossGrade, sameElement, start, drops }, elements, random = Math.random) {
   let owned = []; // every thing he has: { id, slot, set, element, grade }
