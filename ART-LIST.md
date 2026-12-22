@@ -351,5 +351,5 @@ Quy ước như Hồi 3. Khu to hơn (cỡ Mỏ), nên mỗi khu cần nhiều �
 ## Lô 44 – Chú Nung, lò rèn ghép hệ (Hồi 4)
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| characters/npc/camp-smith.png (64x64), portraits/camp-smith-neutral.png, camp-smith-happy.png (192x192) | thợ rèn của đoàn lữ hành: khăn đỏ, tạp dề da khóa mặt trời, búa | đã vẽ, chờ duyệt |
-| tilesets/camp-forge.png (128x128) | xe lò rèn mui vải sọc, đe, hai ngọn lửa xanh và cam xoắn vào nhau | đã vẽ, chờ duyệt |
+| characters/npc/camp-smith.png (64x64), portraits/camp-smith-neutral.png, camp-smith-happy.png (192x192) | thợ rèn của đoàn lữ hành: khăn đỏ, tạp dề da khóa mặt trời, búa | done |
+| tilesets/camp-forge.png (128x128) | xe lò rèn mui vải sọc, đe, hai ngọn lửa xanh và cam xoắn vào nhau | done |
