@@ -300,13 +300,13 @@ Quy ước như Hồi 3. Khu to hơn (cỡ Mỏ), nên mỗi khu cần nhiều �
 ## Lô 38 – Ốc Đảo Lạc Đà
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/desert-sand.png, desert-dune.png, oasis-water.png (256x256) | cát vàng gợn gió, sườn đồi cát, hồ nước xanh có bờ cỏ | chưa |
-| tilesets/oasis-objects.png, oasis-objects2.png (512x128) | lều vải sọc, cây cọ, lạc đà nằm nghỉ, chum gốm, thảm, xương rồng khô, bụi khô, cột đá gãy | chưa |
-| tilesets/oasis-well.png (256x256) | giếng đá cổ | chưa |
-| caravan-leader, water-seller, map-maker | Bà Đà, Chú Gáo, Ông La Bàn: hình đi bản đồ + chân dung neutral/worried/happy | chưa |
-| sand-scorpion, cactus-hopper, dust-devil, spiky-lizard, camel-calf | Bọ Cạp Cát (Đất), Xương Rồng Nhảy (Nước), Lốc Cát Con (Gió), Thằn Lằn Gai Lửa (Lửa), Lạc Đà Con (Đất) | chưa |
-| backgrounds/battle-desert.png | 1024x768 | chưa |
-| icons/items/map-piece-calf.png, map-piece-well.png, map-piece-stone.png, desert-map.png, singing-stone.png (64x64) | ba mảnh bản đồ rách, bản đồ ghép đủ, hòn đá tròn biết hát | chưa |
+| tilesets/desert-track.png, desert-dune.png, oasis-water.png (256x256, trên nền cát vàng; ô số 0 là cát trơn) | cát vàng gợn gió, đường đoàn lữ hành, đỉnh đồi cát (không đi được), hồ nước xanh | done |
+| tilesets/oasis-objects.png, oasis-objects2.png (512x128) | lều vải sọc, cây chà là, lạc đà nằm nghỉ, chum gốm và thảm; quầy chợ, xương rồng và bụi khô, cột đá gãy, tảng đá | done |
+| tilesets/oasis-well.png (128x128; Bạn bảo thu nhỏ cho thấp hơn lều) | giếng đá cổ | done |
+| caravan-leader, water-seller, map-maker | Bà Đà, Chú Gáo, Ông La Bàn: hình đi bản đồ + chân dung neutral/worried/happy | done |
+| sand-scorpion, cactus-hopper, dust-devil, spiky-lizard, camel-calf | Bọ Cạp Cát (Đất), Xương Rồng Nhảy (Nước), Lốc Cát Con (Gió), Thằn Lằn Gai Lửa (Lửa), Lạc Đà Con (Đất) | done |
+| backgrounds/battle-desert.png | 1024x768 | done |
+| icons/items/map-piece-calf.png, map-piece-well.png, map-piece-stone.png, desert-map.png, singing-stone.png (64x64) | ba mảnh bản đồ rách, bản đồ ghép đủ, hòn đá tròn biết hát | done |
 
 ## Lô 39 – Thành Cổ Vùi Cát
 | File | Mô tả | Trạng thái |
