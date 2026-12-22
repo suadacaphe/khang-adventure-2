@@ -27,8 +27,8 @@
   "_engrave_note": "Ông Khắc (Hồi 2) khắc đồ theo ý Khang, trả bằng Huy Hiệu Chữ. grades = bậc bán (theo data/gear.json), badges = giá từng bậc.",
   "engrave": { "grades": [2, 3], "badges": [4, 10] },
 
-  "_fuse_note": "Chú Nung (Hồi 4) puts a second element into a thing; another thing of the same slot is used up. badges = word badges, by the grade of the first thing. It never fails.",
-  "fuse": { "badges": [2, 3, 5, 8, 12] },
+  "_fuse_note": "Chú Nung (Hồi 4) puts a second element into a thing; another thing of the same slot and grade, with another element, is used up. badges = word badges and chance = of success, by the grade. After a failure the other thing is lost, the badges are kept, and perFailure is added to the chance of the first thing. word = extra chance for a right answer.",
+  "fuse": { "badges": [2, 3, 5, 8, 12], "chance": [0.9, 0.75, 0.6, 0.45, 0.35], "perFailure": 0.15, "word": 0.1 },
 
   "coin": "items/coin"
 }

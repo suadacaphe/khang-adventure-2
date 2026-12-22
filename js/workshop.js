@@ -15,7 +15,7 @@ const wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000)
 
 /** allWords = where wrong answers come from. */
 export function createWorkshop({ root, config, gearData, tradeData, adventure, view, sound, allWords }) {
-  const { gear, trade } = adventure, { slots, grades } = gearData, { potions, stone, coin, forge, engrave } = tradeData;
+  const { gear, trade } = adventure, { slots, grades } = gearData, { potions, stone, coin, forge, engrave, fuse: fuseRules } = tradeData;
   let place = "workshop", tab = "forge", slot = "staff", sheet = 0, news = "";
   let grade = 0; // engraving: which of the grades he wants
   let main = null, other = null; // the two things on the anvil
@@ -104,7 +104,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
   async function strike() {
     busy = true;
     sound.play("tap");
-    const right = await ask();
+    const right = await ask(forge.word);
     draw();
     await hammer();
     const done = trade.strike(main, other, right);
@@ -126,8 +126,9 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
 
   function drawFuse() {
     const box = element("div", "detail anvil"), text = element("div"), made = main && other ? { ...main, second: other.element } : null;
-    if (made) text.append(element("div", "name", view.nameOf(made)), element("p", "", strings.fuseKeeps));
+    if (made) text.append(element("div", "name", view.nameOf(made)));
     else text.append(element("p", "", main ? strings.fuseKeeps : strings.fuseHelp));
+    if (main) text.append(element("p", "small", strings.chance(trade.fuseChance(main))));
     box.append(blend(made), text);
     if (made) {
       const price = adventure.fuseCost(main), pay = button("wear pay", [strings.fuse, " · ", strings.badgesHave(price)], () => { if (!busy) fuse(); });
@@ -139,21 +140,24 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
 
   async function fuse() {
     busy = true;
+    sound.play("tap");
+    const right = await ask(fuseRules.word);
+    draw();
     await hammer();
-    const made = main, done = adventure.fuse(main, other);
+    const made = main, done = adventure.fuse(main, other, right);
     busy = false;
-    if (!done) return;
-    main = other = null;
+    other = null;
+    if (done) main = null;
     sheet = 0;
-    deal(strings.fused(view.nameOf(made)), "level-up");
-    root.querySelector(`.tile[data-value="${made.id}"]`)?.classList.add("new");
+    deal(done ? strings.fused(view.nameOf(made)) : strings.fuseFailed(view.nameOf(made), fuseRules.perFailure), done ? "level-up" : "forge-fail");
+    if (done) root.querySelector(`.tile[data-value="${made.id}"]`)?.classList.add("new");
   }
 
-  /** One word makes the fire hotter. Gives true when he knew it. */
-  async function ask() {
+  /** One word makes the fire hotter (extra = how much). Gives true when he knew it. */
+  async function ask(extra) {
     const word = adventure.memory.oneWord(), { prompt: shown, options, stage } = adventure.memory.question(word, allWords);
     sound.prepareWords([word.id]);
-    const body = root.querySelector(".main"), prompt = element("div", "prompt"), answers = element("div", "answers"), chance = strings.hotter(forge.word);
+    const body = root.querySelector(".main"), prompt = element("div", "prompt"), answers = element("div", "answers"), chance = strings.hotter(extra);
     prompt.append(element("p", "small", chance), element("p", "", strings.callBy[shown]), element("p", "big", word[shown]));
     const picked = await new Promise((done) => {
       keys = {};

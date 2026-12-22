@@ -66,11 +66,11 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     wearing, allWorn, staffElements, effect, wear, add, drop,
     takeOff(slot) { if (slot !== "staff") delete worn[slot]; }, // never without a weapon
     isWorn: (item) => worn[item.slot] === item.id,
-    /** The things of a slot that pass the test, best first; equal ones together: [{ item, count }]. luck = from the forge, see trade.js. */
+    /** The things of a slot that pass the test, best first; equal ones together: [{ item, count }]. luck, fuseLuck = from the forge, see trade.js. */
     stacks(slot, test = () => true) {
       const list = [];
       for (const item of owned.filter((one) => one.slot === slot && test(one))) {
-        const same = list.find((stack) => ["set", "element", "second", "grade", "luck"].every((key) => stack.item[key] === item[key]));
+        const same = list.find((stack) => ["set", "element", "second", "grade", "luck", "fuseLuck"].every((key) => stack.item[key] === item[key]));
         if (!same) list.push({ item, count: 1 });
         else { same.count++; if (shown(item) > shown(same.item)) same.item = item; }
       }

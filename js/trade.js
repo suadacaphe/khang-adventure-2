@@ -21,14 +21,15 @@ export function createTrade({ gold: found, sell, buy, forge, fuse, stock: shop, 
   /** Things that can be used up to make this one better: never the ones he wears. */
   const partners = (item) => (item.grade < grades.length - 1 ? gear.spare(item.slot).filter((other) => other.id !== item.id && other.grade === item.grade && !other.second) : []);
   const chance = (item, right = false) => Math.min(1, forge.chance[item.grade] + (item.luck ?? 0) + (right ? forge.word : 0));
-  /** Things that can give their element to this one: another element, not better than it, and only one element each. */
-  const fusePartners = (item) => (item.second ? [] : gear.spare(item.slot).filter((other) => other.id !== item.id && !other.second && other.element !== item.element && other.grade <= item.grade));
+  /** Things that can give their element to this one: the same grade, another element, and only one element each. */
+  const fusePartners = (item) => (item.second ? [] : gear.spare(item.slot).filter((other) => other.id !== item.id && !other.second && other.element !== item.element && other.grade === item.grade));
+  const fuseChance = (item, right = false) => Math.min(1, fuse.chance[item.grade] + (item.fuseLuck ?? 0) + (right ? fuse.word : 0));
   const fee = (item) => forge.fee[item.grade];
 
   newStock();
 
   return {
-    state, partners, chance, fee, fusePartners,
+    state, partners, chance, fee, fusePartners, fuseChance,
     canForge: (slot) => gear.all(slot).some((item) => partners(item).length),
     canForgeAny: () => Object.keys(slots).some((slot) => gear.all(slot).some((item) => partners(item).length && fee(item) <= state.gold)),
     /** One blow of the hammer. right = he knew the word. Gives true when the first thing is better now, null when it cannot be done. */
@@ -41,12 +42,14 @@ export function createTrade({ gold: found, sell, buy, forge, fuse, stock: shop, 
     },
 
     fuseCost: (item) => fuse.badges[item.grade],
-    /** Two elements in one thing: the first keeps its shape and grade, the other is used up. The badges are paid in adventure.js. */
-    fuse(item, other) {
-      if (!fusePartners(item).includes(other)) return false;
-      item.second = other.element;
+    /** Two elements in one thing: the first keeps its shape and grade, the other is used up. right = he knew the word.
+     *  Gives true when it worked, null when it cannot be done. The badges are paid in adventure.js. */
+    fuse(item, other, right) {
+      if (!fusePartners(item).includes(other)) return null;
+      const done = random() < fuseChance(item, right);
       gear.remove(other.id);
-      return true;
+      if (done) { item.second = other.element; delete item.fuseLuck; } else item.fuseLuck = (item.fuseLuck ?? 0) + fuse.perFailure;
+      return done;
     },
 
     sellPrice: (item) => sell[item.grade],

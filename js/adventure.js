@@ -116,12 +116,13 @@ export function createAdventure({ config, monsters, words, lookAlike, knownByPar
     },
     /** Word badges to add a second element to a thing (Chú Nung). */
     fuseCost: (item) => trade.fuseCost(item),
-    /** Adds the element of another thing, which is used up. Gives true when he had enough badges. */
-    fuse(item, other) {
+    /** Adds the element of another thing, which is used up. right = he knew the word. Gives true when it worked, null when it cannot be done. Badges are paid only when it works. */
+    fuse(item, other, right) {
       const cost = trade.fuseCost(item);
-      if (memory.state.badges < cost || !trade.fuse(item, other)) return false;
-      memory.state.badges -= cost;
-      return true;
+      if (memory.state.badges < cost) return null;
+      const done = trade.fuse(item, other, right);
+      if (done) memory.state.badges -= cost;
+      return done;
     },
     /** A friend's damage as a share of his: more when it holds a staff of its own element (gear.lend). */
     friendShare(friend, element) {
