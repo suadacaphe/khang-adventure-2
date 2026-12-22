@@ -27,7 +27,7 @@ export function askAbout(word, allWords) {
  * perRight = mana back after a right answer with a free move.
  * armorRules = { strong, plain, weak }: share of a hit each thing in hero.armor stops (data/gear.json).
  * hero = { hp, currentHp, mana, mostMana, damage, elements, armor: [[elements]], power: { move id: times }, echoes: { echo id: times } }: HP and mana are kept between battles; only moves in power are known.
- * hero.elements = those of his staff, one or two; armor = the elements of each thing he wears. state.element = the one whose moves he uses now (turnStaff).
+ * hero.elements = those of his staff, one or two; armor = the elements of each thing he wears. state.element = the one whose moves he uses now (useElement).
  * echoes = { charge, power, list: { id: { elements: [two] } } } (data/config.json): Tiếng Vọng, ready after `charge` right answers; only those in hero.echoes are known.
  */
 export function createBattle({ words, allWords = words, hero, monster, matchups, wordArmor = { layers: 0, damageShare: 1 }, friendShare = 0, moves, perRight, armorRules, echoes = null, ask = (word) => askAbout(word, allWords) }) {
@@ -51,10 +51,10 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
   }
 
   const knownMoves = () => Object.keys(moves).filter((id) => moves[id].element === state.element && hero.power[id]);
-  /** The other element of a staff with two, or null. */
-  const otherElement = () => hero.elements.find((element) => element !== state.element) ?? null;
-  /** Uses the moves of the other element. It costs nothing. */
-  function turnStaff() { state.element = otherElement() ?? state.element; }
+  /** Elements of his staff: one, or two from the forge of act 4. */
+  const staffElements = () => hero.elements;
+  /** Uses the moves of one of them. It costs nothing. */
+  function useElement(element) { if (hero.elements.includes(element)) state.element = element; }
   const canUse = (id) => state.mana >= moves[id].mana;
 
   const knownEchoes = () => Object.keys(hero.echoes ?? {}).filter((id) => echoes?.list[id]);
@@ -147,5 +147,5 @@ export function createBattle({ words, allWords = words, hero, monster, matchups,
     return healed;
   }
 
-  return { state, knownMoves, otherElement, turnStaff, canUse, castMove, knownEchoes, echoReady, echoElement, castEcho, answer, friendAttack, burn, monsterAttack, armorTimes, changeGear, drink };
+  return { state, knownMoves, staffElements, useElement, canUse, castMove, knownEchoes, echoReady, echoElement, castEcho, answer, friendAttack, burn, monsterAttack, armorTimes, changeGear, drink };
 }

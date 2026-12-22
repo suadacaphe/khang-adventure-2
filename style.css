@@ -72,8 +72,6 @@ button.faded { opacity: 0.45; }
 .choices.moves button:disabled { filter: brightness(0.7) saturate(0.5); }
 .choices .extra { position: absolute; right: 0; bottom: 192px; min-height: 60px; font-size: 21px; padding: 0 10px; }
 .choices .extra.echo { right: auto; left: 0; }
-.choices .extra.turn { right: auto; left: 0; bottom: 264px; display: flex; align-items: center; gap: 8px; }
-.choices .extra.turn img { width: 40px; height: 40px; }
 .choices .extra.echo.ready { color: #fcdb6f; animation: glow 0.9s ease-in-out infinite alternate; }
 @keyframes glow { from { filter: brightness(1); } to { filter: brightness(1.35); } }
 .choices.echoes img { width: 36px; height: 36px; margin: -4px -6px -4px 0; }

@@ -66,6 +66,15 @@ export function createBattlePanel({ root, elements, moves, sound }) {
 
   const icon = (name) => ready[name].cloneNode();
 
+  /** A small button above the choices, on the right. */
+  function extra(label, value) {
+    const node = woodButton("extra", [label], () => choose(value));
+    node.dataset.value = value;
+    choices.append(node);
+    keys.C = () => choose(value);
+  }
+  const gearButton = () => extra(strings.changeGear, "gear"), backButton = () => extra(strings.back, "back");
+
   return {
     open({ heroName, monster }) {
       heroCard.title.textContent = heroName;
@@ -86,26 +95,24 @@ export function createBattlePanel({ root, elements, moves, sound }) {
     },
     clearChoices: () => choices.replaceChildren(),
 
+    /** A staff with two elements: waits for one of them, or "gear". Its moves come next, in the same place. */
+    chooseElement(own) {
+      say(strings.chooseElement);
+      const picking = pick(own.map((id, i) => ({ letter: LETTERS[i], value: id, content: [icon(`skills/${id}`), text(strings.elementMoves(elements[id].name))] })), "moves");
+      gearButton();
+      return picking;
+    },
+
     /** Waits for a move, "gear" when he wants to change his gear, or "echo" for a Tiếng Vọng. moves = [{ id, name, mana, usable }] of the staff in his hand.
      *  echo = { now, need } when he knows a Tiếng Vọng for this staff, else null.
-     *  other = the second element of his staff: "turn" when he wants its moves. */
-    chooseMove(moves, echo = null, other = null) {
+     *  back = he chose the element first: a button "back" instead of the bag. */
+    chooseMove(moves, echo = null, back = false) {
       say(strings.chooseMove);
       const picking = pick(moves.map(({ id, name, mana, usable }, i) => ({
         letter: LETTERS[i], value: id, off: !usable,
         content: [icon(`moves/${id}`), text(name, mana ? strings.manaCost(mana) : "")],
       })), "moves");
-      const gear = woodButton("extra", [strings.changeGear], () => choose("gear"));
-      gear.dataset.value = "gear";
-      choices.append(gear);
-      keys.C = () => choose("gear");
-      if (other) {
-        const turn = woodButton("extra turn", [strings.turnStaff, icon(`skills/${other}`)], () => choose("turn"));
-        turn.dataset.value = "turn";
-        turn.ariaLabel = `${strings.turnStaff} ${elements[other].name}`;
-        choices.append(turn);
-        keys.Z = () => choose("turn");
-      }
+      if (back) backButton(); else gearButton();
       if (echo) {
         const ready = echo.now >= echo.need, call = woodButton(`extra echo ${ready ? "ready" : ""}`, [strings.echoButton(echo.now, echo.need)], () => choose("echo"));
         call.dataset.value = "echo";
@@ -123,10 +130,7 @@ export function createBattlePanel({ root, elements, moves, sound }) {
         letter: LETTERS[i], value: id, off: !known,
         content: [...pair.map((e) => icon(`skills/${e}`)), text(name, known ? "" : strings.echoUnknown)],
       })), "moves echoes");
-      const back = woodButton("extra", [strings.back], () => choose("back"));
-      back.dataset.value = "back";
-      choices.append(back);
-      keys.C = () => choose("back");
+      backButton();
       return picking;
     },
 

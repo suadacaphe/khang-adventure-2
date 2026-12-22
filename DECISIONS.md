@@ -80,3 +80,4 @@
 - 2026-12-22: Trùm nhỏ và trùm Hồi 4 luôn rơi đồ Hiếm (`dropGrade` trong story, không có thì dùng `bossGrade`). Trượng Vua Mặt Trời là hình mặt trời vì bộ Hiệp Sĩ đã có ngôi sao.
 - 2026-12-23: Một bộ đồ chỉ có trong game (rơi, cửa hàng, khắc đồ) khi có quái của nó trong `config.acts` (`setsInGame` trong `js/gear.js`), để đồ Hồi 4 không lộ trước.
 - 2026-12-23: Đồ hai hệ (Chú Nung, Hồi 4): giá 2/3/5/8/12 Huy Hiệu Chữ theo bậc (Thường → Huyền Thoại), không rủi ro vì huy hiệu khó kiếm (khoảng 23 huy hiệu / 100 trận). Mỗi món nhiều nhất hai hệ; món hai hệ không làm món phụ để nâng bậc được, tránh mất nhầm. Không đổi version file lưu (thêm `second`, đồ cũ không có).
+- 2026-12-23: Trượng hai hệ trong trận: chọn hệ trước rồi chọn chiêu, cùng một khung (Bạn góp ý); trượng một hệ vẫn vào thẳng bốn chiêu.

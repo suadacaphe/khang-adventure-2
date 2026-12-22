@@ -88,16 +88,23 @@ export class BattleScene extends Phaser.Scene {
     this.setup.onEnd(outcome);
   }
 
-  async heroTurn() {
+  /** picked = he chose one of the two elements of his staff already (a staff with one: nothing to choose). */
+  async heroTurn(picked = false) {
     const { panel, adventure, config, monster, sound } = this.setup, { battle } = this;
+    const two = battle.staffElements().length > 1;
+    if (two && !picked) {
+      const element = await panel.chooseElement(battle.staffElements());
+      if (element === "gear") return (await this.openBag()) ? null : this.heroTurn();
+      battle.useElement(element);
+    }
     const echoState = battle.knownEchoes().length ? { now: battle.state.echo, need: this.echoes.charge } : null;
-    const move = await panel.chooseMove(battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })), echoState, battle.otherElement());
+    const move = await panel.chooseMove(battle.knownMoves().map((id) => ({ id, ...config.moves[id], usable: battle.canUse(id) })), echoState, two);
+    if (move === "back") return this.heroTurn();
     if (move === "gear") return (await this.openBag()) ? null : this.heroTurn();
-    if (move === "turn") { sound.play("tap"); battle.turnStaff(); return this.heroTurn(); }
     let echo = null;
     if (move === "echo") {
       echo = await panel.chooseEcho(this.echoChoices());
-      if (echo === "back") return this.heroTurn();
+      if (echo === "back") return this.heroTurn(true);
     }
 
     const chosen = await panel.ask(echo ? battle.castEcho(echo) : battle.castMove(move));
