@@ -35,11 +35,12 @@ export function createWorld({ map, objectTypes, tileSize, people = [], personBlo
     if (!closed && at >= 0) blocks.splice(at, 1);
   }
 
-  /** Water or cave wall: nobody can stand there. */
+  /** Water or cave wall: nobody can stand there. With look.openSky the plain ground is sky too: only # holds him. */
   function isDeep(x, y) {
     const c = Math.min(columns - 1, Math.floor(x / tileSize)), r = Math.min(rows - 1, Math.floor(y / tileSize));
-    if (tiles[r][c] < 16) return false;
-    const mask = tiles[r][c] % 16;
+    const stone = tiles[r][c] < 16;
+    if (stone && !map.look?.openSky) return false;
+    const mask = stone ? 15 - tiles[r][c] : tiles[r][c] % 16;
     const u = x / tileSize - c, v = y / tileSize - r;
     const at = (bit) => (mask & bit ? 1 : 0);
     return (at(1) * (1 - u) + at(2) * u) * (1 - v) + (at(4) * (1 - u) + at(8) * u) * v > 0.45;

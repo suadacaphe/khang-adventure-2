@@ -1,5 +1,5 @@
 {
-  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it). Act 3 (sea): harbor-*, fishing-boat … lobster-cages from Lô 31 (its little lighthouse lamp is not used: the lighthouse on the isle stays the only one; memory lanterns are the usual lantern); coral-branch … reef-cave from Lô 34; lighthouse, keeper-cottage, spray-rocks … oil-barrels from Lô 35.",
+  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it). Act 3 (sea): harbor-*, fishing-boat … lobster-cages from Lô 31 (its little lighthouse lamp is not used: the lighthouse on the isle stays the only one; memory lanterns are the usual lantern); coral-branch … reef-cave from Lô 34; lighthouse, keeper-cottage, spray-rocks … oil-barrels from Lô 35. Act 4 (desert): caravan-tent … camp-forge stand in the oasis (Lô 38, 44), city-arch … star-gate in the buried city (Lô 39), rope-bridge-h … sky-lantern on the floating stones (Lô 40). lever-up / lever-down and inner-gate are used under a map's changing (they come and go with the story and never block: the map's walls and gates do).",
   "tree-round": {
     "sheet": "forest-trees",
     "cell": 128,
@@ -1025,6 +1025,259 @@
     "block": [
       96,
       28
+    ]
+  },
+  "caravan-tent": {
+    "sheet": "oasis-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 117,
+    "block": [
+      92,
+      40
+    ]
+  },
+  "date-palm": {
+    "sheet": "oasis-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 119,
+    "block": [
+      34,
+      20
+    ]
+  },
+  "resting-camel": {
+    "sheet": "oasis-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 110,
+    "block": [
+      80,
+      26
+    ],
+    "low": true
+  },
+  "oasis-jars": {
+    "sheet": "oasis-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 118,
+    "block": [
+      74,
+      26
+    ],
+    "low": true
+  },
+  "oasis-stall": {
+    "sheet": "oasis-objects2",
+    "cell": 128,
+    "frame": 0,
+    "base": 119,
+    "block": [
+      92,
+      34
+    ]
+  },
+  "cactus": {
+    "sheet": "oasis-objects2",
+    "cell": 128,
+    "frame": 1,
+    "base": 114,
+    "block": [
+      70,
+      20
+    ]
+  },
+  "ruin-pillar": {
+    "sheet": "oasis-objects2",
+    "cell": 128,
+    "frame": 2,
+    "base": 115,
+    "block": [
+      92,
+      24
+    ]
+  },
+  "sand-boulder": {
+    "sheet": "oasis-objects2",
+    "cell": 128,
+    "frame": 3,
+    "base": 115,
+    "block": [
+      100,
+      32
+    ]
+  },
+  "oasis-well": {
+    "sheet": "oasis-well",
+    "cell": 128,
+    "frame": 0,
+    "base": 119,
+    "block": [
+      88,
+      44
+    ]
+  },
+  "camp-forge": {
+    "sheet": "camp-forge",
+    "cell": 128,
+    "frame": 0,
+    "base": 119,
+    "block": [
+      88,
+      34
+    ],
+    "glow": [
+      -6,
+      -46,
+      150
+    ]
+  },
+  "city-arch": {
+    "sheet": "city-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 117,
+    "block": [
+      100,
+      18
+    ]
+  },
+  "dry-fountain": {
+    "sheet": "city-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 119,
+    "block": [
+      94,
+      44
+    ]
+  },
+  "city-jars": {
+    "sheet": "city-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 115,
+    "block": [
+      88,
+      28
+    ],
+    "low": true
+  },
+  "sunken-steps": {
+    "sheet": "city-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 114,
+    "block": [
+      108,
+      34
+    ]
+  },
+  "lever-up": {
+    "sheet": "city-objects2",
+    "cell": 128,
+    "frame": 0,
+    "base": 116,
+    "block": [
+      80,
+      30
+    ]
+  },
+  "lever-down": {
+    "sheet": "city-objects2",
+    "cell": 128,
+    "frame": 1,
+    "base": 115,
+    "block": [
+      80,
+      30
+    ]
+  },
+  "lion-head": {
+    "sheet": "city-objects2",
+    "cell": 128,
+    "frame": 2,
+    "base": 119,
+    "block": [
+      104,
+      34
+    ]
+  },
+  "city-rubble": {
+    "sheet": "city-objects2",
+    "cell": 128,
+    "frame": 3,
+    "base": 117,
+    "block": [
+      104,
+      30
+    ]
+  },
+  "inner-gate": {
+    "sheet": "city-gates",
+    "cell": 256,
+    "frame": 0,
+    "base": 247,
+    "block": [
+      230,
+      40
+    ]
+  },
+  "star-gate": {
+    "sheet": "city-gates",
+    "cell": 256,
+    "frame": 1,
+    "base": 247,
+    "block": [
+      238,
+      60
+    ],
+    "glow": [
+      0,
+      -90,
+      200,
+      "120,235,225"
+    ]
+  },
+  "rope-bridge-h": {
+    "sheet": "sky-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 86,
+    "flat": true
+  },
+  "rope-bridge-v": {
+    "sheet": "sky-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 117,
+    "flat": true
+  },
+  "sky-pillar": {
+    "sheet": "sky-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 119,
+    "block": [
+      36,
+      18
+    ]
+  },
+  "sky-lantern": {
+    "sheet": "sky-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 107,
+    "block": [
+      34,
+      18
+    ],
+    "glow": [
+      0,
+      -56,
+      220
     ]
   }
 }

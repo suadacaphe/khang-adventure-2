@@ -21,7 +21,7 @@ export class MapScene extends Phaser.Scene {
     const sheet = (key, file, size) => { if (!this.textures.exists(key)) this.load.spritesheet(key, `assets/${file}.png`, { frameWidth: size, frameHeight: size }); };
     for (const kind of ["map", "battle"]) loadOutfit(this, kind, adventure.gear);
     for (const id of this.peopleHere()) picture(`npc-${id}`, `characters/npc/${id}`);
-    for (const type of Object.keys(map.objects)) sheet(objectTypes[type].sheet, `tilesets/${objectTypes[type].sheet}`, objectTypes[type].cell);
+    for (const type of new Set([...Object.keys(map.objects), ...(map.changing ?? []).map((thing) => thing.type)])) sheet(objectTypes[type].sheet, `tilesets/${objectTypes[type].sheet}`, objectTypes[type].cell);
     for (const name of Object.values(map.look.grounds)) picture(name, `tilesets/${name}`);
     picture(`background-${map.look.background}`, `backgrounds/${map.look.background}`);
     for (const element of Object.keys(config.elements)) picture(`spell-${element}`, `icons/skills/${element}`);
@@ -88,14 +88,21 @@ export class MapScene extends Phaser.Scene {
     map.createLayer(0, sets, 0, 0).setDepth(DEPTH.ground);
   }
 
+  /** One thing standing (or lying) on the map. Gives its pictures. */
+  addThing(types, { type, x, y }) {
+    const { sheet, cell, frame, base, block, flat } = types[type];
+    const shadow = flat ? [] : [this.addShadow(x, y, Math.round((block?.[0] ?? 30) * 1.15))];
+    return [this.add.image(x, y, sheet, frame).setOrigin(0.5, (base + 1) / cell).setDepth(flat ? DEPTH.flat : y), ...shadow];
+  }
+
   drawObjects(types) {
+    this.changing = (this.setup.map.changing ?? []).map((thing) => ({ ...thing, pictures: this.addThing(types, thing) })); // only there with (or without) some flags: followStory
     this.hiders = []; // tall things that turn see-through when Khang is behind them
     this.glows = [];
     this.chimneys = []; // where smoke comes out, once the story allows it (map.look.smokeAfter)
     for (const { type, x, y } of this.world.objects) {
-      const { sheet, cell, frame, base, block, flat, low, glow, smoke } = types[type];
-      if (!flat) this.addShadow(x, y, Math.round((block?.[0] ?? 30) * 1.15));
-      const sprite = this.add.image(x, y, sheet, frame).setOrigin(0.5, (base + 1) / cell).setDepth(flat ? DEPTH.flat : y);
+      const { base, block, flat, low, glow, smoke } = types[type];
+      const [sprite] = this.addThing(types, { type, x, y });
       if (!flat && !low && block) this.hiders.push({ sprite, reach: block[0] / 2 + 14, tall: base * 0.8 });
       if (smoke) this.chimneys.push({ x: x + smoke[0], y: y + smoke[1] });
       if (glow) this.glows.push({ x: x + glow[0], y: y + glow[1], size: glow[2], color: glow[3] ?? "255,190,90" });
@@ -305,6 +312,10 @@ export class MapScene extends Phaser.Scene {
   followStory() {
     const { story, zone, characters, adventure } = this.setup;
     if (this.setup.map.look.smokeAfter && story.has(this.setup.map.look.smokeAfter)) this.startSmoke();
+    for (const { flags = [], notFlags = [], pictures } of this.changing) {
+      const there = flags.every(story.has) && !notFlags.some(story.has);
+      for (const picture of pictures) picture.setVisible(there);
+    }
     this.closed = new Set();
     for (const spot of Object.keys(this.world.gates)) { // a gate is closed while the story has a scene there (a guard, or a door like the lamp room)
       const scene = story.find({ type: "touch", spot, zone: zone.id });

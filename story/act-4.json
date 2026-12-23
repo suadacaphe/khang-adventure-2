@@ -1,12 +1,12 @@
 {
-  "_note": "Story of Act 4, joined with acts 1 to 3 into one world (js/acts.js). Only story here: numbers are in data/config.json (a monster may override its tier's numbers), words to learn in data/words.json. Ids are English, everything the boy reads is Vietnamese. NOT in config.acts yet: it joins once its maps and pictures exist (ART-LIST.md, Hồi 4).",
+  "_note": "Story of Act 4, joined with acts 1 to 3 into one world (js/acts.js). Only story here: numbers are in data/config.json (a monster may override its tier's numbers), words to learn in data/words.json. Ids are English, everything the boy reads is Vietnamese.",
   "id": "act-4",
   "name": "Hồi 4",
   "title": "Ngọn Núi Lộn Ngược",
 
   "_idea_note": "The half map in the fog shell leads to the Singing Sands, a desert whose dunes used to sing the old names of every road. The fog reached it: the sands only whisper, and a caravan camped at an oasis forgot every road home. Khang helps three people of the camp, each holding a piece of the other half of the map (lesson of act 3: several small jobs in different corners, not one guarded door). The whole map opens the road to a city buried in sand, a maze of streets with two levers and dead ends; there the fourth friend joins, Sỏi, an armadillo (earth), so the team has four elements. A bronze scarab guards the star key of the city. The key wakes the stone steps that float up to the Upside-Down Mountain hanging in the sky; two hard fights on the way (a sand hawk, a mirror of ice), then the boss, a great sand serpent wrapped in fog. The grey hood shows up for the first time, says a few words and flees up the mountain, leaving a torn ribbon with half a name: the hook for act 5. The act ends with still pictures (lesson of act 3, Bạn 2026-12-21).",
 
-  "_after_note": "Act 4 starts once act 3 is done: Bác Neo has read the half map and tells Khang the road south along the beach leads to the desert. When this act joins config.acts: act-3.json's wind-harbor gets a new exit to-desert (needs desert-road, with a locked line) and a spot on its map; act-3's master-chat (repeat, flags act-3-done) must get flags [\"desert-road\"] so the start scene here is reached first.",
+  "_after_note": "Act 4 starts once act 3 is done: Bác Neo has read the half map and tells Khang the road south along the beach leads to the desert. The way out of Wind Harbor (to-desert) is in act-3.json; its master-chat waits for desert-road so the first scene here is reached.",
   "after": "act-3-done",
   "heroWeapon": "staff",
 
@@ -129,10 +129,10 @@
     "cloud-lantern": "Bậc đá trên mây"
   },
 
-  "_zones_note": "As in acts 1 to 3. Lesson of act 3 (BACKLOG): every zone at least as big as the mine (about 60x40 tiles), roads that fork, dead ends with something in them, the goal not seen from the way in. Oasis: the camp is the hub (people, a shop at Chú Gáo, the travelling forge of Chú Nung), the dunes around it hold the three jobs (calf to the west, well in the middle, singing stone in a ruin to the east). City: two levers in two corners open the inner gate; Sỏi lies in a side street; the scarab guards the gate to the steps. Mountain: stone steps floating up in turns, the hawk halfway, the mirror higher, the serpent at the foot of the upside-down peak. ready stays false until the zone's map and pictures exist.",
+  "_zones_note": "As in acts 1 to 3. Lesson of act 3 (BACKLOG): every zone at least as big as the mine (about 60x40 tiles), roads that fork, dead ends with something in them, the goal not seen from the way in. Oasis: the camp is the hub (people, a shop at Chú Gáo, the travelling forge of Chú Nung), the dunes around it hold the three jobs (calf to the west, well in the middle, singing stone in a ruin to the east). City: two levers in two corners open the inner gate; Sỏi lies in a side street; the scarab guards the gate to the steps. Mountain: stone steps floating up in turns, the hawk halfway, the mirror higher, the serpent at the foot of the upside-down peak.",
   "zones": [
     {
-      "id": "sand-oasis", "ready": false, "name": "Ốc Đảo Lạc Đà",
+      "id": "sand-oasis", "ready": true, "name": "Ốc Đảo Lạc Đà",
       "look": "A sunny desert oasis: a pool of green water ringed with palm trees, a caravan camp of striped cloth tents, camels lying in the shade, rugs and clay jars, a stone well, and around it golden dunes with wind ripples, a few dry bushes and cactus, and the broken pillars of a small ruin to the east. Grey fog lies low over the far dunes.",
       "people": ["caravan-leader", "water-seller", "map-maker", "camp-smith"],
       "monsters": ["sand-scorpion", "cactus-hopper", "dust-devil", "spiky-lizard"],
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "id": "buried-city", "ready": false, "name": "Thành Cổ Vùi Cát",
+      "id": "buried-city", "ready": true, "name": "Thành Cổ Vùi Cát",
       "look": "An ancient sandstone city half buried in sand: narrow streets between tall walls with carved suns and stars, broken arches, stairs going down into sand, clay jars, faded blue tiles, a dry fountain in a plaza, two old bronze levers in two far corners, a heavy inner gate, and at the back a great gate with a star-shaped lock. Cool blue shade in the alleys.",
       "people": [],
       "monsters": ["spiky-lizard", "frost-firefly", "walking-jar", "sand-scorpion"],
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "id": "sky-steps", "ready": false, "name": "Bậc Đá Lên Núi Lộn Ngược",
+      "id": "sky-steps", "ready": true, "name": "Bậc Đá Lên Núi Lộn Ngược",
       "look": "High above the desert: huge flat stones floating in the sky like steps, joined by old rope bridges, turning up and up through white and grey clouds; far below, the golden desert; above, a mountain hanging upside down from the sky, its peak pointing at the ground, with fog pouring from it like a waterfall.",
       "people": [],
       "monsters": ["floating-rock", "cloud-bird", "frost-firefly", "spiky-lizard"],

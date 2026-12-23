@@ -106,7 +106,8 @@
       "exits": [
         { "spot": "to-town", "to": "chimney-town", "needs": [] },
         { "spot": "to-reef", "to": "coral-reef", "needs": ["gull-joined"], "locked": "Nước lên cao quá. Phải có ai biết lúc nào thủy triều rút mới qua được." },
-        { "spot": "to-isle", "to": "lighthouse-isle", "needs": ["ferry-open"], "locked": "Phà bị khóa xích. Bác Neo nói chìa khóa bị mất rồi." }
+        { "spot": "to-isle", "to": "lighthouse-isle", "needs": ["ferry-open"], "locked": "Phà bị khóa xích. Bác Neo nói chìa khóa bị mất rồi." },
+        { "spot": "to-desert", "to": "sand-oasis", "needs": ["desert-road"], "locked": "Bờ biển phía nam dài tít tắp. Đường này đi đâu nhỉ? Chắc Bác Neo biết." }
       ]
     },
     {
@@ -368,7 +369,7 @@
       "setFlags": ["act-3-done"]
     },
     {
-      "id": "master-chat", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["act-3-done"], "repeat": true,
+      "id": "master-chat", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["desert-road"], "repeat": true,
       "lines": [
         { "speaker": "harbor-master", "portraitMood": "happy", "text": "Hải đăng sáng rồi, thuyền về đủ cả. Bác đếm ba lần rồi, không thiếu chiếc nào!" }
       ]

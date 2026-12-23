@@ -83,3 +83,5 @@
 - 2026-12-23: Trượng hai hệ trong trận: chọn hệ trước rồi chọn chiêu, cùng một khung (Bạn góp ý); trượng một hệ vẫn vào thẳng bốn chiêu.
 - 2026-12-23: Ghép hệ như nâng cấp đồ (Bạn chốt): hai món cùng loại, cùng bậc; tỷ lệ 90/75/60/45/35% theo bậc, đúng từ +10%, mỗi lần hỏng +15%. Hỏng thì mất món phụ nhưng KHÔNG mất huy hiệu, vì huy hiệu khó kiếm (khoảng 23 huy hiệu / 100 trận).
 - 2026-12-23: Câu hỏi ở lò rèn (nâng cấp và ghép hệ) chọn từ đã có huy hiệu để ôn, xoay vòng hết lượt mới lặp (Bạn xin); dưới 10 từ có huy hiệu thì thêm từ đang học. Trả lời sai thì từ đó quay lại học trong trận, không mất huy hiệu.
+- 2026-12-23: Bản đồ Hồi 4: Ốc Đảo là trung tâm với ba việc ở ba phía; Thành Cổ là mê cung có hai cần gạt; Bậc Đá là các phiến đá nối bằng cầu dây, mây là vực. Đồ vật đổi theo truyện (cần gạt, cổng trong) khai báo ở `changing` trong file bản đồ.
+- 2026-12-23: Trong trận, đủ bốn bạn đồng hành thì đứng so le hai sau hai trước (ba bạn vẫn như cũ).

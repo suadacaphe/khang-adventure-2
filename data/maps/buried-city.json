@@ -1,0 +1,145 @@
+{
+ "_note": "Map of the zone buried-city; see brook-forest.json for the format. ground: # paving, . drifts of sand on it, x walls (nobody can stand there). In from the south-west corner (to-oasis). The plaza with the dry fountain is the middle: streets go from it to the north lever (north-west corner), to Sỏi's blind alley (east, gate side-street) and round to the south lever (south-east corner), which the long south street reaches too. The inner gate (gate inner-gate) opens to the court where the scarab stands before the star gate (to-steps). Blind alleys: the lion in the west, jars beside the north lever, the hall in the north-east, a cellar off the south street. changing = levers and inner gate, drawn as the story has them.",
+ "look": {
+  "grounds": {
+   "#": "city-floor",
+   "x": "city-wall"
+  },
+  "background": "battle-city",
+  "music": "cave",
+  "mood": {
+   "fog": {
+    "count": 5,
+    "alpha": 0.08,
+    "speed": 6
+   },
+   "glow": 0.6,
+   "shade": 0.5,
+   "dark": 0.05
+  }
+ },
+ "ground": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx######xxxxxxx###xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx######xxxxxxx###xxx#################xxx################xxx",
+  "xxx##..##xxxxxxx###xxx#################xxx###.#......#####xxx",
+  "xxx##..##xxxxxxx###xxx###..############xxx###...#....#####xxx",
+  "xxx##.###xxxxxxx###xxx##...#######.#.##xxx################xxx",
+  "xxx################xxx##...#######.#.##xxxxxxx###xxxxxxxxxxxx",
+  "xxx################xxx##...#######...##xxxxxxx###xxxxxxxxxxxx",
+  "xxx################xxx#################xxxxxxx###xxxxxxxxxxxx",
+  "xxxxxxxxxxxx#.#xxxxxxx#################xxxxxxx###xxxxxxxxxxxx",
+  "xxxxxxxxxxxx#.#xxxxxxxxxxxxxx###xxxxxxxxxxxxxx############xxx",
+  "xxxxxxxxxxxx#.#xxxxxxxxxxxxxx###xxxxxxxxxxxxxx############xxx",
+  "xxxxxxxxxxxx#.#xxxxxxxxxxxxxx###xxxxxxxxxxxxxx############xxx",
+  "xxxxxxxxxxxx#.#xxxxx#####################xxxxx###xxxxxx###xxx",
+  "xxxxxxxxxxxx#############################xxxxx#.#xxxxxx###xxx",
+  "xxxxxxxxxxxx#####################..#...##xxxxx#.#xxxxxx###xxx",
+  "xxxxxxxxxxxx#####################......##xxxxx#.#xxxxxx###xxx",
+  "xxxxxxxxxxxxxxxxxxxx####.....####......##xxxxx###xxxxxx###xxx",
+  "xxxxxxxxxxxxxxxxxxxx####...#.####......##xxxxx###xxxxxxxxxxxx",
+  "xxx######xxxxxxxxxxx####...#.####################xxxxxxxxxxxx",
+  "xxx######xxx############.....####################xxxxxxxxxxxx",
+  "xxx######xxx############.....####################xxxxxxxxxxxx",
+  "xxx##..##xxx############.....############xxxxx#############xx",
+  "xxx##.###xxx###xxxxx#####################xxxxx####.....####xx",
+  "xxx##..########xxxxx#####################xxxxx#############xx",
+  "xxx##..########xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx###xx",
+  "xxx############xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx###xx",
+  "xxx######xxx###xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx###xx",
+  "xxx######xxx###############xxxxxxxxxxxxxxxxx###############xx",
+  "xxxxxxxxxxxx##.......######xxxxxxxx###xxxxxx###############xx",
+  "xxxxxxxxxxxx###############xxxxxxxx###xxxxxx###############xx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx###xxxxxxxx###xxxxxx#.#xxx###xxxxxxxx",
+  "xxx#######xxxxxxxxxxxxxx###xxxxxxxx###xxxxxx#.#xxx###xxxxxxxx",
+  "xxx##.#.##xxxxxxxxxxxxxx###xxxxxxxx###xxxxxx#.#xxx###xxxxxxxx",
+  "xxx##...#######################################xxx#########xx",
+  "xxx##...####.....#.############......##########xxx###.#..##xx",
+  "xxx############################################xxx###..#.##xx",
+  "xxx#######xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx###....##xx",
+  "xxx#######xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#########xx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "objects": {
+  "star-gate": [[1920, 330]],
+  "dry-fountain": [[1920, 1400]],
+  "lion-head": [[320, 1450], [1530, 380], [2310, 380]],
+  "lantern": [[480, 2290], [2170, 1480]],
+  "city-arch": [[1100, 2350], [850, 1130], [3110, 860]],
+  "city-jars": [[1090, 260], [2750, 320], [3580, 330], [2300, 2040], [240, 1880], [460, 270], [3640, 2530], [1360, 1050], [2480, 1060]],
+  "sunken-steps": [[3150, 320], [470, 1870]],
+  "city-rubble": [[1500, 1660], [2480, 1620], [560, 2540], [3300, 2540]]
+ },
+ "changing": [
+  {
+   "type": "lever-up",
+   "x": 330,
+   "y": 280,
+   "notFlags": [
+    "lever-north"
+   ]
+  },
+  {
+   "type": "lever-down",
+   "x": 330,
+   "y": 280,
+   "flags": [
+    "lever-north"
+   ]
+  },
+  {
+   "type": "lever-up",
+   "x": 3560,
+   "y": 2380,
+   "notFlags": [
+    "lever-south"
+   ]
+  },
+  {
+   "type": "lever-down",
+   "x": 3560,
+   "y": 2380,
+   "flags": [
+    "lever-south"
+   ]
+  },
+  {
+   "type": "inner-gate",
+   "x": 1920,
+   "y": 950,
+   "notFlags": [
+    "inner-open"
+   ]
+  }
+ ],
+ "walls": [[290, 250, 80, 30], [3520, 2350, 80, 30]],
+ "bridges": [],
+ "gates": {
+  "north-lever": [290, 250, 80, 30],
+  "south-lever": [3520, 2350, 80, 30],
+  "inner-gate": [1800, 890, 240, 60],
+  "side-street": [3500, 1080, 168, 60],
+  "star-gate": [1790, 440, 260, 70]
+ },
+ "monsters": {
+  "sand-scorpion": [[1100, 2380], [2640, 1410], [3230, 2010], [1100, 1090]],
+  "walking-jar": [[2310, 2140], [860, 1720], [1090, 380], [3350, 1640], [2240, 600]],
+  "frost-firefly": [[1600, 2160], [2990, 860], [420, 1560], [830, 880], [3390, 380], [1440, 1190]],
+  "spiky-lizard": [[830, 1840], [2400, 2380], [2880, 2230], [3010, 520], [2300, 1130]]
+ },
+ "spots": {
+  "to-oasis": [240, 2480],
+  "hero-start": [340, 2480],
+  "city-lantern": [460, 2310],
+  "plaza-lantern": [2150, 1500],
+  "north-lever": [330, 320],
+  "south-lever": [3560, 2420],
+  "inner-gate": [1920, 1000],
+  "side-street": [3584, 1130],
+  "star-gate": [1920, 480],
+  "to-steps": [1920, 370]
+ }
+}
