@@ -30,7 +30,7 @@ export function createStory(data) {
 
   return {
     has, find, finish, nameOf, items,
-    goal: () => data.goals.filter((goal) => goal.flags.every(has)).at(-1).text,
+    goal: () => data.goals.filter(allowed).at(-1).text,
     isOpen: (exit) => exit.needs.every(has),
     /** Who walks with Khang, and fights beside him. */
     followers: () => Object.keys(data.characters).filter((id) => has(data.characters[id].follows)),

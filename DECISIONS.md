@@ -85,3 +85,4 @@
 - 2026-12-23: Câu hỏi ở lò rèn (nâng cấp và ghép hệ) chọn từ đã có huy hiệu để ôn, xoay vòng hết lượt mới lặp (Bạn xin); dưới 10 từ có huy hiệu thì thêm từ đang học. Trả lời sai thì từ đó quay lại học trong trận, không mất huy hiệu.
 - 2026-12-23: Bản đồ Hồi 4: Ốc Đảo là trung tâm với ba việc ở ba phía; Thành Cổ là mê cung có hai cần gạt; Bậc Đá là các phiến đá nối bằng cầu dây, mây là vực. Đồ vật đổi theo truyện (cần gạt, cổng trong) khai báo ở `changing` trong file bản đồ.
 - 2026-12-23: Trong trận, đủ bốn bạn đồng hành thì đứng so le hai sau hai trước (ba bạn vẫn như cũ).
+- 2026-12-25: Sỏi là bạn bắt buộc phải gặp: cổng trong Thành Cổ kẹt cho tới khi gặp Sỏi (Khang đi hết Hồi 4 mà bỏ sót). Bản lưu cũ có dòng mục tiêu chỉ đường quay lại. Từ nay bạn đồng hành mới luôn nằm trên đường chính.

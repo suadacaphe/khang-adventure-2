@@ -177,7 +177,7 @@
     }
   ],
 
-  "_goals_note": "As in acts 1 to 3: the last one whose flags are all set is shown. The three camp jobs can be done in any order, so they share one goal until all three are done.",
+  "_goals_note": "As in acts 1 to 3: the last one whose flags are all set is shown. The three camp jobs can be done in any order, so they share one goal until all three are done. The last goal is for games saved before 2026-12-25, when the inner gate opened without Sỏi: it stays until he is found (notFlags).",
   "goals": [
     { "flags": [], "text": "Hỏi Bác Neo về nửa tấm bản đồ trong vỏ ốc" },
     { "flags": ["desert-road"], "text": "Theo bờ biển về phía nam, tới sa mạc" },
@@ -186,11 +186,14 @@
     { "flags": ["piece-calf", "piece-well", "piece-stone"], "text": "Đủ ba mảnh rồi! Mang về cho Bà Đà ghép lại" },
     { "flags": ["map-whole"], "text": "Theo bản đồ, tìm đường vào Thành Cổ Vùi Cát" },
     { "flags": ["city-reached"], "text": "Cổng trong khóa chặt. Tìm hai cần gạt bằng đồng trong thành" },
+    { "flags": ["lever-north", "lever-south"], "text": "Cổng trong bị kẹt. Tìm tiếng lộc cộc trong hẻm cụt phía đông thành" },
+    { "flags": ["lever-north", "lever-south", "pebble-joined"], "text": "Xích hết kẹt rồi! Quay lại cổng trong ở quảng trường" },
     { "flags": ["inner-open"], "text": "Tới cổng ngôi sao ở cuối thành" },
     { "flags": ["has-star-key"], "text": "Mở cổng ngôi sao, leo bậc đá lên trời" },
     { "flags": ["steps-reached"], "text": "Leo lên, lên nữa, tới chân Núi Lộn Ngược" },
     { "flags": ["serpent-named"], "text": "Về Ốc Đảo kể cho Bà Đà nghe" },
-    { "flags": ["act-4-done"], "text": "Hết Hồi 4. Nửa cái tên kia là của ai?" }
+    { "flags": ["act-4-done"], "text": "Hết Hồi 4. Nửa cái tên kia là của ai?" },
+    { "flags": ["inner-open"], "notFlags": ["pebble-joined"], "text": "Có tiếng lộc cộc trong hẻm cụt phía đông Thành Cổ. Bay tới đèn Quảng trường rồi đi xem thử!" }
   ],
 
   "_scenes_note": "As in acts 1 to 3. Doors and levers are gates with touch scenes: a gate stays closed while a scene is there, so the open variant (needs the flags) is listed before the locked one. Still pictures (\"still\", assets/scenes/, 1024x768) only at the end of the act. potion-shop at Chú Gáo: the oasis has its own shop.",
@@ -441,12 +444,20 @@
       "setFlags": ["lever-south"]
     },
     {
-      "id": "inner-open", "trigger": { "type": "touch", "spot": "inner-gate", "zone": "buried-city" }, "flags": ["lever-north", "lever-south"], "notFlags": ["inner-open"],
+      "id": "inner-open", "trigger": { "type": "touch", "spot": "inner-gate", "zone": "buried-city" }, "flags": ["lever-north", "lever-south", "pebble-joined"], "notFlags": ["inner-open"],
       "lines": [
         { "text": "Cả hai sợi xích căng lên. Cổng trong từ từ nâng lên, cát rơi lả tả." },
         { "speaker": "gull", "portraitMood": "happy", "text": "Mở rồi! Phía sau có một cánh cổng nữa, to hơn, có hình ngôi sao!" }
       ],
       "setFlags": ["inner-open"]
+    },
+    {
+      "id": "inner-stuck", "trigger": { "type": "touch", "spot": "inner-gate", "zone": "buried-city" }, "flags": ["lever-north", "lever-south"], "notFlags": ["inner-open"], "repeat": true,
+      "lines": [
+        { "text": "Hai sợi xích căng lên. Cổng trong nhích lên một chút… rồi kẹt lại!" },
+        { "text": "Từ con hẻm cụt phía đông vọng lại tiếng lộc cộc, lộc cộc. Có cái gì đó cứ lăn qua lăn lại, đè lên sợi xích." },
+        { "speaker": "gull", "portraitMood": "neutral", "text": "Đi xem thử đi Khang! Ra khỏi quảng trường, rẽ về phía đông." }
+      ]
     },
     {
       "id": "inner-locked", "trigger": { "type": "touch", "spot": "inner-gate", "zone": "buried-city" }, "notFlags": ["inner-open"], "repeat": true,
