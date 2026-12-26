@@ -148,7 +148,10 @@ export function createWordMemory({ words, rules, groups = [], knownByParent = []
     if (!saved) return;
     Object.assign(state, { pack: [], packNumber: 0, known: [], listed: [], forgeTurns: 0 }, saved);
     delete state.recent;
-    for (const own of Object.values(state.items)) own.box = Math.min(own.box, last);
+    for (const own of Object.values(state.items)) {
+      own.box = Math.min(own.box, last);
+      if (own.moved >= 0) own.due = Math.min(own.due, own.moved + gaps[own.box]); // saved when the waits were longer
+    }
     takeList();
     fillPack();
   }
