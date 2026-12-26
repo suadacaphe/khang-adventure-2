@@ -73,6 +73,15 @@ export function createWordMemory({ words, rules, groups = [], knownByParent = []
     return word;
   }
 
+  /** Words to review outside a battle (a lantern in the fog): those he is learning, resting longest first (not the ones of the
+   * last battle: they would not count); too few: learned ones, then any. without = ids to leave out. */
+  function reviewWords(count, without = []) {
+    const open = asked().filter((w) => !without.includes(w.id)), learning = open.filter((w) => isActive(w.id) && item(w.id).moved !== state.battle);
+    const list = learning.sort((a, b) => item(a.id).moved - item(b.id).moved);
+    for (const more of [shuffle(open.filter((w) => isMastered(w.id))), open.filter((w) => isActive(w.id) || !isSeen(w.id)), open]) list.push(...more.filter((w) => !list.includes(w)));
+    return list.slice(0, count);
+  }
+
   /** A question for this word at its stage: { word, stage, prompt: "en" | "vi" | "hint_en", options }. Options show Vietnamese when prompt is "en". */
   function question(word, allWords = words) {
     const stage = stageOf(word.id), others = allWords.filter((w) => w.id !== word.id);
@@ -85,8 +94,8 @@ export function createWordMemory({ words, rules, groups = [], knownByParent = []
     return { word, stage, prompt, options: shuffle([word, ...distractors]) };
   }
 
-  /** After an answer at this stage. Returns { mastered: true } when the word is learned for good just now. */
-  function answer(word, correct, stage = stageOf(word.id), day = new Date()) {
+  /** After an answer at this stage. early = a right answer counts before the word is due (a lantern in the fog). Returns { mastered: true } when the word is learned for good just now. */
+  function answer(word, correct, stage = stageOf(word.id), early = false, day = new Date()) {
     const now = state.battle, own = item(word.id), today = dayOf(day);
     own[correct ? "right" : "wrong"][stage - 1]++;
     const log = (state.days[today] ??= { asked: 0, right: 0 });
@@ -100,7 +109,7 @@ export function createWordMemory({ words, rules, groups = [], knownByParent = []
       return {};
     }
     if (!correct) { Object.assign(own, { box: Math.max(0, own.box - 1), due: now + 1, moved: now }); return {}; }
-    if (own.due > now) return {}; // right, but it was not due yet: too soon to count
+    if (own.due > now && !early) return {}; // right, but it was not due yet: too soon to count
     own.moved = now;
     if (own.box < last) { own.box++; own.due = now + gaps[own.box]; return {}; }
     Object.assign(own, { mastered: true, checkAt: now + between(checkEvery) });
@@ -157,7 +166,7 @@ export function createWordMemory({ words, rules, groups = [], knownByParent = []
   }
 
   return {
-    state, battleWords, oneWord, question, answer, buyPoint, report, stageOf, isMastered, setKnown, load,
+    state, battleWords, oneWord, reviewWords, question, answer, buyPoint, report, stageOf, isMastered, setKnown, load,
     mastered: () => words.filter((w) => isMastered(w.id)),
     toSave: () => state,
   };

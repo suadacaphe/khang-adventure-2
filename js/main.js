@@ -20,6 +20,8 @@ import { createSound } from "./sound.js";
 import { strings } from "./strings.js";
 import { createTower } from "./tower.js";
 import { createTrade } from "./trade.js";
+import { createFogLantern, createFogScreen } from "./fog-lantern.js";
+import { createWordQuestion } from "./word-question.js";
 import { createWorkshop } from "./workshop.js";
 
 const $ = (id) => document.getElementById(id);
@@ -80,7 +82,11 @@ async function start() {
   const hud = createHud({ root: $("hud"), goalBox: $("goal"), talkButton: $("talk"), bagButton: $("bag-button"), toastBox: $("toast"), heroName: story.nameOf("hero"), adventure });
   const panel = createBattlePanel({ root: $("battle"), elements: config.elements, moves: config.moves, sound });
   const view = createGearView({ config, gearData, gear });
-  const workshop = createWorkshop({ root: $("workshop"), config, gearData, tradeData, adventure, view, sound, allWords: words });
+  const asking = createWordQuestion({ config, adventure, sound, allWords: words });
+  const workshop = createWorkshop({ root: $("workshop"), config, gearData, tradeData, adventure, view, sound, asking });
+  const fog = createFogLantern(config.fogLantern);
+  if (saved) fog.load(saved.fog);
+  const fogScreen = createFogScreen({ root: $("fog-lantern"), fog, rules: config.fogLantern, adventure, asking, sound });
   const bag = createBag({
     root: $("bag"), config, gearData, tradeData, adventure, view, sound, heroName: story.nameOf("hero"),
     storyItems: () => story.items.map((id) => ({ id, name: data.items[id].name })),
@@ -99,7 +105,7 @@ async function start() {
   const director = createDirector({
     game, config, gearData, tradeData, data, words, bag, workshop, story, adventure, tower, readJson, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
     flashBox: $("flash"), zoneName: $("zone-name"), onProblem: showError,
-    travel: createTravel({ root: $("travel"), sound }), lanterns: knownLanterns(data, saved),
+    travel: createTravel({ root: $("travel"), sound }), lanterns: knownLanterns(data, saved), fog, fogScreen,
   });
 
   $("bag-button").addEventListener("pointerdown", (e) => { e.preventDefault(); director.openBag(); });

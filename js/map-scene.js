@@ -36,6 +36,7 @@ export class MapScene extends Phaser.Scene {
   }
 
   create() {
+    this.lanternFog = [];
     const { config, zone, map, objectTypes, adventure, saved, from, onReady } = this.setup;
     const { tileSize } = config.world;
     this.walking = config.walking;
@@ -105,7 +106,7 @@ export class MapScene extends Phaser.Scene {
       const [sprite] = this.addThing(types, { type, x, y });
       if (!flat && !low && block) this.hiders.push({ sprite, reach: block[0] / 2 + 14, tall: base * 0.8 });
       if (smoke) this.chimneys.push({ x: x + smoke[0], y: y + smoke[1] });
-      if (glow) this.glows.push({ x: x + glow[0], y: y + glow[1], size: glow[2], color: glow[3] ?? "255,190,90" });
+      if (glow) this.glows.push({ x: x + glow[0], y: y + glow[1], size: glow[2], color: glow[3] ?? "255,190,90", foot: { x, y } });
     }
   }
 
@@ -184,6 +185,22 @@ export class MapScene extends Phaser.Scene {
     vignette.refresh();
     vignette.setFilter(Phaser.Textures.FilterMode.LINEAR);
     this.add.image(width / 2, height / 2, "vignette").setDisplaySize(width, height).setScrollFactor(0).setDepth(DEPTH.shade);
+  }
+
+  /** Fog on a memory lantern, its light out (js/fog-lantern.js); null = no fog here. */
+  setFoggy(spot) {
+    for (const cloud of this.lanternFog ?? []) { this.tweens.killTweensOf(cloud); cloud.destroy(); }
+    this.lanternFog = [];
+    for (const light of this.lights) light.setVisible(true);
+    if (!spot) return;
+    const [restX, restY] = this.setup.map.spots[spot], far = ({ foot }) => Math.hypot(foot.x - restX, foot.y - restY);
+    const lamp = this.glows.reduce((best, one, i) => (far(one) < far(this.glows[best]) ? i : best), 0), { x, y } = this.glows[lamp];
+    this.lights[lamp].setVisible(false);
+    this.lanternFog = [[-44, -20], [14, 0], [-26, 24], [4, 44]].map(([dx, dy], i) => {
+      const cloud = this.add.image(x + dx, y + dy, "soft-fog").setScale(0.75, 0.5).setAlpha(0.95).setDepth(DEPTH.light - 1);
+      this.tweens.add({ targets: cloud, x: cloud.x + (i % 2 ? -22 : 22), duration: 1900 + i * 300, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+      return cloud;
+    });
   }
 
   softSpot(key, size, rgb) {

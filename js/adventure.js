@@ -66,7 +66,7 @@ export function createAdventure({ config, monsters, words, lookAlike, knownByPar
   const battleWords = () => memory.battleWords();
 
   /** After an answer: { mastered } when the word is learned for good just now. */
-  const remember = (word, correct, stage) => memory.answer(word, correct, stage);
+  const remember = (word, correct, stage, early) => memory.answer(word, correct, stage, early);
 
   function rest() { hero.hp = fullHp(); hero.mana = mostMana(); }
 

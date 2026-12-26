@@ -4,13 +4,14 @@ import { strings } from "./strings.js";
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export function createDirector({ game, config, gearData, tradeData, data, words, bag, workshop, travel, story, adventure, tower, readJson, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, lanterns, onProblem }) {
+export function createDirector({ game, config, gearData, tradeData, data, words, bag, workshop, travel, story, adventure, tower, readJson, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, lanterns, fog, fogScreen, onProblem }) {
   let map = null; // the MapScene, once it is ready
   let zone = null, look = null; // where he is, and how it looks and sounds there ("look" in data/maps/)
   let busy = true;
   const known = new Set(lanterns); // the memory lanterns he has stood by: he can fly to them
   const zoneOf = (spot) => data.zones.find((z) => z.restSpots.includes(spot));
   let floor = null; // in the tower: { info (tower.js floor), done, chestOpen, outside (the town place he left, for saving) }
+  let later = null; // the lantern in the fog he left for later: he can fly from it until he walks away
   const today = () => new Date().toLocaleDateString("sv"); // 2026-12-19, his own day
 
   function setBusy(on) {
@@ -30,10 +31,32 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     setBusy(false);
   }
 
+  const lanternName = (spot) => data.lanterns[spot] ?? spot;
+  const showGoal = () => hud.setGoal(story.goal(), fog.spot() && strings.fogGoal(lanternName(fog.spot())));
+
+  /** A new day (he may play past midnight): fog on another lantern. */
+  function comeFog() {
+    if (!fog.newDay(today(), [...known].filter(zoneOf), map.lastRest?.spot)) return;
+    setTimeout(() => { if (fog.spot()) hud.toast(strings.fogNews(lanternName(fog.spot()))); }, 7500); // after the greeting
+  }
+
+  /** At the lantern in the fog: words to light it again. */
+  async function lightLantern(spot) {
+    const lit = await fogScreen.open(save);
+    if (!lit) { later = spot; return; }
+    map.setFoggy(null);
+    showGoal();
+    save();
+    sound.play("level-up");
+    const { badges } = config.fogLantern;
+    await dialogue.play([{ ...(story.followers().includes("bubble") ? { speaker: "bubble", portraitMood: "happy" } : {}), text: strings.fogLit(badges) }]);
+    hud.toast(strings.badgesGot(badges));
+  }
+
   function save() {
     if (!map) return;
     const place = floor ? floor.outside : { zone: zone.id, at: map.heroAt, rest: map.lastRest.spot }; // inside the tower: saved at its door
-    saveGame({ ...place, lanterns: [...known], adventure: adventure.toSave(), story: story.toSave(), tower: tower.toSave() });
+    saveGame({ ...place, lanterns: [...known], adventure: adventure.toSave(), story: story.toSave(), tower: tower.toSave(), fog: fog.toSave() });
   }
 
   async function playScene(trigger) {
@@ -42,7 +65,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     await dialogue.play(scene.lines);
     const gained = story.finish(scene);
     map.followStory();
-    hud.setGoal(story.goal());
+    showGoal();
     if (gained.length) sound.play("item");
     for (const id of gained) hud.toast(strings.gotItem(data.items[id].name), `assets/icons/items/${id}.png`);
     if (!scene.battle) save(); // with a battle: saved after it
@@ -184,9 +207,9 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
   /** From the lantern he stands by to another one he knows. */
   async function fly(here) {
     const places = data.zones.filter((z) => z.restSpots.some((spot) => known.has(spot))).map((z) => ({
-      act: z.act, name: z.name, lanterns: z.restSpots.filter((spot) => known.has(spot)).map((spot) => ({ spot, name: data.lanterns[spot] ?? spot })),
+      act: z.act, name: z.name, lanterns: z.restSpots.filter((spot) => known.has(spot)).map((spot) => ({ spot, name: lanternName(spot) })),
     }));
-    const spot = await travel.choose(places, here);
+    const spot = await travel.choose(places, here, fog.spot());
     if (!spot || spot === here) return;
     sound.play("rest");
     const next = zoneOf(spot);
@@ -204,7 +227,9 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     ({ look } = map.setup.map);
     map.still = true;
     sound.music(look.music);
-    hud.setGoal(story.goal());
+    comeFog();
+    map.setFoggy(zone.restSpots.includes(fog.spot()) ? fog.spot() : null);
+    showGoal();
     hud.show(true);
     zoneName.textContent = zone.name;
     zoneName.hidden = true; void zoneName.offsetWidth; // starts the animation again
@@ -232,7 +257,9 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     onNear: (person, lantern) => {
       if (busy) return;
       if (lantern && !known.has(lantern)) { known.add(lantern); save(); }
+      if (lantern !== later) later = null;
       if (person) hud.setTalk({ name: story.nameOf(person), go: () => lead(() => playScene({ type: "talk", who: person, zone: zone.id })) });
+      else if (lantern && lantern === fog.spot() && lantern !== later) hud.setTalk({ label: strings.fogButton, go: () => lead(() => lightLantern(lantern)) });
       else if (lantern && known.size > 1) hud.setTalk({ label: strings.flyButton, go: () => lead(() => fly(lantern)) });
       else hud.setTalk(null);
     },

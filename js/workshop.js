@@ -3,7 +3,6 @@
 import { button, element, iconOf } from "./element.js";
 import { strings } from "./strings.js";
 
-const LETTERS = ["A", "B", "X", "Y"];
 /** Who keeps each shop (a scene "opens" it): its pages and the face beside them. */
 const PLACES = {
   workshop: { tabs: ["forge", "buy", "sell", "stone"], face: "smith-neutral" },
@@ -13,19 +12,18 @@ const PLACES = {
 };
 const wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
 
-/** allWords = where wrong answers come from. */
-export function createWorkshop({ root, config, gearData, tradeData, adventure, view, sound, allWords }) {
+/** asking = word-question.js. */
+export function createWorkshop({ root, config, gearData, tradeData, adventure, view, sound, asking }) {
   const { gear, trade } = adventure, { slots, grades } = gearData, { potions, stone, coin, forge, engrave, fuse: fuseRules } = tradeData;
   let place = "workshop", tab = "forge", slot = "staff", sheet = 0, news = "";
   let grade = 0; // engraving: which of the grades he wants
   let main = null, other = null; // the two things on the anvil
   let chosen = null, sure = false, target = null; // sell, stone, buy: what he looks at; asked twice; the new element
-  let close = null, busy = false, onDeal = null, keys = {};
+  let close = null, busy = false, onDeal = null;
 
   window.addEventListener("keydown", (e) => {
     if (!close || e.repeat) return;
-    const letter = keys[e.code.replace("Key", "")];
-    if (letter || e.code === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); if (letter) letter(); else if (!busy) close(); }
+    if (e.code === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); if (!busy) close(); }
   });
 
   const forget = () => { main = other = chosen = target = null; sure = false; news = ""; sheet = 0; };
@@ -154,42 +152,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
   }
 
   /** One word makes the fire hotter (extra = how much). Gives true when he knew it. */
-  async function ask(extra) {
-    const word = adventure.memory.oneWord(), { prompt: shown, options, stage } = adventure.memory.question(word, allWords);
-    sound.prepareWords([word.id]);
-    const body = root.querySelector(".main"), prompt = element("div", "prompt"), answers = element("div", "answers"), chance = strings.hotter(extra);
-    prompt.append(element("p", "small", chance), element("p", "", strings.callBy[shown]), element("p", "big", word[shown]));
-    const picked = await new Promise((done) => {
-      keys = {};
-      answers.append(...options.map((option, i) => {
-        const pick = () => done(option.id), node = button("", [element("b", `letter ${LETTERS[i]}`, LETTERS[i]), shown === "en" ? option.vi : option.en], pick);
-        node.dataset.value = option.id;
-        keys[LETTERS[i]] = pick;
-        return node;
-      }));
-      body.replaceChildren(prompt, answers);
-    });
-    keys = {};
-    const right = picked === word.id;
-    const { mastered } = adventure.remember(word, right, stage);
-    for (const node of answers.children) {
-      node.disabled = true;
-      node.classList.add(node.dataset.value === word.id ? "right" : node.dataset.value === picked ? "wrong" : "faded");
-    }
-    prompt.replaceChildren(element("p", "small", right ? strings.fireHot : strings.fireSame), element("p", "big", `${word.en} = ${word.vi}`), element("p", "", word.example), ...(mastered ? [element("p", "small", strings.mastered(word.en, word.vi))] : []));
-    if (right) sound.speak(word.id); else sound.play("miss");
-    await reading(config.readSeconds.tapAfter, right ? config.readSeconds.right : config.readSeconds.missed);
-    return right;
-  }
-
-  /** Waits for `most` seconds; a tap goes on sooner, once `least` seconds have passed. */
-  async function reading(least, most) {
-    let tap;
-    await wait(least);
-    await Promise.race([wait(most - least), new Promise((done) => { tap = done; root.addEventListener("pointerdown", tap); keys = { A: done }; })]);
-    root.removeEventListener("pointerdown", tap);
-    keys = {};
-  }
+  const ask = (extra) => asking.ask({ root, body: root.querySelector(".main"), above: strings.hotter(extra), hit: strings.fireHot, missed: strings.fireSame });
 
   // ---- The shop ----
 

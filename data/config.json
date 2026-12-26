@@ -86,6 +86,9 @@
   "_readSeconds_note": "How long the answer stays on screen before the next turn: after a right answer, after a missed one. A tap goes on sooner, but not before tapAfter. voice = the spell waits at most this long for the spoken word.",
   "readSeconds": { "right": 2.8, "missed": 4.5, "tapAfter": 0.8, "voice": 1.5 },
 
+  "_fogLantern_note": "Once a day fog covers one memory lantern he knows (js/fog-lantern.js), once he knows fewestLanterns. words = words to call right to light it again (each counts as a review even while the word rests), badges = word badges when it is lit.",
+  "fogLantern": { "words": 5, "badges": 1, "fewestLanterns": 3 },
+
   "_acts_note": "The story files, in order. They make one world: a later act starts after a flag of the one before (\"after\" in its file).",
   "acts": ["story/act-1.json", "story/act-2.json", "story/act-3.json", "story/act-4.json"],
 

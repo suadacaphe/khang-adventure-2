@@ -256,3 +256,20 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 #workshop .buy .plus { top: -8px; bottom: auto; }
 .screen .tile.new { opacity: 1; filter: none; }
 .screen .top img { width: 56px; height: 56px; }
+
+/* A memory lantern in the fog (js/fog-lantern.js) */
+#goal .fog-note { margin-top: 4px; font-size: 18px; opacity: 0.8; }
+#travel .acts .cloud { font-size: 26px; }
+#fog-lantern .tabs .name { display: flex; align-items: center; padding: 0 20px; font-size: 26px; }
+#fog-lantern .lamp { position: relative; flex: none; width: 256px; height: 256px; margin: 10px auto 0; }
+#fog-lantern .lamp::before { content: ""; position: absolute; inset: 0; background: url(assets/tilesets/forest-objects.png) -256px 0 / 1024px 256px; image-rendering: pixelated; filter: brightness(0.55) saturate(0.5); transition: filter 0.6s; }
+#fog-lantern .lamp.lit::before { filter: brightness(1.15); }
+#fog-lantern .cloud { position: absolute; width: 230px; height: 130px; border-radius: 50%; background: radial-gradient(closest-side, #c3dccd, #c3dccd00); transition: opacity 0.6s; animation: fog-drift 3s infinite alternate ease-in-out; }
+#fog-lantern .lamp .cloud:nth-child(1) { left: -10px; top: 20px; }
+#fog-lantern .lamp .cloud:nth-child(2) { left: 50px; top: 80px; animation-delay: -1s; }
+#fog-lantern .lamp .cloud:nth-child(3) { left: 0; top: 140px; animation-delay: -2s; }
+@keyframes fog-drift { to { transform: translateX(26px); } }
+#fog-lantern .flames { display: flex; justify-content: center; gap: 12px; margin: 10px 0; }
+#fog-lantern .flames i { width: 28px; height: 28px; border-radius: 50%; background: #b9ad9a; }
+#fog-lantern .flames i.on { background: #fcbf1c; box-shadow: 0 0 12px 4px #fcdb6f; }
+#fog-lantern .side { width: 280px; }

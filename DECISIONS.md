@@ -88,3 +88,4 @@
 - 2026-12-25: Sỏi là bạn bắt buộc phải gặp: cổng trong Thành Cổ kẹt cho tới khi gặp Sỏi (Khang đi hết Hồi 4 mà bỏ sót). Bản lưu cũ có dòng mục tiêu chỉ đường quay lại. Từ nay bạn đồng hành mới luôn nằm trên đường chính.
 - 2026-12-26: Bảng bay của Đèn Nhớ chia theo Hồi, mỗi hồi vừa một màn hình, không phải cuộn (danh sách dài bị khuất, Khang không bay tới vùng sau được).
 - 2026-12-26: Khang thấy khó lấy huy hiệu: rút thời gian nghỉ còn 2, 4, 8, 12, 12 trận (Bạn chốt), vẫn 6 lần đúng; từ đang chờ trong bản lưu cũ được tính theo giờ nghỉ mới. Mô phỏng bản lưu cấp 26, đúng 92%, 5 câu mỗi trận: 34 huy hiệu / 100 trận (trước 23).
+- 2026-12-26: Đèn Nhớ bị sương phủ: mỗi ngày một lần, 5 từ, 1 huy hiệu; ưu tiên từ đang học nghỉ lâu nhất, thiếu thì hỏi từ đã thuộc rồi từ mới; từ sai hỏi lại ở cuối. File lưu thêm `fog`, không đổi version. Lò rèn và đèn dùng chung màn câu hỏi `js/word-question.js`.
