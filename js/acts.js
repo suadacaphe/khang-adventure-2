@@ -11,7 +11,7 @@ export function joinActs(acts) {
     Object.assign(story.monsters, act.monsters);
     Object.assign(story.items, act.items);
     Object.assign(story.lanterns, act.lanterns);
-    story.zones.push(...act.zones);
+    story.zones.push(...act.zones.map((zone) => ({ ...zone, act: act.name })));
     story.scenes.push(...act.scenes);
     story.goals.push(...act.goals.map((goal) => ({ ...goal, flags: [...(act.after ? [act.after] : []), ...goal.flags] })));
   }

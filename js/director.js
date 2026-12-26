@@ -184,7 +184,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
   /** From the lantern he stands by to another one he knows. */
   async function fly(here) {
     const places = data.zones.filter((z) => z.restSpots.some((spot) => known.has(spot))).map((z) => ({
-      name: z.name, lanterns: z.restSpots.filter((spot) => known.has(spot)).map((spot) => ({ spot, name: data.lanterns[spot] ?? spot })),
+      act: z.act, name: z.name, lanterns: z.restSpots.filter((spot) => known.has(spot)).map((spot) => ({ spot, name: data.lanterns[spot] ?? spot })),
     }));
     const spot = await travel.choose(places, here);
     if (!spot || spot === here) return;
