@@ -139,6 +139,28 @@ export function createBattlePanel({ root, elements, moves, sound }) {
       return pick(options.map((option, i) => ({ letter: LETTERS[i], value: option.id, content: [element("span", "", prompt === "en" ? option.vi : option.en)] })), "words");
     },
 
+    /** A question with a clock: gives the word he chose, or null when the time is over. ladder = { moves, echo } he climbs, place = where he is on it. */
+    async askFast({ question: { word, prompt, options }, seconds, ladder, place }) {
+      const choosing = this.ask({ word, prompt, options });
+      const steps = element("div", "ladder"), clock = element("div", "bar clock"), left = element("i");
+      steps.append(...ladder.moves.map((id) => icon(`moves/${id}`)), ...(ladder.echo ? [element("b", "", "✦")] : []));
+      [...steps.children].forEach((step, i) => { step.className = i === place ? "now" : i < place ? "done" : ""; });
+      left.style.animationDuration = `${seconds}s`;
+      clock.append(left);
+      choices.append(steps, clock);
+      const mine = choose, timer = setTimeout(() => { if (choose === mine) mine(null); }, seconds * 1000);
+      const chosen = await choosing;
+      clearTimeout(timer);
+      left.style.animationPlayState = "paused";
+      return chosen;
+    },
+
+    /** Marks the right word at once; the battle goes on. */
+    markWord(word, chosenId) {
+      for (const button of choices.querySelectorAll("button")) button.classList.add(button.dataset.value === chosenId ? "right" : "faded");
+      say(element("p", "pair", `${word.en} = ${word.vi}`));
+    },
+
     /** Marks the right word (and his, if it was another one) and shows how it is used. */
     reveal(word, chosenId) {
       for (const button of choices.children) {

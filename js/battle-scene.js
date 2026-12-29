@@ -16,7 +16,7 @@ const wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000)
 const toColor = (hex) => parseInt(hex.slice(1), 16);
 
 export class BattleScene extends Phaser.Scene {
-  constructor() { super("battle"); }
+  constructor(key = "battle") { super(key); }
 
   /** data = { monster, friends: [{ id, sprite, element, attackLine }], echoCharge (a tower floor may change it), background (the zone's, or the monster's own), adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName, onEnd } */
   init(data) { this.setup = data; }
@@ -30,7 +30,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   create() {
-    const { monster, adventure, config, panel, heroName } = this.setup;
+    const { monster, adventure, panel, heroName } = this.setup;
     this.add.image(512, 384, `background-${this.setup.background}`);
     if (!this.textures.exists("spark")) {
       const pen = this.make.graphics({ add: false });
@@ -51,7 +51,18 @@ export class BattleScene extends Phaser.Scene {
     this.foeMiddle = GROUND - size * 0.42 * (monster.scale ?? 1);
     this.sway = this.tweens.add({ targets: this.foe, y: GROUND - 3, duration: 700, yoyo: true, repeat: -1, ease: "Stepped", easeParams: [2] });
 
-    const words = adventure.battleWords();
+    this.startRules();
+    this.show = createSpellShow({ canvas: this.setup.spellCanvas, hero: HERO_X, foe: MONSTER_X, ground: GROUND });
+    this.events.once("shutdown", () => this.show.stop());
+    this.shield = null; // what protects him now, see protect()
+    panel.open({ heroName, monster });
+    this.showHp();
+    this.play().catch((problem) => { this.setup.onProblem(problem); });
+  }
+
+  /** this.battle = the rules of this battle (another kind of battle: reflex-scene.js). */
+  startRules() {
+    const { monster, adventure, config } = this.setup, words = adventure.battleWords();
     this.setup.sound.prepareWords(words.map((w) => w.id));
     const armor = monster.wordArmor ? { ...config.wordArmor, layers: monster.armorLayers ?? config.wordArmor.layers } : undefined;
     this.echoes = { ...config.echoes, charge: this.setup.echoCharge ?? config.echoes.charge };
@@ -62,12 +73,6 @@ export class BattleScene extends Phaser.Scene {
       monster, matchups: config.matchups, wordArmor: armor, friendShare: config.friends.damageShare, echoes: this.echoes,
       ask: (word) => adventure.memory.question(word, this.setup.allWords),
     });
-    this.show = createSpellShow({ canvas: this.setup.spellCanvas, hero: HERO_X, foe: MONSTER_X, ground: GROUND });
-    this.events.once("shutdown", () => this.show.stop());
-    this.shield = null; // what protects him now, see protect()
-    panel.open({ heroName, monster });
-    this.showHp();
-    this.play().catch((problem) => { this.setup.onProblem(problem); });
   }
 
   showHp() {
@@ -253,7 +258,11 @@ export class BattleScene extends Phaser.Scene {
     }
     panel.say(strings.monsterTurn(monster.name));
     await wait(0.35);
-    const { damage, guarded, outcome } = this.battle.monsterAttack();
+    return this.takeHit(this.battle.monsterAttack());
+  }
+
+  /** The monster runs up and strikes Khang. */
+  async takeHit({ damage, guarded, outcome }) {
     await this.tween({ targets: this.foe, x: HERO_X + 100, duration: 230, ease: "Quad.easeIn" });
     this.hero.setFrame(POSE.hurt);
     this.setup.sound.play(guarded ? "guard" : "hurt");
@@ -335,7 +344,7 @@ export class BattleScene extends Phaser.Scene {
     this.tween({ targets: this.foe, x: 1024 + monster.battleSize, duration: 900, ease: "Quad.easeIn" });
     const levels = adventure.win(monster.xp);
     const found = adventure.gear.drop(monster);
-    const lines = [{ text: strings.xp(monster.xp, adventure.trade.win(monster)) }];
+    const lines = [{ text: strings.xp(monster.xp, adventure.trade.win(monster)) }, ...(this.brag ?? [])];
     if (levels) {
       sound.play("level-up");
       this.burst(HERO_X, GROUND - 60, [0xfcdb6f, 0xfbf7e0, 0xfcbf1c], 60, -200, 260);

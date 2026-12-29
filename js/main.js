@@ -4,6 +4,7 @@ import { createAdventure } from "./adventure.js";
 import { createBag } from "./bag.js";
 import { createBattlePanel } from "./battle-panel.js";
 import { BattleScene } from "./battle-scene.js";
+import { ReflexScene } from "./reflex-scene.js";
 import { createControls } from "./controls.js";
 import { createDialogue } from "./dialogue.js";
 import { createDirector } from "./director.js";
@@ -20,7 +21,7 @@ import { createSound } from "./sound.js";
 import { strings } from "./strings.js";
 import { createTower } from "./tower.js";
 import { createTrade } from "./trade.js";
-import { createFogLantern, createFogScreen } from "./fog-lantern.js";
+import { createFogLantern } from "./fog-lantern.js";
 import { createWordQuestion } from "./word-question.js";
 import { createWorkshop } from "./workshop.js";
 
@@ -86,7 +87,6 @@ async function start() {
   const workshop = createWorkshop({ root: $("workshop"), config, gearData, tradeData, adventure, view, sound, asking });
   const fog = createFogLantern(config.fogLantern);
   if (saved) fog.load(saved.fog);
-  const fogScreen = createFogScreen({ root: $("fog-lantern"), fog, rules: config.fogLantern, adventure, asking, sound });
   const bag = createBag({
     root: $("bag"), config, gearData, tradeData, adventure, view, sound, heroName: story.nameOf("hero"),
     storyItems: () => story.items.map((id) => ({ id, name: data.items[id].name })),
@@ -105,7 +105,7 @@ async function start() {
   const director = createDirector({
     game, config, gearData, tradeData, data, words, bag, workshop, story, adventure, tower, readJson, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
     flashBox: $("flash"), zoneName: $("zone-name"), onProblem: showError,
-    travel: createTravel({ root: $("travel"), sound }), lanterns: knownLanterns(data, saved), fog, fogScreen,
+    travel: createTravel({ root: $("travel"), sound }), lanterns: knownLanterns(data, saved), fog,
   });
 
   $("bag-button").addEventListener("pointerdown", (e) => { e.preventDefault(); director.openBag(); });
@@ -124,6 +124,7 @@ async function start() {
 
   settings.setGame(game, () => adventure.memory.report(), (id, yes) => { adventure.memory.setKnown(id, yes); director.save(); });
   game.scene.add("battle", BattleScene, false);
+  game.scene.add("reflex", ReflexScene, false);
   game.scene.add("map", MapScene, false);
   await new Promise((done) => (game.isBooted ? done() : game.events.once(Phaser.Core.Events.READY, done)));
   const scene = await openZone(zone, { saved });

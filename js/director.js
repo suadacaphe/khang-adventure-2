@@ -4,14 +4,14 @@ import { strings } from "./strings.js";
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export function createDirector({ game, config, gearData, tradeData, data, words, bag, workshop, travel, story, adventure, tower, readJson, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, lanterns, fog, fogScreen, onProblem }) {
+export function createDirector({ game, config, gearData, tradeData, data, words, bag, workshop, travel, story, adventure, tower, readJson, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, lanterns, fog, onProblem }) {
   let map = null; // the MapScene, once it is ready
   let zone = null, look = null; // where he is, and how it looks and sounds there ("look" in data/maps/)
   let busy = true;
   const known = new Set(lanterns); // the memory lanterns he has stood by: he can fly to them
   const zoneOf = (spot) => data.zones.find((z) => z.restSpots.includes(spot));
   let floor = null; // in the tower: { info (tower.js floor), done, chestOpen, outside (the town place he left, for saving) }
-  let later = null; // the lantern in the fog he left for later: he can fly from it until he walks away
+  let later = null; // the lantern in the fog where he just lost: he can fly from it until he walks away
   const today = () => new Date().toLocaleDateString("sv"); // 2026-12-19, his own day
 
   function setBusy(on) {
@@ -40,15 +40,20 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     setTimeout(() => { if (fog.spot()) hud.toast(strings.fogNews(lanternName(fog.spot()))); }, 7500); // after the greeting
   }
 
-  /** At the lantern in the fog: words to light it again. */
+  /** At the lantern in the fog: a quick battle against one of the zone's monsters to light it again. */
   async function lightLantern(spot) {
-    const lit = await fogScreen.open(save);
-    if (!lit) { later = spot; return; }
+    await dialogue.play([{ text: strings.fogStart }]);
+    const near = zone.monsters.map(adventure.monster), { elements } = adventure.fighter();
+    const fair = near.filter((foe) => elements.some((own) => config.matchups[own][foe.element] >= 1)), foes = fair.length ? fair : near; // not one that resists his staff
+    const outcome = await fight(foes[Math.floor(Math.random() * foes.length)], null, true);
+    if (outcome !== "win") { later = spot; hud.toast(strings.fogAgain); return; }
+    fog.light();
+    const { badges } = config.fogLantern;
+    adventure.memory.state.badges += badges;
     map.setFoggy(null);
     showGoal();
     save();
     sound.play("level-up");
-    const { badges } = config.fogLantern;
     await dialogue.play([{ ...(story.followers().includes("bubble") ? { speaker: "bubble", portraitMood: "happy" } : {}), text: strings.fogLit(badges) }]);
     hud.toast(strings.badgesGot(badges));
   }
@@ -74,35 +79,37 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     if (scene.goToZone) { const next = data.zones.find((z) => z.id === scene.goToZone); await goTo(next, next.restSpots[0]); }
   }
 
-  /** met = the roaming monster on the map; none for a story monster. */
-  async function fight(found, met = null) {
+  /** met = the roaming monster on the map; none for a story monster. quick = the battle against the clock, Khang alone (reflex-scene.js). Gives the outcome. */
+  async function fight(found, met = null, quick = false) {
     const monster = floor ? found : adventure.toughen(found); // the tower has its own growth, floor by floor
     const twist = floor?.info.twist ?? {};
     const couldForge = adventure.trade.canForgeAny();
+    const kind = quick ? "reflex" : "battle";
     map.scene.pause();
     sound.play("encounter");
     sound.music("battle");
     await flash(false);
     hud.show(false); zoneName.hidden = true;
     map.scene.setVisible(false); // stays paused behind the battle
-    const friends = twist.alone ? [] : story.followers().map((id) => { const { overworld, element, attackLine } = data.characters[id]; return { id, sprite: overworld, element, attackLine, share: adventure.friendShare(id, element) }; });
+    const friends = twist.alone || quick ? [] : story.followers().map((id) => { const { overworld, element, attackLine } = data.characters[id]; return { id, sprite: overworld, element, attackLine, share: adventure.friendShare(id, element) }; });
     const outcome = await new Promise((onEnd) => {
-      game.scene.start("battle", { monster, friends, echoCharge: twist.echoCharge, background: monster.background ?? look.background, adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
+      game.scene.start(kind, { monster, friends, echoCharge: twist.echoCharge, background: monster.background ?? look.background, adventure, config, gearData, tradeData, bag, panel, spellCanvas, sound, heroName: story.nameOf("hero"), allWords: words, onEnd, onProblem });
       flash(true);
     });
     await flash(false);
     await map.dressHero();
-    game.scene.stop("battle");
+    game.scene.stop(kind);
     sound.music(look.music);
-    if (floor && outcome !== "win") { await leaveTower(strings.towerLost); return; } // lost in the tower: out at its door, already rested
+    if (floor && outcome !== "win") { await leaveTower(strings.towerLost); return outcome; } // lost in the tower: out at its door, already rested
     map.scene.setVisible(true).resume();
     map.afterBattle(outcome, met);
     hud.show(true);
     await flash(true);
     save();
     if (floor) { if (map.roamers.allBeaten()) await clearFloor(floor.info.gold); }
-    else if (outcome === "win") await playScene({ type: "battleWon", monster: monster.id });
+    else if (outcome === "win" && !quick) await playScene({ type: "battleWon", monster: monster.id });
     if (!couldForge && adventure.trade.canForgeAny()) hud.toast(strings.canForge);
+    return outcome;
   }
 
   function flash(out) {
