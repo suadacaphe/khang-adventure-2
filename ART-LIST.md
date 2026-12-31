@@ -396,9 +396,9 @@ Quy ước như Hồi 4. Quái canh dùng lại hình quái thường khi đư�
 ## Lô 48 – Ảnh tĩnh Hồi 5
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| scenes/act-5-memory.png (1024x768) | trong trang sách: hai chị em thắp đèn trên đỉnh núi tuyết | todo |
-| scenes/act-5-reunion.png (1024x768) | Sương Mai ôm Nắng cạnh ngọn đèn, mặt trời mọc | todo |
-| scenes/act-5-end-1.png … act-5-end-4.png (1024x768) | Rồng Echo bay trên làng Suối Reo, mọi người vẫy tay; tiệc đêm; Khang và 5 bạn nằm ngắm sao; sáng sớm hai chị em nắm tay đi trong sương mỏng | todo |
+| scenes/act-5-memory.png (1024x768) | trong trang sách: hai chị em thắp đèn trên đỉnh núi tuyết | done |
+| scenes/act-5-reunion.png (1024x768) | Sương Mai ôm Nắng cạnh ngọn đèn, mặt trời mọc | done |
+| scenes/act-5-end-1.png … act-5-end-4.png (1024x768) | Rồng Echo bay trên làng Suối Reo, mọi người vẫy tay; tiệc đêm; Khang và 5 bạn nằm ngắm sao; sáng sớm hai chị em nắm tay đi trong sương mỏng | done |
 
 ## Lô 49 – Bộ đồ Khăn Len (rơi từ quái Làng Khăn Thêu)
 | File | Mô tả | Trạng thái |
