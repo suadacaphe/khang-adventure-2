@@ -353,3 +353,49 @@ Quy ước như Hồi 3. Khu to hơn (cỡ Mỏ), nên mỗi khu cần nhiều �
 |---|---|---|
 | characters/npc/camp-smith.png (64x64), portraits/camp-smith-neutral.png, camp-smith-happy.png (192x192) | thợ rèn của đoàn lữ hành: khăn đỏ, tạp dề da khóa mặt trời, búa | done |
 | tilesets/camp-forge.png (128x128) | xe lò rèn mui vải sọc, đe, hai ngọn lửa xanh và cam xoắn vào nhau | done |
+
+# Hồi 5 – Người Áo Xám (truyện: `story/act-5.json`)
+Quy ước như Hồi 4. Quái canh dùng lại hình quái thường khi được (Lửa Bếp dùng Đốm Cực Quang, Vệt Mực Giữ Sông dùng Vệt Mực); đỉnh núi dùng lại quái của làng.
+
+## Lô 45 – Làng Khăn Thêu
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/snow-ground.png, snow-path.png, frozen-lake.png (256x256) | tuyết trắng, lối đi tuyết nén, mặt hồ băng | todo |
+| tilesets/village-snow-house.png (512x256) | hai nhà gỗ tròn mái tuyết dày, cửa sổ vàng ấm | todo |
+| tilesets/village-snow-objects.png, village-snow-objects2.png (512x128) | dây phơi khăn trắng, đống củi, quầy trà, xe trượt tuyết; thông phủ tuyết, hang băng, tảng đá tuyết, hàng rào | todo |
+| embroiderer, woodcutter, button-girl, tea-lady | Bà Len, Bác Củi, Bé Nút, Cô Gừng: hình đi bản đồ + chân dung neutral/worried/happy | todo |
+| penguin-ice + characters/friends/scoop.png + chân dung scoop | Kem, cánh cụt con (Băng): bản đồ, trận, đi 4 hướng, 4 biểu cảm | todo |
+| snow-hare, scarf-ghost, melt-seal, ram-earth, aurora-wisp | Thỏ Tuyết (Băng), Khăn Bay (Gió), Hải Cẩu (Nước), Dê Núi (Đất), Đốm Cực Quang (Lửa) | todo |
+| sled-dog, runaway-snowman | Chó Kéo Xe (Gió), Người Tuyết mũi cà rốt quàng khăn (Băng) | todo |
+| backgrounds/battle-snow.png | 1024x768, trên cao là sa mạc vàng thay cho bầu trời | todo |
+| icons/items/thread-red.png, thread-blue.png, thread-gold.png, name-scarf.png (64x64) | ba cuộn chỉ, khăn thêu tên | todo |
+
+## Lô 46 – Thư Viện Những Cái Tên
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/library-floor.png, library-shelf.png, ink-river.png (256x256) | nền băng xanh, kệ sách băng (tường mê cung), sông mực đen | todo |
+| tilesets/library-objects.png, library-objects2.png (512x128) | bàn đọc có đèn, thang gỗ, chồng sách, cầu gãy; đèn cổ tắt, đèn cổ sáng, mặt mực đóng băng, chữ vàng bay | todo |
+| tilesets/names-door.png (256x256) | cửa tròn khắc hàng trăm cái tên | todo |
+| librarian | Ông Gáy: hình đi bản đồ + chân dung neutral/worried/happy | todo |
+| paper-moth, ink-blot, candle-hopper, biting-book | Bướm Giấy (Gió), Vệt Mực (Nước), Nến Nhảy (Lửa), Sách Cắn (Đất) | todo |
+| bookworm | Mọt Sách Khổng Lồ, trùm nhỏ hệ Đất (trận 512x256, bản đồ 192x96) | todo |
+| backgrounds/battle-library.png | 1024x768 | todo |
+| icons/items/ink-key.png, index-card.png, dawn-scarf.png (64x64) | chìa khóa, tấm thẻ tìm sách, khăn xám đã nối liền | todo |
+
+## Lô 47 – Đỉnh Lộn Ngược
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/summit-rock.png, summit-snow.png (256x256) | sườn đá tối, tuyết dày ban đêm | todo |
+| tilesets/summit-objects.png (512x128) | đèn đá tắt, đèn đá sáng, thông cong, thác đóng băng | todo |
+| storm-yak, aurora-fox | Bò Bão Tuyết (Băng), Cáo Cực Quang chín đuôi (Lửa): trùm nhỏ (trận 512x256, bản đồ 192x96) | todo |
+| fog-giant | Khổng Lồ Sương, trùm hệ Gió (trận 768x384, bản đồ 256x128) | todo |
+| characters/npc/grey-hood.png | người áo xám trùm mũ, không thấy mặt, đứng trên bản đồ | todo |
+| dawn, lamp-boy | Sương Mai bỏ mũ (neutral/sad/happy), Bé Nắng cầm đèn (neutral/happy): hình đi bản đồ + chân dung | todo |
+| backgrounds/battle-summit.png | 1024x768, đêm bão tuyết, cực quang sau sương, một đốm sáng vàng | todo |
+
+## Lô 48 – Ảnh tĩnh Hồi 5
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| scenes/act-5-memory.png (1024x768) | trong trang sách: hai chị em thắp đèn trên đỉnh núi tuyết | todo |
+| scenes/act-5-reunion.png (1024x768) | Sương Mai ôm Nắng cạnh ngọn đèn, mặt trời mọc | todo |
+| scenes/act-5-end-1.png … act-5-end-4.png (1024x768) | Rồng Echo bay trên làng Suối Reo, mọi người vẫy tay; tiệc đêm; Khang và 5 bạn nằm ngắm sao; sáng sớm hai chị em nắm tay đi trong sương mỏng | todo |

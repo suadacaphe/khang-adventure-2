@@ -1,0 +1,701 @@
+{
+  "_note": "Story of Act 5, to be joined with acts 1 to 4 into one world (js/acts.js). Only story here: numbers are in data/config.json (a monster may override its tier's numbers), words to learn in data/words.json. Ids are English, everything the boy reads is Vietnamese.",
+  "id": "act-5",
+  "name": "Hồi 5",
+  "title": "Người Áo Xám",
+
+  "_idea_note": "Last act of the Forgetting Fog. The torn ribbon leads up the Upside-Down Mountain to a snowy village where everybody has a scarf with their name on it; now the scarves are blank. Khang helps three homes find a name again (three jobs in three corners), gets three spools of thread, and the old embroiderer sews his own name scarf: the library lets in only people with a name. On the frozen lake the fifth friend joins, Kem, a penguin chick (ice): the team has all five elements. Kem stands on the main road, so nobody can miss him (lesson of act 4). The Library of Names is a maze of ice shelves: a river of ink (Kem freezes it), a dark wing (Đốm lights it), then the Room of Names with the other half of the ribbon: Sương Mai, the grey hood. Her little brother Nắng went out in a snowstorm; she could not bear it and made the fog to forget. But the page with his name is still warm: he is waiting. On the summit her sorrow has grown into the Fog Giant, which listens to nobody, not even her. Khang does not fight Sương Mai, he frees her. He calls Nắng through the fog shell of act 3, which once whispered 'forget'. It was the fog that hid the way home from the boy, who kept a lamp burning. The end is at Suối Reo with friends from every act. What it says: being sad is no reason to forget, it only takes somebody to remember with you.",
+
+  "_after_note": "Act 5 starts once act 4 is done, with Ông La Bàn. TO DO when the maps are made and this file goes into config.acts: (1) act-4.json: compass-chat must wait for mountain-road (flags), or the first scene here is never reached; (2) act-4.json: sky-steps needs the exit { spot: to-village, to: scarf-village, needs: [mountain-road] } and its map the spot; (3) five friends need five places in a battle (FOUR_FRIENDS in js/battle-scene.js has four).",
+  "after": "act-4-done",
+  "heroWeapon": "staff",
+
+  "_characters_note": "As in acts 1 to 4. Kem, a penguin chick, is the fifth friend (ice): it slides on its belly to attack. The grey hood still has no picture; once Khang knows the name it is shown as Sương Mai (laterName). dawn is the same person without the hood, with pictures, only from the end of the last battle on. Bà Len and the three villagers have lost their names too (unknownName until their job is done). Echo the dragon has no picture, as before.",
+  "characters": {
+    "scoop": { "walk": "scoop", "name": "Kem", "unknownName": "Cánh cụt con ???", "nameFlag": "scoop-joined", "overworld": "penguin-ice", "portraits": ["neutral", "happy", "worried", "determined"], "follows": "scoop-joined", "element": "ice", "attackLine": "Kem nằm sấp, trượt vèo trên băng… Phập! Một mũi băng nhọn bay ra!" },
+    "embroiderer": { "name": "Bà Len", "unknownName": "Bà cụ thêu khăn", "nameFlag": "name-scarf", "portraits": ["neutral", "worried", "happy"] },
+    "woodcutter": { "name": "Bác Củi", "unknownName": "Bác râu trắng", "nameFlag": "thread-red", "portraits": ["neutral", "worried", "happy"] },
+    "button-girl": { "name": "Bé Nút", "unknownName": "Cô bé má đỏ", "nameFlag": "thread-blue", "portraits": ["neutral", "worried", "happy"] },
+    "tea-lady": { "name": "Cô Gừng", "unknownName": "Cô bán trà", "nameFlag": "thread-gold", "portraits": ["neutral", "worried", "happy"] },
+    "librarian": { "name": "Ông Gáy", "portraits": ["neutral", "worried", "happy"] },
+    "grey-hood": { "laterName": { "flag": "name-whole", "name": "Sương Mai" } },
+    "dawn": { "name": "Sương Mai", "portraits": ["neutral", "sad", "happy"] },
+    "lamp-boy": { "name": "Bé Nắng", "portraits": ["neutral", "happy"] }
+  },
+
+  "_monsters_note": "As in acts 1 to 4. A bit stronger than act 4 (and all grow with Khang's level, config monsterGrowth). Village: snow animals and flying scarves; library: things made of paper, ink and candles; summit: the village's monsters again with the aurora wisp, to keep the list of pictures short. All five elements in the village and on the summit. dropGrade: 2 = Hiếm; the last boss of the fog story drops 3 = Sử Thi.",
+  "monsters": {
+    "snow-hare": {
+      "name": "Thỏ Tuyết Ném Bóng", "element": "ice", "tier": "normal", "hp": 400, "attack": 20, "xp": 280,
+      "intro": "Bộp! Một quả bóng tuyết trúng ngay mũi Khang. Sau đụn tuyết, một con thỏ trắng đang nặn quả thứ hai!",
+      "win": "Thỏ Tuyết tỉnh sương, đặt quả bóng tuyết xuống rồi nhảy đi mất."
+    },
+    "scarf-ghost": {
+      "name": "Khăn Bay", "element": "wind", "tier": "normal", "hp": 400, "attack": 20, "xp": 280,
+      "intro": "Một chiếc khăn trắng trơn bay lượn trong gió, quất vun vút như cái roi!",
+      "win": "Chiếc khăn mềm ra, tự gấp gọn lại rồi bay về làng tìm chủ."
+    },
+    "melt-seal": {
+      "name": "Hải Cẩu Tuyết Tan", "element": "water", "tier": "normal", "hp": 400, "attack": 20, "xp": 280,
+      "intro": "Mặt băng nứt ra. Một con hải cẩu ló đầu lên, phun nước lạnh ngắt vào mặt Khang!",
+      "win": "Hải Cẩu tỉnh sương, vỗ tay bộp bộp rồi lặn xuống hồ."
+    },
+    "ram-earth": {
+      "name": "Dê Núi Húc Đá", "element": "earth", "tier": "normal", "hp": 420, "attack": 21, "xp": 290,
+      "intro": "Một con dê núi cào móng xuống tuyết, cúi cặp sừng to như hai tảng đá!",
+      "win": "Dê Núi tỉnh sương, kêu “be…” một tiếng rồi leo tót lên vách đá."
+    },
+    "aurora-wisp": {
+      "name": "Đốm Cực Quang", "element": "fire", "tier": "normal", "hp": 420, "attack": 21, "xp": 290,
+      "intro": "Một đốm lửa xanh tím nhảy múa trên tuyết, đi tới đâu tuyết xèo xèo tới đó!",
+      "win": "Đốm Cực Quang sáng ấm lên, bay vút lên trời nhập vào dải sáng."
+    },
+    "paper-moth": {
+      "name": "Bướm Giấy", "element": "wind", "tier": "normal", "hp": 430, "attack": 21, "xp": 300,
+      "intro": "Những trang sách tự xé mình ra, gấp lại thành một con bướm giấy khổng lồ!",
+      "win": "Bướm Giấy mở cánh ra thành trang sách, bay về đúng cuốn của mình."
+    },
+    "ink-blot": {
+      "name": "Vệt Mực Nhầy", "element": "water", "tier": "normal", "hp": 430, "attack": 21, "xp": 300,
+      "intro": "Một vệt mực đen bò xuống từ kệ sách, phồng lên, mở ra hai con mắt tròn xoe!",
+      "win": "Vệt Mực co lại, chui tọt vào lọ và tự đậy nắp."
+    },
+    "candle-hopper": {
+      "name": "Nến Nhảy", "element": "fire", "tier": "normal", "hp": 430, "attack": 22, "xp": 300,
+      "intro": "Một cây nến lùn nhảy lóc cóc tới, ngọn lửa trên đầu phùng phùng giận dữ!",
+      "win": "Nến Nhảy tỉnh sương, nhảy lên giá đứng ngay ngắn, soi sáng cả góc phòng."
+    },
+    "biting-book": {
+      "name": "Sách Cắn", "element": "earth", "tier": "normal", "hp": 440, "attack": 22, "xp": 300,
+      "intro": "Một cuốn sách dày cộp, bìa cứng như đá, há to hai trang như cái miệng. Phập!",
+      "win": "Sách Cắn ngậm miệng lại, leo lên kệ và ngủ khì."
+    },
+    "sled-dog-lost": {
+      "name": "Chó Kéo Xe Lạc Sương", "sprite": "sled-dog", "element": "wind", "tier": "normal",
+      "hp": 400, "attack": 20, "respawns": false,
+      "intro": "Một con chó to lông xám nhe răng gầm gừ, chân đè chặt lên một chiếc khăn. Nó không cho ai lại gần!",
+      "win": "Sương bay khỏi bộ lông. Chú chó vẫy đuôi tít mù, ngậm chiếc khăn đưa cho Khang."
+    },
+    "runaway-snowman": {
+      "name": "Người Tuyết Chạy Trốn", "element": "ice", "tier": "normal",
+      "hp": 420, "attack": 21, "respawns": false,
+      "intro": "Một người tuyết mũi cà rốt, quàng khăn của ai đó, chạy lạch bạch quanh rừng thông. “Không trả! Không trả!”",
+      "win": "Người Tuyết đứng lại, thở phì phò, gỡ chiếc khăn ra trả."
+    },
+    "hearth-flame": {
+      "name": "Lửa Bếp Bỏ Nhà", "sprite": "aurora-wisp", "element": "fire", "tier": "normal",
+      "hp": 420, "attack": 21, "respawns": false,
+      "intro": "Trong hang băng, một ngọn lửa bếp co ro ngồi khóc. Thấy Khang, nó bùng lên: “Đừng hòng bắt tớ đun nước!”",
+      "win": "Ngọn lửa nhỏ dịu lại, nhảy lên lòng bàn tay Đốm ngồi ngoan ngoãn."
+    },
+    "scoop-lost": {
+      "name": "Cánh Cụt Con Mất Tên", "sprite": "penguin-ice", "element": "ice", "tier": "normal",
+      "hp": 430, "attack": 21, "respawns": false,
+      "intro": "Vèo! Một cục tròn tròn trượt bụng trên mặt hồ, đâm sầm vào chân Khang. Là một chú cánh cụt con phủ đầy sương!",
+      "win": "Chú cánh cụt con lắc mình một cái, sương rơi lả tả. Mắt chú tròn xoe."
+    },
+    "ink-keeper": {
+      "name": "Vệt Mực Giữ Sông", "sprite": "ink-blot", "element": "water", "tier": "normal",
+      "hp": 450, "attack": 22, "respawns": false,
+      "intro": "Dòng sông mực sủi bọt. Một vệt mực to gấp ba trồi lên chắn lối: “Ở đây chữ nào cũng phải tan!”",
+      "win": "Vệt Mực xẹp xuống, lặn mất. Dòng sông mực phẳng lặng như gương."
+    },
+    "bookworm": {
+      "name": "Mọt Sách Khổng Lồ", "element": "earth", "tier": "miniBoss", "dropGrade": 2, "hp": 460, "attack": 23, "xp": 460, "battleSize": 256,
+      "intro": "Một con mọt sách dài như đoàn tàu cuộn quanh Phòng Tên, nhai rau ráu. Nó ăn tên thay cơm! Ba lớp Giáp Chữ phủ kín thân.",
+      "win": "Mọt Sách ợ một cái rõ to. Hàng trăm cái tên bay ra khỏi miệng nó, lấp lánh như đom đóm."
+    },
+    "storm-yak": {
+      "name": "Bò Bão Tuyết", "element": "ice", "tier": "miniBoss", "dropGrade": 2, "hp": 480, "attack": 24, "xp": 480, "battleSize": 256,
+      "intro": "Cơn bão tuyết giậm chân. Không phải bão, là một con bò lông dài to như ngôi nhà, mỗi hơi thở là một trận gió tuyết!",
+      "win": "Bò Bão Tuyết tỉnh sương, nằm xuống. Cơn bão quanh nó cũng nằm xuống theo."
+    },
+    "aurora-fox": {
+      "name": "Cáo Cực Quang", "element": "fire", "tier": "miniBoss", "dropGrade": 2, "hp": 500, "attack": 25, "xp": 500, "battleSize": 256,
+      "intro": "Một con cáo có chín cái đuôi lửa xanh tím đứng chắn trên sườn núi. Nó nhìn Khang, rồi nhìn lên đỉnh, gầm gừ như đang giữ một bí mật!",
+      "win": "Cáo Cực Quang dụi đầu vào tay Khang. Chín cái đuôi sáng rực, soi rõ con đường lên đỉnh."
+    },
+    "fog-giant": {
+      "name": "Khổng Lồ Sương", "element": "wind", "tier": "boss", "dropGrade": 3, "hp": 560, "attack": 26, "xp": 1000, "battleSize": 384,
+      "intro": "Sương từ khắp thế giới cuộn về, đứng dậy thành một người khổng lồ cao tới trời. Nó không có mặt, chỉ có tiếng khóc: “QUÊN… QUÊN HẾT ĐI…”",
+      "win": "Khổng Lồ Sương quỳ xuống. Nó không gầm nữa, chỉ còn khóc thút thít như một đứa trẻ."
+    }
+  },
+
+  "_items_note": "Story items only. Three spools of thread become Khang's name scarf, which opens the library. The ink key and the index card open the Room of Names. The torn ribbon (act 4) becomes the whole scarf of Sương Mai; it and the fog shell (act 3) are given back at the end.",
+  "items": {
+    "thread-red": { "name": "Cuộn chỉ đỏ" },
+    "thread-blue": { "name": "Cuộn chỉ xanh" },
+    "thread-gold": { "name": "Cuộn chỉ vàng" },
+    "name-scarf": { "name": "Chiếc khăn thêu tên KHANG" },
+    "ink-key": { "name": "Chìa khóa Phòng Tên" },
+    "index-card": { "name": "Tấm thẻ tìm sách" },
+    "dawn-scarf": { "name": "Chiếc khăn thêu tên SƯƠNG MAI" }
+  },
+
+  "_lanterns_note": "As in acts 1 to 4: names of the memory lanterns, shown when Khang flies. Two in every zone.",
+  "lanterns": {
+    "scarf-lantern": "Làng Khăn Thêu",
+    "lake-lantern": "Bờ hồ băng",
+    "library-lantern": "Cửa Thư Viện",
+    "shelf-lantern": "Phòng đọc giữa kệ băng",
+    "storm-lantern": "Lưng núi bão",
+    "summit-lantern": "Dưới đỉnh núi"
+  },
+
+  "_zones_note": "As in acts 1 to 4; sizes as in act 4 (about 60x42 tiles), roads that fork, dead ends with something in them, the goal not seen from the way in. Village: the hub, with the three jobs in three corners (dog at the woodpile, snowman in the pine wood, hearth flame in an ice cave) and the frozen lake on the only road to the library: Kem waits there. Library: Ông Gáy in the middle, the ink river to the west, the dark wing to the east, the Room of Names at the back; the stairs to the summit are behind it. Summit: the yak in the pass, the fox on the ridge, the giant at the lamp. It should look brighter after each fight.",
+  "zones": [
+    {
+      "id": "scarf-village", "ready": true, "name": "Làng Khăn Thêu",
+      "look": "A cosy snowy mountain village by day: round wooden houses with thick snow on the roofs and warm yellow windows, long lines of blank white scarves hung between the houses, wood piles, a tea stall, sleds, pine trees heavy with snow, a small ice cave, and a wide frozen lake with a road across it. The mountain hangs upside down, so far above, where the sky should be, one sees golden desert. Soft grey fog between the trees.",
+      "people": ["embroiderer", "woodcutter", "button-girl", "tea-lady"],
+      "laterPeople": { "dawn": "act-5-done", "lamp-boy": "act-5-done" },
+      "monsters": ["snow-hare", "scarf-ghost", "melt-seal", "ram-earth", "aurora-wisp"],
+      "guards": [
+        { "monster": "sled-dog-lost", "spot": "wood-pile" },
+        { "monster": "runaway-snowman", "spot": "pine-wood" },
+        { "monster": "hearth-flame", "spot": "ice-cave" },
+        { "monster": "scoop-lost", "spot": "frozen-lake" }
+      ],
+      "restSpots": ["scarf-lantern", "lake-lantern"],
+      "exits": [
+        { "spot": "to-steps", "to": "sky-steps", "needs": [] },
+        { "spot": "to-library", "to": "name-library", "needs": ["name-scarf", "scoop-joined"], "locked": "Trên cửa khắc dòng chữ: “Chỉ mở cho người có tên trên khăn.” Mình chưa có khăn thêu tên!" }
+      ]
+    },
+    {
+      "id": "name-library", "ready": true, "name": "Thư Viện Những Cái Tên",
+      "look": "A huge old library carved in blue ice inside the mountain: tall shelves of ice full of glowing books making a maze of aisles, dark wooden ladders, reading tables with small lamps, a black river of ink with a broken bridge, a wing in complete darkness, golden letters floating in the air like fireflies, and at the back a round door carved with hundreds of names.",
+      "people": ["librarian"],
+      "monsters": ["paper-moth", "ink-blot", "candle-hopper", "biting-book"],
+      "guards": [
+        { "monster": "ink-keeper", "spot": "ink-river" },
+        { "monster": "bookworm", "spot": "names-room" }
+      ],
+      "restSpots": ["library-lantern", "shelf-lantern"],
+      "exits": [
+        { "spot": "to-village", "to": "scarf-village", "needs": [] },
+        { "spot": "to-summit", "to": "lost-summit", "needs": ["name-whole"], "locked": "Cầu thang này lên tới đỉnh núi. Nhưng mình phải biết tên người áo xám trước đã." }
+      ]
+    },
+    {
+      "id": "lost-summit", "ready": true, "name": "Đỉnh Lộn Ngược",
+      "look": "The top of the upside-down mountain in a snowstorm at night: narrow ridges of dark rock and deep snow, snowflakes falling upward, bent pines, frozen waterfalls, old stone lamps buried in snow, green and violet northern lights behind thick grey fog, and at the very top one tiny golden light.",
+      "people": [],
+      "monsters": ["aurora-wisp", "snow-hare", "ram-earth", "scarf-ghost", "melt-seal"],
+      "guards": [
+        { "monster": "storm-yak", "spot": "storm-pass" },
+        { "monster": "aurora-fox", "spot": "aurora-ridge" },
+        { "monster": "fog-giant", "spot": "last-lamp" }
+      ],
+      "restSpots": ["storm-lantern", "summit-lantern"],
+      "exits": [{ "spot": "to-library", "to": "name-library", "needs": [] }]
+    }
+  ],
+
+  "_goals_note": "As in acts 1 to 4: the last one whose flags are all set is shown. The three village jobs can be done in any order, and so can the two in the library, so each group shares one goal.",
+  "goals": [
+    { "flags": [], "text": "Hỏi Ông La Bàn ở Ốc Đảo về ngôi làng thêu tên lên khăn" },
+    { "flags": ["mountain-road"], "text": "Bay tới Bậc Đá, leo lên Núi Lộn Ngược tìm Làng Khăn Thêu" },
+    { "flags": ["village-reached"], "text": "Hỏi bà cụ thêu khăn về mảnh khăn xám" },
+    { "flags": ["village-asked"], "text": "Giúp ba nhà tìm lại tên: bác râu trắng, cô bé má đỏ, cô bán trà. Mỗi nhà giữ một cuộn chỉ" },
+    { "flags": ["thread-red", "thread-blue", "thread-gold"], "text": "Đủ ba cuộn chỉ rồi! Mang về cho bà cụ thêu khăn" },
+    { "flags": ["name-scarf"], "text": "Băng qua hồ băng, tới Thư Viện Những Cái Tên" },
+    { "flags": ["library-reached"], "text": "Tìm người giữ thư viện" },
+    { "flags": ["library-asked"], "text": "Tìm chìa khóa bên kia sông mực phía tây, và tấm thẻ tìm sách trong khu tối phía đông" },
+    { "flags": ["ink-frozen", "wing-lit"], "text": "Có chìa khóa và tấm thẻ rồi! Mở Phòng Tên ở cuối thư viện" },
+    { "flags": ["name-whole"], "text": "Lên Đỉnh Lộn Ngược, báo cho Sương Mai biết: Nắng vẫn đang chờ!" },
+    { "flags": ["summit-reached"], "text": "Vượt bão tuyết, đi về phía đốm sáng vàng trên đỉnh" },
+    { "flags": ["fox-beaten"], "text": "Đốm sáng vàng ở ngay trên kia. Lên thôi!" },
+    { "flags": ["giant-named"], "text": "Về làng Suối Reo! Mọi người đang đợi" },
+    { "flags": ["act-5-done"], "text": "Hết chuyện Sương Quên. Thăm lại bạn cũ, leo Tháp Thử Thách, thắp Đèn Nhớ nhé!" }
+  ],
+
+  "_scenes_note": "As in acts 1 to 4. A gate stays closed while a scene is there, so the variant that opens (needs the flags) is listed before the locked one. Still pictures (\"still\", assets/scenes/, 1024x768) at the two big moments (the memory in the library, the brother and sister) and at the end. The last battle flies Khang home on Echo (goToZone), and the ending plays on arriving at Suối Reo, so it cannot be missed. potion-shop at Cô Gừng.",
+  "scenes": [
+    {
+      "id": "mountain-road", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["act-4-done"], "notFlags": ["mountain-road"],
+      "lines": [
+        { "speaker": "map-maker", "portraitMood": "happy", "text": "Khang! Ông nhớ ra rồi! Ngôi làng hay thêu tên lên khăn ấy, là Làng Khăn Thêu!" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Làng ở đâu ạ?" },
+        { "speaker": "map-maker", "portraitMood": "neutral", "text": "Ở ngay trên Núi Lộn Ngược. Ở đó trời dưới đất trên, tuyết phủ quanh năm. Lạnh lắm, nên ai cũng có một chiếc khăn." },
+        { "speaker": "map-maker", "portraitMood": "neutral", "text": "Em bé vừa sinh ra là được thêu tên lên khăn. Có lạc ở đâu, người ta đọc khăn là đưa về đúng nhà." },
+        { "speaker": "pebble", "portraitMood": "worried", "text": "Lên… lên cao nữa à? Thôi được. Sỏi nhắm mắt lại lăn vậy." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Nửa cái tên còn lại chắc ở đó. Lên núi thôi!" }
+      ],
+      "setFlags": ["mountain-road"]
+    },
+    {
+      "id": "compass-chat-5", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["mountain-road"], "repeat": true,
+      "lines": [
+        { "speaker": "map-maker", "portraitMood": "happy", "text": "Leo hết Bậc Đá là tới núi. Nhớ mặc ấm nhé, trên đó tuyết rơi ngược đấy!" }
+      ]
+    },
+    {
+      "id": "village-arrive", "trigger": { "type": "enterZone", "zone": "scarf-village" },
+      "lines": [
+        { "text": "Khang bước lên bậc đá cuối cùng… và cả thế giới lộn một vòng! Giờ trên đầu là sa mạc vàng, dưới chân là tuyết trắng." },
+        { "speaker": "pebble", "portraitMood": "happy", "text": "Ơ, đứng vững này! Mình đang ở trên cao hay ở dưới thấp thế?" },
+        { "text": "Trước mặt là một ngôi làng nhỏ, cửa sổ vàng ấm. Khăn quàng phơi khắp nơi. Nhưng chiếc nào cũng trắng trơn, không có một chữ." },
+        { "speaker": "ember", "portraitMood": "worried", "text": "Lạnh quá… Khang ơi, cho tớ mượn túi áo như hồi ở lâu đài nhé?" }
+      ],
+      "setFlags": ["village-reached"]
+    },
+    {
+      "id": "scarf-first", "trigger": { "type": "talk", "who": "embroiderer", "zone": "scarf-village" }, "notFlags": ["village-asked"],
+      "lines": [
+        { "speaker": "embroiderer", "portraitMood": "neutral", "text": "Chào cháu. Bà thêu khăn cho cả làng. Còn bà tên là… là gì ấy nhỉ?" },
+        { "speaker": "embroiderer", "portraitMood": "worried", "text": "Một đêm sương về, chữ trên khăn cứ thế tuột ra, bay đi như sợi khói. Sáng ra chẳng ai nhớ tên ai." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Bà ơi, bà có nhận ra mảnh khăn này không ạ? Trên đó chỉ còn chữ MAI." },
+        { "speaker": "embroiderer", "portraitMood": "worried", "text": "Mũi thêu này là của bà! Bà nhận ra tay kim của mình. Nhưng bà thêu nó cho ai…" },
+        { "text": "Bà chỉ lên tường. Giữa hàng móc treo khăn có hai cái móc trống, cạnh nhau. Không ai trong làng nhớ là của ai." },
+        { "speaker": "embroiderer", "portraitMood": "neutral", "text": "Mọi cái tên đều được chép trong Thư Viện, bên kia hồ băng. Nhưng cửa chỉ mở cho người có tên trên khăn." },
+        { "speaker": "embroiderer", "portraitMood": "happy", "text": "Bà thêu cho cháu một chiếc nhé! Chỉ thì bà cất ở ba nhà: bác râu trắng, cô bé má đỏ, cô bán trà. Mà nhà nào cũng đang rối bời…" }
+      ],
+      "setFlags": ["village-asked"]
+    },
+    {
+      "id": "scarf-made", "trigger": { "type": "talk", "who": "embroiderer", "zone": "scarf-village" }, "flags": ["thread-red", "thread-blue", "thread-gold"], "notFlags": ["name-scarf"],
+      "lines": [
+        { "speaker": "embroiderer", "portraitMood": "happy", "text": "Đỏ, xanh, vàng, đủ cả! Cháu ngồi đây. Cháu tên gì nào?" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Khang ạ! K, H, A, N, G!" },
+        { "text": "Kim bay thoăn thoắt. Từng chữ hiện ra trên nền khăn, sáng ấm như than hồng." },
+        { "speaker": "embroiderer", "portraitMood": "happy", "text": "Xong rồi! Bao năm nay bà thêu tên cho người khác, tay bà lúc nào cũng dính đầy len… Len… LEN! Bà tên là LEN!" },
+        { "speaker": "bubble", "portraitMood": "happy", "text": "Bà Len! Bà Len! Tên hay quá!" },
+        { "speaker": "embroiderer", "portraitMood": "neutral", "text": "Quàng khăn vào đi cháu. Còn khăn, còn tên, thì có lạc tới đâu cũng về được nhà." }
+      ],
+      "takeItems": ["thread-red", "thread-blue", "thread-gold"], "giveItems": ["name-scarf"], "setFlags": ["name-scarf"]
+    },
+    {
+      "id": "scarf-wait", "trigger": { "type": "talk", "who": "embroiderer", "zone": "scarf-village" }, "flags": ["village-asked"], "notFlags": ["name-scarf"], "repeat": true,
+      "lines": [
+        { "speaker": "embroiderer", "portraitMood": "neutral", "text": "Ba cuộn chỉ: đỏ ở nhà bác râu trắng, xanh ở chỗ cô bé má đỏ, vàng ở chỗ cô bán trà. Đủ cả thì về đây với bà." }
+      ]
+    },
+    {
+      "id": "scarf-after", "trigger": { "type": "talk", "who": "embroiderer", "zone": "scarf-village" }, "flags": ["act-5-done"], "repeat": true,
+      "lines": [
+        { "speaker": "embroiderer", "portraitMood": "happy", "text": "Hai cái móc khăn hết trống rồi. Tối nào bà cũng nấu thêm hai bát canh!" }
+      ]
+    },
+    {
+      "id": "scarf-chat", "trigger": { "type": "talk", "who": "embroiderer", "zone": "scarf-village" }, "flags": ["name-scarf"], "repeat": true,
+      "lines": [
+        { "speaker": "embroiderer", "portraitMood": "neutral", "text": "Thư Viện ở bên kia hồ băng. Đi khẽ thôi, băng trơn lắm đấy." }
+      ]
+    },
+    {
+      "id": "wood-first", "trigger": { "type": "talk", "who": "woodcutter", "zone": "scarf-village" }, "notFlags": ["dog-asked"],
+      "lines": [
+        { "speaker": "woodcutter", "portraitMood": "worried", "text": "Cháu có thấy con chó kéo xe của bác không? Nó tha mất chiếc khăn của bác, chạy ra đống củi ngoài bìa làng." },
+        { "speaker": "woodcutter", "portraitMood": "worried", "text": "Bác lại gần là nó gầm gừ. Nuôi nó từ bé, mà giờ nó không nhận ra bác, bác cũng quên tên nó." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Chắc nó bị lạc trong sương. Để cháu!" }
+      ],
+      "setFlags": ["dog-asked"]
+    },
+    {
+      "id": "wood-named", "trigger": { "type": "talk", "who": "woodcutter", "zone": "scarf-village" }, "flags": ["dog-found"], "notFlags": ["thread-red"],
+      "lines": [
+        { "text": "Chú chó chồm lên liếm khắp mặt bác. Trên chiếc khăn, từng sợi chỉ đỏ bò về chỗ cũ, xếp thành chữ: CỦI." },
+        { "speaker": "woodcutter", "portraitMood": "happy", "text": "Củi! Bác là Củi! Còn mày là Mực! Lông xám mà tên Mực, ha ha, nhớ rồi!" },
+        { "speaker": "woodcutter", "portraitMood": "happy", "text": "Cuộn chỉ đỏ của cháu đây. Thì ra nó gầm gừ là để giữ khăn cho bác!" }
+      ],
+      "giveItems": ["thread-red"], "setFlags": ["thread-red"]
+    },
+    {
+      "id": "wood-wait", "trigger": { "type": "talk", "who": "woodcutter", "zone": "scarf-village" }, "flags": ["dog-asked"], "notFlags": ["thread-red"], "repeat": true,
+      "lines": [
+        { "speaker": "woodcutter", "portraitMood": "worried", "text": "Đống củi ở bìa làng ấy. Cẩn thận, nó gầm to lắm." }
+      ]
+    },
+    {
+      "id": "wood-chat", "trigger": { "type": "talk", "who": "woodcutter", "zone": "scarf-village" }, "flags": ["thread-red"], "repeat": true,
+      "lines": [
+        { "speaker": "woodcutter", "portraitMood": "happy", "text": "Mực kéo được cả xe củi to đùng. Gọi đúng tên nó mới chịu chạy!" }
+      ]
+    },
+    {
+      "id": "wood-pile", "trigger": { "type": "touch", "spot": "wood-pile", "zone": "scarf-village" }, "flags": ["dog-asked"], "notFlags": ["dog-found"], "repeat": true,
+      "lines": [
+        { "text": "Bên đống củi, một con chó to nằm đè lên chiếc khăn, lông phủ đầy sương. Nó nhe răng: “Gừừừ…”" },
+        { "speaker": "bubble", "portraitMood": "neutral", "text": "Nó ôm cái khăn chặt thế kia… Chắc nó đang nhớ ai đó." }
+      ],
+      "battle": "sled-dog-lost"
+    },
+    {
+      "id": "wood-pile-closed", "trigger": { "type": "touch", "spot": "wood-pile", "zone": "scarf-village" }, "notFlags": ["dog-asked"], "repeat": true,
+      "lines": [
+        { "text": "Từ sau đống củi có tiếng gầm gừ. Hỏi người trong làng xem con gì đã nhé." }
+      ]
+    },
+    {
+      "id": "dog-found", "trigger": { "type": "battleWon", "monster": "sled-dog-lost" },
+      "lines": [
+        { "text": "Chú chó hít hít tay Khang, rồi chạy vòng quanh, đòi về nhà." },
+        { "speaker": "gull", "portraitMood": "happy", "text": "Về báo cho bác râu trắng thôi!" }
+      ],
+      "setFlags": ["dog-found"]
+    },
+    {
+      "id": "button-first", "trigger": { "type": "talk", "who": "button-girl", "zone": "scarf-village" }, "notFlags": ["snowman-asked"],
+      "lines": [
+        { "speaker": "button-girl", "portraitMood": "worried", "text": "Anh ơi! Em đắp người tuyết, quàng khăn của em cho bạn ấy đỡ lạnh. Thế là bạn ấy… chạy mất!" },
+        { "speaker": "ember", "portraitMood": "neutral", "text": "Người tuyết mà cũng sợ lạnh á?" },
+        { "speaker": "button-girl", "portraitMood": "worried", "text": "Bạn ấy chạy vào rừng thông. Khăn ấy có tên em. Không có khăn, em chẳng biết em là ai." }
+      ],
+      "setFlags": ["snowman-asked"]
+    },
+    {
+      "id": "button-named", "trigger": { "type": "talk", "who": "button-girl", "zone": "scarf-village" }, "flags": ["snowman-found"], "notFlags": ["thread-blue"],
+      "lines": [
+        { "text": "Cô bé quàng khăn vào. Những sợi chỉ xanh bò ra từ mép khăn, xếp thành chữ: NÚT." },
+        { "speaker": "button-girl", "portraitMood": "happy", "text": "Nút! Em là Nút! Vì hồi bé em nuốt mất cái nút áo của bố!" },
+        { "speaker": "button-girl", "portraitMood": "happy", "text": "Cho anh cuộn chỉ xanh này. Em sẽ đan cho người tuyết một chiếc khăn riêng, có tên hẳn hoi!" }
+      ],
+      "giveItems": ["thread-blue"], "setFlags": ["thread-blue"]
+    },
+    {
+      "id": "button-wait", "trigger": { "type": "talk", "who": "button-girl", "zone": "scarf-village" }, "flags": ["snowman-asked"], "notFlags": ["thread-blue"], "repeat": true,
+      "lines": [
+        { "speaker": "button-girl", "portraitMood": "worried", "text": "Bạn ấy có mũi cà rốt, chạy lạch bạch trong rừng thông ấy anh!" }
+      ]
+    },
+    {
+      "id": "button-chat", "trigger": { "type": "talk", "who": "button-girl", "zone": "scarf-village" }, "flags": ["thread-blue"], "repeat": true,
+      "lines": [
+        { "speaker": "button-girl", "portraitMood": "happy", "text": "Người tuyết tên là Cà Rốt! Em đặt đấy. Có tên rồi là bạn ấy không chạy nữa." }
+      ]
+    },
+    {
+      "id": "pine-wood", "trigger": { "type": "touch", "spot": "pine-wood", "zone": "scarf-village" }, "flags": ["snowman-asked"], "notFlags": ["snowman-found"], "repeat": true,
+      "lines": [
+        { "text": "Giữa rừng thông, một người tuyết quàng khăn chạy vòng vòng quanh gốc cây, thở ra toàn sương xám." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Bạn ơi, chiếc khăn đó có người đang tìm!" }
+      ],
+      "battle": "runaway-snowman"
+    },
+    {
+      "id": "pine-wood-closed", "trigger": { "type": "touch", "spot": "pine-wood", "zone": "scarf-village" }, "notFlags": ["snowman-asked"], "repeat": true,
+      "lines": [
+        { "text": "Trên tuyết có những vết tròn tròn, như ai đó không có chân mà vẫn chạy. Lạ nhỉ?" }
+      ]
+    },
+    {
+      "id": "snowman-found", "trigger": { "type": "battleWon", "monster": "runaway-snowman" },
+      "lines": [
+        { "text": "“Tớ tưởng có khăn thì tớ cũng có tên…” Người Tuyết cúi đầu, đưa chiếc khăn cho Khang." },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Tớ sẽ nhờ bạn ấy đặt tên cho cậu. Đi, về làng với tớ!" }
+      ],
+      "setFlags": ["snowman-found"]
+    },
+    {
+      "id": "tea-first", "trigger": { "type": "talk", "who": "tea-lady", "zone": "scarf-village" }, "notFlags": ["flame-asked"],
+      "lines": [
+        { "speaker": "tea-lady", "portraitMood": "worried", "text": "Trà nóng đây… à không, trà đá đây. Ngọn lửa bếp của cô bỏ nhà đi mất rồi!" },
+        { "speaker": "tea-lady", "portraitMood": "worried", "text": "Nó quên mất nó là lửa bếp, chạy vào hang băng trốn. Cả làng mấy hôm nay toàn uống trà lạnh." },
+        { "speaker": "ember", "portraitMood": "determined", "text": "Lửa mà trốn trong hang băng? Để tớ nói chuyện với nó. Lửa với nhau cả mà!" }
+      ],
+      "setFlags": ["flame-asked"]
+    },
+    {
+      "id": "tea-named", "trigger": { "type": "talk", "who": "tea-lady", "zone": "scarf-village" }, "flags": ["flame-found"], "notFlags": ["thread-gold"],
+      "lines": [
+        { "text": "Ngọn lửa nhảy tót vào bếp. Nồi nước sôi lục bục, mùi gừng cay ấm bay khắp làng." },
+        { "speaker": "tea-lady", "portraitMood": "happy", "text": "Mùi này… Gừng! Cô là Gừng! Trên khăn hiện chữ lại rồi này!" },
+        { "speaker": "tea-lady", "portraitMood": "happy", "text": "Cuộn chỉ vàng của cháu đây. Cô có cả thuốc nữa, trên núi này cần lắm. Vào xem đi!" }
+      ],
+      "giveItems": ["thread-gold"], "setFlags": ["thread-gold"], "opens": "potion-shop"
+    },
+    {
+      "id": "tea-shop", "trigger": { "type": "talk", "who": "tea-lady", "zone": "scarf-village" }, "flags": ["thread-gold"], "repeat": true,
+      "lines": [
+        { "speaker": "tea-lady", "portraitMood": "happy", "text": "Trà gừng nóng, thuốc mới nấu! Lấy gì nào cháu?" }
+      ],
+      "opens": "potion-shop"
+    },
+    {
+      "id": "tea-wait", "trigger": { "type": "talk", "who": "tea-lady", "zone": "scarf-village" }, "flags": ["flame-asked"], "repeat": true,
+      "lines": [
+        { "speaker": "tea-lady", "portraitMood": "worried", "text": "Hang băng ở góc làng ấy cháu. Thấy chỗ nào băng chảy nước là nó ở đó." }
+      ]
+    },
+    {
+      "id": "ice-cave", "trigger": { "type": "touch", "spot": "ice-cave", "zone": "scarf-village" }, "flags": ["flame-asked"], "notFlags": ["flame-found"], "repeat": true,
+      "lines": [
+        { "text": "Trong hang băng, một ngọn lửa bé xíu ngồi thu lu, vừa khóc vừa làm băng chảy tong tong." },
+        { "speaker": "ember", "portraitMood": "neutral", "text": "Này bạn ơi, hồi trước tớ cũng tắt lửa, cũng trốn. Rồi có người gọi tên tớ đấy." }
+      ],
+      "battle": "hearth-flame"
+    },
+    {
+      "id": "ice-cave-closed", "trigger": { "type": "touch", "spot": "ice-cave", "zone": "scarf-village" }, "notFlags": ["flame-asked"], "repeat": true,
+      "lines": [
+        { "text": "Một hang băng nhỏ. Nước chảy tong tong từ trên trần, mà ngoài trời thì lạnh cóng. Sao băng lại tan nhỉ?" }
+      ]
+    },
+    {
+      "id": "flame-found", "trigger": { "type": "battleWon", "monster": "hearth-flame" },
+      "lines": [
+        { "speaker": "ember", "portraitMood": "happy", "text": "Nó bảo nó nhớ rồi: nó thích mùi gừng nhất! Đưa nó về bếp thôi, nhanh kẻo tớ cũng cóng!" }
+      ],
+      "setFlags": ["flame-found"]
+    },
+    {
+      "id": "frozen-lake", "trigger": { "type": "touch", "spot": "frozen-lake", "zone": "scarf-village" }, "notFlags": ["scoop-joined"], "repeat": true,
+      "lines": [
+        { "text": "Giữa hồ băng, có cái gì đó tròn tròn trượt qua, trượt lại, trượt qua… rồi lao thẳng về phía Khang!" },
+        { "speaker": "gull", "portraitMood": "worried", "text": "Một con chim! Nhưng sao nó không bay mà lại… trượt bằng bụng?" }
+      ],
+      "battle": "scoop-lost"
+    },
+    {
+      "id": "scoop-joins", "trigger": { "type": "battleWon", "monster": "scoop-lost" },
+      "lines": [
+        { "speaker": "scoop", "portraitMood": "worried", "text": "Xin lỗi! Tớ không biết phanh! Tớ trượt mãi trong sương, quên cả lối về, quên cả tên." },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Cậu trắng, mát lạnh, lại còn tròn tròn… Gọi là Kem nhé!" },
+        { "speaker": "scoop", "portraitMood": "happy", "text": "KEM! Ngon thế! Kem thích tên này! Cho Kem trượt cùng nha?" },
+        { "speaker": "ember", "portraitMood": "worried", "text": "Khoan… Tớ là lửa. Lỡ tớ đứng gần, cậu tan mất thì sao?" },
+        { "speaker": "scoop", "portraitMood": "happy", "text": "Kem không tan đâu! Kem lạnh từ trong ra ngoài. Đứng cạnh cậu còn ấm vừa xinh!" },
+        { "speaker": "gull", "portraitMood": "happy", "text": "Nước, lửa, gió, đất, và băng! Đội mình đủ cả năm hệ rồi!" }
+      ],
+      "setFlags": ["scoop-joined"]
+    },
+    {
+      "id": "library-arrive", "trigger": { "type": "enterZone", "zone": "name-library" },
+      "lines": [
+        { "text": "Chiếc khăn trên cổ Khang sáng lên. Cánh cửa băng đọc to: “KHANG. Mời vào.” Rồi từ từ mở ra." },
+        { "text": "Bên trong, những kệ sách bằng băng cao vút xếp thành mê cung. Trong không khí, những con chữ vàng bay lơ lửng như đom đóm." },
+        { "speaker": "scoop", "portraitMood": "happy", "text": "Oa! Sách bằng băng! Kem đọc được này: “Củi”, “Nút”, “Gừng”… Toàn là tên người!" },
+        { "text": "Khò… khò… Đâu đó giữa các kệ sách, có ai đang ngáy." }
+      ],
+      "setFlags": ["library-reached"]
+    },
+    {
+      "id": "gay-first", "trigger": { "type": "talk", "who": "librarian", "zone": "name-library" }, "notFlags": ["library-asked"],
+      "lines": [
+        { "speaker": "librarian", "portraitMood": "neutral", "text": "Khò… Hả? Ai đấy? Suỵt, nói khẽ thôi, thư viện mà!" },
+        { "speaker": "librarian", "portraitMood": "happy", "text": "Ông là Ông Gáy. Gáy sách ấy nhé, không phải gà gáy, cũng không phải ngáy khò khò đâu!" },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Ông ơi, cháu tìm một cái tên. Trên mảnh khăn chỉ còn chữ MAI." },
+        { "speaker": "librarian", "portraitMood": "worried", "text": "Người áo xám! Họ gửi vào đây bao nhiêu là tên, nhiều đến nỗi kệ đóng băng hết cả. Rồi họ gửi luôn cả tên mình." },
+        { "speaker": "librarian", "portraitMood": "neutral", "text": "Cuốn đó ở trong Phòng Tên. Chìa khóa rơi bên kia sông mực, phía tây." },
+        { "speaker": "librarian", "portraitMood": "worried", "text": "Còn tấm thẻ tìm sách thì ở khu phía đông. Trong đó tối om, ông không dám vào." },
+        { "speaker": "scoop", "portraitMood": "determined", "text": "Sông à? Kem biết phải làm gì với sông!" },
+        { "speaker": "ember", "portraitMood": "determined", "text": "Còn chỗ tối thì để tớ!" }
+      ],
+      "setFlags": ["library-asked"]
+    },
+    {
+      "id": "gay-after", "trigger": { "type": "talk", "who": "librarian", "zone": "name-library" }, "flags": ["act-5-done"], "repeat": true,
+      "lines": [
+        { "speaker": "librarian", "portraitMood": "happy", "text": "Tên nào về nhà nấy, thư viện nhẹ hẳn. Ông ngủ ngon hơn nhiều! Khò…" }
+      ]
+    },
+    {
+      "id": "gay-stairs", "trigger": { "type": "talk", "who": "librarian", "zone": "name-library" }, "flags": ["name-whole"], "repeat": true,
+      "lines": [
+        { "speaker": "librarian", "portraitMood": "neutral", "text": "Cầu thang sau Phòng Tên lên thẳng đỉnh núi. Đi nhanh đi cháu, trang sách vẫn còn ấm đấy!" }
+      ]
+    },
+    {
+      "id": "gay-wait", "trigger": { "type": "talk", "who": "librarian", "zone": "name-library" }, "flags": ["library-asked"], "repeat": true,
+      "lines": [
+        { "speaker": "librarian", "portraitMood": "neutral", "text": "Chìa khóa: bên kia sông mực, phía tây. Tấm thẻ: khu tối, phía đông. Phòng Tên: cuối thư viện. Còn ông: ngủ tiếp." }
+      ]
+    },
+    {
+      "id": "ink-river", "trigger": { "type": "touch", "spot": "ink-river", "zone": "name-library" }, "flags": ["library-asked"], "notFlags": ["ink-frozen"], "repeat": true,
+      "lines": [
+        { "text": "Một dòng sông mực đen chảy ngang giữa hai hàng kệ. Cầu đã gãy. Bên kia, một chiếc chìa khóa lấp lánh trên bàn đọc." },
+        { "speaker": "scoop", "portraitMood": "worried", "text": "Kem đóng băng được sông… Ơ, dưới mực có cái gì đang trồi lên kìa!" }
+      ],
+      "battle": "ink-keeper"
+    },
+    {
+      "id": "ink-river-closed", "trigger": { "type": "touch", "spot": "ink-river", "zone": "name-library" }, "notFlags": ["library-asked"], "repeat": true,
+      "lines": [
+        { "text": "Một dòng sông toàn mực đen, cầu đã gãy. Chắc phải hỏi người giữ thư viện xem đi đường nào." }
+      ]
+    },
+    {
+      "id": "ink-frozen", "trigger": { "type": "battleWon", "monster": "ink-keeper" },
+      "lines": [
+        { "speaker": "scoop", "portraitMood": "determined", "text": "Tới lượt Kem! Hít vào… PHÙÙÙ!" },
+        { "text": "Mặt sông mực đông cứng lại, đen bóng như gương. Kem trượt vèo sang bờ bên kia, ngậm chìa khóa trượt về." },
+        { "speaker": "scoop", "portraitMood": "happy", "text": "Có chìa khóa rồi! Lần này Kem phanh được đấy nhé! Gần được!" }
+      ],
+      "giveItems": ["ink-key"], "setFlags": ["ink-frozen"]
+    },
+    {
+      "id": "dark-wing", "trigger": { "type": "touch", "spot": "dark-wing", "zone": "name-library" }, "flags": ["library-asked"], "notFlags": ["wing-lit"],
+      "lines": [
+        { "text": "Khu này tối đen như mực. Có tiếng thì thầm: “Quên đi… quên đi…”" },
+        { "speaker": "ember", "portraitMood": "worried", "text": "Tớ… tớ cũng hơi sợ tối. Đừng kể cho ai nhé." },
+        { "speaker": "scoop", "portraitMood": "happy", "text": "Kem đứng cạnh cậu này. Cậu sáng, Kem trắng, hai đứa mình sáng gấp đôi!" },
+        { "speaker": "ember", "portraitMood": "determined", "text": "Ừ! Một, hai… HẮT XÌ!" },
+        { "text": "Phụt! Ngọn đèn cổ bùng sáng, rồi ngọn thứ hai, thứ ba, cả dãy phòng vàng rực." },
+        { "text": "Trên bàn là một tấm thẻ: “MAI: Phòng Tên, kệ trong cùng.”" }
+      ],
+      "giveItems": ["index-card"], "setFlags": ["wing-lit"]
+    },
+    {
+      "id": "dark-wing-closed", "trigger": { "type": "touch", "spot": "dark-wing", "zone": "name-library" }, "notFlags": ["library-asked"], "repeat": true,
+      "lines": [
+        { "text": "Phía trước tối om, không thấy cả bàn tay mình. Tìm người giữ thư viện hỏi trước đã." }
+      ]
+    },
+    {
+      "id": "names-room", "trigger": { "type": "touch", "spot": "names-room", "zone": "name-library" }, "flags": ["ink-frozen", "wing-lit"], "notFlags": ["name-whole"], "repeat": true,
+      "lines": [
+        { "text": "Chìa khóa xoay một vòng. Cánh cửa tròn khắc hàng trăm cái tên mở ra." },
+        { "text": "Rau ráu… rau ráu… Bên trong, một con mọt sách khổng lồ đang nhai tên người ta!" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Dừng lại! Tên không phải để ăn!" }
+      ],
+      "battle": "bookworm"
+    },
+    {
+      "id": "names-room-locked", "trigger": { "type": "touch", "spot": "names-room", "zone": "name-library" }, "notFlags": ["name-whole"], "repeat": true,
+      "lines": [
+        { "text": "Cánh cửa tròn khắc đầy tên người, khóa chặt. Cần chìa khóa ở phía tây và tấm thẻ tìm sách ở phía đông." }
+      ]
+    },
+    {
+      "id": "name-whole", "trigger": { "type": "battleWon", "monster": "bookworm" },
+      "lines": [
+        { "text": "Trên kệ trong cùng có hai cuốn sách nằm sát nhau. Cuốn thứ nhất kẹp nửa mảnh khăn xám, thêu chữ SƯƠNG." },
+        { "text": "Khang đặt hai mảnh khăn cạnh nhau. Những sợi chỉ tự tìm đến nhau, nối liền: SƯƠNG MAI." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Sương Mai… Đó là tên của người áo xám." },
+        { "still": "act-5-memory", "text": "Cuốn sách tự mở ra. Ngày xưa, trong làng có hai chị em: chị là Sương Mai, em là Nắng." },
+        { "still": "act-5-memory", "text": "Tối nào hai chị em cũng lên đỉnh núi, thắp đèn cho người đi đường khỏi lạc." },
+        { "still": "act-5-memory", "text": "Một đêm bão tuyết, Nắng lên thắp đèn một mình, rồi không thấy về. Sương Mai tìm mãi, gọi mãi, mùa tuyết này qua mùa tuyết khác." },
+        { "text": "“Nhớ em thì đau quá,” chị viết ở trang cuối. “Mình sẽ làm ra một thứ sương để quên. Để chẳng ai còn phải buồn như mình.”" },
+        { "speaker": "bubble", "portraitMood": "worried", "text": "Vậy ra Sương Quên… là từ một người quá nhớ em mình." },
+        { "speaker": "scoop", "portraitMood": "worried", "text": "Khang ơi! Cuốn thứ hai này… nó ấm! Mọi cuốn khác đều lạnh, chỉ có cuốn này ấm!" },
+        { "text": "Trên bìa cuốn sách ấm có một chữ: NẮNG. Ông Gáy lạch bạch chạy tới, mắt tròn xoe." },
+        { "speaker": "librarian", "portraitMood": "happy", "text": "Sách ấm nghĩa là người ấy vẫn đang chờ được gọi tên! Cậu bé còn ở trên núi!" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Nắng không về được vì sương che mất đường! Phải báo cho chị ấy ngay!" }
+      ],
+      "takeItems": ["torn-ribbon", "ink-key", "index-card"], "giveItems": ["dawn-scarf"], "setFlags": ["name-whole"]
+    },
+    {
+      "id": "summit-arrive", "trigger": { "type": "enterZone", "zone": "lost-summit" },
+      "lines": [
+        { "text": "Bão tuyết gầm rú. Bông tuyết không rơi xuống mà bay ngược lên trời." },
+        { "speaker": "gull", "portraitMood": "worried", "text": "Gió mạnh quá, Cánh không bay được! Mọi người bám vào nhau nhé!" },
+        { "speaker": "pebble", "portraitMood": "determined", "text": "Bám vào Sỏi này. Sỏi nặng, gió không thổi nổi đâu!" },
+        { "text": "Xa tít trên đỉnh, sau lớp sương dày, có một đốm sáng vàng bé xíu. Chớp… rồi lại chớp." }
+      ],
+      "setFlags": ["summit-reached"]
+    },
+    {
+      "id": "storm-pass", "trigger": { "type": "touch", "spot": "storm-pass", "zone": "lost-summit" }, "notFlags": ["yak-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Khe núi bị một con bò lông dài to như ngôi nhà chắn kín. Nó thở một cái, tuyết bay mù mịt." }
+      ],
+      "battle": "storm-yak"
+    },
+    {
+      "id": "yak-beaten", "trigger": { "type": "battleWon", "monster": "storm-yak" },
+      "lines": [
+        { "text": "Gió lặng bớt. Trên lớp tuyết trước mặt, hiện ra một dãy đèn đá cũ, dẫn lên cao." },
+        { "speaker": "scoop", "portraitMood": "neutral", "text": "Đèn của hai chị em đấy! Đi theo đèn là tới!" }
+      ],
+      "setFlags": ["yak-beaten"]
+    },
+    {
+      "id": "aurora-ridge", "trigger": { "type": "touch", "spot": "aurora-ridge", "zone": "lost-summit" }, "flags": ["yak-beaten"], "notFlags": ["fox-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Trên sườn núi, một con cáo chín đuôi lửa xanh tím đứng chắn đường, lưng quay về phía đốm sáng, như đang canh giữ nó." },
+        { "speaker": "hero", "portraitMood": "neutral", "text": "Nó không muốn ai lại gần ngọn đèn. Nó đang bảo vệ ai đó!" }
+      ],
+      "battle": "aurora-fox"
+    },
+    {
+      "id": "aurora-ridge-closed", "trigger": { "type": "touch", "spot": "aurora-ridge", "zone": "lost-summit" }, "notFlags": ["yak-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Bão tuyết dày quá, không thấy đường. Phải làm cho cơn bão ở khe núi lặng đi đã." }
+      ]
+    },
+    {
+      "id": "fox-beaten", "trigger": { "type": "battleWon", "monster": "aurora-fox" },
+      "lines": [
+        { "text": "Con cáo tha ra một chiếc găng tay trẻ con, cũ nhưng sạch sẽ, đặt trước chân Khang. Rồi nó ngước nhìn lên đỉnh." },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Găng của Nắng! Cảm ơn cậu đã trông bạn ấy suốt thời gian qua!" }
+      ],
+      "setFlags": ["fox-beaten"]
+    },
+    {
+      "id": "last-lamp", "trigger": { "type": "touch", "spot": "last-lamp", "zone": "lost-summit" }, "flags": ["fox-beaten"], "notFlags": ["giant-named"], "repeat": true,
+      "lines": [
+        { "text": "Gần tới đỉnh, một bóng áo xám đứng giữa bão tuyết." },
+        { "speaker": "grey-hood", "text": "Lại là cậu bé bướng bỉnh. Ta đã bảo quên đi rồi mà." },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Chị Sương Mai! Em biết tên chị rồi. Và em biết cả Nắng nữa!" },
+        { "speaker": "grey-hood", "text": "Nắng…? Sao nghe tên ấy… tim ta lại đau thế này…" },
+        { "text": "Sương quanh người chị bỗng cuộn lên, to dần, to dần, nuốt chửng cả chiếc áo xám!" },
+        { "speaker": "grey-hood", "text": "Dừng lại! Sương ơi, dừng lại! Nó… nó không nghe lời ta nữa!" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Bọt, Đốm, Cánh, Sỏi, Kem! Cứu chị ấy ra!" }
+      ],
+      "battle": "fog-giant"
+    },
+    {
+      "id": "last-lamp-closed", "trigger": { "type": "touch", "spot": "last-lamp", "zone": "lost-summit" }, "notFlags": ["fox-beaten"], "repeat": true,
+      "lines": [
+        { "text": "Đốm sáng vàng ở ngay trên kia, nhưng sương dày quá. Có con gì đang canh ở sườn núi phía dưới." }
+      ]
+    },
+    {
+      "id": "giant-named", "trigger": { "type": "battleWon", "monster": "fog-giant" },
+      "lines": [
+        { "text": "Khổng Lồ Sương quỳ xuống khóc. Giữa đám sương, Sương Mai ngồi ôm mặt, mũ trùm đã rơi." },
+        { "speaker": "dawn", "portraitMood": "sad", "text": "Chị nhớ ra rồi… Nhưng em ấy mất rồi. Nhớ ra thì có ích gì đâu?" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "Không đâu! Sách của Nắng vẫn còn ấm. Nắng đang chờ, chỉ là sương che mất đường về thôi!" },
+        { "text": "Khang lấy chiếc vỏ ốc ra. Chiếc vỏ ốc từng thì thầm “quên đi”. Lần này, Khang hét vào đó thật to:" },
+        { "speaker": "hero", "portraitMood": "determined", "text": "NẮNG ƠI!" },
+        { "text": "Bọt gọi. Đốm gọi. Cánh gọi. Sỏi gọi. Kem gọi. Năm tiếng gọi hòa vào nhau, bay vút lên trời." },
+        { "speaker": "rock-dragon", "text": "NẮNG… ƠI… ƠI… ƠI…!" },
+        { "text": "Rồng Echo hạ cánh xuống đỉnh núi, đôi cánh đá quạt tan màn sương. Trên đỉnh, đốm sáng vàng bừng lên." },
+        { "speaker": "lamp-boy", "portraitMood": "neutral", "text": "Chị ơi? Có phải chị gọi em không? Sương dày quá, em không thấy đường, nên em ngồi giữ đèn cho sáng." },
+        { "still": "act-5-reunion", "text": "Sương Mai chạy tới, ôm chầm lấy em. Ngọn đèn nhỏ soi hai cái bóng trên tuyết, và mặt trời bắt đầu mọc." },
+        { "still": "act-5-reunion", "speaker": "lamp-boy", "portraitMood": "happy", "text": "Sao chị khóc? Em mới đi có một đêm thôi mà!" },
+        { "speaker": "dawn", "portraitMood": "happy", "text": "Ừ, một đêm thôi. Một đêm dài ơi là dài. Trong sương, thời gian cũng quên trôi đi mất." },
+        { "text": "Khổng Lồ Sương nhìn hai chị em, thôi khóc. Nó nhỏ dần, nhỏ dần, thành một lớp sương sớm mỏng tang, lấp lánh nắng." },
+        { "speaker": "dawn", "portraitMood": "neutral", "text": "Chị cứ nghĩ quên thì sẽ hết buồn. Nhưng chính sương của chị đã giấu mất đường về của Nắng. Chị xin lỗi mọi người." },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Buồn thì đâu cần phải quên. Chỉ cần có người nhớ cùng mình thôi. Khăn của chị đây ạ!" },
+        { "text": "Từ Thư Viện, hàng nghìn cái tên bay lên như đom đóm, tỏa về khắp nơi, tìm đúng chủ của mình." },
+        { "speaker": "rock-dragon", "text": "Khang, cháu đã trả tên cho cả thế giới. Lên lưng ta nào, tất cả các cháu. Làng Suối Reo đang đợi!" }
+      ],
+      "takeItems": ["dawn-scarf", "fog-shell"], "setFlags": ["giant-named"], "goToZone": "brook-forest"
+    },
+    {
+      "id": "act-5-ending", "trigger": { "type": "enterZone", "zone": "brook-forest" }, "flags": ["giant-named"], "notFlags": ["act-5-done"],
+      "lines": [
+        { "still": "act-5-end-1", "text": "Rồng Echo lượn một vòng trên làng Suối Reo. Bên dưới, mọi người từ khắp nơi đã tới đông đủ, vẫy tay rối rít." },
+        { "speaker": "elder", "portraitMood": "happy", "text": "Khang về rồi! Ngày cháu ra khỏi làng với cây trượng, bà đã biết cháu sẽ làm được mà." },
+        { "speaker": "mole", "portraitMood": "happy", "text": "Chào cây nấm! À nhầm. Chào Khang! Bác đùa đấy, bác có đeo kính mà!" },
+        { "speaker": "knight", "portraitMood": "happy", "text": "Anh với Chú Đe rèn chung cái bếp nướng này đấy. Hai thầy trò cãi nhau cả buổi sáng, vui lắm!" },
+        { "speaker": "lighthouse-keeper", "portraitMood": "happy", "text": "Bông gửi lời chào! Nó phun nước cao tới mức ở đây cũng thấy cầu vồng." },
+        { "still": "act-5-end-2", "text": "Tối ấy, cả làng thắp đèn mở tiệc. Bánh của Chú Bột, canh của Bà Muối, trà của Cô Gừng, thơm lừng cả làng." },
+        { "still": "act-5-end-2", "text": "Bà Đà kể chuyện sa mạc. Bé Na và Bé Nút đuổi nhau quanh bàn, cười khanh khách." },
+        { "still": "act-5-end-2", "speaker": "ember", "portraitMood": "happy", "text": "Kem ơi, ngồi cạnh tớ này! Đừng lo, tớ vặn lửa nhỏ thôi." },
+        { "still": "act-5-end-2", "speaker": "scoop", "portraitMood": "happy", "text": "Kem ăn kem được không nhỉ? Có tính là ăn họ hàng không?" },
+        { "still": "act-5-end-3", "text": "Khuya, sáu người bạn nằm trên bãi cỏ bên suối ngắm sao: Khang, Bọt, Đốm, Cánh, Sỏi và Kem." },
+        { "still": "act-5-end-3", "speaker": "bubble", "portraitMood": "happy", "text": "Ngày trước tớ chỉ có một viên đá tròn làm bạn. Giờ đếm không hết luôn!" },
+        { "still": "act-5-end-4", "text": "Sáng hôm sau, một lớp sương mỏng phủ trên suối. Không ai sợ nữa. Sương Mai và Nắng nắm tay nhau đi trong sương, và nắng lên." },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Chào buổi sáng, sương mai!" },
+        { "text": "HẾT CHUYỆN SƯƠNG QUÊN. Cảm ơn Khang, người giữ những cái tên!" }
+      ],
+      "setFlags": ["act-5-done"]
+    },
+    {
+      "id": "dawn-chat", "trigger": { "type": "talk", "who": "dawn", "zone": "scarf-village" }, "flags": ["act-5-done"], "repeat": true,
+      "lines": [
+        { "speaker": "dawn", "portraitMood": "happy", "text": "Sương hiền rồi, nhưng vẫn ham chơi lắm. Thỉnh thoảng nó lại đậu lên một ngọn Đèn Nhớ, em thổi giúp chị nhé!" }
+      ]
+    },
+    {
+      "id": "lamp-boy-chat", "trigger": { "type": "talk", "who": "lamp-boy", "zone": "scarf-village" }, "flags": ["act-5-done"], "repeat": true,
+      "lines": [
+        { "speaker": "lamp-boy", "portraitMood": "happy", "text": "Tối nào chị em mình cũng lên thắp đèn. Giờ thì đi hai người, không bao giờ đi một mình nữa!" }
+      ]
+    }
+  ]
+}
