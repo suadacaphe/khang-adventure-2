@@ -20,7 +20,7 @@ export class MapScene extends Phaser.Scene {
     const picture = (key, file) => { if (!this.textures.exists(key)) this.load.image(key, `assets/${file}.png`); };
     const sheet = (key, file, size) => { if (!this.textures.exists(key)) this.load.spritesheet(key, `assets/${file}.png`, { frameWidth: size, frameHeight: size }); };
     for (const kind of ["map", "battle"]) loadOutfit(this, kind, adventure.gear);
-    for (const id of this.peopleHere()) picture(`npc-${id}`, `characters/npc/${id}`);
+    for (const id of [...this.peopleHere(), ...zone.guards.flatMap(({ looks }) => looks ?? [])]) picture(`npc-${id}`, `characters/npc/${id}`);
     for (const type of new Set([...Object.keys(map.objects), ...(map.changing ?? []).map((thing) => thing.type)])) sheet(objectTypes[type].sheet, `tilesets/${objectTypes[type].sheet}`, objectTypes[type].cell);
     for (const name of Object.values(map.look.grounds)) picture(name, `tilesets/${name}`);
     picture(`background-${map.look.background}`, `backgrounds/${map.look.background}`);
@@ -70,7 +70,9 @@ export class MapScene extends Phaser.Scene {
     this.followStory();
 
     const camera = this.cameras.main;
-    camera.setBounds(0, 0, this.world.width, this.world.height).setRoundPixels(true);
+    camera.setRoundPixels(true);
+    this.floor = null;
+    this.showFloor();
     camera.startFollow(this.hero, true, this.walking.cameraFollow, this.walking.cameraFollow);
     if (this.setup.debug) this.drawBlocks();
     onReady(this);
@@ -85,7 +87,7 @@ export class MapScene extends Phaser.Scene {
   drawGround(tileSize) {
     const map = this.make.tilemap({ data: this.world.tiles, tileWidth: tileSize, tileHeight: tileSize });
     const { grounds } = this.setup.map.look;
-    const sets = this.world.groundKinds.map((kind, i) => grounds[kind] && map.addTilesetImage(grounds[kind], grounds[kind], tileSize, tileSize, 0, 0, i * 16)).filter(Boolean);
+    const sets = this.world.groundKinds.map((kind, i) => grounds[kind] && map.addTilesetImage(`${kind} ${grounds[kind]}`, grounds[kind], tileSize, tileSize, 0, 0, i * 16)).filter(Boolean);
     map.createLayer(0, sets, 0, 0).setDepth(DEPTH.ground);
   }
 
@@ -114,9 +116,12 @@ export class MapScene extends Phaser.Scene {
     return this.add.ellipse(x, y - 2, width, Math.max(10, width * 0.28), 0x181615, 0.28).setDepth(DEPTH.flat + 1);
   }
 
-  addPerson(key, x, y) {
-    this.addShadow(x, y, 34);
-    return this.add.sprite(x, y, key).setOrigin(0.5, (PERSON.base + 1) / PERSON.cell).setDepth(y);
+  addPerson(key, x, y) { return this.addStander(key, x, y).sprite; }
+
+  /** A person with the shadow, who can be hidden. */
+  addStander(key, x, y) {
+    const shadow = this.addShadow(x, y, 34), sprite = this.add.sprite(x, y, key).setOrigin(0.5, (PERSON.base + 1) / PERSON.cell).setDepth(y);
+    return { shadow, sprite, setVisible(on) { sprite.setVisible(on); shadow.setVisible(on); } };
   }
 
   /** A friend with a walking sheet (characters/friends/<walk>.png, rows as Khang's): looks where it goes, stands still when he does. */
@@ -161,7 +166,7 @@ export class MapScene extends Phaser.Scene {
   }
 
   /** Soft light and fog: cheap pictures made here, so they can be see-through (the art files cannot). */
-  drawMood({ fog, glow, shade, dark }) {
+  drawMood({ fog, glow, shade, dark, snow }) {
     const { width, height } = this.scale;
     for (const { color } of this.glows) this.softSpot(`light-${color}`, 128, color);
     this.softSpot("soft-fog", 256, "226,246,228");
@@ -175,6 +180,17 @@ export class MapScene extends Phaser.Scene {
       x: (i * 397) % 1600, y: (i * 263) % 1100, pace: 0.6 + (i % 4) * 0.25,
       image: this.add.image(0, 0, "soft-fog").setScale(2.2 + (i % 3) * 0.5, 1 + (i % 2) * 0.3).setAlpha(fog.alpha).setScrollFactor(0).setDepth(DEPTH.fog),
     }));
+
+    // Snowflakes over the screen (map.look.mood.snow = { count, speed }; speed below 0: they rise).
+    this.snowSpeed = snow?.speed ?? 0;
+    if (snow) this.softSpot("snowflake", 16, "255,255,255");
+    this.snow = Array.from({ length: snow?.count ?? 0 }, (_, i) => ({
+      x: (i * 397) % 1100, y: (i * 263) % 850, pace: 0.6 + (i % 5) * 0.2, sway: i,
+      image: this.add.image(0, 0, "snowflake").setScale(0.6 + (i % 3) * 0.3).setAlpha(0.9).setScrollFactor(0).setDepth(DEPTH.fog),
+    }));
+
+    // Darkness over a part of the map, until the story lights it (map.dark = [{ area: [left, top, width, height], flags, notFlags }]).
+    this.darkness = (this.setup.map.dark ?? []).map(({ area: [left, top, w, h], ...when }) => ({ ...when, cover: this.add.rectangle(left, top, w, h, 0x04070f, 0.88).setOrigin(0).setDepth(DEPTH.light - 2), there: true }));
 
     if (this.textures.exists("vignette")) this.textures.remove("vignette"); // every zone has its own darkness
     const vignette = this.textures.createCanvas("vignette", width / 4, height / 4);
@@ -250,6 +266,35 @@ export class MapScene extends Phaser.Scene {
     this.hero.setPosition(x, y).setDepth(y);
     this.heroShadow.setPosition(x, y - 2);
     this.followAll();
+    this.showFloor();
+  }
+
+  /** A map may hold several floors side by side (map.floors = [{ area: [left, top, width, height], indoors }]): the camera shows only the one he is on. Indoors: no snow, no fog. */
+  showFloor() {
+    const { x, y } = this.heroAt, floors = this.setup.map.floors ?? [{ area: [0, 0, this.world.width, this.world.height] }];
+    const floor = floors.find(({ area: [left, top, w, h] }) => x >= left && x < left + w && y >= top && y < top + h) ?? floors[0];
+    if (floor === this.floor) return;
+    this.floor = floor;
+    this.cameras.main.setBounds(...floor.area).centerOn(x, y);
+    for (const { image } of [...this.fog, ...this.snow]) image.setVisible(!floor.indoors);
+  }
+
+  /** The other end of the stairs (or cave) he walks into, or null. map.stairs = [[[x, y], [x, y]]]: the feet of the two pictures. */
+  stairsAt({ x, y }) {
+    const [aside, below] = this.walking.stairReach;
+    for (const ends of this.setup.map.stairs ?? []) for (const k of [0, 1]) if (Math.abs(x - ends[k][0]) < aside && y >= ends[k][1] && y < ends[k][1] + below) return ends[1 - k];
+    return null;
+  }
+
+  /** Khang comes out in front of the stairs. */
+  climbTo([x, y]) {
+    this.heroAt = { x, y: y + this.walking.stairLanding };
+    this.facing = "down";
+    this.inside = null;
+    this.climbed = true; // until he lets go: holding "up" must not take him straight back
+    this.showFloor();
+    this.cameras.main.centerOn(x, y);
+    this.roamers.calm();
   }
 
   /** Friends step where Khang stepped, one after the other in a line (each followGap further back), never on top of each other. */
@@ -295,14 +340,17 @@ export class MapScene extends Phaser.Scene {
       if (gate && this.closed.has(gate[0])) { director.onTouch(gate[0]); return; }
       if (exit) { director.onExit(exit); return; }
     }
+    if (!this.setup.controls.direction()) this.climbed = false;
+    const stairs = !this.climbed && this.stairsAt(this.heroAt);
+    if (stairs) { director.onStairs(stairs); return; }
     const met = this.roamers.update(seconds, this.heroAt);
     if (met) director.onMeet(met);
   }
 
   addGuards(guards, spots) {
-    this.guards = guards.map(({ monster, spot }) => {
-      const body = addMonster(this, this.setup.adventure.monster(monster), ...spots[spot]);
-      body.sprite.setFlipX(true);
+    this.guards = guards.map(({ monster, spot, looks }) => { // looks = someone (a picture in characters/npc) stands there instead of the monster, until the battle
+      const body = looks ? this.addStander(`npc-${looks}`, ...spots[spot]) : addMonster(this, this.setup.adventure.monster(monster), ...spots[spot]);
+      if (!looks) body.sprite.setFlipX(true);
       const [x, y] = spots[spot];
       const fog = [-60, -10, 45].map((dy) => this.add.image(x, y + dy, "soft-fog").setScale(0.8, 0.6).setDepth(DEPTH.light - 1));
       return { monster, spot, body, fog };
@@ -332,6 +380,12 @@ export class MapScene extends Phaser.Scene {
     for (const { flags = [], notFlags = [], pictures } of this.changing) {
       const there = flags.every(story.has) && !notFlags.some(story.has);
       for (const picture of pictures) picture.setVisible(there);
+    }
+    for (const dark of this.darkness) {
+      const there = (dark.flags ?? []).every(story.has) && !(dark.notFlags ?? []).some(story.has);
+      if (there === dark.there) continue;
+      dark.there = there;
+      this.tweens.add({ targets: dark.cover, fillAlpha: there ? 0.88 : 0, duration: 900 });
     }
     this.closed = new Set();
     for (const spot of Object.keys(this.world.gates)) { // a gate is closed while the story has a scene there (a guard, or a door like the lamp room)
@@ -399,6 +453,11 @@ export class MapScene extends Phaser.Scene {
       cloud.x += this.fogSpeed * cloud.pace * seconds;
       const x = Phaser.Math.Wrap(cloud.x - scrollX * 1.1, 0, spanX) - 450, y = Phaser.Math.Wrap(cloud.y - scrollY * 1.1, 0, spanY) - 250;
       cloud.image.setPosition(x, y);
+    }
+    for (const flake of this.snow) {
+      flake.y += this.snowSpeed * flake.pace * seconds;
+      flake.sway += seconds;
+      flake.image.setPosition(Phaser.Math.Wrap(flake.x + Math.sin(flake.sway) * 18 - scrollX, 0, this.scale.width + 40) - 20, Phaser.Math.Wrap(flake.y - scrollY, 0, this.scale.height + 40) - 20);
     }
   }
 }

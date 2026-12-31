@@ -6,7 +6,7 @@
 
   "_idea_note": "Last act of the Forgetting Fog. The torn ribbon leads up the Upside-Down Mountain to a snowy village where everybody has a scarf with their name on it; now the scarves are blank. Khang helps three homes find a name again (three jobs in three corners), gets three spools of thread, and the old embroiderer sews his own name scarf: the library lets in only people with a name. On the frozen lake the fifth friend joins, Kem, a penguin chick (ice): the team has all five elements. Kem stands on the main road, so nobody can miss him (lesson of act 4). The Library of Names is a maze of ice shelves: a river of ink (Kem freezes it), a dark wing (Đốm lights it), then the Room of Names with the other half of the ribbon: Sương Mai, the grey hood. Her little brother Nắng went out in a snowstorm; she could not bear it and made the fog to forget. But the page with his name is still warm: he is waiting. On the summit her sorrow has grown into the Fog Giant, which listens to nobody, not even her. Khang does not fight Sương Mai, he frees her. He calls Nắng through the fog shell of act 3, which once whispered 'forget'. It was the fog that hid the way home from the boy, who kept a lamp burning. The end is at Suối Reo with friends from every act. What it says: being sad is no reason to forget, it only takes somebody to remember with you.",
 
-  "_after_note": "Act 5 starts once act 4 is done, with Ông La Bàn. TO DO when the maps are made and this file goes into config.acts: (1) act-4.json: compass-chat must wait for mountain-road (flags), or the first scene here is never reached; (2) act-4.json: sky-steps needs the exit { spot: to-village, to: scarf-village, needs: [mountain-road] } and its map the spot; (3) five friends need five places in a battle (FOUR_FRIENDS in js/battle-scene.js has four).",
+  "_after_note": "Act 5 starts once act 4 is done, with Ông La Bàn in the oasis (compass-chat in act-4.json stops then). The way up is in act-4.json: sky-steps, exit to-village. A guard with looks is drawn as that person until the battle.",
   "after": "act-4-done",
   "heroWeapon": "staff",
 
@@ -117,7 +117,7 @@
     },
     "fog-giant": {
       "name": "Khổng Lồ Sương", "element": "wind", "tier": "boss", "dropGrade": 3, "hp": 560, "attack": 26, "xp": 1000, "battleSize": 384,
-      "intro": "Sương từ khắp thế giới cuộn về, đứng dậy thành một người khổng lồ cao tới trời. Nó không có mặt, chỉ có tiếng khóc: “QUÊN… QUÊN HẾT ĐI…”",
+      "intro": "Sương từ khắp thế giới cuộn về, đứng dậy thành một người khổng lồ cao tới trời. Nó vừa khóc vừa gầm: “QUÊN… QUÊN HẾT ĐI…”",
       "win": "Khổng Lồ Sương quỳ xuống. Nó không gầm nữa, chỉ còn khóc thút thít như một đứa trẻ."
     }
   },
@@ -186,7 +186,7 @@
       "guards": [
         { "monster": "storm-yak", "spot": "storm-pass" },
         { "monster": "aurora-fox", "spot": "aurora-ridge" },
-        { "monster": "fog-giant", "spot": "last-lamp" }
+        { "monster": "fog-giant", "spot": "last-lamp", "looks": "grey-hood" }
       ],
       "restSpots": ["storm-lantern", "summit-lantern"],
       "exits": [{ "spot": "to-library", "to": "name-library", "needs": [] }]

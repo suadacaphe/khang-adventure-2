@@ -149,7 +149,7 @@ export const strings = {
     fuse: () => "Hai ngọn lửa, một món đồ! Lửa này cháy bằng Huy Hiệu Chữ.",
     engrave: () => "Mỗi Huy Hiệu Chữ là một từ cháu đã thuộc. Ông khắc đồ quý cho cháu nhé!",
   },
-  potionTitle: "Thuốc của Chị Lọ",
+  potionTitle: (name) => `Thuốc của ${name}`,
   engraveTitle: "Chọn kiểu, hệ và bậc",
   engrave: "Khắc",
   badgesHave: (count) => `${count} Huy Hiệu`,

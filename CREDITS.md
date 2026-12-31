@@ -71,3 +71,4 @@
 | assets/tilesets/ (summit-rock, summit-objects), assets/backgrounds/battle-summit.png, assets/monsters/ (storm-yak, aurora-fox, fog-giant), assets/characters/npc/ (grey-hood, dawn, lamp-boy), assets/portraits/ (dawn-*, lamp-boy-*) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-31 |
 | assets/icons/items/ và assets/characters/hero/ (*-wool-*, *-library-*, *-aurora-*) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-31 |
 | assets/scenes/ (act-5-memory, act-5-reunion, act-5-end-1 đến act-5-end-4) | Codex (OpenAI), công cụ vẽ hình có sẵn; thu nhỏ về 1024x768 bằng ffmpeg | 2026-12-31 |
+| assets/tilesets/ (library-gate, library-stairs, village-rock) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-31 |

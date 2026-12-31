@@ -417,3 +417,14 @@ Quy ước như Hồi 4. Quái canh dùng lại hình quái thường khi đư�
 |---|---|---|
 | icons/items/{staff,hat,body,charm}-aurora-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng đèn đá đỉnh núi, mũ lông viền dải cực quang, áo khoác lông, bùa giọt pha lê; 5 hệ | done |
 | characters/hero/battle/hero-aurora-*, hat-, charm-, staff-; overworld/body-, hat-, charm-, staff- | Khang mặc bộ này, 5 hệ, cỡ như bộ Hiệp Sĩ | done |
+
+## Lô 52 – Cửa vào Thư Viện (thêm khi làm bản đồ Hồi 5)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/library-gate.png | 256x256: cửa đôi bằng băng trong vách núi tuyết, hai đèn vàng, quyển sách băng phía trên | done |
+| tilesets/village-rock.png | 256x256: vách đá cho làng tuyết; cắt từ hai hình đã duyệt (đá Lô 47, tuyết Lô 45), không vẽ mới | done |
+
+## Lô 53 – Cầu thang Thư Viện
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| tilesets/library-stairs.png | 256x128, 2 hình 128: cầu thang băng đi lên, lối cầu thang đi xuống | done |

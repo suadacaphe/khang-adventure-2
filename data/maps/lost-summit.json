@@ -1,0 +1,282 @@
+{
+ "_note": "Map of the zone lost-summit; see brook-forest.json for the format. ground: . deep snow at night, x dark rock (nobody can stand there); # is not used, but its sheet gives the plain snow. In from the far south-west (to-library), east along the foot of the mountain, then up. Two ways round lead to the pass where the yak stands (gate storm-pass). Above it the shelf with a way east to the ridge of the fox (gate aurora-ridge) and from there along the top to the lamp (gate last-lamp). After the yak the old stone lamps light up and show the way (changing). Blind: two hollows on the way in and one by the path, one in the far west and one in the far east, the west corner, the hollow above it, the east corner, the two ledges in the north-west, the one in the north-east. guards: the giant looks like the grey hood until the battle (looks in story/act-5.json). Floors: a cave (floors, stairs) through the mountain is the only way from the foot up to the old path.",
+ "look": {
+  "grounds": {
+   "#": "summit-rock",
+   "x": "summit-rock"
+  },
+  "background": "battle-summit",
+  "music": "peak",
+  "mood": {
+   "fog": {
+    "count": 9,
+    "alpha": 0.12,
+    "speed": 34
+   },
+   "snow": {
+    "count": 80,
+    "speed": -90
+   },
+   "glow": 0.65,
+   "shade": 0.55,
+   "dark": 0.12
+  }
+ },
+ "ground": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xx.........xxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx............................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx............................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx....xxxxxxxxxxxx...........................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx......xxxxxxx.............xxxxxxxx.........xxxxxxxxx..xxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx........xxxx.........xxxxxxxxxxxxxxxx........xxxxxxx.....xxxxxxxxxxxx",
+  "xxxxxxxxxxxx........xxxx.........xxxxxxxxxxxxxxxxxxxx.....xxxxx.........xxxxxxxxx",
+  "xxxxxxxxxx...........xxx.........xxxxxxxxxxxxxxxxxxxxx....xxxxx............xxxxxx",
+  "xxxxxxx...............xxx.......xxxxxxxxxxxxxxxxxxxxxxx...xxxxx............xxxxxx",
+  "xxxxx..................x.....xxxxxxxxxxxxxxxxxxxxxxxxxx....xxxx..............xxxx",
+  "xxxxx......xxxxxxxx.........xxxxxxxxxxxxxxxxxxxxxxxxxxx....xx......xxxxxx.....xxx",
+  "xxxxx....xxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxxxxxx.............xxxxxx......xx",
+  "xxxx....xxxxxxxxxxx...........xxxxxx...........xxxxxx............xxxxxxxx......xx",
+  "xxxx....xxxxxxxxxxx..............x...............x...............xxxxxxxx......xx",
+  "xxx.....xxxxxxxxxxx..............................................xxxxxxxx......xx",
+  "xxx.....xxxxxxxxxxx..............................................xxxxxxxx......xx",
+  "xx.......xxxxx...xx.............................................xxxxxxxxxx....xxx",
+  "xx.......xxxxx...xxxx.......xxxxxx...............xxxxx.........xx..xxxxxxxx..xxxx",
+  "xx.......xxxxx...xxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxx.....xxxxxxxxxxxxx",
+  "xxx.....xxxxxx...xxxx.xxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxx......xxxxxxxxxxxx",
+  "xxxx....xxxxxx...........xxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxx......xxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx............xxxxxxxxxxxxxx...xxxxxxxxxxx....xxx........xxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxx...xxxxxxxx..................xxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxx...xxx.....................xxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx.............xxxxxxxxx.........................xxxxxxxxxxx.....xx",
+  "xxxxxxxxxxxxxxxxx.............xxxxx..........................xxxxxxxxxxxxx.....xx",
+  "xxxxxxxxxxxxxxxxxx.............xxx..........................xxxxxxxxxxxxx.......x",
+  "xxxxxxxxxxxxxxxxxxxxx.xxxxx.....x............xxxxxx.......xxxxxxxxxxxxxxx.......x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx.........xxxxxxxxxxxxx.....xxxxxxxxxxxxxxxxxx.......x",
+  "xxxx..xxxxxxxxxxxxxxxxxxxxxxx.........xxxxxxxxxxx.....xxxxxxxxxxxxxxxxxxxx.....xx",
+  "xxx....xxxxxxxxx.....xxxxxxx...........xxxxxxx.......xxxxx.......xxxxxxxxxx....xx",
+  "xxx.....xxxxxx.........xxxx.............xxxx.........xxx...........xxxxxxxx....xx",
+  "xx......xxxxx...........xx..............xx.........................xxxxxxxx....xx",
+  "xx......xxxxx......................................................xxxxxxxxx...xx",
+  "xx......xxxxx......................................................xxxxxxxxx...xx",
+  "xxx.....xxxxxx.......................................xxx...........xxxxxxxx....xx",
+  "xxx....xxxxxxxxx.....xxxxxxxxxx.....xxxxxxxxxx.....xxxxxxx.......xxxxxxxxxx....xx",
+  "xxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxx",
+  "xxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.....xxx",
+  "xxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxx",
+  "xxxx....xxxxxxxxxxxxxxxxxxxxxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxx",
+  "xxxx....xxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.........xx",
+  "xxxxx....xxxxxxxxxxxxxxxxxxxxxxxxx......xxx.....xxxxxxxxxxxxxxxxxxxxxx.........xx",
+  "xxxxx........xxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxx.........xx",
+  "xxxx..........xxxxxxxxxxxx.....xxxxxx..............xxxxxx.......xxxx..........xxx",
+  "xxxx...........xxxxxxxx...........xxx...............xxx.......................xxx",
+  "xxxx..............xxxx..................................................x...xxxxx",
+  "xxxx..................................................................xxxxxxxxxxx",
+  "xxxx....................................xxx....xxx.................xxxxxxxxxxxxxx",
+  "xxxxxx.......xxx..................xxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxx.......x.....xxxxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.................xxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx..................x.xxxxxxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx........................x...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...........xxxx........................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...........xxxx...............xx......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxx........xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxx....xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxx....xxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxx....xxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxx.....xxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx.........xxxxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.........xxxxxxxxxxxx.....xxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...........xxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...........xxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...........xxxxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.........xxxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxx.....xxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "objects": {
+  "stone-lamp": [[3430, 340], [2600, 350], [2080, 270], [768, 3130], [704, 4774], [1766, 4326], [2624, 4058], [794, 4109]],
+  "frozen-falls": [[1070, 2250], [1200, 1590], [4200, 1420], [990, 520], [1790, 560], [4200, 600], [3540, 1700], [2690, 1090], [307, 2240], [4864, 1894], [1792, 3168], [320, 1280], [4838, 960], [3968, 3162], [1344, 4250], [2368, 4838], [384, 4096]],
+  "bent-pine": [[3077, 266], [652, 3388], [2407, 2919], [2210, 3219], [3429, 507], [2652, 1844], [2334, 513], [412, 3021], [4428, 832], [1715, 3438], [2431, 3244], [869, 556], [4050, 1481], [3384, 218], [1575, 664], [3693, 1299], [4874, 2376], [3689, 1700], [2209, 2503], [2236, 1968], [2408, 2334], [2970, 2192], [1689, 1866], [2027, 3372], [1071, 788], [3721, 3194], [1955, 711], [963, 2364], [1784, 1081], [4783, 2081], [3301, 1751], [3530, 2359], [1809, 2238], [1103, 1813], [2791, 1261], [4742, 1063], [3571, 1969], [1063, 3283], [380, 920], [685, 797], [1173, 2534], [4212, 3161], [2495, 225], [283, 3223]],
+  "ice-cave": [[4736, 2854], [512, 4787], [3904, 2304], [2432, 4019]]
+ },
+ "changing": [
+  {
+   "type": "stone-lamp-out",
+   "x": 2520,
+   "y": 1560,
+   "notFlags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp",
+   "x": 2520,
+   "y": 1560,
+   "flags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp-out",
+   "x": 2750,
+   "y": 1470,
+   "notFlags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp",
+   "x": 2750,
+   "y": 1470,
+   "flags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp-out",
+   "x": 2530,
+   "y": 1330,
+   "notFlags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp",
+   "x": 2530,
+   "y": 1330,
+   "flags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp-out",
+   "x": 2940,
+   "y": 1130,
+   "notFlags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp",
+   "x": 2940,
+   "y": 1130,
+   "flags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp-out",
+   "x": 3240,
+   "y": 1290,
+   "notFlags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp",
+   "x": 3240,
+   "y": 1290,
+   "flags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp-out",
+   "x": 3500,
+   "y": 1040,
+   "notFlags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp",
+   "x": 3500,
+   "y": 1040,
+   "flags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp-out",
+   "x": 3690,
+   "y": 900,
+   "notFlags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp",
+   "x": 3690,
+   "y": 900,
+   "flags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp-out",
+   "x": 3470,
+   "y": 720,
+   "notFlags": [
+    "yak-beaten"
+   ]
+  },
+  {
+   "type": "stone-lamp",
+   "x": 3470,
+   "y": 720,
+   "flags": [
+    "yak-beaten"
+   ]
+  }
+ ],
+ "walls": [[2491, 1536, 58, 24], [2721, 1446, 58, 24], [2501, 1306, 58, 24], [2911, 1106, 58, 24], [3211, 1266, 58, 24], [3471, 1016, 58, 24], [3661, 876, 58, 24], [3441, 696, 58, 24]],
+ "bridges": [],
+ "gates": {
+  "storm-pass": [2430, 1590, 390, 60],
+  "aurora-ridge": [3430, 760, 360, 60],
+  "last-lamp": [2690, 180, 60, 420]
+ },
+ "monsters": {
+  "snow-hare": [[3150, 2380], [1260, 1790], [3620, 1900], [3020, 1230], [1010, 700], [1408, 3328], [3008, 3200], [4672, 2880]],
+  "ram-earth": [[1970, 2280], [1120, 2450], [4200, 1620], [1480, 1270], [4200, 830], [320, 2560], [3712, 3328], [4832, 1216]],
+  "scarf-ghost": [[2340, 2200], [3440, 1790], [1790, 700], [3460, 1230], [1500, 1880], [1920, 3328], [4864, 2112], [1728, 4544], [2592, 4902]],
+  "melt-seal": [[2940, 2350], [1420, 1690], [3930, 1160], [2400, 1230], [2304, 2912], [4032, 3296], [320, 1472], [544, 4250], [2240, 4954]],
+  "aurora-wisp": [[2140, 2430], [3010, 1850], [1600, 1090], [3830, 1250], [3160, 470], [2688, 3110], [4128, 2368], [3392, 3264], [1472, 4506], [1056, 4070]]
+ },
+ "spots": {
+  "to-library": [470, 3270],
+  "hero-start": [590, 3250],
+  "storm-lantern": [768, 3170],
+  "summit-lantern": [3430, 380],
+  "storm-pass": [2625, 1700],
+  "aurora-ridge": [3600, 850],
+  "last-lamp": [2720, 400]
+ },
+ "floors": [
+  {
+   "area": [0, 0, 5120, 3584]
+  },
+  {
+   "area": [0, 3648, 3008, 1664],
+   "indoors": true
+  }
+ ],
+ "stairs": [[ [4736, 2854], [512, 4787]],
+  [[3904, 2304], [2432, 4019]]
+ ]
+}

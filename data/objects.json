@@ -1,5 +1,5 @@
 {
-  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it). Act 3 (sea): harbor-*, fishing-boat … lobster-cages from Lô 31 (its little lighthouse lamp is not used: the lighthouse on the isle stays the only one; memory lanterns are the usual lantern); coral-branch … reef-cave from Lô 34; lighthouse, keeper-cottage, spray-rocks … oil-barrels from Lô 35. Act 4 (desert): caravan-tent … camp-forge stand in the oasis (Lô 38, 44), city-arch … star-gate in the buried city (Lô 39), rope-bridge-h … sky-lantern on the floating stones (Lô 40). lever-up / lever-down and inner-gate are used under a map's changing (they come and go with the story and never block: the map's walls and gates do).",
+  "_note": "Things that can stand on a map. sheet = picture in assets/tilesets/, cell = size of one picture in it, frame = which one. base = pixel row (in the cell) where it touches the ground. block = [width, height] of the part that stops Khang, measured up from the ground; blockShift moves it sideways. flat = lies on the ground, Khang always walks over it. low = too low to hide Khang. glow = [x, y, size, colour] of a light, from the middle of the base (no colour = warm yellow). smoke = [x, y] of a chimney top, from the middle of the base: puffs rise there once the map's look.smokeAfter flag is set. tower-*: Tháp Thử Thách (data/tower.json); tower-down is the hole he walks into to go out (low: he can stand in front of it). Act 3 (sea): harbor-*, fishing-boat … lobster-cages from Lô 31 (its little lighthouse lamp is not used: the lighthouse on the isle stays the only one; memory lanterns are the usual lantern); coral-branch … reef-cave from Lô 34; lighthouse, keeper-cottage, spray-rocks … oil-barrels from Lô 35. Act 4 (desert): caravan-tent … camp-forge stand in the oasis (Lô 38, 44), city-arch … star-gate in the buried city (Lô 39), rope-bridge-h … sky-lantern on the floating stones (Lô 40). Act 5 (snow): snow-hut … snow-fence stand in the scarf village (Lô 45), reading-desk … library-gate in the library (Lô 46, 52), stone-lamp … frozen-falls on the summit (Lô 47). lever-up / lever-down and inner-gate are used under a map's changing (they come and go with the story and never block: the map's walls and gates do).",
   "tree-round": {
     "sheet": "forest-trees",
     "cell": 128,
@@ -1278,6 +1278,315 @@
       0,
       -56,
       220
+    ]
+  },
+  "snow-hut": {
+    "sheet": "village-snow-house",
+    "cell": 256,
+    "frame": 0,
+    "base": 245,
+    "block": [
+      170,
+      84
+    ],
+    "glow": [
+      0,
+      -60,
+      230
+    ]
+  },
+  "snow-house": {
+    "sheet": "village-snow-house",
+    "cell": 256,
+    "frame": 1,
+    "base": 248,
+    "block": [
+      172,
+      80
+    ],
+    "glow": [
+      -4,
+      -60,
+      230
+    ]
+  },
+  "scarf-line": {
+    "sheet": "village-snow-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 112,
+    "block": [
+      96,
+      14
+    ]
+  },
+  "wood-pile": {
+    "sheet": "village-snow-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 115,
+    "block": [
+      104,
+      34
+    ]
+  },
+  "tea-stall": {
+    "sheet": "village-snow-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 120,
+    "block": [
+      92,
+      34
+    ],
+    "glow": [
+      0,
+      -40,
+      170
+    ]
+  },
+  "snow-sled": {
+    "sheet": "village-snow-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 116,
+    "block": [
+      92,
+      24
+    ],
+    "low": true
+  },
+  "snow-pine": {
+    "sheet": "village-snow-objects2",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      36,
+      20
+    ]
+  },
+  "ice-cave": {
+    "sheet": "village-snow-objects2",
+    "cell": 128,
+    "frame": 1,
+    "base": 117,
+    "block": [
+      98,
+      40
+    ]
+  },
+  "snow-boulder": {
+    "sheet": "village-snow-objects2",
+    "cell": 128,
+    "frame": 2,
+    "base": 119,
+    "block": [
+      84,
+      32
+    ]
+  },
+  "snow-fence": {
+    "sheet": "village-snow-objects2",
+    "cell": 128,
+    "frame": 3,
+    "base": 115,
+    "block": [
+      74,
+      14
+    ],
+    "low": true
+  },
+  "reading-desk": {
+    "sheet": "library-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 115,
+    "block": [
+      84,
+      32
+    ],
+    "glow": [
+      22,
+      -66,
+      190
+    ]
+  },
+  "library-ladder": {
+    "sheet": "library-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      60,
+      20
+    ]
+  },
+  "book-stack": {
+    "sheet": "library-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 115,
+    "block": [
+      74,
+      30
+    ],
+    "low": true
+  },
+  "broken-bridge": {
+    "sheet": "library-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 110,
+    "block": [
+      84,
+      30
+    ]
+  },
+  "library-lamp-out": {
+    "sheet": "library-objects2",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      30,
+      16
+    ]
+  },
+  "library-lamp": {
+    "sheet": "library-objects2",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      30,
+      16
+    ],
+    "glow": [
+      0,
+      -66,
+      230
+    ]
+  },
+  "frozen-ink": {
+    "sheet": "library-objects2",
+    "cell": 128,
+    "frame": 2,
+    "base": 106,
+    "flat": true
+  },
+  "golden-letters": {
+    "sheet": "library-objects2",
+    "cell": 128,
+    "frame": 3,
+    "base": 108,
+    "low": true,
+    "glow": [
+      0,
+      -46,
+      150
+    ]
+  },
+  "stairs-up": {
+    "sheet": "library-stairs",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      100,
+      40
+    ]
+  },
+  "stairs-down": {
+    "sheet": "library-stairs",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      100,
+      40
+    ]
+  },
+  "names-door": {
+    "sheet": "names-door",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      240,
+      60
+    ],
+    "glow": [
+      0,
+      -90,
+      240
+    ]
+  },
+  "library-gate": {
+    "sheet": "library-gate",
+    "cell": 256,
+    "frame": 0,
+    "base": 248,
+    "block": [
+      200,
+      60
+    ],
+    "glow": [
+      0,
+      -110,
+      260
+    ]
+  },
+  "stone-lamp-out": {
+    "sheet": "summit-objects",
+    "cell": 128,
+    "frame": 0,
+    "base": 120,
+    "block": [
+      58,
+      24
+    ]
+  },
+  "stone-lamp": {
+    "sheet": "summit-objects",
+    "cell": 128,
+    "frame": 1,
+    "base": 120,
+    "block": [
+      58,
+      24
+    ],
+    "glow": [
+      0,
+      -56,
+      240
+    ]
+  },
+  "bent-pine": {
+    "sheet": "summit-objects",
+    "cell": 128,
+    "frame": 2,
+    "base": 117,
+    "block": [
+      44,
+      20
+    ],
+    "blockShift": -26
+  },
+  "frozen-falls": {
+    "sheet": "summit-objects",
+    "cell": 128,
+    "frame": 3,
+    "base": 118,
+    "block": [
+      98,
+      38
+    ],
+    "glow": [
+      0,
+      -46,
+      170,
+      "120,200,235"
     ]
   }
 }

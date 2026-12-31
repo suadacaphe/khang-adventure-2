@@ -9,6 +9,7 @@ const HERO_X = 330, MONSTER_X = 752;
 // Khang's party stands staggered, as in a classic side-view battle: each friend [x, feet above (−) or below (+) his ground line].
 const FRIEND_SPOTS = [[228, -50], [150, 10], [70, -54]];
 const FOUR_FRIENDS = [[238, -54], [174, 10], [112, -54], [50, 10]]; // four stand closer, two behind and two in front
+const FIVE_FRIENDS = [[246, -62], [198, 14], [150, -62], [102, 14], [54, -62]]; // five: three behind, two in front
 const POSE = { stance: 0, cast: 1, hurt: 2, victory: 3 };
 const FOOT = 7; // empty rows under the feet in a battle picture (ART-CONTRACT.md section E)
 
@@ -40,7 +41,7 @@ export class BattleScene extends Phaser.Scene {
     const size = monster.battleSize;
     this.hero = this.add.sprite(HERO_X, GROUND, paintOutfit(this, "battle", adventure.gear, this.setup.gearData.outfit), POSE.stance).setOrigin(0.5, (battleHeight - FOOT) / battleHeight).setDepth(2); // in front of his friends
     this.foe = this.add.sprite(MONSTER_X, GROUND, `battle-${monster.sprite}`, 0).setOrigin(0.5, (size - FOOT) / size).setFlipX(true).setScale(monster.scale ?? 1).setDepth(2);
-    const places = this.setup.friends.length > FRIEND_SPOTS.length ? FOUR_FRIENDS : FRIEND_SPOTS;
+    const places = [FIVE_FRIENDS, FOUR_FRIENDS].find((spots) => spots.length === this.setup.friends.length) ?? FRIEND_SPOTS;
     this.friends = this.setup.friends.map((friend, i) => {
       const [x, shift] = places[i % places.length], ground = GROUND + shift;
       const depth = 2 + shift / 100; // the lower on screen, the nearer: in front

@@ -1,0 +1,321 @@
+{
+ "_note": "Map of the zone name-library; see brook-forest.json for the format. ground: . ice floor, ~ ink, x shelves of ice (nobody can stand there); # is not used, but its sheet gives the plain floor. In from the door hall in the far south (to-village), north through the hall of lists. Ông Gáy sits in the reading hall. West: the ink river across the hall (gate ink-river on the crossing; Kem freezes it, changing = broken bridge, then ice). East: the dark wing (gate dark-wing; dark = the darkness over it until wing-lit). The round door of the Room of Names (gate names-room) is in the north; the ladder to the summit (to-summit) behind it. Once the river is frozen and the wing lit, both go on round the north to the door. Two big halls in the south corners go round to the quiet halls. Blind: a long room in the west (beyond the river) and one in the east (beyond the dark wing), the aisle west of the reading hall. Floors: the second floor (stairs from the long rooms in the west and the east) is the only way to the hall before the Room of Names; the cellar under the south-east hall is a blind extra.",
+ "look": {
+  "grounds": {
+   "#": "library-shelf",
+   "~": "ink-river",
+   "x": "library-shelf"
+  },
+  "background": "battle-library",
+  "music": "cave",
+  "mood": {
+   "fog": {
+    "count": 4,
+    "alpha": 0.07,
+    "speed": 6
+   },
+   "glow": 0.65,
+   "shade": 0.5,
+   "dark": 0.08
+  }
+ },
+ "ground": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...........................xx.................xxx................xxxxxxxxxxxxx",
+  "xxx...........................xx.................xxx................xxxxxxxxxxxxx",
+  "xxx...........................xx.................xxx.....xxxxxx...............xxx",
+  "xxx.......xxx.................xx.................xxx.....xxxxxx...............xxx",
+  "xxx.......xxxxxx...xxxxxxxx...xx.................xxx..........................xxx",
+  "xxx.......xxxxxx...xxxxxxxx...xxxxxxxxx...xxxxxxxxxx................xxx.......xxx",
+  "xxx.......xxxxxx...xxxxxxxx...xxxxxxxxx...xxxxxxxxxx................xxx.......xxx",
+  "xxx....xxxxxxxxx...xxxxxxxx...xxxxxxxxx...xxxxxxxxxx...xxxxxxxx...xxxxx.......xxx",
+  "xxx....xxxxxx.............x...xx.................xxx...xxxxxxxx...xxxxxxxx....xxx",
+  "xxx.......xxx.............x...xx.................xxx...xxxxxxxx...xxxxxxxx....xxx",
+  "xxx.......xxx.............x...xx.................xx....xxxxxxxx...xxxxx.......xxx",
+  "xxx.......xxx...xx........x...xx....xx.....xx....xx....xxxxxxxx...xxxxx.......xxx",
+  "xxx.......xxx.............xxxxxx....xx.....xx....xx....xxxxxxxx...xxxxx.......xxx",
+  "xxx.......xxx.............xxxxxx.................xxxxxxxxxxxxxx...xxxxx.......xxx",
+  "xxxxxx....xxx.............xx.....................xxxxxxx............xxx....xxxxxx",
+  "xxxxxx....xxx.............xx........xxxxxxxxxxxxxxxxxxxx............xxx....xxxxxx",
+  "xxx.......xxx.............xx........xxxxxxxxxxxxxxxxxxxx............xxx.......xxx",
+  "xxx.......xxx.~~~~~~~~~~~.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxx.......xxx",
+  "xxx.......xxx.~~~~~~~~~~~.xxx.......................xxxx....xxxx....xxx.......xxx",
+  "xxx.......xxx.~~~~~~~~~~~.xxx.......................xxxx....xxxx....xxx.......xxx",
+  "xxx....xxxxxx.............xxx.......................xxxx............xxxxxx....xxx",
+  "xxx....xxxxxx.............xxx....xxxx.......xxxx....xxxx............xxxxxx....xxx",
+  "xxx.......xxx....................xxxx.......xxxx....................xxx.......xxx",
+  "xxx.......xxx...xxxxxx......................................xxxx....xxx.......xxx",
+  "xxx.......xxx...xxxxxx......................................xxxx....xxx.......xxx",
+  "xxx.......xxx.............xxx.......................xxxx............xxx.......xxx",
+  "xxxxxxxxxxxxx.............xxx.......................xxxx............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx.............xxx.......................xxxx............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxx............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxx...........xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx.........xxxxxxxxxxxxx...........xxxxxxxxxxx...........xxxxxxxxxxxxx",
+  "xxxxxx...xxxx...xxx...xxxxxxxxxxxxx...........xxxxxxxxxxx...........xxxxxxxxxxxxx",
+  "xxxxxx..........xxx..........................................xxxx...........xxxxx",
+  "xxxxxx.......................................................xxxx...........xxxxx",
+  "xxxxxx......................................................................xxxxx",
+  "xxxxxx...xxxx.........xxxxxxxxxxxxx...........xxxxxxxxxxx...........xxxxx...xxxxx",
+  "xxxxxx...xxxx.........xxxxxxxxxxxxx...........xxxxxxxxxxx...........xxxxx...xxxxx",
+  "xxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxx",
+  "xxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxx",
+  "xxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxx",
+  "xxx.................xxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxx.................xxx",
+  "xxx.................xxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxx.................xxx",
+  "xxx.................xxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxx.................xxx",
+  "xxx....xxx...xxx....xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxx....xxx...xxx....xxx",
+  "xxx....xxx...xxx....xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxx....xxx...xxx....xxx",
+  "xxx.................xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxx.................xxx",
+  "xxx...........................................................................xxx",
+  "xxx....xxx...xxx.................................................xxx...xxx....xxx",
+  "xxx....xxx...xxx.................................................xxx...xxx....xxx",
+  "xxx.................xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxx.................xxx",
+  "xxx.................xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxx.................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx..........xxxxxxx...............xxxxxxx..........xxxxx..........xxxxxxxxxxxxxx",
+  "xxx..........xxxxxxx...............xxxxxxx..........xxxxx..........xxxxxxxxxxxxxx",
+  "xxx..........xxxxxxx....xxxxxxx....xxxxxxx..........xxxxx..........xxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxx....xxxxxxx..........xxxxx......................xx",
+  "xxx................................xxxxxxx..........xxxxx......................xx",
+  "xxx................................xxxxxxx..........xxxxx......................xx",
+  "xxx...xxxx...xxxxxxx...............xxxxxxx....xxx...xxxxx..........xxx.........xx",
+  "xxx..........xxxxxxxxxxxxxxxx......xxxxxxx..........xxxxx..........xxx.........xx",
+  "xxx..........xxxxxxxxxxxxxxxx......xxxxxxx..........xxxxxxxxxxxxxxxxxx...xxx...xx",
+  "xxx..........xxxxxxx................................xxxxxxxxxxxxxxxxxx...xxx...xx",
+  "xxxxxx...xxxxxxxxxxx................................xxxxxxxxxxxxxxxxxx.........xx",
+  "xxxxxx...xxxxxxxxxxx................................xxxxxxxxxxxxxxxxxx.........xx",
+  "xxxxxx...xxxxxxxxxxx.......xxxxxxxxxxxxxxxxxx...xxxxxxxxx......................xx",
+  "xxxxxx...xxxxxxxxxxx.......xxxxxxxxxxxxxxxxxx...xxxxxxxxx......................xx",
+  "xxx..............xxx...............xxxxxxxxxx...xxxxxxxxx................xxx...xx",
+  "xxx..............xxx...............xxxx.............xxxxx....xxxxx.......xxx...xx",
+  "xxx.....xxxx.....xxx...............xxxx.............xxxxx....xxxxx.............xx",
+  "xxx.....xxxx.....xxx...............xxxx....xxxxx....xxxxx......................xx",
+  "xxx..............xxx...............xxxx.............xxxxx......................xx",
+  "xxx..............xxx...............xxxx.............xxxxx......................xx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "objects": {
+  "library-lamp": [[2340, 2420], [2780, 2420], [1930, 1420], [3130, 1420], [2140, 860], [2980, 860], [920, 1580], [2336, 3200], [2784, 3200], [256, 3008], [4896, 3008], [256, 320], [4883, 512], [678, 4006], [2778, 4006], [1376, 4006], [2086, 5056], [3699, 4800], [4902, 4186], [960, 4890], [2592, 4954]],
+  "reading-desk": [[2090, 1700], [2670, 1500], [3010, 1760], [1060, 2200], [4080, 2300], [1290, 330], [3500, 330], [1470, 1050], [2280, 260], [704, 2982], [4416, 2982], [320, 896], [1600, 3315], [288, 4416], [2022, 4250], [3200, 4480], [320, 5056], [3168, 5082], [3750, 4314], [4576, 4992]],
+  "book-stack": [[2260, 1790], [2890, 1870], [1970, 1850], [900, 2560], [4240, 2580], [3760, 2300], [1830, 300], [4200, 330], [940, 900], [2910, 330], [1480, 1120], [2200, 380], [256, 3488], [1152, 2970], [4864, 3488], [3987, 2970], [4640, 960], [3584, 3315], [2816, 3494], [2099, 3968], [1382, 4774], [934, 5082], [2816, 4570], [4928, 4634], [3738, 5082], [4352, 4774], [4160, 3968]],
+  "library-ladder": [[2000, 1400], [3030, 1400], [1260, 2170], [3940, 2240], [1540, 760], [3360, 900], [890, 1860], [2560, 210], [1126, 3200], [4000, 3200], [538, 896], [4890, 1344], [2304, 3507], [1088, 4147], [2496, 4531], [4531, 4352], [1766, 4608]],
+  "golden-letters": [[2430, 1480], [2770, 1700], [2090, 1010], [3020, 1040], [1180, 2480], [3920, 2560], [1500, 380], [3940, 480], [2340, 420], [2800, 420], [1340, 900], [704, 3264], [256, 1408], [4864, 864], [448, 2688], [4736, 2688], [2560, 2944], [1536, 4570], [1958, 4890], [678, 4352], [2880, 4442], [4864, 4992], [4352, 5056], [806, 5056]],
+  "stairs-up": [[352, 1664], [4768, 1664], [2560, 947], [3904, 4070]],
+  "stairs-down": [[384, 4070], [3008, 4070], [1600, 4928], [4416, 3251]]
+ },
+ "changing": [
+  {
+   "type": "broken-bridge",
+   "x": 1216,
+   "y": 1500,
+   "notFlags": [
+    "ink-frozen"
+   ]
+  },
+  {
+   "type": "frozen-ink",
+   "x": 1170,
+   "y": 1300,
+   "flags": [
+    "ink-frozen"
+   ]
+  },
+  {
+   "type": "frozen-ink",
+   "x": 1260,
+   "y": 1300,
+   "flags": [
+    "ink-frozen"
+   ]
+  },
+  {
+   "type": "frozen-ink",
+   "x": 1170,
+   "y": 1345,
+   "flags": [
+    "ink-frozen"
+   ]
+  },
+  {
+   "type": "frozen-ink",
+   "x": 1260,
+   "y": 1345,
+   "flags": [
+    "ink-frozen"
+   ]
+  },
+  {
+   "type": "frozen-ink",
+   "x": 1170,
+   "y": 1392,
+   "flags": [
+    "ink-frozen"
+   ]
+  },
+  {
+   "type": "frozen-ink",
+   "x": 1260,
+   "y": 1392,
+   "flags": [
+    "ink-frozen"
+   ]
+  },
+  {
+   "type": "frozen-ink",
+   "x": 1216,
+   "y": 1425,
+   "flags": [
+    "ink-frozen"
+   ]
+  },
+  {
+   "type": "library-lamp-out",
+   "x": 3650,
+   "y": 1230,
+   "notFlags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "library-lamp",
+   "x": 3650,
+   "y": 1230,
+   "flags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "library-lamp-out",
+   "x": 4230,
+   "y": 1230,
+   "notFlags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "library-lamp",
+   "x": 4230,
+   "y": 1230,
+   "flags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "library-lamp-out",
+   "x": 3820,
+   "y": 1590,
+   "notFlags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "library-lamp",
+   "x": 3820,
+   "y": 1590,
+   "flags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "library-lamp-out",
+   "x": 4230,
+   "y": 1880,
+   "notFlags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "library-lamp",
+   "x": 4230,
+   "y": 1880,
+   "flags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "library-lamp-out",
+   "x": 3650,
+   "y": 1950,
+   "notFlags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "library-lamp",
+   "x": 3650,
+   "y": 1950,
+   "flags": [
+    "wing-lit"
+   ]
+  },
+  {
+   "type": "names-door",
+   "x": 2560,
+   "y": 700,
+   "notFlags": [
+    "name-whole"
+   ]
+  }
+ ],
+ "dark": [
+  {
+   "area": [3540, 1050, 830, 990],
+   "notFlags": [
+    "wing-lit"
+   ]
+  }
+ ],
+ "walls": [[830, 1230, 60, 230], [1540, 1230, 70, 230], [3635, 1214, 30, 16], [4215, 1214, 30, 16], [3805, 1574, 30, 16], [4215, 1864, 30, 16], [3635, 1934, 30, 16]],
+ "bridges": [[1140, 1230, 152, 230]],
+ "gates": {
+  "ink-river": [1110, 1230, 212, 250],
+  "dark-wing": [3490, 1550, 60, 230],
+  "names-room": [2440, 640, 240, 70]
+ },
+ "monsters": {
+  "paper-moth": [[2120, 1880], [1540, 2430], [3910, 1540], [3340, 700], [1820, 620], [3180, 2430], [320, 3232], [4480, 3488], [320, 1280], [1920, 3328], [960, 4173], [2048, 4442], [3968, 4762]],
+  "ink-blot": [[1020, 1570], [1470, 1560], [1520, 880], [1060, 1090], [4140, 1300], [1088, 3456], [4032, 3008], [4736, 1280], [1408, 4544], [4890, 4736]],
+  "candle-hopper": [[3200, 1630], [1200, 2240], [4140, 2320], [2070, 830], [4120, 760], [1440, 760], [704, 3488], [4832, 3232], [320, 512], [3264, 3328], [2496, 4570], [448, 4736], [2944, 4800], [4256, 4160]],
+  "biting-book": [[1740, 1660], [3640, 2430], [3910, 1880], [2870, 960], [1180, 360], [3540, 480], [448, 2560], [4736, 2560], [4736, 608], [2560, 2432], [1856, 4582], [2048, 4966], [4608, 4646], [3776, 4992]]
+ },
+ "spots": {
+  "to-village": [2560, 3500],
+  "hero-start": [2560, 3390],
+  "library-lantern": [2336, 3230],
+  "shelf-lantern": [1930, 1450],
+  "to-summit": [2560, 250],
+  "ink-river": [1216, 1460],
+  "dark-wing": [3520, 1660],
+  "names-room": [2560, 750],
+  "librarian": [2670, 1560]
+ },
+ "floors": [
+  {
+   "area": [0, 0, 5120, 3584]
+  },
+  {
+   "area": [0, 3648, 3392, 1664],
+   "indoors": true
+  },
+  {
+   "area": [3456, 3648, 1664, 1664],
+   "indoors": true
+  }
+ ],
+ "stairs": [[ [352, 1664], [384, 4070]],
+  [[4768, 1664], [3008, 4070]],
+  [[2560, 947], [1600, 4928]],
+  [[4416, 3251], [3904, 4070]]
+ ]
+}

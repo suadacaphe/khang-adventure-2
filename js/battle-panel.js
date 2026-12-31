@@ -79,6 +79,7 @@ export function createBattlePanel({ root, elements, moves, sound }) {
     open({ heroName, monster }) {
       heroCard.title.textContent = heroName;
       monsterCard.title.replaceChildren(icon(`skills/${monster.element}`), element("span", "", monster.name));
+      monsterCard.title.classList.toggle("long", monster.name.length > 16);
       choices.replaceChildren(); say(""); result.hidden = true; root.hidden = false;
     },
     close() { root.hidden = true; keys = {}; },

@@ -92,6 +92,7 @@
   "cloud-lantern": [2080, 1250],
   "hawk-step": [1500, 1375],
   "mirror-step": [3390, 760],
-  "peak-foot": [2490, 340]
+  "peak-foot": [2490, 340],
+  "to-village": [2010, 360]
  }
 }

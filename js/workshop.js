@@ -3,19 +3,19 @@
 import { button, element, iconOf } from "./element.js";
 import { strings } from "./strings.js";
 
-/** Who keeps each shop (a scene "opens" it): its pages and the face beside them. */
+/** The pages of each shop (a scene "opens" it). Its keeper is whoever he talked to. */
 const PLACES = {
-  workshop: { tabs: ["forge", "buy", "sell", "stone"], face: "smith-neutral" },
-  "potion-shop": { tabs: ["potions"], face: "potion-maker-neutral" },
-  "camp-forge": { tabs: ["fuse", "forge", "buy", "sell", "stone"], face: "camp-smith-neutral" },
-  "badge-shop": { tabs: ["engrave"], face: "engraver-neutral" },
+  workshop: { tabs: ["forge", "buy", "sell", "stone"] },
+  "potion-shop": { tabs: ["potions"] },
+  "camp-forge": { tabs: ["fuse", "forge", "buy", "sell", "stone"] },
+  "badge-shop": { tabs: ["engrave"] },
 };
 const wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
 
 /** asking = word-question.js. */
 export function createWorkshop({ root, config, gearData, tradeData, adventure, view, sound, asking }) {
   const { gear, trade } = adventure, { slots, grades } = gearData, { potions, stone, coin, forge, engrave, fuse: fuseRules } = tradeData;
-  let place = "workshop", tab = "forge", slot = "staff", sheet = 0, news = "";
+  let place = "workshop", keeper = null, tab = "forge", slot = "staff", sheet = 0, news = "";
   let grade = 0; // engraving: which of the grades he wants
   let main = null, other = null; // the two things on the anvil
   let chosen = null, sure = false, target = null; // sell, stone, buy: what he looks at; asked twice; the new element
@@ -46,7 +46,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
 
   function drawSide() {
     const side = element("div", "side"), face = element("img", "face");
-    face.src = `assets/portraits/${PLACES[place].face}.png`;
+    face.src = `assets/portraits/${keeper.id}-neutral.png`;
     side.append(face, element("p", "says", news || strings.smithSays[tab](trade.state.winsLeft)));
     if (tab === "buy" || tab === "potions") return side;
     for (const [id, { name }] of Object.entries(slots)) {
@@ -184,7 +184,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
     }
   }
 
-  /** Chị Lọ sells only potions. */
+  /** Only potions: Chị Lọ, and one seller in each later act. */
   function drawPotions() {
     const grid = element("div", "things"), top = element("div", "top");
     potionTiles((value, picture, price) => {
@@ -195,7 +195,7 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
       grid.append(node);
       return node;
     }, trade.state.potions);
-    top.append(element("div", "name", strings.potionTitle));
+    top.append(element("div", "name", strings.potionTitle(keeper.name)));
     return [top, grid, ...(chosen ? [drawPotion(chosen)] : [])];
   }
 
@@ -291,12 +291,12 @@ export function createWorkshop({ root, config, gearData, tradeData, adventure, v
 
   return {
     /** Resolves when Khang leaves. onDealt = called after everything he pays, sells or makes. */
-    /** shop = a key of PLACES. */
-    open(onDealt, shop = "workshop") {
+    /** shop = a key of PLACES; who = { id, name } of its keeper. */
+    open(onDealt, shop, who) {
       return new Promise((done) => {
         onDeal = onDealt;
         forget();
-        place = shop; grade = 0;
+        place = shop; keeper = who; grade = 0;
         tab = PLACES[place].tabs[0];
         slot = Object.keys(slots).find(trade.canForge) ?? "staff";
         close = () => { close = null; root.hidden = true; done(); };

@@ -173,7 +173,8 @@
         { "monster": "fog-serpent", "spot": "peak-foot" }
       ],
       "restSpots": ["steps-lantern", "cloud-lantern"],
-      "exits": [{ "spot": "to-city", "to": "buried-city", "needs": [] }]
+      "exits": [{ "spot": "to-city", "to": "buried-city", "needs": [] },
+        { "spot": "to-village", "to": "scarf-village", "needs": ["mountain-road"], "locked": "Phía trên là ngọn núi lộn ngược. Phải hỏi Ông La Bàn xem trên đó có gì đã." }]
     }
   ],
 
@@ -375,7 +376,7 @@
       ]
     },
     {
-      "id": "compass-chat", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["piece-stone"], "repeat": true,
+      "id": "compass-chat", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["piece-stone"], "notFlags": ["act-4-done"], "repeat": true,
       "lines": [
         { "speaker": "map-maker", "portraitMood": "happy", "text": "Nghe cát hát mà xem. Đồi nào cũng có tên cả đấy." }
       ]

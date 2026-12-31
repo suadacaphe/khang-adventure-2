@@ -13,10 +13,11 @@ html, body {
 
 .panel { border: 16px solid; border-image: url(assets/ui/panel.png) 16 fill; padding: 4px 14px; image-rendering: pixelated; }
 #zone-name, #toast, #notice { position: absolute; left: 50%; transform: translateX(-50%); pointer-events: none; text-align: center; }
-#zone-name { top: 24px; animation: zone-name 3.5s both; }
+#zone-name { top: 24px; left: 539px; white-space: nowrap; animation: zone-name 3.5s both; }
 #toast { top: 130px; white-space: nowrap; animation: zone-name 3.5s both; }
 #notice { top: 42%; }
 #notice:empty { display: none; }
+#zone-name.long { font-size: 18px; padding: 0 8px; } /* between the settings button and the goal */
 @keyframes zone-name { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
 
 /* The stage is always 1024 x 768, laid exactly over the game picture (js/main.js scales it). */
@@ -31,6 +32,7 @@ html, body {
 .monster-card { right: 20px; }
 .card .title { display: flex; align-items: center; gap: 8px; height: 32px; font-size: 22px; white-space: nowrap; }
 .card .title img { width: 32px; height: 32px; }
+.card .title.long { font-size: 18px; } /* a long monster name stays inside the card */
 .small { font-size: 16px; min-height: 22px; color: #633e23; }
 .bar { height: 16px; padding: 3px; background: #3b3432; }
 .bar i { display: block; height: 10px; background: #6a8339; transition: width 0.35s; }
@@ -171,6 +173,7 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 #travel .title { font-size: 30px; margin-bottom: 4px; }
 #travel .acts, #travel .list { display: grid; gap: 6px 10px; }
 #travel .acts { grid-auto-flow: column; grid-auto-columns: 1fr; margin: 4px 0; }
+#travel .acts button { white-space: nowrap; padding: 0 2px; }
 #travel .acts button:not(.chosen) { filter: brightness(0.75) saturate(0.6); }
 #travel .list { grid-template-columns: 1fr 1fr; }
 #travel .zone { grid-column: 1 / -1; margin: 6px 0 0; font-size: 20px; opacity: 0.8; }

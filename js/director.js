@@ -74,7 +74,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     if (gained.length) sound.play("item");
     for (const id of gained) hud.toast(strings.gotItem(data.items[id].name), `assets/icons/items/${id}.png`);
     if (!scene.battle) save(); // with a battle: saved after it
-    if (scene.opens) { await workshop.open(save, scene.opens); save(); }
+    if (scene.opens) { await workshop.open(save, scene.opens, { id: scene.trigger.who, name: story.nameOf(scene.trigger.who) }); save(); }
     if (scene.battle) await fight(adventure.monster(scene.battle));
     if (scene.goToZone) { const next = data.zones.find((z) => z.id === scene.goToZone); await goTo(next, next.restSpots[0]); }
   }
@@ -239,6 +239,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     showGoal();
     hud.show(true);
     zoneName.textContent = zone.name;
+    zoneName.classList.toggle("long", zone.name.length > 18);
     zoneName.hidden = true; void zoneName.offsetWidth; // starts the animation again
     zoneName.hidden = false;
   }
@@ -260,6 +261,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     // What the map reports:
     onMeet: (met) => lead(() => fight(met.home, met)),
     onTouch: (spot) => lead(() => playScene({ type: "touch", spot, zone: zone.id })),
+    onStairs: (end) => lead(async () => { await flash(false); map.climbTo(end); save(); await flash(true); }),
     onExit: (exit) => lead(() => leave(exit)),
     onNear: (person, lantern) => {
       if (busy) return;
