@@ -72,3 +72,4 @@
 | assets/icons/items/ và assets/characters/hero/ (*-wool-*, *-library-*, *-aurora-*) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-31 |
 | assets/scenes/ (act-5-memory, act-5-reunion, act-5-end-1 đến act-5-end-4) | Codex (OpenAI), công cụ vẽ hình có sẵn; thu nhỏ về 1024x768 bằng ffmpeg | 2026-12-31 |
 | assets/tilesets/ (library-gate, library-stairs, village-rock) | Codex (OpenAI), công cụ vẽ hình có sẵn; cắt và thu nhỏ bằng tools/art.mjs | 2026-12-31 |
+| js/pixelfx/ (hiệu ứng chiêu) | pixelfx của Patch và Hugo Duprez, giấy phép MIT (github.com/patch-gg/pixelfx, bản 5294518); chép nguyên phần cần dùng, màu đổi theo bảng màu của game trong data/spells.json | 2026-12-31 |

@@ -24,7 +24,6 @@ export class MapScene extends Phaser.Scene {
     for (const type of new Set([...Object.keys(map.objects), ...(map.changing ?? []).map((thing) => thing.type)])) sheet(objectTypes[type].sheet, `tilesets/${objectTypes[type].sheet}`, objectTypes[type].cell);
     for (const name of Object.values(map.look.grounds)) picture(name, `tilesets/${name}`);
     picture(`background-${map.look.background}`, `backgrounds/${map.look.background}`);
-    for (const element of Object.keys(config.elements)) picture(`spell-${element}`, `icons/skills/${element}`);
     const kinds = new Set([...Object.keys(map.monsters), ...zone.guards.map((g) => g.monster)]);
     const friends = story.followers().map((id) => adventure.looksLike(characters[id].overworld)); // a friend who joins here was a guard of this zone
     for (const { walk } of Object.values(characters)) if (walk) sheet(`friend-${walk}`, `characters/friends/${walk}`, PERSON.cell); // friends who walk in four directions

@@ -22,7 +22,7 @@
   "_mana_note": "Moves cost mana; a missed word costs none. perRight = back after a right answer with a move that is free. afterWin = back after a won battle. Full at a rest point, after a level up and after losing.",
   "mana": { "most": 10, "perRight": 2, "afterWin": 3 },
 
-  "_moves_note": "Four per element, in the order he learns them; the weapon's element says which four he has. They work only if he knows the word. mana = cost, power = damage times this, hits = shared between so many hits, heal = share of full HP back, guard = share of the monster's next guardHits hits that is stopped, burn = share of a normal hit the monster loses on each of burnTurns turns, boost = extra share of his next hit. Pictures: assets/icons/moves/<id>.png. How a move looks: js/spell-show.js.",
+  "_moves_note": "Four per element, in the order he learns them; the weapon's element says which four he has. They work only if he knows the word. mana = cost, power = damage times this, hits = shared between so many hits, heal = share of full HP back, guard = share of the monster's next guardHits hits that is stopped, burn = share of a normal hit the monster loses on each of burnTurns turns, boost = extra share of his next hit. Pictures: assets/icons/moves/<id>.png. How a move looks: data/spells.json.",
   "moves": {
     "water-ball": { "element": "water", "name": "Bóng Nước", "mana": 0, "power": 1, "text": "Ném một quả bóng nước." },
     "healing-rain": { "element": "water", "name": "Mưa Lành", "mana": 3, "power": 1.2, "heal": 0.2, "text": "Mưa hồi máu cho Khang, rồi bóng nước bay ra." },

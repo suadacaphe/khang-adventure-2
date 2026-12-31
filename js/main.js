@@ -1,5 +1,6 @@
 // Starts the game: reads the data files, offers the saved game, opens the zone. director.js leads from there.
 // Add ?fps to the address to see the speed, or ?debug to see also what blocks the way.
+import { loadSpells } from "./spell-show.js";
 import { createAdventure } from "./adventure.js";
 import { createBag } from "./bag.js";
 import { createBattlePanel } from "./battle-panel.js";
@@ -63,6 +64,7 @@ async function start() {
   $("notice").textContent = strings.loading;
   $("rotate").firstElementChild.textContent = strings.rotate;
   const [config, objectTypes, sounds, gearData, tradeData, towerRules] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json", "data/tower.json"].map(readJson));
+  const spells = readJson("data/spells.json").then(loadSpells); // while he looks at the first screen
   const data = joinActs(await Promise.all(config.acts.map(readJson)));
   gearData.sets = setsInGame(gearData.sets, data.monsters);
   const sound = createSound(sounds);
@@ -73,6 +75,7 @@ async function start() {
   const zone = data.zones.find((z) => z.id === (saved?.zone ?? data.startZone));
   const wordFile = await readJson(config.words.file);
   const { words } = wordFile;
+  await spells;
 
   const story = createStory(data);
   const elements = Object.keys(config.elements), gear = createGear(gearData, elements);

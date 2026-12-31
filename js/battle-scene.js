@@ -236,7 +236,7 @@ export class BattleScene extends Phaser.Scene {
       this.setup.panel.say(friend.attackLine);
       await this.hop(friend, 24);
       this.spellLook = this.sparksOf(friend.element);
-      await this.throwSpell(friend.element, { from: friend.x + 56, height: 40 + GROUND - friend.ground, size: 0.6 });
+      await this.throwSpell(friend.element, { from: friend.x + 56, height: 40 + GROUND - friend.ground });
       const result = this.battle.friendAttack(friend);
       await this.hitFoe(result);
       if (result.outcome) return result.outcome;
@@ -282,29 +282,18 @@ export class BattleScene extends Phaser.Scene {
     return outcome;
   }
 
-  /** A cloud of sparks flies to the monster, or over its head when the word was wrong. */
-  async throwSpell(element, { hits = true, from = HERO_X + 74, height = 84, size = 1 }) {
-    const { colors, gravity, spread } = this.setup.config.elements[element];
-    const spell = this.add.image(from, GROUND - height, `spell-${element}`).setScale(size / 2).setDepth(6);
-    const trail = this.add.particles(0, 0, "spark", {
-      speed: { min: 20, max: spread * 0.6 }, lifespan: { min: 250, max: 600 }, scale: { start: 2.5, end: 0.5 },
-      gravityY: gravity * 0.4, tint: colors.map(toColor), frequency: 12, quantity: 3, maxAliveParticles: 100,
-    }).setDepth(5);
-    trail.startFollow(spell);
+  /** A spell of this element flies to the monster, or past it when the word was wrong. */
+  async throwSpell(element, { hits = true, from = HERO_X + 74, height = 84 }) {
     this.setup.sound.play(`cast-${element}`);
-    await this.tween({ targets: spell, scale: size, duration: 260 });
-    await this.tween({ targets: spell, x: hits ? MONSTER_X - 20 : MONSTER_X + 360, y: GROUND - 84, duration: hits ? 360 : 560, ease: "Quad.easeIn" });
-    trail.stop();
+    await this.show.throw(element, [from, GROUND - height], [hits ? MONSTER_X - 20 : MONSTER_X + 360, GROUND - 84], hits ? 0.48 : 0.7, hits);
     if (!hits) this.setup.sound.play("miss");
-    spell.setVisible(false);
-    setTimeout(() => trail.scene && trail.destroy(), 700);
   }
 
   async hitFoe({ damage, multiplier, armorBroken }) {
     const { colors, gravity, spread } = this.spellLook;
     this.foe.setFrame(1);
     this.setup.sound.play(armorBroken ? "armor-break" : multiplier > 1 ? "strong-hit" : "hit");
-    this.burst(MONSTER_X, this.foeMiddle, colors, multiplier > 1 ? 60 : 28, gravity, spread * (multiplier > 1 ? 1.5 : 1));
+    if (multiplier > 1) this.burst(MONSTER_X, this.foeMiddle, colors, 60, gravity, spread * 1.5); // the spell itself shows an ordinary hit
     if (armorBroken) this.burst(MONSTER_X, this.foeMiddle, [0xfbf7e0, 0xfcdb6f], 40, 700, 320);
     if (multiplier > 1) this.cameras.main.shake(180, 0.008);
     this.number(MONSTER_X, GROUND - this.setup.monster.battleSize, `-${damage}`, multiplier > 1 ? "#fcdb6f" : "#fbf7e0", multiplier > 1);
