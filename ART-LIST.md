@@ -385,13 +385,13 @@ Quy ước như Hồi 4. Quái canh dùng lại hình quái thường khi đư�
 ## Lô 47 – Đỉnh Lộn Ngược
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/summit-rock.png, summit-snow.png (256x256) | sườn đá tối, tuyết dày ban đêm | todo |
-| tilesets/summit-objects.png (512x128) | đèn đá tắt, đèn đá sáng, thông cong, thác đóng băng | todo |
-| storm-yak, aurora-fox | Bò Bão Tuyết (Băng), Cáo Cực Quang chín đuôi (Lửa): trùm nhỏ (trận 512x256, bản đồ 192x96) | todo |
-| fog-giant | Khổng Lồ Sương, trùm hệ Gió (trận 768x384, bản đồ 256x128) | todo |
-| characters/npc/grey-hood.png | người áo xám trùm mũ, không thấy mặt, đứng trên bản đồ | todo |
-| dawn, lamp-boy | Sương Mai bỏ mũ (neutral/sad/happy), Bé Nắng cầm đèn (neutral/happy): hình đi bản đồ + chân dung | todo |
-| backgrounds/battle-summit.png | 1024x768, đêm bão tuyết, cực quang sau sương, một đốm sáng vàng | todo |
+| tilesets/summit-rock.png (256x256) | sườn đá tối trên tuyết đêm (ô 0 là tuyết trơn) | done |
+| tilesets/summit-objects.png (512x128) | đèn đá tắt, đèn đá sáng, thông cong, thác đóng băng | done |
+| storm-yak, aurora-fox | Bò Bão Tuyết (Băng), Cáo Cực Quang chín đuôi (Lửa): trùm nhỏ (trận 512x256, bản đồ 192x96) | done |
+| fog-giant | Khổng Lồ Sương, trùm hệ Gió (trận 768x384, bản đồ 256x128) | done |
+| characters/npc/grey-hood.png | người áo xám trùm mũ, không thấy mặt, đứng trên bản đồ | done |
+| dawn, lamp-boy | Sương Mai bỏ mũ (neutral/sad/happy), Bé Nắng cầm đèn (neutral/happy): hình đi bản đồ + chân dung | done |
+| backgrounds/battle-summit.png | 1024x768, đêm bão tuyết, cực quang sau sương, một đốm sáng vàng | done |
 
 ## Lô 48 – Ảnh tĩnh Hồi 5
 | File | Mô tả | Trạng thái |
@@ -399,3 +399,21 @@ Quy ước như Hồi 4. Quái canh dùng lại hình quái thường khi đư�
 | scenes/act-5-memory.png (1024x768) | trong trang sách: hai chị em thắp đèn trên đỉnh núi tuyết | todo |
 | scenes/act-5-reunion.png (1024x768) | Sương Mai ôm Nắng cạnh ngọn đèn, mặt trời mọc | todo |
 | scenes/act-5-end-1.png … act-5-end-4.png (1024x768) | Rồng Echo bay trên làng Suối Reo, mọi người vẫy tay; tiệc đêm; Khang và 5 bạn nằm ngắm sao; sáng sớm hai chị em nắm tay đi trong sương mỏng | todo |
+
+## Lô 49 – Bộ đồ Khăn Len (rơi từ quái Làng Khăn Thêu)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/items/{staff,hat,body,charm}-wool-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng cuộn len cắm hai que đan, mũ len có quả bông, áo len quàng khăn, bùa cúc áo gỗ; 5 hệ | done |
+| characters/hero/battle/hero-wool-*, hat-, charm-, staff-; overworld/body-, hat-, charm-, staff- | Khang mặc bộ này, 5 hệ, cỡ như bộ Hiệp Sĩ | done |
+
+## Lô 50 – Bộ đồ Thủ Thư (rơi từ quái Thư Viện)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/items/{staff,hat,body,charm}-library-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng quyển sách mở, mũ thủ thư cài lông chim, áo gi-lê khóa sách, bùa quyển sách nhỏ; 5 hệ | done |
+| characters/hero/battle/hero-library-*, hat-, charm-, staff-; overworld/body-, hat-, charm-, staff- | Khang mặc bộ này, 5 hệ, cỡ như bộ Hiệp Sĩ | done |
+
+## Lô 51 – Bộ đồ Cực Quang (rơi từ quái Đỉnh Lộn Ngược)
+| File | Mô tả | Trạng thái |
+|---|---|---|
+| icons/items/{staff,hat,body,charm}-aurora-{water,fire,ice,wind,earth}.png | 20 hình 64x64: trượng đèn đá đỉnh núi, mũ lông viền dải cực quang, áo khoác lông, bùa giọt pha lê; 5 hệ | done |
+| characters/hero/battle/hero-aurora-*, hat-, charm-, staff-; overworld/body-, hat-, charm-, staff- | Khang mặc bộ này, 5 hệ, cỡ như bộ Hiệp Sĩ | done |
