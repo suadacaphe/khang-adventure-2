@@ -360,7 +360,7 @@ Quy ước như Hồi 4. Quái canh dùng lại hình quái thường khi đư�
 ## Lô 45 – Làng Khăn Thêu
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/snow-ground.png, snow-path.png, frozen-lake.png (256x256) | tuyết trắng, lối đi tuyết nén, mặt hồ băng | todo |
+| tilesets/snow-path.png, frozen-lake.png (256x256, trên nền tuyết; ô số 0 là tuyết trơn) | tuyết trắng, lối đi tuyết nén, mặt hồ băng | chờ Bạn duyệt |
 | tilesets/village-snow-house.png (512x256) | hai nhà gỗ tròn mái tuyết dày, cửa sổ vàng ấm | todo |
 | tilesets/village-snow-objects.png, village-snow-objects2.png (512x128) | dây phơi khăn trắng, đống củi, quầy trà, xe trượt tuyết; thông phủ tuyết, hang băng, tảng đá tuyết, hàng rào | todo |
 | embroiderer, woodcutter, button-girl, tea-lady | Bà Len, Bác Củi, Bé Nút, Cô Gừng: hình đi bản đồ + chân dung neutral/worried/happy | todo |

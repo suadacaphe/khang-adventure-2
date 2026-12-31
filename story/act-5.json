@@ -47,7 +47,7 @@
     },
     "aurora-wisp": {
       "name": "Đốm Cực Quang", "element": "fire", "tier": "normal", "hp": 420, "attack": 21, "xp": 290,
-      "intro": "Một đốm lửa xanh tím nhảy múa trên tuyết, đi tới đâu tuyết xèo xèo tới đó!",
+      "intro": "Một đốm lửa xanh lục nhảy múa trên tuyết, đi tới đâu tuyết xèo xèo tới đó!",
       "win": "Đốm Cực Quang sáng ấm lên, bay vút lên trời nhập vào dải sáng."
     },
     "paper-moth": {
@@ -112,7 +112,7 @@
     },
     "aurora-fox": {
       "name": "Cáo Cực Quang", "element": "fire", "tier": "miniBoss", "dropGrade": 2, "hp": 500, "attack": 25, "xp": 500, "battleSize": 256,
-      "intro": "Một con cáo có chín cái đuôi lửa xanh tím đứng chắn trên sườn núi. Nó nhìn Khang, rồi nhìn lên đỉnh, gầm gừ như đang giữ một bí mật!",
+      "intro": "Một con cáo có chín cái đuôi lửa xanh lục đứng chắn trên sườn núi. Nó nhìn Khang, rồi nhìn lên đỉnh, gầm gừ như đang giữ một bí mật!",
       "win": "Cáo Cực Quang dụi đầu vào tay Khang. Chín cái đuôi sáng rực, soi rõ con đường lên đỉnh."
     },
     "fog-giant": {
@@ -604,7 +604,7 @@
     {
       "id": "aurora-ridge", "trigger": { "type": "touch", "spot": "aurora-ridge", "zone": "lost-summit" }, "flags": ["yak-beaten"], "notFlags": ["fox-beaten"], "repeat": true,
       "lines": [
-        { "text": "Trên sườn núi, một con cáo chín đuôi lửa xanh tím đứng chắn đường, lưng quay về phía đốm sáng, như đang canh giữ nó." },
+        { "text": "Trên sườn núi, một con cáo chín đuôi lửa xanh lục đứng chắn đường, lưng quay về phía đốm sáng, như đang canh giữ nó." },
         { "speaker": "hero", "portraitMood": "neutral", "text": "Nó không muốn ai lại gần ngọn đèn. Nó đang bảo vệ ai đó!" }
       ],
       "battle": "aurora-fox"
