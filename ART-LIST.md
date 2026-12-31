@@ -373,14 +373,14 @@ Quy ước như Hồi 4. Quái canh dùng lại hình quái thường khi đư�
 ## Lô 46 – Thư Viện Những Cái Tên
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/library-floor.png, library-shelf.png, ink-river.png (256x256) | nền băng xanh, kệ sách băng (tường mê cung), sông mực đen | todo |
-| tilesets/library-objects.png, library-objects2.png (512x128) | bàn đọc có đèn, thang gỗ, chồng sách, cầu gãy; đèn cổ tắt, đèn cổ sáng, mặt mực đóng băng, chữ vàng bay | todo |
-| tilesets/names-door.png (256x256) | cửa tròn khắc hàng trăm cái tên | todo |
-| librarian | Ông Gáy: hình đi bản đồ + chân dung neutral/worried/happy | todo |
-| paper-moth, ink-blot, candle-hopper, biting-book | Bướm Giấy (Gió), Vệt Mực (Nước), Nến Nhảy (Lửa), Sách Cắn (Đất) | todo |
-| bookworm | Mọt Sách Khổng Lồ, trùm nhỏ hệ Đất (trận 512x256, bản đồ 192x96) | todo |
-| backgrounds/battle-library.png | 1024x768 | todo |
-| icons/items/ink-key.png, index-card.png, dawn-scarf.png (64x64) | chìa khóa, tấm thẻ tìm sách, khăn xám đã nối liền | todo |
+| tilesets/library-shelf.png, ink-river.png (256x256, trên nền băng; ô số 0 là nền băng trơn) | nền băng xanh, kệ sách băng (tường mê cung), sông mực đen | done |
+| tilesets/library-objects.png, library-objects2.png (512x128) | bàn đọc có đèn, thang gỗ, chồng sách, cầu gãy; đèn cổ tắt, đèn cổ sáng, mặt mực đóng băng, chữ vàng bay | done |
+| tilesets/names-door.png (256x256) | cửa tròn khắc hàng trăm cái tên | done |
+| librarian | Ông Gáy: hình đi bản đồ + chân dung neutral/worried/happy | done |
+| paper-moth, ink-blot, candle-hopper, biting-book | Bướm Giấy (Gió), Vệt Mực (Nước), Nến Nhảy (Lửa), Sách Cắn (Đất) | done |
+| bookworm | Mọt Sách Khổng Lồ, trùm nhỏ hệ Đất (trận 512x256, bản đồ 192x96) | done |
+| backgrounds/battle-library.png | 1024x768 | done |
+| icons/items/ink-key.png, index-card.png, dawn-scarf.png (64x64) | chìa khóa, tấm thẻ tìm sách, khăn xám đã nối liền | done |
 
 ## Lô 47 – Đỉnh Lộn Ngược
 | File | Mô tả | Trạng thái |
