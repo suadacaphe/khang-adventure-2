@@ -360,15 +360,15 @@ Quy ước như Hồi 4. Quái canh dùng lại hình quái thường khi đư�
 ## Lô 45 – Làng Khăn Thêu
 | File | Mô tả | Trạng thái |
 |---|---|---|
-| tilesets/snow-path.png, frozen-lake.png (256x256, trên nền tuyết; ô số 0 là tuyết trơn) | tuyết trắng, lối đi tuyết nén, mặt hồ băng | chờ Bạn duyệt |
-| tilesets/village-snow-house.png (512x256) | hai nhà gỗ tròn mái tuyết dày, cửa sổ vàng ấm | todo |
-| tilesets/village-snow-objects.png, village-snow-objects2.png (512x128) | dây phơi khăn trắng, đống củi, quầy trà, xe trượt tuyết; thông phủ tuyết, hang băng, tảng đá tuyết, hàng rào | todo |
-| embroiderer, woodcutter, button-girl, tea-lady | Bà Len, Bác Củi, Bé Nút, Cô Gừng: hình đi bản đồ + chân dung neutral/worried/happy | todo |
-| penguin-ice + characters/friends/scoop.png + chân dung scoop | Kem, cánh cụt con (Băng): bản đồ, trận, đi 4 hướng, 4 biểu cảm | todo |
-| snow-hare, scarf-ghost, melt-seal, ram-earth, aurora-wisp | Thỏ Tuyết (Băng), Khăn Bay (Gió), Hải Cẩu (Nước), Dê Núi (Đất), Đốm Cực Quang (Lửa) | todo |
-| sled-dog, runaway-snowman | Chó Kéo Xe (Gió), Người Tuyết mũi cà rốt quàng khăn (Băng) | todo |
-| backgrounds/battle-snow.png | 1024x768, trên cao là sa mạc vàng thay cho bầu trời | todo |
-| icons/items/thread-red.png, thread-blue.png, thread-gold.png, name-scarf.png (64x64) | ba cuộn chỉ, khăn thêu tên | todo |
+| tilesets/snow-path.png, frozen-lake.png (256x256, trên nền tuyết; ô số 0 là tuyết trơn) | tuyết trắng, lối đi tuyết nén, mặt hồ băng | done |
+| tilesets/village-snow-house.png (512x256) | hai nhà gỗ tròn mái tuyết dày, cửa sổ vàng ấm | done |
+| tilesets/village-snow-objects.png, village-snow-objects2.png (512x128) | dây phơi khăn trắng, đống củi, quầy trà, xe trượt tuyết; thông phủ tuyết, hang băng, tảng đá tuyết, hàng rào | done |
+| embroiderer, woodcutter, button-girl, tea-lady | Bà Len, Bác Củi, Bé Nút, Cô Gừng: hình đi bản đồ + chân dung neutral/worried/happy | done |
+| penguin-ice + characters/friends/scoop.png + chân dung scoop | Kem, cánh cụt con (Băng): bản đồ, trận, đi 4 hướng, 4 biểu cảm | done |
+| snow-hare, scarf-ghost, melt-seal, ram-earth, aurora-wisp | Thỏ Tuyết (Băng), Khăn Bay (Gió), Hải Cẩu (Nước), Dê Núi (Đất), Đốm Cực Quang (Lửa) | done |
+| sled-dog, runaway-snowman | Chó Kéo Xe (Gió), Người Tuyết mũi cà rốt quàng khăn (Băng) | done |
+| backgrounds/battle-snow.png | 1024x768, trên cao là sa mạc vàng thay cho bầu trời | done |
+| icons/items/thread-red.png, thread-blue.png, thread-gold.png, name-scarf.png (64x64) | ba cuộn chỉ, khăn thêu tên | done |
 
 ## Lô 46 – Thư Viện Những Cái Tên
 | File | Mô tả | Trạng thái |
