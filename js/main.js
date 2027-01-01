@@ -22,6 +22,8 @@ import { createSound } from "./sound.js";
 import { strings } from "./strings.js";
 import { createTower } from "./tower.js";
 import { createTrade } from "./trade.js";
+import { createJobs } from "./jobs.js";
+import { createJobBoard } from "./job-board.js";
 import { createFogLantern } from "./fog-lantern.js";
 import { createWordQuestion } from "./word-question.js";
 import { createWorkshop } from "./workshop.js";
@@ -63,7 +65,7 @@ function chooseGame(saved) {
 async function start() {
   $("notice").textContent = strings.loading;
   $("rotate").firstElementChild.textContent = strings.rotate;
-  const [config, objectTypes, sounds, gearData, tradeData, towerRules] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json", "data/tower.json"].map(readJson));
+  const [config, objectTypes, sounds, gearData, tradeData, towerRules, jobRules] = await Promise.all(["data/config.json", "data/objects.json", "data/sounds.json", "data/gear.json", "data/trade.json", "data/tower.json", "data/jobs.json"].map(readJson));
   const spells = readJson("data/spells.json").then(loadSpells); // while he looks at the first screen
   const data = joinActs(await Promise.all(config.acts.map(readJson)));
   gearData.sets = setsInGame(gearData.sets, data.monsters);
@@ -89,7 +91,8 @@ async function start() {
   const asking = createWordQuestion({ config, adventure, sound, allWords: words });
   const workshop = createWorkshop({ root: $("workshop"), config, gearData, tradeData, adventure, view, sound, asking });
   const fog = createFogLantern(config.fogLantern);
-  if (saved) fog.load(saved.fog);
+  const jobs = createJobs(jobRules);
+  if (saved) { fog.load(saved.fog); jobs.load(saved.jobs); }
   const bag = createBag({
     root: $("bag"), config, gearData, tradeData, adventure, view, sound, heroName: story.nameOf("hero"),
     storyItems: () => story.items.map((id) => ({ id, name: data.items[id].name })),
@@ -108,7 +111,8 @@ async function start() {
   const director = createDirector({
     game, config, gearData, tradeData, data, words, bag, workshop, story, adventure, tower, readJson, controls, hud, panel, spellCanvas: $("spells"), dialogue, sound, openZone,
     flashBox: $("flash"), zoneName: $("zone-name"), onProblem: showError,
-    travel: createTravel({ root: $("travel"), sound }), lanterns: knownLanterns(data, saved), fog,
+    travel: createTravel({ root: $("travel"), sound }), lanterns: knownLanterns(data, saved), fog, view, jobs, jobRules,
+    jobBoard: createJobBoard({ root: $("jobs"), jobs, stampsPerChest: jobRules.stampsPerChest, nameOf: story.nameOf, sound }),
   });
 
   $("bag-button").addEventListener("pointerdown", (e) => { e.preventDefault(); director.openBag(); });
@@ -121,7 +125,7 @@ async function start() {
     const scene = await new Promise((onReady) => game.scene.start("map", {
       config, gearData, objectTypes, zone, map, characters: data.characters, controls, adventure, story, hud, sound, director, debug, onReady, onError: showError, ...place,
     }));
-    if (showSpeed) Object.assign(window, { mapScene: scene, debugParts: { adventure, story, game, director, sound } }); // for tests in the browser console
+    if (showSpeed) Object.assign(window, { mapScene: scene, debugParts: { adventure, story, game, director, sound, jobs } }); // for tests in the browser console
     return scene;
   }
 

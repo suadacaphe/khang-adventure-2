@@ -328,7 +328,8 @@ export class MapScene extends Phaser.Scene {
     const lantern = this.restByLantern();
     const far = (p) => Math.hypot(p.x - x, p.y - y);
     const nearest = this.people.reduce((a, b) => (a && far(a) <= far(b) ? a : b), null);
-    director.onNear(nearest && far(nearest) < this.walking.talkReach ? nearest.id : null, lantern?.spot ?? null);
+    const board = map.spots["job-board"], atBoard = Boolean(board) && Math.hypot(board[0] - x, board[1] - y) < this.walking.talkReach;
+    director.onNear(nearest && far(nearest) < this.walking.talkReach ? nearest.id : null, lantern?.spot ?? null, atBoard);
 
     const edge = this.walking.gateReach;
     const gate = Object.entries(this.world.gates).find(([, b]) => x > b.left - edge && x < b.right + edge && y > b.top - edge && y < b.bottom + edge);
@@ -399,7 +400,7 @@ export class MapScene extends Phaser.Scene {
     }
     for (const { id, mark } of this.people) {
       const scene = story.find({ type: "talk", who: id, zone: zone.id });
-      mark.setVisible(Boolean(scene) && !scene.repeat);
+      mark.setVisible((Boolean(scene) && !scene.repeat) || this.setup.director.isWanted(id, zone.id));
     }
     for (const id of story.followers()) {
       if (this.followers.has(id)) continue;

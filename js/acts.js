@@ -15,5 +15,7 @@ export function joinActs(acts) {
     story.scenes.push(...act.scenes);
     story.goals.push(...act.goals.map((goal) => ({ ...goal, flags: [...(act.after ? [act.after] : []), ...goal.flags] })));
   }
+  // "first": true = comes before every other scene that could play: what people say once the whole story is over.
+  story.scenes = [...story.scenes.filter((scene) => scene.first), ...story.scenes.filter((scene) => !scene.first)];
   return story;
 }

@@ -212,6 +212,7 @@
   ],
 
   "_scenes_note": "As in acts 1 to 4. A gate stays closed while a scene is there, so the variant that opens (needs the flags) is listed before the locked one. Still pictures (\"still\", assets/scenes/, 1024x768) at the two big moments (the memory in the library, the brother and sister) and at the end. The last battle flies Khang home on Echo (goToZone), and the ending plays on arriving at Suối Reo, so it cannot be missed. potion-shop at Cô Gừng.",
+  "_after_story_note": "Scenes <who>-after-story: what people of every act say once the story is over. first = before all other scenes of that person (js/acts.js). chats = one of these each time, in turn, instead of lines.",
   "scenes": [
     {
       "id": "mountain-road", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["act-4-done"], "notFlags": ["mountain-road"],
@@ -696,6 +697,160 @@
       "lines": [
         { "speaker": "lamp-boy", "portraitMood": "happy", "text": "Tối nào chị em mình cũng lên thắp đèn. Giờ thì đi hai người, không bao giờ đi một mình nữa!" }
       ]
+    },
+    {
+      "id": "elder-after-story", "trigger": { "type": "talk", "who": "elder", "zone": "brook-forest" }, "flags": ["act-5-done"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "elder", "portraitMood": "happy", "text": "Người hùng của bà về rồi! Cả làng kể chuyện cháu suốt, mỗi người kể một kiểu." } ],
+        [ { "speaker": "elder", "portraitMood": "happy", "text": "Sáng nào Sương Mai cũng ghé qua suối. Bà pha thêm một chén trà cho cô ấy." } ],
+        [ { "speaker": "elder", "portraitMood": "happy", "text": "Hũ kẹo bà thôi không giấu nữa. Bọt biết chỗ hết rồi!" }, { "speaker": "bubble", "portraitMood": "happy", "text": "Tớ có ăn đâu! Tớ chỉ… đếm thôi." } ]
+      ]
+    },
+    {
+      "id": "smith-after-story", "trigger": { "type": "talk", "who": "smith", "zone": "brook-forest" }, "flags": ["act-5-done"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "smith", "portraitMood": "neutral", "text": "Thằng Than hôm nào cũng về rèn với chú. Lò đỏ hai bên, vui lắm! Vào đây cháu!" } ],
+        [ { "speaker": "smith", "portraitMood": "neutral", "text": "Sương tan rồi mà búa chú vẫn bận. Ai cũng muốn đồ giống Khang! Vào đây!" } ]
+      ], "opens": "workshop"
+    },
+    {
+      "id": "girl-after-story", "trigger": { "type": "talk", "who": "girl", "zone": "brook-forest" }, "flags": ["act-5-done"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "girl", "portraitMood": "happy", "text": "Anh Khang ơi, em với Bé Nút viết thư cho nhau đó! Thư nào cũng ký tên thật to." } ],
+        [ { "speaker": "girl", "portraitMood": "happy", "text": "Em dạy con gà viết tên. Nó viết toàn chữ… chân gà!" } ]
+      ]
+    },
+    {
+      "id": "mole-after-story", "trigger": { "type": "talk", "who": "mole", "zone": "glow-cave" }, "flags": ["act-5-done"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "mole", "portraitMood": "happy", "text": "Chào Khang! Thấy chưa, bác không nhầm nữa nhé. Hôm qua bác còn lên núi ngắm sao bằng kính mới." } ],
+        [ { "speaker": "mole", "portraitMood": "happy", "text": "Mấy cây nấm trong hang giờ cũng có tên hết rồi. Cây này tên là… ơ, để bác xem sổ." } ]
+      ]
+    },
+    {
+      "id": "lamp-keeper-after-story", "trigger": { "type": "talk", "who": "lamp-keeper", "zone": "chimney-town" }, "flags": ["act-5-done", "lamp-lit"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "lamp-keeper", "portraitMood": "happy", "text": "Từ hôm Sương Quên hết giận, đèn của ông chỉ để cho đẹp thôi. Mà đẹp thật!" } ],
+        [ { "speaker": "lamp-keeper", "portraitMood": "happy", "text": "Thỉnh thoảng sương ham chơi vẫn đậu lên Đèn Nhớ. Cháu thổi nhẹ giúp ông nhé." } ]
+      ]
+    },
+    {
+      "id": "gear-lady-after-story", "trigger": { "type": "talk", "who": "gear-lady", "zone": "chimney-town" }, "flags": ["act-5-done"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "gear-lady", "portraitMood": "happy", "text": "Thị trấn chạy êm ru rồi! Cô đang chế cái máy vẫy tay chào. Nó vẫy hơi mạnh…" } ],
+        [ { "speaker": "gear-lady", "portraitMood": "happy", "text": "Ken két là bánh xe vui. Cót két là bánh xe đói dầu. Cháu nghe ra chưa?" } ]
+      ]
+    },
+    {
+      "id": "postboy-after-story", "trigger": { "type": "talk", "who": "postboy", "zone": "chimney-town" }, "flags": ["act-5-done"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "postboy", "portraitMood": "happy", "text": "Từ ngày hết sương, thư nhiều gấp ba! Ai cũng nhớ ra người mình muốn gửi." } ],
+        [ { "speaker": "postboy", "portraitMood": "happy", "text": "Em đi tới tận Làng Khăn Thêu đưa thư rồi nha! Lạnh cứng cả mũi, mà vui!" } ]
+      ]
+    },
+    {
+      "id": "baker-after-story", "trigger": { "type": "talk", "who": "baker", "zone": "chimney-town" }, "flags": ["act-5-done", "oven-lit"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "baker", "portraitMood": "happy", "text": "Hôm tiệc ở làng cháu, bánh của chú hết sạch trong năm phút! Chú đang nghĩ bánh mới tên là “bánh Khang”." } ],
+        [ { "speaker": "baker", "portraitMood": "happy", "text": "Kem ghé chơi, chú làm bánh lạnh cho. Bánh lạnh! Ai mà nghĩ ra được!" } ]
+      ]
+    },
+    {
+      "id": "tinker-after-story", "trigger": { "type": "talk", "who": "tinker", "zone": "chimney-town" }, "flags": ["act-5-done", "tinker-met"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "tinker", "portraitMood": "happy", "text": "Nghe nói cháu lên tận Đỉnh Lộn Ngược! Trên đó búa có rơi ngược không? Vào đây kể cô nghe!" } ],
+        [ { "speaker": "tinker", "portraitMood": "happy", "text": "Phù phù! Than thổi bễ giỏi hơn cả cô rồi. Vào đây cháu!" } ]
+      ], "opens": "workshop"
+    },
+    {
+      "id": "knight-after-story", "trigger": { "type": "talk", "who": "knight", "zone": "chimney-town" }, "flags": ["act-5-done"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "knight", "portraitMood": "happy", "text": "Giọng nói trong sương hóa ra là một cô gái đang buồn. Cảm ơn em đã nghe cô ấy, thay vì chỉ đánh." } ],
+        [ { "speaker": "knight", "portraitMood": "happy", "text": "Tháp Thử Thách có thêm khu mới đấy: biển, sa mạc, cả núi tuyết! Mỗi ngày tháp vẫn mở 10 tầng mới. Leo tới đâu rồi?" } ]
+      ]
+    },
+    {
+      "id": "engraver-after-story", "trigger": { "type": "talk", "who": "engraver", "zone": "chimney-town" }, "flags": ["act-5-done", "engraver-met"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "engraver", "portraitMood": "happy", "text": "Tên cháu ông khắc lên cổng thị trấn rồi, đi qua nhớ nhìn. Hôm nay đổi gì nào?" } ]
+      ], "opens": "badge-shop"
+    },
+    {
+      "id": "potion-maker-after-story", "trigger": { "type": "talk", "who": "potion-maker", "zone": "chimney-town" }, "flags": ["act-5-done", "potion-met"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "potion-maker", "portraitMood": "happy", "text": "Cô Gừng gửi chị công thức trà mới. Chị thử rồi, tóc dựng đứng cả ngày! Còn bình này thì an toàn. Lấy gì nào?" } ]
+      ], "opens": "potion-shop"
+    },
+    {
+      "id": "miner-after-story", "trigger": { "type": "talk", "who": "miner", "zone": "red-mine" }, "flags": ["act-5-done", "miner-met"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "miner", "portraitMood": "neutral", "text": "Búa hết tự đi rồi, giờ bác lại phải tự cầm. Hơi tiếc đấy chứ!" } ],
+        [ { "speaker": "miner", "portraitMood": "neutral", "text": "Bác đào được một hòn đá hình cá voi. Để dành cho cô gác hải đăng, cháu đừng nói trước nhé." } ]
+      ]
+    },
+    {
+      "id": "harbor-master-after-story", "trigger": { "type": "talk", "who": "harbor-master", "zone": "wind-harbor" }, "flags": ["act-5-done", "desert-road"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "harbor-master", "portraitMood": "happy", "text": "Giờ thuyền đi xa tới đâu cũng nhớ đường về. Bác đếm cho vui thôi: đủ cả!" } ],
+        [ { "speaker": "harbor-master", "portraitMood": "happy", "text": "Cháu nhìn thấy cái núi lộn ngược thật à? Mấy ông thủy thủ già thua bác một chầu canh cá rồi!" } ]
+      ]
+    },
+    {
+      "id": "net-girl-after-story", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["act-5-done", "fish-given"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "net-girl", "portraitMood": "happy", "text": "Cánh ơi, tớ lại để dành cá cho cậu này! Lần này cắt nhỏ rồi, nhai từ từ nhé." }, { "speaker": "gull", "portraitMood": "happy", "text": "Ngoàm! …Hả, nhai là gì?" } ],
+        [ { "speaker": "net-girl", "portraitMood": "happy", "text": "Sương giờ chỉ bay ngang chơi thôi. Em thả lưới thấy cả cầu vồng!" } ]
+      ]
+    },
+    {
+      "id": "salt-cook-after-story", "trigger": { "type": "talk", "who": "salt-cook", "zone": "wind-harbor" }, "flags": ["act-5-done", "cook-met"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "salt-cook", "portraitMood": "happy", "text": "Hôm tiệc bà nấu ba nồi canh, không nhầm muối nồi nào nhé! Lấy gì nào cháu?" } ]
+      ], "opens": "potion-shop"
+    },
+    {
+      "id": "lighthouse-keeper-after-story", "trigger": { "type": "talk", "who": "lighthouse-keeper", "zone": "lighthouse-isle" }, "flags": ["act-5-done"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "lighthouse-keeper", "portraitMood": "happy", "text": "Sương Mai có ghé thăm cô. Hai chị em ngồi nghe Bông hát tới khuya." } ],
+        [ { "speaker": "lighthouse-keeper", "portraitMood": "happy", "text": "Buồn thì cô vẫn buồn một chút, nhưng giờ cô nhớ cả những ngày vui nữa. Thế là đủ rồi." } ]
+      ]
+    },
+    {
+      "id": "water-seller-after-story", "trigger": { "type": "talk", "who": "water-seller", "zone": "sand-oasis" }, "flags": ["act-5-done", "piece-well"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "water-seller", "portraitMood": "happy", "text": "Giếng đầy tràn rồi! Chú còn mở cả hồ bơi cho lạc đà con. Lấy gì nào cháu?" } ]
+      ], "opens": "potion-shop"
+    },
+    {
+      "id": "map-maker-after-story", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["act-5-done", "mountain-road"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "map-maker", "portraitMood": "happy", "text": "Cháu lên tới Đỉnh Lộn Ngược rồi à? Kể ta nghe để ta vẽ nốt chỗ trống cuối cùng trên bản đồ!" } ],
+        [ { "speaker": "map-maker", "portraitMood": "happy", "text": "Bản đồ của ta giờ không còn chỗ nào ghi “không biết” nữa. Hơi buồn nhỉ? Thôi, ta vẽ mặt trăng vậy!" } ]
+      ]
+    },
+    {
+      "id": "camp-smith-after-story", "trigger": { "type": "talk", "who": "camp-smith", "zone": "sand-oasis" }, "flags": ["act-5-done", "camp-smith-met"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "camp-smith", "portraitMood": "happy", "text": "Lò có bánh xe của chú đã đi tới tận chân núi tuyết! Về đây vẫn ấm nhất. Ghép món nào nào?" } ]
+      ], "opens": "camp-forge"
+    },
+    {
+      "id": "woodcutter-after-story", "trigger": { "type": "talk", "who": "woodcutter", "zone": "scarf-village" }, "flags": ["act-5-done", "thread-red"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "woodcutter", "portraitMood": "happy", "text": "Mực giờ kéo củi cho cả nhà chị em Sương Mai. Xong việc là nó đòi xoa bụng!" } ]
+      ]
+    },
+    {
+      "id": "button-girl-after-story", "trigger": { "type": "talk", "who": "button-girl", "zone": "scarf-village" }, "flags": ["act-5-done", "thread-blue"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "button-girl", "portraitMood": "happy", "text": "Em đắp cho Cà Rốt một bạn mới, tên là Su Hào! Hai bạn ấy đứng nhìn nhau suốt." } ]
+      ]
+    },
+    {
+      "id": "tea-lady-after-story", "trigger": { "type": "talk", "who": "tea-lady", "zone": "scarf-village" }, "flags": ["act-5-done", "thread-gold"], "repeat": true, "first": true,
+      "chats": [
+        [ { "speaker": "tea-lady", "portraitMood": "happy", "text": "Sương Mai thích trà ấm, Bé Nắng thích trà ngọt. Còn cháu lấy gì nào?" } ]
+      ], "opens": "potion-shop"
     }
   ]
 }

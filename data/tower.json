@@ -8,14 +8,25 @@
   "growth": { "hp": 0.08, "attack": 0.05, "xp": 0.05 },
   "_gold_note": "Gold for a cleared floor: base + perFloor x floor.",
   "gold": { "base": 10, "perFloor": 2 },
-  "_bands_note": "Every bandFloors floors the tower looks like another zone (its ground, battle background, music and monsters), in this order, then the order again with stronger monsters. border = the ground kind round the room (x = wall, ~ = water) in that zone's map. boss = the monster on every last floor of a band.",
+  "_bands_note": "Every bandFloors floors the tower looks like another zone (its ground, battle background, music and monsters), in this order, then the order again with stronger monsters. border = the ground kind round the room (x = wall, ~ = water) in that zone's map. boss = the monster on every last floor of a band. strength = its monsters' own HP and attack times this, because those of later acts are bigger already. fill and path = the ground inside and the way to the stairs, when not . and #.",
+  "_firstBands_note": "Floors up to here draw the one-element twist from these bands only, so old floors keep no monsters of later acts.",
+  "firstBands": 5,
   "bandFloors": 10,
   "bands": [
     { "zone": "brook-forest", "border": "~", "boss": "hedgehog-earth" },
     { "zone": "glow-cave", "border": "x", "boss": "spider-fire" },
     { "zone": "chimney-town", "border": "x", "boss": "rock-dragon" },
     { "zone": "red-mine", "border": "x", "boss": "furnace-golem" },
-    { "zone": "rust-castle", "border": "x", "boss": "knight" }
+    { "zone": "rust-castle", "border": "x", "boss": "knight" },
+    { "zone": "wind-harbor", "border": "~", "boss": "rusty-crab", "strength": 0.87 },
+    { "zone": "coral-reef", "border": "~", "boss": "fog-squid", "strength": 0.83 },
+    { "zone": "lighthouse-isle", "border": "~", "boss": "fog-whale", "strength": 0.82 },
+    { "zone": "sand-oasis", "border": "x", "boss": "sand-hawk", "strength": 0.75 },
+    { "zone": "buried-city", "border": "x", "boss": "bronze-scarab", "strength": 0.73 },
+    { "zone": "sky-steps", "border": ".", "fill": "#", "boss": "fog-serpent", "strength": 0.7 },
+    { "zone": "scarf-village", "border": "x", "boss": "storm-yak", "strength": 0.63 },
+    { "zone": "name-library", "border": "x", "path": ".", "boss": "bookworm", "strength": 0.6 },
+    { "zone": "lost-summit", "border": "x", "path": ".", "boss": "fog-giant", "strength": 0.62 }
   ],
   "_twists_note": "One twist per floor (not on boss floors), picked from the floor number; weight = how often (default 2); firstFloor = the lowest floor it can be on. count = monsters in the room. strength = their HP and attack times this. reward = gold times this. element = all monsters of one element (from any zone). armor = Giáp Chữ layers. echoCharge = right answers before a Tiếng Vọng. alone = his friends rest. treasure = no monster, a chest of gold (gold times treasure). rest = no monster, full HP and mana.",
   "twists": [
