@@ -71,8 +71,11 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     const gained = story.finish(scene);
     map.followStory();
     showGoal();
-    if (gained.length) sound.play("item");
+    const presents = Object.entries(scene.givePotions ?? {});
+    for (const [id, count] of presents) adventure.trade.givePotion(id, count);
+    if (gained.length || presents.length) sound.play("item");
     for (const id of gained) hud.toast(strings.gotItem(data.items[id].name), `assets/icons/items/${id}.png`);
+    if (presents.length) hud.toast(strings.gotPotions(presents.map(([id, count]) => [tradeData.potions[id].name, count])), `assets/icons/${tradeData.potions[presents[0][0]].picture}.png`);
     if (!scene.battle) save(); // with a battle: saved after it
     if (scene.opens) { await workshop.open(save, scene.opens, { id: scene.trigger.who, name: story.nameOf(scene.trigger.who) }); save(); }
     if (scene.battle) await fight(adventure.monster(scene.battle));

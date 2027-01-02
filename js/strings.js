@@ -27,6 +27,7 @@ export const strings = {
   fogLit: (badges) => `Đèn sáng rồi! Trong lửa có gì lấp lánh… ${badges} Huy Hiệu Chữ cho Khang nè!`,
   badgesGot: (badges) => `Được ${badges} Huy Hiệu Chữ!`,
   flyHint: "Đứng cạnh Đèn Nhớ nào là nhớ đèn đó, lần sau bay tới được.",
+  gotPotions: (list) => `Được tặng ${list.map(([name, count]) => `${name} ×${count}`).join(", ")}!`,
   gotItem: (name) => `Nhặt được ${name}!`,
   zoneNotReady: (name) => `Sương còn che kín ${name}. Khang đã làm rất tốt, hẹn lần sau mình vào nhé!`,
 

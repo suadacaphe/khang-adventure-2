@@ -147,7 +147,7 @@
     { "flags": ["act-1-done"], "text": "Hết Hồi 1!" }
   ],
 
-  "_scenes_note": "On a trigger, play the first scene in this list that matches. trigger: enterZone (zone), talk (who, zone), touch (spot, zone), battleWon (monster). flags = must be set, notFlags = must not be set. A scene plays once, unless repeat is true. Lines: no speaker = the storyteller. Afterwards: setFlags, giveItems, takeItems, battle (starts at once), opens (\"workshop\" = Chú Đe's forge and shop), goToZone.",
+  "_scenes_note": "On a trigger, play the first scene in this list that matches. trigger: enterZone (zone), talk (who, zone), touch (spot, zone), battleWon (monster). flags = must be set, notFlags = must not be set. A scene plays once, unless repeat is true. Lines: no speaker = the storyteller. Afterwards: setFlags, giveItems, takeItems, givePotions (how many of each, ids in data/trade.json), battle (starts at once), opens (\"workshop\" = Chú Đe's forge and shop), goToZone.",
   "scenes": [
     {
       "id": "opening", "trigger": { "type": "enterZone", "zone": "brook-forest" },

@@ -226,6 +226,12 @@
       "setFlags": ["mountain-road"]
     },
     {
+      "id": "compass-chat-after", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["act-5-done"], "repeat": true,
+      "lines": [
+        { "speaker": "map-maker", "portraitMood": "happy", "text": "Cháu lên tới Đỉnh Lộn Ngược rồi về thật à? Để ông vẽ thêm ngọn núi ấy vào bản đồ, có ghi tên cháu!" }
+      ]
+    },
+    {
       "id": "compass-chat-5", "trigger": { "type": "talk", "who": "map-maker", "zone": "sand-oasis" }, "flags": ["mountain-road"], "repeat": true,
       "lines": [
         { "speaker": "map-maker", "portraitMood": "happy", "text": "Leo hết Bậc Đá là tới núi. Nhớ mặc ấm nhé, trên đó tuyết rơi ngược đấy!" }

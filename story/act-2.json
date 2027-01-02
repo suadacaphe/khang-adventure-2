@@ -369,6 +369,13 @@
       ]
     },
     {
+      "id": "knight-chat-after", "trigger": { "type": "talk", "who": "knight", "zone": "chimney-town" }, "flags": ["act-5-done"], "repeat": true,
+      "lines": [
+        { "speaker": "knight", "portraitMood": "happy", "text": "Em tìm ra giọng nói trong sương rồi à? Giỏi quá! Giờ anh thổi bễ mà chẳng còn lo quên tên nữa." },
+        { "speaker": "knight", "portraitMood": "happy", "text": "Tháp Thử Thách vẫn chờ em đấy. Mỗi ngày tháp thức dậy thêm 10 tầng mới!" }
+      ]
+    },
+    {
       "id": "knight-chat", "trigger": { "type": "talk", "who": "knight", "zone": "chimney-town" }, "flags": ["act-2-done"], "repeat": true,
       "lines": [
         { "speaker": "knight", "portraitMood": "happy", "text": "Anh đang tập thổi bễ lại cho Cô Bễ. Lửa lò rèn ấm hơn mọi bộ giáp!" },
@@ -435,6 +442,12 @@
         { "speaker": "miner", "portraitMood": "neutral", "text": "Lên Lâu Đài Gỉ Sét. Lạnh lắm, cháu mặc thêm áo vào." }
       ],
       "setFlags": ["miner-met"]
+    },
+    {
+      "id": "miner-chat-after", "trigger": { "type": "talk", "who": "miner", "zone": "red-mine" }, "flags": ["act-2-done"], "repeat": true,
+      "lines": [
+        { "speaker": "miner", "portraitMood": "neutral", "text": "Búa nằm yên, xe goòng chạy đúng đường ray. Bác lại được đào mỏ như xưa rồi, cảm ơn cháu!" }
+      ]
     },
     {
       "id": "miner-chat", "trigger": { "type": "talk", "who": "miner", "zone": "red-mine" }, "repeat": true,

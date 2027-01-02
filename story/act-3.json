@@ -244,6 +244,35 @@
       "setFlags": ["gull-joined"]
     },
     {
+      "id": "net-wait", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["net-asked"], "notFlags": ["gull-joined"], "repeat": true,
+      "lines": [
+        { "speaker": "net-girl", "portraitMood": "worried", "text": "Chú hải âu vẫn kẹt trong đống lưới kia kìa anh! Anh giúp nó với!" }
+      ]
+    },
+    {
+      "id": "net-fish", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["has-ferry-key"], "notFlags": ["fish-given"],
+      "lines": [
+        { "speaker": "net-girl", "portraitMood": "happy", "text": "A, Cánh về chơi rồi! Em để dành cho cậu con cá ngon nhất đây, đúng như lời hứa!" },
+        { "speaker": "gull", "portraitMood": "happy", "text": "Ực! Chíp chíp! Ngon nhất biển luôn! Cánh nuốt một miếng là hết!" },
+        { "speaker": "net-girl", "portraitMood": "happy", "text": "Anh Khang cũng có quà nữa. Em đổi cá với Bà Muối lấy mấy bình thuốc cho anh mang theo đấy!" },
+        { "speaker": "hero", "portraitMood": "happy", "text": "Cảm ơn em nhé! Đi đâu bọn anh cũng sẽ nhớ về thăm em." }
+      ],
+      "givePotions": { "potion-health": 2, "potion-mana": 2 }, "setFlags": ["fish-given"]
+    },
+    {
+      "id": "net-chat-home", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["fish-given", "whale-named"], "repeat": true,
+      "lines": [
+        { "speaker": "net-girl", "portraitMood": "happy", "text": "Hải đăng sáng rồi, thuyền nào cũng đầy cá! Em buộc nút thòng lọng cả ngày mà không quên lần nào." },
+        { "speaker": "gull", "portraitMood": "happy", "text": "Cánh ngửi thấy mùi cá rồi nhé!" }
+      ]
+    },
+    {
+      "id": "net-chat-fed", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["fish-given"], "repeat": true,
+      "lines": [
+        { "speaker": "net-girl", "portraitMood": "neutral", "text": "Cánh ăn no rồi thì bay khỏe nhé! Ngoài đảo gió to lắm, anh với Cánh đi cẩn thận." }
+      ]
+    },
+    {
       "id": "net-chat", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["gull-joined"], "repeat": true,
       "lines": [
         { "speaker": "net-girl", "portraitMood": "happy", "text": "Cánh ơi, nhớ bay về chơi với em nhé! Em sẽ dành cho cậu con cá ngon nhất." }

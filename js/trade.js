@@ -71,6 +71,8 @@ export function createTrade({ gold: found, sell, buy, forge, fuse, stock: shop, 
       state.potions[id]++;
       return true;
     },
+    /** A present: he gets it even when he carries the most he can buy. */
+    givePotion(id, count) { state.potions[id] += count; },
     usePotion(id) {
       if (!state.potions[id]) return null;
       state.potions[id]--;
