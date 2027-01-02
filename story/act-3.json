@@ -244,22 +244,6 @@
       "setFlags": ["gull-joined"]
     },
     {
-      "id": "net-fish", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["has-ferry-key"], "notFlags": ["fish-given"],
-      "lines": [
-        { "speaker": "net-girl", "portraitMood": "happy", "text": "Cánh! Cậu về chơi với tớ thật rồi! Đây, con cá ngon nhất, tớ để dành từ hôm đó." },
-        { "speaker": "gull", "portraitMood": "happy", "text": "CÁ! To hơn cả đầu Cánh! Ngoàm… ngoàm… Ngon nhất trên đời!" },
-        { "speaker": "bubble", "portraitMood": "neutral", "text": "Cậu nuốt cả con luôn hả? Chưa kịp nhìn thấy cái đuôi…" },
-        { "speaker": "net-girl", "portraitMood": "happy", "text": "Còn đây là phần của anh Khang. Cá em bắt được, Bà Muối nấu thành thuốc hồi sức đấy!" }
-      ],
-      "setFlags": ["fish-given"], "gift": { "gold": 50, "potions": { "potion-health": 2, "potion-mana": 2 } }
-    },
-    {
-      "id": "net-chat-fish", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["fish-given"], "repeat": true,
-      "lines": [
-        { "speaker": "net-girl", "portraitMood": "happy", "text": "Cánh ăn cá xong bay khỏe hẳn nhỉ! Em đang đan tấm lưới mới, mắt to hơn để hải âu không bị mắc nữa." }
-      ]
-    },
-    {
       "id": "net-chat", "trigger": { "type": "talk", "who": "net-girl", "zone": "wind-harbor" }, "flags": ["gull-joined"], "repeat": true,
       "lines": [
         { "speaker": "net-girl", "portraitMood": "happy", "text": "Cánh ơi, nhớ bay về chơi với em nhé! Em sẽ dành cho cậu con cá ngon nhất." }

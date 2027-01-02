@@ -169,20 +169,20 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 #settings button { width: 100%; min-height: 70px; justify-content: center; margin-top: 8px; font-size: 24px; }
 #settings .open-box { position: relative; }
 #settings .picker { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 0; cursor: pointer; }
-#travel, #jobs { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(780px, 94vw); max-height: 94vh; overflow-y: auto; text-align: center; padding: 10px 24px 14px; z-index: 20; pointer-events: auto; }
-#travel .title, #jobs .title { font-size: 30px; margin-bottom: 4px; }
+#travel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(780px, 94vw); max-height: 94vh; overflow-y: auto; text-align: center; padding: 10px 24px 14px; z-index: 20; pointer-events: auto; }
+#travel .title { font-size: 30px; margin-bottom: 4px; }
 #travel .acts, #travel .list { display: grid; gap: 6px 10px; }
 #travel .acts { grid-auto-flow: column; grid-auto-columns: 1fr; margin: 4px 0; }
 #travel .acts button { white-space: nowrap; padding: 0 2px; }
 #travel .acts button:not(.chosen) { filter: brightness(0.75) saturate(0.6); }
 #travel .list { grid-template-columns: 1fr 1fr; }
 #travel .zone { grid-column: 1 / -1; margin: 6px 0 0; font-size: 20px; opacity: 0.8; }
-#travel button, #jobs button { width: 100%; min-height: 60px; justify-content: center; text-align: center; font-size: 21px; }
+#travel button { width: 100%; min-height: 60px; justify-content: center; text-align: center; font-size: 21px; }
 #travel button:disabled { filter: brightness(0.75) saturate(0.6); }
-#travel .hint, #jobs .hint { margin: 8px 0 0; font-size: 18px; line-height: 1.25; opacity: 0.8; }
-#travel .stay, #jobs .stay { margin-top: 8px; }
-@media (max-height: 700px) { #travel, #jobs { zoom: 0.8; width: min(780px, 117vw); max-height: 117vh; } }
-@media (max-height: 540px) { #travel, #jobs { zoom: 0.6; width: min(780px, 156vw); max-height: 156vh; } }
+#travel .hint { margin: 8px 0 0; font-size: 18px; line-height: 1.25; opacity: 0.8; }
+#travel .stay { margin-top: 8px; }
+@media (max-height: 700px) { #travel { zoom: 0.8; width: min(780px, 117vw); max-height: 117vh; } }
+@media (max-height: 540px) { #travel { zoom: 0.6; width: min(780px, 156vw); max-height: 156vh; } }
 #settings.wide { width: 920px; }
 #settings .notebook { max-height: 560px; overflow-y: auto; text-align: left; font-size: 19px; line-height: 1.3; }
 #settings .notebook p { margin: 2px 0; }
@@ -271,15 +271,3 @@ button.chosen { filter: brightness(1.25); outline: 5px solid #fcdb6f; outline-of
 .choices .clock { position: absolute; left: 0; right: 0; bottom: 192px; height: 20px; margin: 0; }
 .choices .clock i { width: 100%; height: 100%; background: #fcbf1c; transition: none; animation: clock linear forwards; }
 @keyframes clock { 60% { background: #f87d1c; } to { width: 0; background: #d7160e; } }
-
-/* Bảng Nhờ Việc (js/job-board.js): three notes and the stamp card */
-#jobs .note { display: flex; align-items: center; gap: 14px; text-align: left; margin: 8px 0; padding: 6px 12px; background: #f3e2b3; border: 3px solid #985834; }
-#jobs .note.done { opacity: 0.6; }
-#jobs .note .face { width: 84px; height: 84px; flex: none; image-rendering: pixelated; }
-#jobs .note div { flex: 1; font-size: 21px; line-height: 1.25; }
-#jobs .note p { margin: 0; }
-#jobs .note .count { font-size: 28px; color: #985834; }
-#jobs .note.done .count { color: #527337; }
-#jobs .stamps { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
-#jobs .stamps i { width: 44px; height: 44px; display: grid; place-items: center; font-style: normal; font-size: 30px; color: #df9c36; border: 3px dashed #985834; border-radius: 50%; }
-#jobs .stamps .on { border-style: solid; background: #fcf0c0; }

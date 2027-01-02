@@ -51,9 +51,6 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     return add({ slot: any(Object.keys(slots)), set, element, grade: boss ? sure : anyGrade() });
   }
 
-  /** A present: any thing of this grade, from a set that is in the game. */
-  const gift = (grade) => add({ slot: any(Object.keys(slots)), set: any(Object.keys(sets)), element: any(elements), grade });
-
   start.forEach(add);
 
   return {
@@ -66,7 +63,7 @@ export function createGear({ slots, sets, grades, bossGrade, sameElement, start,
     lend(friend, id) { if (find(id)?.slot === "staff" && worn.staff !== id) lent[friend] = id; },
     takeBack(friend) { delete lent[friend]; },
     lentTo,
-    wearing, allWorn, staffElements, effect, wear, add, drop, gift,
+    wearing, allWorn, staffElements, effect, wear, add, drop,
     takeOff(slot) { if (slot !== "staff") delete worn[slot]; }, // never without a weapon
     isWorn: (item) => worn[item.slot] === item.id,
     /** The things of a slot that pass the test, best first; equal ones together: [{ item, count }]. luck, fuseLuck = from the forge, see trade.js. */

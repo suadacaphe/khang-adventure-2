@@ -428,12 +428,3 @@ Quy ước như Hồi 4. Quái canh dùng lại hình quái thường khi đư�
 | File | Mô tả | Trạng thái |
 |---|---|---|
 | tilesets/library-stairs.png | 256x128, 2 hình 128: cầu thang băng đi lên, lối cầu thang đi xuống | done |
-
-## Lô 54 – Lễ hội Tết (cần xong trước 6/2/2027)
-| File | Mô tả | Trạng thái |
-|---|---|---|
-| tilesets/tet-objects.png | 512x128, 4 hình 128: cây đào nở hoa hồng, cây mai nở hoa vàng, dây đèn lồng đỏ trên hai cọc gỗ, mâm bánh chưng và dưa hấu | chờ vẽ |
-| monsters/overworld/lion-dancer.png + monsters/battle/lion-dancer.png | Lân con múa lạc nhịp, trùm nhỏ hệ Lửa: 192x96 và 512x256, mỗi hình 2 khung (thường, bị đánh) | chờ vẽ |
-| monsters/overworld/firecracker.png + monsters/battle/firecracker.png | dây pháo giấy nhảy tưng tưng, quái thường hệ Lửa: 128x64 và 256x128, 2 khung | chờ vẽ |
-| backgrounds/battle-tet.png | 1024x768, làng Suối Reo đêm giao thừa: đèn lồng, đào mai, pháo hoa xa | chờ vẽ |
-| icons/items/lucky-money.png | 64x64, phong bao lì xì đỏ viền vàng | chờ vẽ |

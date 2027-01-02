@@ -4,7 +4,7 @@ import { strings } from "./strings.js";
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export function createDirector({ game, config, gearData, tradeData, data, words, bag, workshop, travel, story, adventure, tower, readJson, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, lanterns, fog, view, jobs, jobRules, jobBoard, onProblem }) {
+export function createDirector({ game, config, gearData, tradeData, data, words, bag, workshop, travel, story, adventure, tower, readJson, controls, hud, panel, spellCanvas, dialogue, sound, openZone, flashBox, zoneName, lanterns, fog, onProblem }) {
   let map = null; // the MapScene, once it is ready
   let zone = null, look = null; // where he is, and how it looks and sounds there ("look" in data/maps/)
   let busy = true;
@@ -32,63 +32,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
   }
 
   const lanternName = (spot) => data.lanterns[spot] ?? spot;
-  const jobsOpen = () => story.has(jobRules.opensAfter);
-  const jobLines = () => (!jobsOpen() ? [] : jobs.waiting() ? [strings.jobsGoal] : jobs.today().filter((one) => !one.done).map(({ job, count, need }) => strings.jobLine(job.short, count, need)));
-  const showGoal = () => hud.setGoal(jobsOpen() && jobs.left() ? strings.jobsToday : story.goal(), [...(fog.spot() ? [strings.fogGoal(lanternName(fog.spot()))] : []), ...jobLines()]);
-
-  /** A new day: new notes on the board (from the end of the story on). */
-  function newJobs() {
-    if (jobsOpen() && jobs.newDay(today())) setTimeout(() => { if (jobs.waiting()) hud.toast(strings.jobsNews); }, 3600); // between the zone's name and the fog
-  }
-
-  /** At the board: a chest when one waits, then today's notes. */
-  async function readJobs() {
-    if (!jobsOpen()) return dialogue.play([{ text: strings.jobsEmpty }]);
-    newJobs();
-    while (jobs.openChest()) {
-      const { grade, gold, badges } = jobRules.chest, item = adventure.gear.gift(grade);
-      adventure.trade.earn(gold);
-      adventure.memory.state.badges += badges;
-      save();
-      sound.play("level-up");
-      hud.toast(view.nameOf(item), `assets/icons/${adventure.gear.icon(item)}.png`);
-      await dialogue.play([{ text: strings.jobChestOpen(view.nameOf(item), gearData.grades[grade].name, gold, badges) }]);
-    }
-    await jobBoard.open();
-    jobs.take();
-    map.followStory();
-    showGoal();
-    save();
-  }
-
-  /** Something that may count for today's jobs (jobs.note): thanks, gold, and the stamp when all are done. */
-  async function countJobs(event) {
-    const { done, stamp, chest } = jobs.note(event), { gold, badges } = jobRules.reward;
-    showGoal();
-    if (!done.length) return;
-    adventure.trade.earn(gold * done.length);
-    if (stamp) adventure.memory.state.badges += badges;
-    map.followStory();
-    save();
-    sound.play("item");
-    const mood = (who) => (data.characters[who].portraits.includes("happy") ? "happy" : "neutral");
-    const stamps = chest ? jobRules.stampsPerChest : jobs.state.stamps;
-    await dialogue.play([
-      ...done.flatMap((job) => [{ speaker: job.who, portraitMood: mood(job.who), text: job.thanks }, { text: strings.jobDone(story.nameOf(job.who), gold) }]),
-      ...(stamp ? [{ text: strings.jobStamp(stamps, jobRules.stampsPerChest, badges) }] : []),
-      ...(chest ? [{ text: strings.jobChest }] : []),
-    ]);
-  }
-
-  /** Talking to someone: what today's job brings them, or what the story says. */
-  async function talkTo(who) {
-    const job = jobs.carryTo(who, zone.id);
-    if (!job) return playScene({ type: "talk", who, zone: zone.id });
-    await dialogue.play(job.lines);
-    await countJobs({ talk: who, zone: zone.id });
-  }
-
-  const rightAnswers = () => Object.values(adventure.memory.state.days).reduce((sum, { right }) => sum + right, 0);
+  const showGoal = () => hud.setGoal(story.goal(), fog.spot() && strings.fogGoal(lanternName(fog.spot())));
 
   /** A new day (he may play past midnight): fog on another lantern. */
   function comeFog() {
@@ -117,30 +61,15 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
   function save() {
     if (!map) return;
     const place = floor ? floor.outside : { zone: zone.id, at: map.heroAt, rest: map.lastRest.spot }; // inside the tower: saved at its door
-    saveGame({ ...place, lanterns: [...known], adventure: adventure.toSave(), story: story.toSave(), tower: tower.toSave(), fog: fog.toSave(), jobs: jobs.toSave() });
-  }
-
-  const talked = new Map(); // scene id -> how often, for people with more than one thing to say (scene.chats)
-
-  /** A present in a scene: { gold, potions: { id: count } }. */
-  function give({ gold = 0, potions = {} }) {
-    adventure.trade.earn(gold);
-    for (const [id, count] of Object.entries(potions)) adventure.trade.givePotions(id, count);
-    const [first] = Object.keys(potions);
-    sound.play("item");
-    hud.toast(strings.giftGot([...Object.entries(potions).map(([id, count]) => `${count} ${tradeData.potions[id].name}`), ...(gold ? [strings.giftGold(gold)] : [])].join(", ")), `assets/icons/${first ? tradeData.potions[first].picture : tradeData.coin}.png`);
+    saveGame({ ...place, lanterns: [...known], adventure: adventure.toSave(), story: story.toSave(), tower: tower.toSave(), fog: fog.toSave() });
   }
 
   async function playScene(trigger) {
     const scene = story.find(trigger);
     if (!scene) return;
-    const turn = talked.get(scene.id) ?? 0;
-    talked.set(scene.id, turn + 1);
-    await dialogue.play(scene.chats ? scene.chats[turn % scene.chats.length] : scene.lines);
+    await dialogue.play(scene.lines);
     const gained = story.finish(scene);
-    if (scene.gift) give(scene.gift);
     map.followStory();
-    newJobs();
     showGoal();
     if (gained.length) sound.play("item");
     for (const id of gained) hud.toast(strings.gotItem(data.items[id].name), `assets/icons/items/${id}.png`);
@@ -155,7 +84,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     const monster = floor ? found : adventure.toughen(found); // the tower has its own growth, floor by floor
     const twist = floor?.info.twist ?? {};
     const couldForge = adventure.trade.canForgeAny();
-    const kind = quick ? "reflex" : "battle", rightBefore = rightAnswers();
+    const kind = quick ? "reflex" : "battle";
     map.scene.pause();
     sound.play("encounter");
     sound.music("battle");
@@ -171,8 +100,7 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     await map.dressHero();
     game.scene.stop(kind);
     sound.music(look.music);
-    const answers = Math.max(0, rightAnswers() - rightBefore);
-    if (floor && outcome !== "win") { await leaveTower(strings.towerLost); await countJobs({ answers }); return outcome; } // lost in the tower: out at its door, already rested
+    if (floor && outcome !== "win") { await leaveTower(strings.towerLost); return outcome; } // lost in the tower: out at its door, already rested
     map.scene.setVisible(true).resume();
     map.afterBattle(outcome, met);
     hud.show(true);
@@ -180,8 +108,6 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     save();
     if (floor) { if (map.roamers.allBeaten()) await clearFloor(floor.info.gold); }
     else if (outcome === "win" && !quick) await playScene({ type: "battleWon", monster: monster.id });
-    await countJobs({ answers });
-    if (outcome === "win") await countJobs({ monster, zone: zone.id });
     if (!couldForge && adventure.trade.canForgeAny()) hud.toast(strings.canForge);
     return outcome;
   }
@@ -242,7 +168,6 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     floor = { info, done: false, chestOpen: false, outside };
     arrive(await openZone(here, { map: room, foes }));
     zoneName.textContent = `${strings.towerName} · ${strings.towerFloor(number)}`;
-    zoneName.classList.add("long");
     save();
     await flash(true);
     await readBoard();
@@ -260,7 +185,6 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     hud.toast(strings.floorCleared(gold, newBest));
     if (lantern) await dialogue.play([{ speaker: "knight", portraitMood: "happy", text: strings.towerLantern(floor.info.number + 1) }]);
     save();
-    await countJobs({ tower: true });
   }
 
   /** He walked onto something in the room. */
@@ -310,7 +234,6 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     ({ look } = map.setup.map);
     map.still = true;
     sound.music(look.music);
-    newJobs();
     comeFog();
     map.setFoggy(zone.restSpots.includes(fog.spot()) ? fog.spot() : null);
     showGoal();
@@ -340,14 +263,11 @@ export function createDirector({ game, config, gearData, tradeData, data, words,
     onTouch: (spot) => lead(() => playScene({ type: "touch", spot, zone: zone.id })),
     onStairs: (end) => lead(async () => { await flash(false); map.climbTo(end); save(); await flash(true); }),
     onExit: (exit) => lead(() => leave(exit)),
-    /** Does one of today's jobs send him to this person? */
-    isWanted: (who, zoneId) => Boolean(jobs.carryTo(who, zoneId)),
-    onNear: (person, lantern, board) => {
+    onNear: (person, lantern) => {
       if (busy) return;
       if (lantern && !known.has(lantern)) { known.add(lantern); save(); }
       if (lantern !== later) later = null;
-      if (person) hud.setTalk({ name: story.nameOf(person), go: () => lead(() => talkTo(person)) });
-      else if (board) hud.setTalk({ label: strings.jobBoard, go: () => lead(readJobs) });
+      if (person) hud.setTalk({ name: story.nameOf(person), go: () => lead(() => playScene({ type: "talk", who: person, zone: zone.id })) });
       else if (lantern && lantern === fog.spot() && lantern !== later) hud.setTalk({ label: strings.fogButton, go: () => lead(() => lightLantern(lantern)) });
       else if (lantern && known.size > 1) hud.setTalk({ label: strings.flyButton, go: () => lead(() => fly(lantern)) });
       else hud.setTalk(null);

@@ -83,21 +83,6 @@ export const strings = {
   rested: "Ánh đèn ấm áp. Khang khỏe lại rồi!",
 
   bag: "Túi đồ",
-  // Bảng Nhờ Việc
-  jobBoard: "Bảng Nhờ Việc",
-  jobsEmpty: "Một tấm bảng gỗ còn trống trơn. Chắc sau này mọi người sẽ dán giấy nhờ việc lên đây.",
-  jobsNews: "Có việc mới ở Bảng Nhờ Việc, cạnh Đèn Nhớ làng Suối Reo!",
-  jobsGoal: "✉ Ghé Bảng Nhờ Việc ở làng Suối Reo",
-  jobsToday: "Việc giúp mọi người hôm nay",
-  jobsTake: "Nhận cả 3 việc",
-  jobsHint: (n) => `Xong cả 3 việc trong ngày: 1 dấu sao. Đủ ${n} dấu sao: một rương báu! Nghỉ vài ngày cũng không mất dấu.`,
-  jobLine: (text, count, need) => (need > 1 ? `✉ ${text}: ${count}/${need}` : `✉ ${text}`),
-  jobDone: (who, gold) => `Xong việc cho ${who}! +${gold} vàng`,
-  jobStamp: (stamps, all, badges) => `Xong cả 3 việc hôm nay! Thêm một dấu sao (${stamps}/${all}) và ${badges} Huy Hiệu Chữ.`,
-  jobChest: "Thẻ đủ dấu sao rồi! Một rương báu đang chờ ở Bảng Nhờ Việc, làng Suối Reo.",
-  jobChestOpen: (name, grade, gold, badges) => `Cạch! Trong rương có ${name} (${grade}), ${gold} vàng và ${badges} Huy Hiệu Chữ!`,
-  giftGot: (things) => `Nhận được ${things}!`,
-  giftGold: (gold) => `${gold} vàng`,
   // Tháp Thử Thách
   towerName: "Tháp Thử Thách",
   towerFloor: (n) => `Tầng ${n}`,

@@ -12,15 +12,13 @@ export function createTower({ rules, zones, monsterOf, elements }) {
   const state = { best: 0, rest: 1, day: "", today: 0 }; // best = highest floor cleared, rest = the highest floor he may start from
   const zoneOf = (id) => zones.find((z) => z.id === id);
   const bandOf = (floor) => rules.bands[Math.floor((floor - 1) / rules.bandFloors) % rules.bands.length];
-  /** How strong a monster's own numbers count here: those of later acts are bigger already (bands' strength), and the floors make them grow again. */
-  const shareOf = (id) => rules.bands.find((band) => band.boss === id || zoneOf(band.zone).monsters.includes(id))?.strength ?? 1;
   const isBossFloor = (floor) => floor % rules.bandFloors === 0;
   const clearedToday = (day) => (state.day === day ? state.today : 0);
 
   /** A monster of this floor, stronger on every floor (times `strength` more for a twist). */
   function stronger(id, floor, strength = 1) {
-    const own = monsterOf(id), share = shareOf(id) * strength, { start, growth } = rules, up = (key) => start[key] * (1 + growth[key] * (floor - 1));
-    return { ...own, hp: Math.round(own.hp * share * up("hp")), attack: Math.round(own.attack * share * up("attack")), xp: Math.round(own.xp * up("xp")), intro: null, win: null, respawns: false };
+    const own = monsterOf(id), { start, growth } = rules, up = (key) => start[key] * (1 + growth[key] * (floor - 1));
+    return { ...own, hp: Math.round(own.hp * strength * up("hp")), attack: Math.round(own.attack * strength * up("attack")), xp: Math.round(own.xp * up("xp")), intro: null, win: null, respawns: false };
   }
 
   /** Everything about a floor: { number, band, twist, monsters, gold, boss }. */
@@ -35,8 +33,7 @@ export function createTower({ rules, zones, monsterOf, elements }) {
       let pool = zoneOf(band.zone).monsters;
       if (twist.element) {
         const element = elements[pick(number, 2, elements.length)];
-        const seen = rules.bands.slice(0, Math.max(rules.firstBands, Math.ceil(number / rules.bandFloors))); // no monsters of later places yet
-        const all = [...new Set(seen.flatMap((b) => zoneOf(b.zone).monsters))];
+        const all = [...new Set(rules.bands.flatMap((b) => zoneOf(b.zone).monsters))];
         pool = all.filter((id) => monsterOf(id).element === element);
         if (!pool.length) pool = zoneOf(band.zone).monsters;
       }
@@ -52,14 +49,14 @@ export function createTower({ rules, zones, monsterOf, elements }) {
 
   /** The room of a floor, as a map file (data/maps/) would give it, without look. Places in rules.room. */
   function room(info) {
-    const { columns, rows, places } = rules.room, { border, fill = ".", path = "#" } = info.band;
+    const { columns, rows, places } = rules.room, border = info.band.border;
     const ground = Array.from({ length: rows + 1 }, (_, r) => Array.from({ length: columns + 1 }, (_, c) => {
       if (r <= 1 || r === rows || c === 0 || c === columns) return border; // the top wall is thicker: the stairs lean on it
-      return Math.abs(c - columns / 2) <= 1 ? path : fill; // a path from where he comes up to the stairs
+      return Math.abs(c - columns / 2) <= 1 ? "#" : "."; // a path from where he comes up to the stairs
     }));
     for (let k = 0; k < 3; k++) { // a few patches of path, never the same twice
       const c = 2 + pick(info.number, 20 + k, columns - 4), r = 3 + pick(info.number, 30 + k, rows - 5);
-      for (const [dc, dr] of [[0, 0], [1, 0], [0, 1], [1, 1]]) ground[r + dr][c + dc] = path;
+      for (const [dc, dr] of [[0, 0], [1, 0], [0, 1], [1, 1]]) ground[r + dr][c + dc] = "#";
     }
     const objects = { "tower-stairs": [places.up], "tower-down": [places.down], "tower-board": [places.board] };
     if (info.twist.treasure) objects["tower-chest"] = [places.chest];
